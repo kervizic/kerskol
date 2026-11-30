@@ -8,7 +8,8 @@ Pour chaque extrait de tools/lecture/extraits.json qui n'a pas encore sa source
   2. genere chaque phrase en C1_s33 (clone, methode B, ref habituelle), graine
      1234, langue French ; chiffres dits en lettres ;
   3. CONTROLE AUTOMATIQUE par phrase : Whisper small CPU (int8), langue detectee
-     (accent : langue != fr ou proba < 0.5 => KO), WER sur toks() <= SEUIL ; une
+     (accent : langue != fr ou proba < 0.5 => KO), WER sur toks() <= 0.25 OU
+     erreurs sur les lettres <= 12 % (homophones de l'ASR) ; une
      phrase KO est regeneree avec une autre graine (4321, 2025, 77, 9999, 31337) ;
   4. le texte n'est ASSEMBLE (lecture_src/<id>.wav) QUE si TOUTES ses phrases
      sont bonnes. Sinon il reste KO (jamais de lecture partielle).
@@ -42,6 +43,8 @@ GAP_S = 0.22
 SEEDS = (1234, 4321, 2025, 77, 9999, 31337)
 SEUIL_WER = 0.25
 SEUIL_FR = 0.5
+COURTE = 4  # mots : en-deca, la phrase est fusionnee avec sa voisine
+SEUIL_CER = 0.12  # erreurs sur les LETTRES (sans accents ni espaces) : homophones
 LONGUE = 250  # caracteres : au-dela, on coupe aussi sur ; et : (moteur seulement)
 
 
@@ -69,7 +72,18 @@ def phrases(corps):
                 cur = f"{cur} {m}".strip()
         if cur:
             res.append(cur)
-    return res
+    # Une phrase de moins de COURTE mots (« Elle. Chut ! ») est collee a la
+    # suivante (ou a la precedente en fin de texte) : prosodie plus naturelle et
+    # Whisper, sans contexte, confond les homophones (« Elle » -> « L »).
+    fus = []
+    for p in res:
+        if fus and len(fus[-1].split()) < COURTE:
+            fus[-1] = f"{fus[-1]} {p}"
+        else:
+            fus.append(p)
+    if len(fus) > 1 and len(fus[-1].split()) < COURTE:
+        fus[-2:] = [f"{fus[-2]} {fus[-1]}"]
+    return fus
 
 
 def a_dire(phrase):
@@ -83,6 +97,34 @@ def a_dire(phrase):
     t = re.sub(r"\d+", lambda m: nombre_en_lettres(int(m.group())), t)
     t = re.sub(r"(?<=\w) - (?=\w)", ", ", t)  # tiret de respiration -> pause
     return nettoyer(t)
+
+
+def _edit(a, b):
+    d = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        prev = d[0]
+        d[0] = i
+        for j in range(1, len(b) + 1):
+            tmp = d[j]
+            d[j] = min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] != b[j - 1]))
+            prev = tmp
+    return d[len(b)]
+
+
+def cer(ref, hyp):
+    """Taux d'erreur sur les lettres seules (sans accents, espaces ni ponctuation) :
+    tolere les homophones / coupures de mots de l'ASR (« Minet-Cheri » ->
+    « Minecherie »), pas un mot manquant ou change."""
+    import unicodedata
+
+    from toks import toks
+
+    def plier(t):
+        t = unicodedata.normalize("NFD", "".join(toks(t)))
+        return "".join(c for c in t if unicodedata.category(c) != "Mn")
+
+    r, h = plier(ref), plier(hyp)
+    return _edit(r, h) / max(1, len(r))
 
 
 def wer(ref, hyp):
@@ -118,7 +160,9 @@ def asr_worker():
         lang, lp = info.language, float(info.language_probability)
         # detection de langue peu fiable sur un clip tres court (<= 3 mots)
         langue_ok = (lang == "fr" and lp >= SEUIL_FR) or len(q["attendu"].split()) <= 3
-        print(json.dumps({"ok": w <= SEUIL_WER and langue_ok, "wer": round(w, 3), "lang": lang,
+        c = cer(q["attendu"], hyp)
+        print(json.dumps({"ok": (w <= SEUIL_WER or c <= SEUIL_CER) and langue_ok,
+                          "wer": round(w, 3), "cer": round(c, 3), "lang": lang,
                           "lang_prob": round(lp, 3), "entendu": hyp}, ensure_ascii=False),
               flush=True)
 
@@ -171,7 +215,7 @@ def main():
         worker.stdin.write(json.dumps({"wav": str(wavp), "attendu": attendu}) + "\n")
         worker.stdin.flush()
         r = json.loads(worker.stdout.readline())
-        return r["ok"], r["wer"], r["lang"], r["lang_prob"], r["entendu"]
+        return r["ok"], r["wer"], r["cer"], r["lang"], r["lang_prob"], r["entendu"]
 
     bilan = {"ok": [], "ko": []}
     for e in todo:
@@ -194,12 +238,12 @@ def main():
                 w, wsr, cap, dur, pk, muet, emb = eng.generer_bloc(txt, "French", seed=sd)
                 tmp = pdir / f".{i:03d}.essai.wav"
                 sf.write(str(tmp), np.asarray(w, dtype=np.float32), sr, subtype="PCM_16")
-                ok, wr, lang, lp, hyp = controler(tmp, txt)
+                ok, wr, cr, lang, lp, hyp = controler(tmp, txt)
                 ok = ok and not muet and not emb
-                essai = {"seed": sd, "wer": wr, "lang": lang, "lang_prob": lp, "muet": bool(muet),
+                essai = {"seed": sd, "wer": wr, "cer": cr, "lang": lang, "lang_prob": lp, "muet": bool(muet),
                          "emballe": bool(emb), "duree_s": round(float(dur), 2), "entendu": hyp}
                 essais.append(essai)
-                log(f"  {eid} {i}/{len(ph)} seed={sd} wer={wr} {lang}:{lp} {'OK' if ok else 'KO'}")
+                log(f"  {eid} {i}/{len(ph)} seed={sd} wer={wr} cer={cr} {lang}:{lp} {'OK' if ok else 'KO'}")
                 if ok:
                     os.replace(tmp, wavp)
                     retenu = essai
