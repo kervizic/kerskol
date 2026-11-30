@@ -18,6 +18,7 @@ import { TOUS_DOMAINES } from "../domain/matieres";
 import { FEATURE_DICTEE_PARENT } from "../domain/featureFlags";
 import { Spinner } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { Mascotte } from "../components/Mascotte";
 import { getProgression, reglerMatieres, updateProfil } from "../lib/api";
 import { classeDansPortee } from "../lib/types";
 import type { Avatar, Profil, Progression, UniversId } from "../lib/types";
@@ -225,7 +226,10 @@ export function Village({
       )}
 
       <main className="kk-village__main">
-        <h1>Le port des maths</h1>
+        <div className="kk-mascotte-ligne kk-village__accueil">
+          <Mascotte expression="coucou" taille={88} />
+          <h1>Le port des maths</h1>
+        </div>
         {progression === null ? (
           <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
             <Spinner />

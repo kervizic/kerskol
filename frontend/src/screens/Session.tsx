@@ -84,6 +84,8 @@ import DecimalInput from "../components/DecimalInput";
 import { moneyAsset } from "../domain/calcul/moneyAssets";
 import { diagnostiquer, diagnostiquerConjugaison, diagnostiquerPasseCompose, type Diagnostic, type Faute } from "../domain/diagnostic";
 import { indicePour } from "../domain/indices";
+import { Mascotte } from "../components/Mascotte";
+import { expressionBonneReponse, expressionErreur, expressionFinSeance } from "../domain/mascotte";
 
 function uuid(): string {
   try {
@@ -2018,6 +2020,7 @@ export function Session({
       <div className="kk-page kk-center">
         <div className="kk-container" style={{ textAlign: "center", maxWidth: 480 }}>
           <div className="kk-card kk-stack">
+            <Mascotte expression="fatiguee" taille={128} className="kk-mascotte--centre" />
             <h1>Pause !</h1>
             <p className="kk-lead" style={{ margin: "0 auto" }}>
               {limite} Tu as deja bien travaille aujourd'hui.
@@ -2289,7 +2292,10 @@ export function Session({
             </button>
             {showIndice && (
               <>
-                <p className="kk-indice__texte kk-muted" aria-live="polite">{indice}</p>
+                <div className="kk-mascotte-ligne" style={{ textAlign: "left" }}>
+                  <Mascotte expression="reflechit" taille={56} decorative />
+                  <p className="kk-indice__texte kk-muted" aria-live="polite">{indice}</p>
+                </div>
                 {/* Schema adapte en INDICE (ex. barre 52 = 37 + ?) : l'inconnue
                     reste « ? », la reponse n'est jamais revelee. */}
                 {ex.barres && <BarModelView model={ex.barres} reveal={false} />}
@@ -2390,15 +2396,23 @@ export function Session({
           </>
         ) : phase === "correct" ? (
           <div className="kk-banner kk-banner--ok">
-            <span className="kk-banner__title"><Check size={22} aria-hidden="true" /> Bravo, c'est juste !</span>
-            {lastGain > 0 && (
-              <span className="kk-banner__gain"><u.MonnaieIcon size={18} /> +{lastGain} {u.monnaie}</span>
-            )}
+            <div className="kk-mascotte-ligne">
+              <Mascotte expression={expressionBonneReponse(prog.done)} taille={72} decorative />
+              <div className="kk-stack" style={{ gap: 4 }}>
+                <span className="kk-banner__title"><Check size={22} aria-hidden="true" /> Bravo, c'est juste !</span>
+                {lastGain > 0 && (
+                  <span className="kk-banner__gain"><u.MonnaieIcon size={18} /> +{lastGain} {u.monnaie}</span>
+                )}
+              </div>
+            </div>
             <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => advance(true, false)}>Continuer</button>
           </div>
         ) : (
           <div className="kk-banner kk-banner--ko">
-            <span className="kk-banner__title">Ce n'est pas ca, voici comment trouver</span>
+            <div className="kk-mascotte-ligne">
+              <Mascotte expression={expressionErreur()} taille={64} decorative />
+              <span className="kk-banner__title">Ce n'est pas ca, voici comment trouver</span>
+            </div>
             {ex.barres && <BarModelView model={ex.barres} reveal={true} />}
             {(ex.saisie === "lettres" || ex.saisie === "qcm_texte") && diag ? (
               <LettresCorrection diag={diag} />
@@ -2447,7 +2461,11 @@ function EndScreen({
     <div className="kk-page kk-center">
       <div className="kk-container" style={{ textAlign: "center", maxWidth: 520 }}>
         <div className="kk-card kk-stack">
-          <div style={{ fontSize: "3rem" }} aria-hidden="true">🎉</div>
+          <Mascotte
+            expression={expressionFinSeance(stats.answered, atteinte)}
+            taille={128}
+            className="kk-mascotte--centre"
+          />
           <h1>Belle seance, {profil.surnom} !</h1>
           <p className="kk-lead" style={{ margin: "0 auto" }}>
             {stats.correct} bonnes reponses sur {stats.answered}. Ton village grandit :

@@ -40,14 +40,28 @@ function fluent(nom: string, fichier: string, alt: string): ImageInfo {
   };
 }
 
+// Mascotte hermine (images generees avec Qwen-Image, Apache 2.0, + modele de
+// mascotte entraine maison ; detourage tools/mascotte/detourer.py).
+function hermine(expression: string, alt: string): ImageInfo {
+  return {
+    src: `/img/mascotte/hermine-${expression}-256.webp`,
+    alt,
+    source: "Mascotte Kerskol (générée avec Qwen-Image + modèle de mascotte entraîné maison)",
+    auteur: "Kerskol",
+    licence: "Apache 2.0 (Qwen-Image)",
+    url: "https://github.com/QwenLM/Qwen-Image",
+  };
+}
+
 // Catalogue des images, par cle logique.
 export const IMAGES: Record<string, ImageInfo> = {
-  // Emotions (EMC « Mes emotions »).
-  joie:      fluent("Smiling face with smiling eyes", "joie.svg", "Un visage souriant, tout content. C'est la joie."),
-  colere:    fluent("Angry face", "colere.svg", "Un visage rouge, fâché. C'est la colère."),
-  peur:      fluent("Fearful face", "peur.svg", "Un visage qui a peur. C'est la peur."),
-  tristesse: fluent("Crying face", "tristesse.svg", "Un visage qui pleure, tout triste. C'est la tristesse."),
-  surprise:  fluent("Astonished face", "surprise.svg", "Un visage étonné, la bouche ouverte. C'est la surprise."),
+  // Emotions (EMC « Mes emotions ») : l'HERMINE, mascotte de Kerskol, montre
+  // l'emotion (seul endroit ou triste / peur / fachee / surprise sont utilisees).
+  joie:      hermine("joie", "L'hermine sourit, toute contente. C'est la joie."),
+  colere:    hermine("fachee", "L'hermine fronce les sourcils, les bras croisés. C'est la colère."),
+  peur:      hermine("peur", "L'hermine a peur, elle se fait toute petite. C'est la peur."),
+  tristesse: hermine("triste", "L'hermine pleure, toute triste. C'est la tristesse."),
+  surprise:  hermine("surprise", "L'hermine ouvre grand les yeux et la bouche. C'est la surprise."),
   // Vivant (QM « Le vivant »).
   chat:       fluent("Cat face", "chat.svg", "Un visage de chat."),
   papillon:   fluent("Butterfly", "papillon.svg", "Un papillon aux ailes colorées."),

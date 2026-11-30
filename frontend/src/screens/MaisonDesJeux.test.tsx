@@ -36,6 +36,8 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
 
     expect(await screen.findByText("Relie les fruits")).toBeInTheDocument();
     expect(screen.getByText("Les briques")).toBeInTheDocument();
+    // Mascotte de la Maison des jeux : l'hermine au ballon.
+    expect(screen.getByRole("img", { name: /hermine joue avec un ballon/i })).toBeInTheDocument();
   });
 
   it("jouer aux Briques débite 10 bonbons (jeu_jouer) et ouvre le jeu", async () => {
@@ -69,6 +71,8 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
 
     expect(await screen.findByText(/Il te faut 10 bonbons/i)).toBeInTheDocument();
     expect(api.jouerPartieJeu).not.toHaveBeenCalled();
+    // L'hermine ENCOURAGE (jamais triste) a cote du message.
+    expect(document.querySelector('.kk-feedback [data-expression="encourage"]')).not.toBeNull();
   });
 
   it("échec réseau puis nouveau clic : MÊME clé d'idempotence (jamais de double débit)", async () => {

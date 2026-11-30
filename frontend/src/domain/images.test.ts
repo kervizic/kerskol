@@ -38,6 +38,13 @@ describe("illustrations libres de droit", () => {
       const size = statSync(path).size;
       expect(size, `${key} vide`).toBeGreaterThan(0);
       expect(size, `${key} trop lourd (${size} octets)`).toBeLessThanOrEqual(MAX);
+      if (info.src.startsWith("/img/mascotte/")) {
+        // Mascotte : WebP (signature RIFF....WEBP).
+        const buf = readFileSync(path);
+        expect(buf.subarray(0, 4).toString("ascii"), `${key} n'est pas un WebP`).toBe("RIFF");
+        expect(buf.subarray(8, 12).toString("ascii"), `${key} n'est pas un WebP`).toBe("WEBP");
+        continue;
+      }
       // Contenu : vrai SVG, sans script.
       const svg = readFileSync(path, "utf8");
       expect(svg.includes("<svg"), `${key} n'est pas un SVG`).toBe(true);
@@ -57,7 +64,7 @@ describe("illustrations libres de droit", () => {
 
   it("illustrationPourCle renvoie l'image attendue, ou null", () => {
     const joie = illustrationPourCle("emc-emo-rec-n1-a");
-    expect(joie?.src).toBe("/img/emoji/joie.svg");
+    expect(joie?.src).toBe("/img/mascotte/hermine-joie-256.webp");
     expect(illustrationPourCle("cle-sans-image")).toBeNull();
   });
 
@@ -115,8 +122,13 @@ describe("illustrations libres de droit", () => {
     expect(imagePourSymbole("autocollant")).toBeNull();
   });
 
-  it("toutes les images du registre restent du Fluent Emoji MIT (style homogene)", () => {
+  it("toutes les images du registre restent du Fluent Emoji MIT (style homogene), hors mascotte", () => {
     for (const info of Object.values(IMAGES)) {
+      if (info.src.startsWith("/img/mascotte/")) {
+        // Seule exception : l'hermine (emotions EMC), licence Apache 2.0 creditee.
+        expect(info.licence).toContain("Apache 2.0");
+        continue;
+      }
       expect(info.licence, `${info.src} doit rester MIT`).toBe("MIT");
       expect(info.source.includes("Fluent"), `${info.src} doit etre du Fluent Emoji`).toBe(true);
     }

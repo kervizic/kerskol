@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Home, PartyPopper } from "lucide-react";
 import { Spinner, Feedback } from "../components/ui";
+import { Mascotte } from "../components/Mascotte";
 import { RelieLesFruits, type ResultatGrille } from "../components/RelieLesFruits";
 import { JeuBriques } from "../components/JeuBriques";
 import type { ResultatPartie } from "../domain/jeux/briques/moteur";
@@ -46,6 +47,9 @@ import type { Profil } from "../lib/types";
 
 const JEU_RELIE = "relie-les-fruits";
 const JEU_BRIQUES = "les-briques";
+
+// Solde insuffisant : message doux + hermine qui encourage (jamais triste).
+const MESSAGE_SOLDE = `Il te faut ${PRIX_PARTIE} bonbons. Fais quelques exercices pour en gagner !`;
 
 type Mode = "accueil" | "jeu" | "fin" | "briques";
 
@@ -103,7 +107,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
       if (occupe || monnaie == null || parties == null || partiesB == null) return false;
       setMessage(null);
       if (monnaie < PRIX_PARTIE) {
-        setMessage(`Il te faut ${PRIX_PARTIE} bonbons. Fais quelques exercices pour en gagner !`);
+        setMessage(MESSAGE_SOLDE);
         return false;
       }
 
@@ -143,7 +147,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
       } catch (e) {
         if (!estErreurReseau(e)) clesTentative.current.delete(jeu.id);
         if (estSoldeInsuffisant(e)) {
-          setMessage(`Il te faut ${PRIX_PARTIE} bonbons. Fais quelques exercices pour en gagner !`);
+          setMessage(MESSAGE_SOLDE);
           await charger();
           setMode("accueil");
         } else {
@@ -339,7 +343,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
     return (
       <div className="kk-page kk-center">
         <div className="kk-container" style={{ maxWidth: 440, textAlign: "center" }}>
-          <div style={{ fontSize: "3rem" }} aria-hidden="true">🎉</div>
+          <Mascotte expression="bravo" taille={128} className="kk-mascotte--centre" decorative />
           <h1>Bravo&nbsp;!</h1>
           <p className="kk-lead">Tu as relié tous les fruits.</p>
           {fin.montee && (
@@ -363,6 +367,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   }
 
   // accueil
+  const soldeInsuffisant = message === MESSAGE_SOLDE;
   const chargement = monnaie == null || parties == null || partiesB == null;
   return (
     <div className="kk-page">
@@ -375,7 +380,10 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
       </div>
 
       <main className="kk-village__main">
-        <h1>La Maison des jeux</h1>
+        <div className="kk-mascotte-ligne">
+          <Mascotte expression="ballon" taille={88} />
+          <h1>La Maison des jeux</h1>
+        </div>
         {chargement ? (
           <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
             <Spinner />
@@ -383,7 +391,12 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
         ) : (
           <>
             {message && (
-              <Feedback kind="info">{message}</Feedback>
+              <Feedback kind="info">
+                <span className="kk-mascotte-ligne">
+                  {soldeInsuffisant && <Mascotte expression="encourage" taille={56} decorative />}
+                  <span>{message}</span>
+                </span>
+              </Feedback>
             )}
             <div className="kk-jeux">
               {JEUX.map((jeu) => (

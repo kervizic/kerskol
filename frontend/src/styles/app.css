@@ -820,3 +820,11 @@ button.kk-don__picto-row { cursor: pointer; }
   padding: 8px 12px;
 }
 .kk-relie__actions { margin-top: 4px; }
+
+/* ------------------------------- Mascotte -------------------------------- */
+/* L'hermine : image carree, jamais plus large que son conteneur (390 px). */
+.kk-mascotte { display: inline-block; line-height: 0; flex: none; }
+.kk-mascotte img { display: block; max-width: 100%; height: auto; object-fit: contain; user-select: none; }
+.kk-mascotte-ligne { display: flex; align-items: center; gap: 10px; }
+.kk-mascotte-ligne > :not(.kk-mascotte) { flex: 1; min-width: 0; }
+.kk-mascotte--centre { display: block; margin: 0 auto; width: fit-content; }

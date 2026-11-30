@@ -141,6 +141,35 @@ deux fois). `grenouille.svg` réutilise le fichier du lot 2. Récupérés depuis
 Garde-fou : `frontend/src/domain/ordre-regles.test.ts` vérifie que deux
 étiquettes d'un même exercice d'ordre n'ont jamais le même picto.
 
+## Mascotte — l'hermine (images générées, Qwen-Image, Apache 2.0)
+
+- **Génération** : modèle **Qwen-Image** (Alibaba / Qwen), licence **Apache 2.0**
+  (https://github.com/QwenLM/Qwen-Image), avec un **modèle de mascotte entraîné
+  maison** (LoRA Kerskol). Images validées par Manu (dossier
+  `kerskol-kits/images-ia-test/kawaii/…/retenues/` + `hermine-lecture.png`).
+- **Détourage** : `tools/mascotte/detourer.py` (reproductible, PIL + numpy) : fond
+  pastel et ombres colorées au sol → transparent, bord anti-crénelé sans liseré,
+  **aucune retouche du dessin**. Contrôle visuel de chaque image sur fond sombre,
+  blanc et bleu (pelage blanc plein, queue à bout noir, yeux/joues intacts).
+- **Fichiers** : `frontend/public/img/mascotte/hermine-<nom>-{256,512}.{webp,png}`
+  (WebP qualité 88 ; PNG palette 256 couleurs en secours).
+
+| Nom | Source (kawaii/…) | Utilisé pour |
+| --- | --- | --- |
+| `hermine-ballon-coucou` | `lora-test-v2/retenues/hermine-ballon-coucou.png` | accueil du village |
+| `hermine-joie` / `hermine-bravo` | `expressions-v1/retenues/hermine-expr-{joie,bravo}.png` | bonne réponse (en alternance) ; bravo : fin de grille |
+| `hermine-encourage` | `expressions-v1/retenues/hermine-expr-encourage.png` | erreur de l'enfant, solde de bonbons insuffisant |
+| `hermine-reflechit` | `expressions-v1/retenues/hermine-expr-reflechit.png` | indice ouvert |
+| `hermine-bravo` / `hermine-rit` | idem | fin de séance |
+| `hermine-fatiguee` | `expressions-v1/retenues/hermine-expr-fatiguee.png` | pause, temps du jour atteint |
+| `hermine-ballon-crayon` | `lora-test-v2/retenues/hermine-ballon-crayon-main.png` | Maison des jeux |
+| `hermine-lecture` | `hermine-lecture.png` | Bibliothèque |
+| `hermine-triste` / `-peur` / `-fachee` / `-surprise` / `-joie` | `expressions-v1/retenues/…` | **uniquement** les exercices EMC « Mes émotions » |
+| `hermine-mange-gateau`, `hermine-peint` | `lora-test-v2/retenues/…` | détourées, non utilisées pour l'instant |
+
+Règle de bienveillance (testée, `frontend/src/domain/mascotte.test.ts`) : après
+une erreur de l'enfant, l'hermine **encourage** ; jamais triste, fâchée ni apeurée.
+
 ## Sources autorisées pour les lots suivants
 
 En priorité **Fluent Emoji** (MIT, style homogène). Également autorisés : Noto

@@ -4,6 +4,7 @@
 //
 // Activation en local : `VITE_DEMO=1 npm run dev` (ou ?demo=1 dans l'URL en dev).
 
+import { TOUS_DOMAINES } from "../domain/matieres";
 import type {
   Competence,
   JournalReglage,
@@ -82,6 +83,9 @@ export const DEMO_PROFILS: Profil[] = [
     univers: "village_breton",
     classe: "CE2",
     matieres_actives: ["MA"],
+    // Tous les domaines connus (derives du registre, jamais une liste figee) :
+    // sans eux, la seance de demo serait vide.
+    domaines_actifs: [...TOUS_DOMAINES],
     limite_jour_min: 20,
     limite_semaine_min: 90,
     monnaie: 128,
@@ -94,6 +98,7 @@ export const DEMO_PROFILS: Profil[] = [
     univers: "base_spatiale",
     classe: "CM1",
     matieres_actives: ["MA"],
+    domaines_actifs: [...TOUS_DOMAINES],
     limite_jour_min: 15,
     limite_semaine_min: null,
     monnaie: 42,

@@ -12,6 +12,7 @@ import { ArrowLeft } from "lucide-react";
 import { BIBLIOTHEQUE, BIBLIO_AUTEURS, type BiblioTexte } from "../domain/francais/bibliotheque";
 import { CLASSE_DISPONIBLE, type Profil } from "../lib/types";
 import { LecteurRythme } from "../components/LecteurRythme";
+import { Mascotte } from "../components/Mascotte";
 
 interface Props {
   onExit: () => void;
@@ -99,7 +100,10 @@ export function Bibliotheque({ onExit, profil }: Props) {
         <button className="kk-link kk-biblio__back" onClick={onExit}>
           <ArrowLeft size={18} aria-hidden="true" /> Retour
         </button>
-        <h1 className="kk-biblio__titre">Bibliothèque</h1>
+        <div className="kk-mascotte-ligne">
+          <Mascotte expression="lecture" taille={88} />
+          <h1 className="kk-biblio__titre">Bibliothèque</h1>
+        </div>
         <p className="kk-muted">
           Des histoires, des fables et des poésies à lire tranquillement. Tous ces
           textes sont dans le domaine public.
