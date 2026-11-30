@@ -12,6 +12,8 @@ const api = vi.hoisted(() => ({
   jouerPartieJeu: vi.fn(),
   terminerPartieJeu: vi.fn(),
   estSoldeInsuffisant: vi.fn(() => false),
+  estErreurReseau: vi.fn((e: unknown) => e instanceof TypeError),
+  nouvelleCleJeu: vi.fn(() => `cle-${Math.random()}`),
 }));
 
 vi.mock("../lib/api", () => api);
@@ -48,7 +50,7 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     fireEvent.click(boutons[1]);
 
     await waitFor(() =>
-      expect(api.jouerPartieJeu).toHaveBeenCalledWith(PROFIL.id, "les-briques")
+      expect(api.jouerPartieJeu).toHaveBeenCalledWith(PROFIL.id, "les-briques", expect.any(String))
     );
     // L'ecran de jeu est monte : commandes tactiles propres aux briques.
     expect(await screen.findByRole("button", { name: /Tourner/i })).toBeInTheDocument();
@@ -67,5 +69,48 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
 
     expect(await screen.findByText(/Il te faut 10 bonbons/i)).toBeInTheDocument();
     expect(api.jouerPartieJeu).not.toHaveBeenCalled();
+  });
+
+  it("échec réseau puis nouveau clic : MÊME clé d'idempotence (jamais de double débit)", async () => {
+    api.getMonnaie.mockResolvedValue(50);
+    api.jouerPartieJeu.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce({ monnaie: 40 });
+    render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
+    await screen.findByText("Les briques");
+    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    expect(await screen.findByText(/pas pu démarrer/i)).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    await waitFor(() => expect(api.jouerPartieJeu).toHaveBeenCalledTimes(2));
+    const [c1, c2] = api.jouerPartieJeu.mock.calls.map((c) => c[2]);
+    expect(c1).toBeTruthy();
+    expect(c2).toBe(c1);
+  });
+
+  it("deux parties réussies : deux clés différentes", async () => {
+    api.getMonnaie.mockResolvedValue(50);
+    api.jouerPartieJeu.mockResolvedValue({ monnaie: 40 });
+    render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
+    await screen.findByText("Les briques");
+    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    fireEvent.click(await screen.findByRole("button", { name: /Quitter le jeu/i }));
+    await screen.findByText("Les briques");
+    fireEvent.click((await screen.findAllByRole("button", { name: /Jouer —/i }))[1]);
+    await waitFor(() => expect(api.jouerPartieJeu).toHaveBeenCalledTimes(2));
+    const [c1, c2] = api.jouerPartieJeu.mock.calls.map((c) => c[2]);
+    expect(c2).not.toBe(c1);
+  });
+
+  it("quitter Les briques en cours avec ✕ : partie journalisée en abandon", async () => {
+    api.getMonnaie.mockResolvedValue(50);
+    api.jouerPartieJeu.mockResolvedValue({ monnaie: 40 });
+    render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
+    await screen.findByText("Les briques");
+    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    fireEvent.click(await screen.findByRole("button", { name: /Quitter le jeu/i }));
+    await waitFor(() =>
+      expect(api.terminerPartieJeu).toHaveBeenCalledWith(
+        expect.objectContaining({ jeu: "les-briques", abandon: true, reussi: false })
+      )
+    );
+    expect(api.terminerPartieJeu).toHaveBeenCalledTimes(1);
   });
 });

@@ -25,6 +25,12 @@ export interface JeuBriquesProps {
   /** Appele quand l'enfant quitte le jeu en cours. */
   onQuitter: () => void;
   /**
+   * Appele UNE fois si la partie est quittee AVANT sa fin (✕, fleche retour de
+   * l'hote, navigation) : l'hote la journalise en abandon (visible cote parent).
+   * Jamais appele apres onFini.
+   */
+  onAbandon?: (resultat: ResultatPartie) => void;
+  /**
    * Appele quand l'enfant demande une nouvelle partie depuis l'ecran de fin.
    * Dans la Maison des jeux, l'hote REPASSE par le debit de bonbons (une partie
    * = un nouveau debit). Si absent, « Rejouer » relance localement, sans cout
@@ -84,7 +90,13 @@ function formaterTemps(ms: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function JeuBriques({ onFini, onQuitter, onRejouer, palierDepart = 0 }: JeuBriquesProps): JSX.Element {
+export function JeuBriques({
+  onFini,
+  onQuitter,
+  onAbandon,
+  onRejouer,
+  palierDepart = 0,
+}: JeuBriquesProps): JSX.Element {
   const conteneurRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const moteurRef = useRef<MoteurBriques | null>(null);
@@ -256,10 +268,33 @@ export function JeuBriques({ onFini, onQuitter, onRejouer, palierDepart = 0 }: J
     return () => window.removeEventListener("resize", ajuster);
   }, [dessiner]);
 
+  // --- Abandon ----------------------------------------------------------------
+  // Signale (une seule fois) une partie quittee avant sa fin. `force` : depart
+  // explicite de l'enfant (✕). Au demontage, on n'en signale une que si la partie
+  // a vraiment tourne (dureeMs > 0) : evite un faux abandon lors du double
+  // montage de React StrictMode en developpement.
+  const onAbandonRef = useRef(onAbandon);
+  onAbandonRef.current = onAbandon;
+  const signalerAbandon = useCallback((force: boolean) => {
+    const m = moteurRef.current;
+    if (!m || finEnvoyeeRef.current || m.terminee) return;
+    if (!force && m.dureeMs <= 0) return;
+    finEnvoyeeRef.current = true;
+    onAbandonRef.current?.(m.resultat());
+  }, []);
+
+  const quitter = useCallback(() => {
+    signalerAbandon(true);
+    onQuitter();
+  }, [signalerAbandon, onQuitter]);
+
   // --- Cycle de vie ---------------------------------------------------------
   useEffect(() => {
     demarrer();
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      signalerAbandon(false);
+    };
     // demarrer est stable (useCallback) ; on ne relance qu'au montage.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -406,7 +441,7 @@ export function JeuBriques({ onFini, onQuitter, onRejouer, palierDepart = 0 }: J
           <ApercuSuivante forme={formeSuivante} couleur={couleurSuivante} />
           <button
             type="button"
-            onClick={onQuitter}
+            onClick={quitter}
             aria-label="Quitter le jeu"
             style={{
               minWidth: 44,

@@ -930,20 +930,68 @@ interface DemoPartie extends Partie {
 }
 const DEMO_PARTIES: DemoPartie[] = [];
 
+// Cle d'idempotence d'une TENTATIVE de partie (uuid v4). Generee une fois par
+// clic « Jouer » et renvoyee telle quelle a chaque retry : le serveur ne debite
+// qu'une fois par cle et rejoue la meme reponse (migration 0132).
+export function nouvelleCleJeu(): string {
+  const c = globalThis.crypto as Crypto | undefined;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+  const b = new Uint8Array(16);
+  if (c && typeof c.getRandomValues === "function") c.getRandomValues(b);
+  else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+// Erreur de TRANSPORT (requete partie sans reponse serveur exploitable) : seule
+// cas ou l'on rejoue automatiquement. Une erreur metier PostgREST porte un
+// `code` SQL (ex. P0001 pour pas_assez_de_bonbons) : jamais rejouee.
+export function estErreurReseau(e: unknown): boolean {
+  if (e instanceof TypeError) return true;
+  const err = e as { code?: unknown; message?: unknown } | null;
+  if (!err) return false;
+  if (typeof err.code === "string" && err.code.length > 0) return false;
+  const m = typeof err.message === "string" ? err.message : "";
+  return /fetch|network|réseau|timeout|load failed/i.test(m);
+}
+
+const DELAIS_RETRY_JEU_MS = [400, 1200];
+const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
 // Debite le prix d'une partie. Renvoie le nouveau solde. Leve si insuffisant.
-export async function jouerPartieJeu(profilId: string, jeu: string): Promise<{ monnaie: number }> {
+// IDEMPOTENT par `cle` : les retries reseau (ici, puis un eventuel nouveau clic
+// avec la meme cle) ne debitent jamais deux fois.
+export async function jouerPartieJeu(
+  profilId: string,
+  jeu: string,
+  cle: string = nouvelleCleJeu()
+): Promise<{ monnaie: number }> {
   if (isDemo()) {
     const p = DEMO_PROFILS.find((x) => x.id === profilId);
     const prix = 10;
+    const deja = DEMO_DEBITS.get(cle);
+    if (deja !== undefined) return { monnaie: deja };
     if (!p || p.monnaie < prix) throw new Error("pas_assez_de_bonbons");
     p.monnaie -= prix;
+    DEMO_DEBITS.set(cle, p.monnaie);
     return { monnaie: p.monnaie };
   }
-  const { data, error } = await supabase().rpc("jeu_jouer", { p_profil: profilId, p_jeu: jeu });
-  if (error) throw error;
-  const d = (data ?? {}) as { monnaie?: number };
-  return { monnaie: Number(d.monnaie ?? 0) };
+  for (let essai = 0; ; essai++) {
+    try {
+      const { data, error } = await supabase().rpc("jeu_jouer", { p_profil: profilId, p_jeu: jeu, p_cle: cle });
+      if (error) throw error;
+      const d = (data ?? {}) as { monnaie?: number };
+      return { monnaie: Number(d.monnaie ?? 0) };
+    } catch (e) {
+      if (essai >= DELAIS_RETRY_JEU_MS.length || !estErreurReseau(e)) throw e;
+      await pause(DELAIS_RETRY_JEU_MS[essai]);
+    }
+  }
 }
+// Mode demo : cle d'idempotence -> solde rendu (meme semantique que le serveur).
+const DEMO_DEBITS = new Map<string, number>();
 
 // Journalise une partie terminee (reussie ou abandonnee). `score` et `lignes`
 // ne concernent que les jeux arcade (ex. « Les briques ») ; ils valent 0 pour

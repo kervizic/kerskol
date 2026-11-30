@@ -10,7 +10,7 @@
 // Chaque partie terminee est journalisee (jeu_terminer) et reste visible dans
 // l'espace parent. Apres une partie : retour ici (pas d'enchainement auto).
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Home, PartyPopper } from "lucide-react";
 import { Spinner, Feedback } from "../components/ui";
 import { RelieLesFruits, type ResultatGrille } from "../components/RelieLesFruits";
@@ -39,6 +39,8 @@ import {
   jouerPartieJeu,
   terminerPartieJeu,
   estSoldeInsuffisant,
+  estErreurReseau,
+  nouvelleCleJeu,
 } from "../lib/api";
 import type { Profil } from "../lib/types";
 
@@ -69,6 +71,10 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   const [briquesRun, setBriquesRun] = useState(0);
 
   const u = universDef(profil.univers);
+  // Cle d'idempotence de la TENTATIVE en cours, par jeu. Conservee apres un
+  // echec reseau (un nouveau clic rejoue la meme tentative : jamais de double
+  // debit) ; renouvelee apres un succes ou un refus du serveur.
+  const clesTentative = useRef(new Map<string, string>());
 
   const charger = useCallback(async () => {
     const [m, p, pb] = await Promise.all([
@@ -116,7 +122,13 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
 
       setOccupe(true);
       try {
-        const res = await jouerPartieJeu(profil.id, jeu.id);
+        let cle = clesTentative.current.get(jeu.id);
+        if (!cle) {
+          cle = nouvelleCleJeu();
+          clesTentative.current.set(jeu.id, cle);
+        }
+        const res = await jouerPartieJeu(profil.id, jeu.id, cle);
+        clesTentative.current.delete(jeu.id);
         setMonnaie(res.monnaie);
         if (jeu.type === "grille" && g) {
           setPalierAvant(palier);
@@ -129,6 +141,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
         }
         return true;
       } catch (e) {
+        if (!estErreurReseau(e)) clesTentative.current.delete(jeu.id);
         if (estSoldeInsuffisant(e)) {
           setMessage(`Il te faut ${PRIX_PARTIE} bonbons. Fais quelques exercices pour en gagner !`);
           await charger();
@@ -235,6 +248,33 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
     [profil.id, partiesB]
   );
 
+  // Partie quittee avant la fin (✕ ou fleche retour) : journalisee en ABANDON
+  // (reussi=false) pour apparaitre cote parent. Le debit a deja eu lieu a
+  // l'entree ; aucun remboursement, aucun effet sur la vitesse de depart.
+  const onAbandonBriques = useCallback(
+    async (res: ResultatPartie) => {
+      try {
+        await terminerPartieJeu({
+          profilId: profil.id,
+          jeu: JEU_BRIQUES,
+          palier: res.palierAtteint,
+          grilleId: "partie",
+          tempsMs: res.dureeMs,
+          avecIndice: false,
+          abandon: true,
+          reussi: false,
+          score: res.score,
+          lignes: res.lignes,
+        });
+      } catch {
+        /* ignore : le retour a la Maison des jeux reste immediat */
+      }
+      const pb = await getPartiesBriques(profil.id, JEU_BRIQUES).catch(() => null);
+      if (pb) setPartiesB(pb);
+    },
+    [profil.id]
+  );
+
   // « Rejouer » depuis l'ecran de fin : REPASSE par le debit (nouvelle partie).
   const rejouerBriques = useCallback(() => {
     void jouer(briquesDef);
@@ -285,6 +325,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
             key={briquesRun}
             palierDepart={briquesDepart}
             onFini={(r) => void onFiniBriques(r)}
+            onAbandon={(r) => void onAbandonBriques(r)}
             onRejouer={rejouerBriques}
             onQuitter={quitterBriques}
           />

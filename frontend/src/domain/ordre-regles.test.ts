@@ -4,7 +4,7 @@
 // Verifie pour chaque item :
 //   - 3 a 6 etiquettes (3 en decouverte, 4-5 ensuite, 6 max) ;
 //   - longueurs proches : ecart <= 2 mots entre la plus courte et la plus longue ;
-//   - un picto (emoji non vide) par etiquette ;
+//   - un picto (emoji non vide) par etiquette, jamais deux fois le meme ;
 //   - aucun MOT DU TEMPS dans les etiquettes (d'abord/ensuite/puis/enfin/apres) :
 //     ces mots vivent SOUS les cases, jamais sur les cartes ;
 //   - etiquettes toutes distinctes (prerequis d'une permutation unique).
@@ -22,7 +22,9 @@ import { BANQUE_SCIENCES } from "./sciences/bank";
 import { itemsParcoursSciencesTousQm } from "./sciences/parcours";
 import { BANQUE_HISTOIRE } from "./histoire/bank";
 import { itemsParcoursTousQm } from "./histoire/parcours";
-import { pictoPourEtiquette } from "./pictos";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { pictoImageSrc, pictoPourEtiquette } from "./pictos";
 
 const TOUS: QmItem[] = [
   ...BANQUE_EMC,
@@ -64,6 +66,20 @@ describe("Regles des exercices « remettre dans l'ordre » (point 11)", () => {
       it("un picto par etiquette", () => {
         for (const l of labels) {
           expect(pictoPourEtiquette(l), `${item.cle} / ${l}`).toMatch(/\S/);
+        }
+      });
+
+      it("pictos tous distincts (jamais deux etiquettes avec le meme picto)", () => {
+        const pictos = labels.map(pictoPourEtiquette);
+        expect(new Set(pictos).size, `${item.cle} : ${labels.map((l, i) => `${l}=${pictos[i]}`).join(" | ")}`).toBe(
+          labels.length
+        );
+      });
+
+      it("chaque picto image (Fluent) existe dans public/", () => {
+        for (const l of labels) {
+          const src = pictoImageSrc(pictoPourEtiquette(l));
+          if (src) expect(existsSync(resolve(__dirname, "../../public", `.${src}`)), `${item.cle} / ${src}`).toBe(true);
         }
       });
 

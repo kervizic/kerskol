@@ -30,6 +30,17 @@
 Tous ces clips sont générés et déployés en `c1s33-v1`. Les fichiers Naf
 (`naf_D-v1`) restent sur le VPS mais ne sont plus référencés par le manifest.
 
+## Clips à générer (en attente)
+
+| Clé | Texte | Où | Ajouté le |
+|---|---|---|---|
+| `consigne:relie-les-fruits` | « Relie les fruits pareils ! Remplis toutes les cases. » | Maison des jeux, « Relie les fruits » (lue à l'arrivée + bouton haut-parleur) | 2026-11-30 |
+
+Absente du manifest au 30/11 (le bouton haut-parleur est grisé, rien n'est joué).
+Ajoutée au catalogue `tools/tts/data/phrases.json` (catégorie `consigne`) : elle
+sera prise par le prochain lot `catalogue.py` / `gen_kerskol.py`. Rien n'a été
+généré.
+
 ## Régénération
 
 Sur le PC Windows (GPU), venv `C:\Audiobooks\venv` :

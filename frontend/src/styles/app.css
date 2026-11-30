@@ -758,6 +758,7 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-ord__carte .kk-ord__picto { font-size: 1.9rem; line-height: 1; }
 .kk-ord__contenu { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .kk-ord__contenu .kk-ord__picto { font-size: 1.5rem; line-height: 1; }
+.kk-ord__picto-img { width: 1em; height: 1em; display: block; }
 .kk-ord__picto { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 
 /* ----------------------------- Maison des jeux -------------------------- */

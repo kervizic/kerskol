@@ -36,4 +36,26 @@ describe("JeuBriques (rendu)", () => {
     fireEvent.click(screen.getByRole("button", { name: /Quitter le jeu/i }));
     expect(onQuitter).toHaveBeenCalledTimes(1);
   });
+
+  it("✕ en cours de partie signale UN abandon (score/lignes), puis quitte", () => {
+    const onAbandon = vi.fn();
+    const onQuitter = vi.fn();
+    const onFini = vi.fn();
+    const { unmount } = render(<JeuBriques onFini={onFini} onQuitter={onQuitter} onAbandon={onAbandon} />);
+    fireEvent.click(screen.getByRole("button", { name: /Quitter le jeu/i }));
+    expect(onAbandon).toHaveBeenCalledTimes(1);
+    expect(onAbandon.mock.calls[0][0]).toMatchObject({ score: 0, lignes: 0 });
+    expect(onQuitter).toHaveBeenCalledTimes(1);
+    // Le demontage qui suit ne re-signale pas d'abandon.
+    unmount();
+    expect(onAbandon).toHaveBeenCalledTimes(1);
+    expect(onFini).not.toHaveBeenCalled();
+  });
+
+  it("demontage avant le moindre tick (double montage StrictMode) : aucun faux abandon", () => {
+    const onAbandon = vi.fn();
+    const { unmount } = render(<JeuBriques onFini={() => {}} onQuitter={() => {}} onAbandon={onAbandon} />);
+    unmount();
+    expect(onAbandon).not.toHaveBeenCalled();
+  });
 });

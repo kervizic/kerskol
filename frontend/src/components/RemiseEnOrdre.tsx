@@ -28,7 +28,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, RotateCcw, Star } from "lucide-react";
 import { SpeakerButton } from "./SpeakerButton";
-import { pictoPourEtiquette } from "../domain/pictos";
+import { pictoImageSrc, pictoPourEtiquette } from "../domain/pictos";
+
+// Picto d'une etiquette : emoji systeme ou image Fluent (decoratif : le texte
+// de l'etiquette porte le sens, d'ou aria-hidden / alt vide).
+function Picto({ label }: { label: string }) {
+  const p = pictoPourEtiquette(label);
+  if (!p) return null;
+  const src = pictoImageSrc(p);
+  return (
+    <span className="kk-ord__picto" aria-hidden="true">
+      {src ? <img className="kk-ord__picto-img" src={src} alt="" /> : p}
+    </span>
+  );
+}
 
 // Mots du temps affiches SOUS les cases (variante "cases"). Jamais dans les
 // etiquettes elles-memes (regle editoriale) : ils vivent uniquement ici.
@@ -314,9 +327,7 @@ export default function RemiseEnOrdre({
           </span>
           {lab ? (
             <span className="kk-ord__contenu">
-              {pictoPourEtiquette(lab) && (
-                <span className="kk-ord__picto" aria-hidden="true">{pictoPourEtiquette(lab)}</span>
-              )}
+              <Picto label={lab} />
               <span className="kk-ord__texte">{lab}</span>
             </span>
           ) : (
@@ -373,9 +384,7 @@ export default function RemiseEnOrdre({
                 }}
                 onClick={() => antiDoubleTap(`carte-${lab}`) && placerCarte(lab)}
               >
-                {pictoPourEtiquette(lab) && (
-                  <span className="kk-ord__picto" aria-hidden="true">{pictoPourEtiquette(lab)}</span>
-                )}
+                <Picto label={lab} />
                 <span className="kk-ord__texte">{lab}</span>
               </button>
             ))}

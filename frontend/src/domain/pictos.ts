@@ -25,13 +25,15 @@ function norm(s: string): string {
 const REGLES: Array<[RegExp, string]> = [
   // Cycle de vie / reproduction
   [/sortie de l.?oeuf|eclosion/, "🐣"],
-  [/developpement dans l.?oeuf|fecondation/, "🧬"],
-  [/oeuf/, "🥚"],
+  [/fecondation/, "🧬"],
+  [/oeuf/, "img:oeuf"],
   [/poussin/, "🐥"],
   [/poule/, "🐔"],
-  [/tetard a pattes/, "🐸"],
-  [/tetard/, "🐟"],
-  [/grenouille/, "🐸"],
+  // Cycle de la grenouille : 4 images Fluent DISTINCTES (oeuf, tetard,
+  // tetard a pattes, grenouille), jamais deux fois la meme.
+  [/tetard a pattes/, "img:tetard-pattes"],
+  [/tetard/, "img:tetard"],
+  [/grenouille/, "img:grenouille"],
   [/chenille/, "🐛"],
   [/chrysalide|cocon/, "🟫"],
   [/papillon/, "🦋"],
@@ -90,10 +92,23 @@ const REGLES: Array<[RegExp, string]> = [
   [/vote/, "🗳️"],
   [/compte|voix/, "🔢"],
   // Geo / voyages
-  [/ocean|atlantique|pacifique/, "🌊"],
-  [/europe|afrique|amerique|continent/, "🗺️"],
+  // Routes (commerce triangulaire) AVANT les continents seuls.
+  [/de l.?europe vers/, "⛵"],
+  [/de l.?afrique vers/, "🌊"],
+  [/de l.?amerique vers/, "🍬"],
+  [/pacifique/, "🏝️"],
+  [/ocean|atlantique/, "🌊"],
+  [/europe/, "🏰"],
+  [/afrique/, "🦒"],
+  [/amerique/, "🌎"],
+  [/continent/, "🗺️"],
   // Histoire : rois, periodes, 1789
-  [/francois|henri|louis|\broi\b|monarque/, "👑"],
+  // Rois : un picto par roi (une frise de rois ne doit jamais montrer 3 fois
+  // la meme couronne) ; couronne generique pour les autres.
+  [/francois/, "🎨"],
+  [/henri/, "🕊️"],
+  [/louis xiv\b/, "☀️"],
+  [/louis|\broi\b|monarque/, "👑"],
   [/prehistoire/, "🦴"],
   [/antiquite/, "🏛️"],
   [/moyen age/, "🏰"],
@@ -102,6 +117,13 @@ const REGLES: Array<[RegExp, string]> = [
   [/etats generaux|reunion/, "🏛️"],
   [/declaration|droits/, "📜"],
 ];
+
+// Un picto est soit un emoji (rendu par la police du systeme), soit une image
+// Fluent Emoji (MIT) du depot, notee "img:<nom>" -> /img/emoji/<nom>.svg.
+export const PREFIXE_IMG = "img:";
+export function pictoImageSrc(picto: string): string | null {
+  return picto.startsWith(PREFIXE_IMG) ? `/img/emoji/${picto.slice(PREFIXE_IMG.length)}.svg` : null;
+}
 
 // Renvoie un picto PERTINENT, ou "" si l'etiquette n'en a pas (ex. un mot-outil
 // « le », « les » d'une phrase a remettre en variante « ligne »). Le composant

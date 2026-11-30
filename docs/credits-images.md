@@ -125,6 +125,22 @@ repères distincts aux paliers 4 et 5, proviennent directement du dépôt
 `microsoft/fluentui-emoji` (dossier `assets/<Nom>/Flat`). Même licence MIT,
 hébergés dans le dépôt, aucun chargement tiers.
 
+## Lot 8 — Pictos des exercices « remettre dans l'ordre » (toujours Microsoft Fluent Emoji, MIT)
+
+Cycle de la grenouille : quatre images DISTINCTES (avant, la grenouille servait
+deux fois). `grenouille.svg` réutilise le fichier du lot 2. Récupérés depuis
+`microsoft/fluentui-emoji` (dossier `assets/<Nom>/Flat`). Images décoratives
+(le texte de l'étiquette porte le sens) : `alt=""`.
+
+| Fichier (dans le dépôt) | Emoji Fluent d'origine | Utilisé pour |
+| --- | --- | --- |
+| `img/emoji/oeuf.svg` | Egg | étiquettes « œuf » (cycles de vie) |
+| `img/emoji/tetard.svg` | Fish | étiquette « le têtard » |
+| `img/emoji/tetard-pattes.svg` | Lizard | étiquette « le têtard à pattes » |
+
+Garde-fou : `frontend/src/domain/ordre-regles.test.ts` vérifie que deux
+étiquettes d'un même exercice d'ordre n'ont jamais le même picto.
+
 ## Sources autorisées pour les lots suivants
 
 En priorité **Fluent Emoji** (MIT, style homogène). Également autorisés : Noto

@@ -38,7 +38,8 @@
     "consigne:reproduis-la-figure": "Reproduis la même figure sur le quadrillage, de nœud en nœud.",
     "consigne:refais-de-memoire": "Observe bien la figure. Elle va se cacher. Refais-la ensuite de mémoire.",
     "consigne:complete-le-sommet": "Il manque un coin. Touche le nœud qui complète la figure.",
-    "consigne:touche-angles-droits": "Touche tous les coins qui sont des angles droits."
+    "consigne:touche-angles-droits": "Touche tous les coins qui sont des angles droits.",
+    "consigne:relie-les-fruits": "Relie les fruits pareils ! Remplis toutes les cases."
   },
   "message": {
     "msg:bravo": "Bravo ! C'est la bonne réponse.",
