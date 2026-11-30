@@ -25234,16 +25234,6 @@
       "ms": 3520,
       "cat": "enonce"
     },
-    "6930ffa0cdcb719d": {
-      "text": "1 + 1, c'est un double : 2.",
-      "ms": 2880,
-      "cat": "enonce"
-    },
-    "5b2846c52f8ea86a": {
-      "text": "1 + 2, c'est presque un double : 1 + 1 = 2, puis + 1 = 3.",
-      "ms": 6640,
-      "cat": "enonce"
-    },
     "a3efe0ddb6c64699": {
       "text": "1 = 10/10. Comme 4 < 10, 4/10 est plus petite que 1.",
       "ms": 5200,
@@ -25402,16 +25392,6 @@
     "f28590f64271f3c9": {
       "text": "1 h = 60 min, donc 7 h = 7 × 60 = 420 min.",
       "ms": 7040,
-      "cat": "enonce"
-    },
-    "31b9a2c1d5a89887": {
-      "text": "1 h = 60 min, et 30 min de plus : 60 + 30 = 90 min.",
-      "ms": 7520,
-      "cat": "enonce"
-    },
-    "db033c219fc09447": {
-      "text": "1 kg = 1 000 g, donc 2 kg = 2 000 g. Puis 2 000 + 792 = 2 792 g.",
-      "ms": 10880,
       "cat": "enonce"
     },
     "cbb2ac3f4f24adab": {
@@ -25647,11 +25627,6 @@
     "5b83b8e5118d7704": {
       "text": "1/4 : on colorie 1 part sur 4.",
       "ms": 3920,
-      "cat": "enonce"
-    },
-    "5c2d38390422e809": {
-      "text": "10 + 11, c'est presque un double : 10 + 10 = 20, puis + 1 = 21.",
-      "ms": 4800,
       "cat": "enonce"
     },
     "2cfa5c7dfbabb7b2": {
@@ -26962,11 +26937,6 @@
     "1daf4019a8cc6e9c": {
       "text": "animaux. Les poules ont",
       "ms": 1840,
-      "cat": "fragment"
-    },
-    "4e62ba4ca54bc2f5": {
-      "text": "au début = reste + donné",
-      "ms": 3200,
       "cat": "fragment"
     },
     "bd7a695ebaabc77a": {
@@ -31599,11 +31569,6 @@
       "ms": 4720,
       "cat": "enonce"
     },
-    "2ff3aa50089a098a": {
-      "text": "Il faut composer exactement 15 € 10. Par exemple : 10 € + 5 € + 0 € 10.",
-      "ms": 9040,
-      "cat": "enonce"
-    },
     "4e7c411948ccdf93": {
       "text": "Il faut composer exactement 18 €. Par exemple : 10 € + 5 € + 2 € + 1 €.",
       "ms": 8480,
@@ -34854,11 +34819,6 @@
       "ms": 5040,
       "cat": "consigne"
     },
-    "dcb54ad697b95ae3": {
-      "text": "au début = reste + donné : 331 + 280 = 611.",
-      "ms": 7280,
-      "cat": "enonce"
-    },
     "828702ea6fca56f8": {
       "text": "au début = reste + donné : 381 + 413 = 794.",
       "ms": 7440,
@@ -34887,11 +34847,6 @@
     "f6f547dc039d4c4b": {
       "text": "au début = reste + donné : 80 + 243 = 323.",
       "ms": 4720,
-      "cat": "enonce"
-    },
-    "f6beac0812226ca0": {
-      "text": "avant + 252 = 929, donc avant = 929 − 252 = 677.",
-      "ms": 8320,
       "cat": "enonce"
     },
     "636b6ea73d1d1a62": {
@@ -35768,6 +35723,69 @@
       "text": "Relie les fruits pareils ! Remplis toutes les cases.",
       "ms": 3760,
       "cat": "consigne"
+    },
+    "fa24b80c304184e2": {
+      "text": "1 + 1, c'est un double : 2.",
+      "spoken": "1 plusse 1, c'est un double : 2.",
+      "ms": 3440,
+      "cat": "enonce"
+    },
+    "e676aa397949b441": {
+      "text": "1 + 2, c'est presque un double : 1 + 1 = 2, puis + 1 = 3.",
+      "spoken": "1 plusse 2, c'est presque un double : 1 plusse 1 = 2, puis plusse 1 = 3.",
+      "ms": 5040,
+      "cat": "enonce"
+    },
+    "ecad140893de5bef": {
+      "text": "1 h = 60 min, et 30 min de plus : 60 + 30 = 90 min.",
+      "spoken": "1 h = 60 min, et 30 min de plus : 60 plusse 30 = 90 min.",
+      "ms": 7600,
+      "cat": "enonce"
+    },
+    "5587d22bc1ad6838": {
+      "text": "1 kg = 1 000 g, donc 2 kg = 2 000 g. Puis 2 000 + 792 = 2 792 g.",
+      "spoken": "1 kg = 1 000 g, donc 2 kg = 2 000 g. Puis 2 000 plusse 792 = 2 792 g.",
+      "ms": 10000,
+      "cat": "enonce"
+    },
+    "61d099fb977a2be6": {
+      "text": "10 + 11, c'est presque un double : 10 + 10 = 20, puis + 1 = 21.",
+      "spoken": "10 plusse 11, c'est presque un double : 10 plusse 10 = 20, puis plusse 1 = 21.",
+      "ms": 7440,
+      "cat": "enonce"
+    },
+    "74032102bacf5bc7": {
+      "text": "Il faut composer exactement 15 € 10. Par exemple : 10 € + 5 € + 0 € 10.",
+      "spoken": "Il faut composer exactement 15 € 10. Par exemple : 10 € plusse 5 € plusse 0 € 10.",
+      "ms": 7920,
+      "cat": "enonce"
+    },
+    "44e313e09e516445": {
+      "text": "au début = reste + donné : 331 + 280 = 611.",
+      "spoken": "au début = reste plusse donné : 331 plusse 280 = 611.",
+      "ms": 6800,
+      "cat": "enonce"
+    },
+    "93c8eedda7fbf2cf": {
+      "text": "avant + 252 = 929, donc avant = 929 − 252 = 677.",
+      "spoken": "avant plusse 252 = 929, donc avant = 929 − 252 = 677.",
+      "ms": 8480,
+      "cat": "enonce"
+    },
+    "3bb142dadf126ab2": {
+      "text": "au début = reste plusse donné",
+      "ms": 2880,
+      "cat": "fragment"
+    },
+    "95c42f8e82e8b809": {
+      "text": "centilitres",
+      "ms": 1200,
+      "cat": "fragment"
+    },
+    "fbdbe71ecfaa860d": {
+      "text": "décilitres",
+      "ms": 960,
+      "cat": "fragment"
     }
   },
   "keys": {
@@ -40880,8 +40898,8 @@
     "txt:6c9fdb888abfb38b": "6c9fdb888abfb38b",
     "txt:cd25fcb9a237a283": "cd25fcb9a237a283",
     "txt:4d48e970616cc0bc": "4d48e970616cc0bc",
-    "txt:6930ffa0cdcb719d": "6930ffa0cdcb719d",
-    "txt:5b2846c52f8ea86a": "5b2846c52f8ea86a",
+    "txt:6930ffa0cdcb719d": "fa24b80c304184e2",
+    "txt:5b2846c52f8ea86a": "e676aa397949b441",
     "txt:a3efe0ddb6c64699": "a3efe0ddb6c64699",
     "txt:9d602cf9adab7957": "9d602cf9adab7957",
     "txt:00be4047b7100010": "00be4047b7100010",
@@ -40914,8 +40932,8 @@
     "txt:c3cc1aa1cf5283b7": "c3cc1aa1cf5283b7",
     "txt:bca3abb8d63d4f25": "bca3abb8d63d4f25",
     "txt:f28590f64271f3c9": "f28590f64271f3c9",
-    "txt:31b9a2c1d5a89887": "31b9a2c1d5a89887",
-    "txt:db033c219fc09447": "db033c219fc09447",
+    "txt:31b9a2c1d5a89887": "ecad140893de5bef",
+    "txt:db033c219fc09447": "5587d22bc1ad6838",
     "txt:cbb2ac3f4f24adab": "cbb2ac3f4f24adab",
     "txt:f4f24775d9e4b662": "f4f24775d9e4b662",
     "txt:dca5cf1e5c49672b": "dca5cf1e5c49672b",
@@ -40963,7 +40981,7 @@
     "txt:db95606a9da25a53": "db95606a9da25a53",
     "txt:57508333ade75aa0": "57508333ade75aa0",
     "txt:5b83b8e5118d7704": "5b83b8e5118d7704",
-    "txt:5c2d38390422e809": "5c2d38390422e809",
+    "txt:5c2d38390422e809": "61d099fb977a2be6",
     "txt:2cfa5c7dfbabb7b2": "2cfa5c7dfbabb7b2",
     "txt:723e4dc9ae7c593e": "723e4dc9ae7c593e",
     "txt:0c351f4aa4032503": "0c351f4aa4032503",
@@ -41226,7 +41244,7 @@
     "frag:a-poser-a-gauche-total": "f806c32ac8ea3057",
     "frag:animaux-les-lapins-sont-les-plus-nombreux": "46d2861c0d1693e0",
     "frag:animaux-les-poules-ont": "1daf4019a8cc6e9c",
-    "frag:au-debut-reste-donne": "4e62ba4ca54bc2f5",
+    "frag:au-debut-reste-donne": "3bb142dadf126ab2",
     "frag:autocollants-lea-a": "bd7a695ebaabc77a",
     "frag:autocollants-tom-en-a-le-plus": "15a29815e8936052",
     "frag:avant": "46dab20037bb63b4",
@@ -42154,7 +42172,7 @@
     "txt:32f0925ece4a4eec": "32f0925ece4a4eec",
     "txt:395ac4ccc52ab773": "395ac4ccc52ab773",
     "txt:64b2818b57bcfa23": "64b2818b57bcfa23",
-    "txt:2ff3aa50089a098a": "2ff3aa50089a098a",
+    "txt:2ff3aa50089a098a": "74032102bacf5bc7",
     "txt:4e7c411948ccdf93": "4e7c411948ccdf93",
     "txt:a2631c2754b51392": "a2631c2754b51392",
     "txt:4149499d500f87ad": "4149499d500f87ad",
@@ -42805,14 +42823,14 @@
     "txt:b51d6f72acffc8ff": "b51d6f72acffc8ff",
     "txt:0f21544736485215": "0f21544736485215",
     "txt:d336da3e79b7f6f2": "d336da3e79b7f6f2",
-    "txt:dcb54ad697b95ae3": "dcb54ad697b95ae3",
+    "txt:dcb54ad697b95ae3": "44e313e09e516445",
     "txt:828702ea6fca56f8": "828702ea6fca56f8",
     "txt:c23e897412c50eb5": "c23e897412c50eb5",
     "txt:d8febc7ef5aa08e5": "d8febc7ef5aa08e5",
     "txt:19a8a51dc177c328": "19a8a51dc177c328",
     "txt:99a0d8f875e65726": "99a0d8f875e65726",
     "txt:f6f547dc039d4c4b": "f6f547dc039d4c4b",
-    "txt:f6beac0812226ca0": "f6beac0812226ca0",
+    "txt:f6beac0812226ca0": "93c8eedda7fbf2cf",
     "txt:636b6ea73d1d1a62": "636b6ea73d1d1a62",
     "txt:9baed3a330603c2e": "9baed3a330603c2e",
     "txt:e884403d433a6775": "e884403d433a6775",
@@ -42924,6 +42942,16 @@
     "txt:0c0e3afd358d1b9c": "0c0e3afd358d1b9c",
     "txt:d879424bf750ab23": "d879424bf750ab23",
     "txt:a3a1f28da65fb238": "a3a1f28da65fb238",
-    "consigne:relie-les-fruits": "8c1270436efe8b4c"
+    "consigne:relie-les-fruits": "8c1270436efe8b4c",
+    "frag:cl": "95c42f8e82e8b809",
+    "frag:dl": "fbdbe71ecfaa860d",
+    "frag:dans": "2f818060a18b17b3",
+    "frag:enfants": "89ddfa0b5aec21da",
+    "frag:est": "dce44a60d24c4e6c",
+    "frag:fleurs": "40eca585c13bc344",
+    "frag:fois": "e63daff17a28bce4",
+    "frag:font": "7845c1b56755ed82",
+    "frag:le-double-de": "bcf2e64f5edb5712",
+    "frag:moins": "298c550c8844994a"
   }
 }
