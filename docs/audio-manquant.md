@@ -76,8 +76,9 @@ approuvées du 27/10, réutilisées telles quelles) et `C:\kerskol-tts\lot1130`.
 - Pour finir : `bash tools/tts/apres_plusse.sh` (avancement / relance si arrêtée ;
   sinon ASR, nouvel essai graines 4321,2025 des clips tronqués, déploiement en
   remplacement, verif_fichiers, 3 manifests, tests voix). Relançable sans risque.
-- Constaté au passage (non traité) : le signe « − » (U+2212) des corrections
-  n'est pas prononcé par le modèle (« 929 − 252 » lu « 929 252 »).
+- Vu au passage à l'ASR (non traité, à confirmer à l'écoute) : le signe « − »
+  (U+2212) des corrections semble ne pas être prononcé (« 929 − 252 » transcrit
+  « 929 252 »).
 
 ## Régénération
 
