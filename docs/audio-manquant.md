@@ -43,14 +43,41 @@ DEPLOY_KEYS=all`), sources des sons dans `C:\kerskol-tts\pilot3` (versions
 approuvées du 27/10, réutilisées telles quelles) et `C:\kerskol-tts\lot1130`.
 
 - `op:plus` : « plusse » (approuvé) au lieu de « pluss » ; vaut pour tous les
-  calculs lus en briques. Les ~400 corrections en prose entière contenant « + »
-  restent lues par le modèle (non régénérées).
+  calculs lus en briques. Les corrections en prose entière contenant « + » :
+  voir « Lot plusse » ci-dessous.
 - 124, 221, 324, 522, 924 : écriture normale approuvée.
 - Généralisation aux autres nombres ≥ 100 en vingt-deux…vingt-neuf : 57 sur 67
   remplacés (ASR whisper small au moins aussi bon : nombre reconnu, langue fr à
   0,05 près, pause interne non allongée). Gardés en « vinte- » : 122 (vote), 123,
   126, 327, 429, 526, 529, 622, 625, 626, 722. Liste : `respelling.ECRITURE_NORMALE`.
 - À refaire (candidats en écoute, rien de déployé) : 31, 61, 101, « Écoute bien ».
+
+## Lot « plusse » (30/11 après-midi)
+
+- Règle `respelling.signe_plus` : le **signe** « + » (isolé entre espaces, ou collé
+  entre deux chiffres) est envoyé au modèle sous la forme « plusse » ; le mot
+  « plus » (« le plus grand », « de plus ») n'est jamais touché (tests :
+  `tools/tts/test_respelling.py`). Pilote ASR (whisper small) : « plus » reconnu
+  dans 8/8 phrases, langue fr ≥ 0,98 → écriture « plusse » retenue.
+- Le manifest garde `text` = affichage nettoyé (« 3 + 4 ») pour que le front
+  retrouve la prose par texte, et trace `spoken` (« 3 plusse 4 »).
+- Clés : `tools/tts/data/cles_plusse.txt` = 491 clés « + » (490 corrections `txt:`
+  + `frag:au-debut-reste-donne`) + `frag:cl`, `frag:dl` (nouvel audio
+  « centilitres », « décilitres ») + 8 fragments dont le texte existait déjà en
+  prod (`frag:moins` = `op:moins`, `frag:fois`, `frag:dans`…) : simplement
+  rattachés au mp3 existant par `deploy_lot` (bug corrigé : le mode normal
+  ignorait les clés dont le cid était déjà connu).
+- Déployé le 30/11 : pilote (8 corrections + `frag:au-debut-reste-donne`,
+  `frag:cl`, `frag:dl`) + les 8 rattachements.
+- Génération du reste : `C:\kerskol-tts\gen_plusse.cmd` (code dans
+  `C:\kerskol-tts\plusse_code`, sortie `C:\kerskol-tts\sortie_plusse`, graine
+  1234 sans re-tirage sur simple SUSPECT de durée, comme l'existant), lancée
+  détachée depuis le Mac (log `~/Library/Logs/kerskol_gen_plusse.log`).
+- Pour finir : `bash tools/tts/apres_plusse.sh` (avancement / relance si arrêtée ;
+  sinon ASR, nouvel essai graines 4321,2025 des clips tronqués, déploiement en
+  remplacement, verif_fichiers, 3 manifests, tests voix). Relançable sans risque.
+- Constaté au passage (non traité) : le signe « − » (U+2212) des corrections
+  n'est pas prononcé par le modèle (« 929 − 252 » lu « 929 252 »).
 
 ## Régénération
 
