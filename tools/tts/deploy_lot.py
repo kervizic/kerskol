@@ -180,7 +180,7 @@ def main() -> int:
                     return 1
                 log(f"mp3 copies sur le VPS : {len(mp3s)}")
 
-    figes = deployer_figes(vps, committed) if os.environ.get("PINNED_DIR") else None
+    figes = deployer_figes(vps, committed) if os.environ.get("PINNED_DIR") else {}
     if figes is None:
         return 1
     if retenus or alias or figes:
