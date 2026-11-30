@@ -24,13 +24,25 @@ Regles :
   UNIQUEMENT le signe isole (entoure d'espaces) ou colle entre deux chiffres ;
   le MOT « plus » (« le plus grand », « de plus ») n'est jamais touche, ni
   « C++ », « +33 ». L'affichage garde « + » (cf. gen_kerskol : manifest.text).
+- CLIPS FIGES (vote de Manu du 30/11, kit REFAIRE) : num:31, num:61, num:101 et
+  consigne:ecoute-bien ont un fichier choisi (graine + ecriture dans
+  data/clips_figes.json), deploye tel quel ; num:101 = « cent-un », ecoute-bien =
+  « Écoute bien : ». Pas de regeneration, pas de generalisation aux autres nombres.
 - consignes encourageantes : point final -> « ! ».
 - lettre isolee prononcee comme un son : « s » -> « esse » (message « mille »,
   accords). Fait par cle (surgical) pour ne pas toucher les « a » verbe, etc.
 """
 from __future__ import annotations
+import json
 import os
 import re
+from pathlib import Path
+
+# Clips FIGES (choix d'ecoute de Manu, fichier deploye tel quel, jamais regenere) :
+# {key: {text, seed, cid, ...}}. Voir data/clips_figes.json.
+CLIPS_FIGES = json.loads(
+    (Path(__file__).resolve().parent / "data" / "clips_figes.json").read_text(encoding="utf-8")
+)["clips"]
 
 # Ecriture prononcee de l'operateur d'addition (op:plus ET signe « + » en prose).
 # Surchargeable (KERSKOL_PLUS) uniquement pour comparer des variantes en pilote.
@@ -77,6 +89,8 @@ def _nombre(t: str) -> str:
 
 def respeller(key: str, cat: str, text: str) -> str:
     """Texte a PRONONCER pour (key, cat, text affiche/nettoye)."""
+    if key in CLIPS_FIGES:
+        return CLIPS_FIGES[key]["text"]
     if key in LETTRE_FIX:
         return LETTRE_FIX[key]
     if key in OPERATEUR:
@@ -113,7 +127,9 @@ if __name__ == "__main__":
         ("num:457", "nombre", "quatre cent cinquante-sept", "quatre cent cinquante-sept"),
         ("op:plus", "operateur", "plus", "plusse"),
         ("op:moins", "operateur", "moins", "moins"),
-        ("consigne:ecoute-bien", "consigne", "Écoute bien.", "Écoute bien !"),
+        ("consigne:ecoute-bien", "consigne", "Écoute bien.", "Écoute bien :"),
+        ("num:101", "nombre", "cent un", "cent-un"),
+        ("num:131", "nombre", "cent trente et un", "cent trente-et-un"),
         ("consigne:a-toi-de-jouer", "consigne", "À toi de jouer.", "À toi de jouer !"),
         ("consigne:c-est-parti", "consigne", "C'est parti !", "C'est parti !"),
         ("msg:mille-invariable", "message", "Jamais de s à mille. Mille ne change jamais.",

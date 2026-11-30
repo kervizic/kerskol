@@ -24,6 +24,11 @@ Reglages par variables d'environnement (optionnel) :
   SKIP_ASR=1       : saute le controle ASR (ex. si trop long), ne retient que la
                      duree non nulle ;
   NO_COMMIT=1      : ne commit/push pas (test a blanc).
+  PINNED_DIR=<dossier> : deploie les CLIPS FIGES (data/clips_figes.json : choix
+                     d'ecoute, fichier tel quel, jamais regenere) depuis ce
+                     dossier local (<cid>.mp3, sha256 verifie), sous leur cid
+                     propre (nouveau nom : cache immutable), AVANT le manifest.
+                     Les cles figees sont ignorees des modes normal/remplacement.
   DEPLOY_KEYS=k1,k2 | all : mode REMPLACEMENT (ex. lot du 30/11 : nombres en
                      ecriture normale, op:plus « plusse ») : traite ces cles
                      (ou toutes celles du manifest de gen pour « all »), quel que
@@ -34,6 +39,7 @@ Reglages par variables d'environnement (optionnel) :
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -41,6 +47,9 @@ import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from respelling import CLIPS_FIGES  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 MANIFEST = REPO / "frontend/public/voix/manifest.json"
@@ -122,6 +131,8 @@ def main() -> int:
     voulues = None if deploy_keys in ("", "all") else {
         k.strip() for k in deploy_keys.split(",") if k.strip()}
     for k, cid in gen["keys"].items():
+        if k in CLIPS_FIGES:
+            continue  # fichier fige : gere uniquement par PINNED_DIR
         if deploy_keys:
             if (voulues is None or k in voulues) and committed["keys"].get(k) != cid:
                 (alias if cid in old_cids else new)[k] = cid
@@ -169,7 +180,10 @@ def main() -> int:
                     return 1
                 log(f"mp3 copies sur le VPS : {len(mp3s)}")
 
-    if retenus or alias:
+    figes = deployer_figes(vps, committed) if os.environ.get("PINNED_DIR") else None
+    if figes is None:
+        return 1
+    if retenus or alias or figes:
         # d. fusion manifest committe (en memoire d'abord, uniquement les
         # cids retenus + les alias vers des clips existants)
         for k, cid in new.items():
@@ -203,7 +217,7 @@ def main() -> int:
         MANIFEST.write_text(json.dumps(committed, ensure_ascii=False, indent=2),
                             encoding="utf-8")
         if not os.environ.get("NO_COMMIT"):
-            commit_push(len(retenus), vps, len(alias))
+            commit_push(len(retenus) + len(figes), vps, len(alias))
         # service immediat : copie du manifest dans dist (pas de rebuild appli)
         r = run(["scp", *VPS_OPTS, str(MANIFEST),
                  f"{vps}:/opt/kerskol/frontend/dist/voix/manifest.json"])
@@ -327,6 +341,37 @@ def pull_mp3(cids: list[str], tmp: Path):
     run(["scp", *WIN_OPTS, f"{WIN}:C:/kerskol-tts/deploy_lot.zip", str(zipp)])
     if zipp.exists():
         run(["unzip", "-q", "-o", str(zipp), "-d", str(tmp / "mp3")])
+
+
+def deployer_figes(vps: str, committed: dict) -> dict | None:
+    """Clips figes : verifie le sha256 des mp3 de PINNED_DIR, les copie sur le VPS
+    (nouveau nom <cid>.mp3, jamais d'ecrasement) puis rattache les cles dans
+    `committed` (en memoire). Retourne {key: cid} ou None en cas d'erreur."""
+    d = Path(os.environ["PINNED_DIR"])
+    fichiers, res = [], {}
+    for k, v in CLIPS_FIGES.items():
+        if committed["keys"].get(k) == v["cid"]:
+            continue
+        f = d / f"{v['cid']}.mp3"
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != v["sha256"]:
+            log(f"ERREUR : {f} absent ou sha256 different de clips_figes.json.")
+            return None
+        r = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                 "-of", "csv=p=0", str(f)])
+        ms = round(float(r.stdout.strip() or 0) * 1000)
+        if ms <= 0:
+            log(f"ERREUR : duree nulle pour {f}.")
+            return None
+        fichiers.append(str(f))
+        res[k] = v["cid"]
+        committed["keys"][k] = v["cid"]
+        committed["clips"][v["cid"]] = {"text": v["text"], "ms": ms, "cat": v["cat"]}
+    if fichiers:
+        if subprocess.run(["scp", *VPS_OPTS, *fichiers, f"{vps}:{AUDIO_DIR}/"]).returncode != 0:
+            log("ERREUR : copie des clips figes vers le VPS a echoue.")
+            return None
+        log(f"clips figes copies sur le VPS : {sorted(res)}")
+    return res
 
 
 def verifier_fichiers_vps(vps: str, cids: list[str], tmp: Path) -> list[str]:

@@ -47,6 +47,13 @@ def clip_id(texte_nettoye: str, voice: str = VOICE_VERSION) -> str:
     return h[:16]
 
 
+def clip_id_fige(texte_nettoye: str, graine: int, voice: str = VOICE_VERSION) -> str:
+    """Identite d'un clip FIGE (data/clips_figes.json) : texte + graine. Distincte
+    de clip_id(texte) meme a texte egal, car le fichier servi est une autre prise
+    (les mp3 sont en cache immutable : un nouveau nom est indispensable)."""
+    return clip_id(f"{texte_nettoye}\x1f#graine{graine}", voice)
+
+
 if __name__ == "__main__":
     for s in ['« Bonjour »', "l' instant", "27 ÷ 3", "A (environ) B"]:
         c = nettoyer(s)

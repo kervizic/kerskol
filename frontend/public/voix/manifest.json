@@ -439,11 +439,6 @@
       "ms": 880,
       "cat": "nombre"
     },
-    "e927b11e49fd3570": {
-      "text": "cent un",
-      "ms": 1200,
-      "cat": "nombre"
-    },
     "c682b850df96e749": {
       "text": "cent deux",
       "ms": 1280,
@@ -5604,11 +5599,6 @@
       "ms": 1040,
       "cat": "nombre"
     },
-    "d8d35d631fb71f50": {
-      "text": "trente-et-un",
-      "ms": 1200,
-      "cat": "nombre"
-    },
     "e9397872f683d19f": {
       "text": "quarante-et-un",
       "ms": 1760,
@@ -5617,11 +5607,6 @@
     "cf58e7b911317389": {
       "text": "cinquante-et-un",
       "ms": 1520,
-      "cat": "nombre"
-    },
-    "8c957145fa887f12": {
-      "text": "soixante-et-un",
-      "ms": 1680,
       "cat": "nombre"
     },
     "e878354069637e4a": {
@@ -5948,11 +5933,6 @@
       "text": "neuf cent soixante-et-onze",
       "ms": 2480,
       "cat": "nombre"
-    },
-    "444b17d0204cd16a": {
-      "text": "Écoute bien !",
-      "ms": 1920,
-      "cat": "consigne"
     },
     "cf7480c0d0b36445": {
       "text": "À toi de jouer !",
@@ -35786,12 +35766,32 @@
       "text": "décilitres",
       "ms": 960,
       "cat": "fragment"
+    },
+    "93de1e2719047ed3": {
+      "text": "trente-et-un",
+      "ms": 1200,
+      "cat": "nombre"
+    },
+    "f048bbbeb4e86ce4": {
+      "text": "soixante-et-un",
+      "ms": 1120,
+      "cat": "nombre"
+    },
+    "bcde883f4aaf47fc": {
+      "text": "cent-un",
+      "ms": 800,
+      "cat": "nombre"
+    },
+    "3a75deb279b32051": {
+      "text": "Écoute bien :",
+      "ms": 880,
+      "cat": "consigne"
     }
   },
   "keys": {
     "num:5": "356f697242d31208",
     "op:plus": "6f8ee798094c3813",
-    "consigne:ecoute-bien": "444b17d0204cd16a",
+    "consigne:ecoute-bien": "3a75deb279b32051",
     "num:0": "ea75d8dbb0029ba5",
     "num:1": "d9444274a736c7f8",
     "num:2": "590a9e483231c987",
@@ -35822,7 +35822,7 @@
     "num:28": "ea7fabec1d8dff13",
     "num:29": "3f31a15f96a34be7",
     "num:30": "8ddf05ac935e92df",
-    "num:31": "d8d35d631fb71f50",
+    "num:31": "93de1e2719047ed3",
     "num:32": "7de4507d256faa70",
     "num:33": "5dc2f9903a91318d",
     "num:34": "afd44801cd3d2f6a",
@@ -35852,7 +35852,7 @@
     "num:58": "7e8da47518d2190b",
     "num:59": "79233cb22621036f",
     "num:60": "9b73fab361b85263",
-    "num:61": "8c957145fa887f12",
+    "num:61": "f048bbbeb4e86ce4",
     "num:62": "bd331a39a4cfb916",
     "num:63": "97e512962b69e1ea",
     "num:64": "37a1e4c4b1291c98",
@@ -35892,7 +35892,7 @@
     "num:98": "eefbfd825f2a0400",
     "num:99": "07b6f08ae8347015",
     "num:100": "8c6dd2f1e42c2d5b",
-    "num:101": "e927b11e49fd3570",
+    "num:101": "bcde883f4aaf47fc",
     "num:102": "c682b850df96e749",
     "num:103": "52ff57aad0992988",
     "num:104": "2dad04d338b9ffba",

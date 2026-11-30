@@ -48,6 +48,7 @@ sys.path.insert(0, r"C:\Audiobooks\pipeline")
 
 from catalogue import construire                     # noqa: E402
 from nettoyage import VOICE_VERSION, clip_id, nettoyer  # noqa: E402
+from respelling import CLIPS_FIGES                    # noqa: E402
 
 SEUIL_COURT = 15          # caracteres : en-deca, duree peu fiable
 SEEDS = [1234, 4321, 2025, 777, 9999]
@@ -163,6 +164,8 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
 
     for idx, c in enumerate(clips, 1):
         key, cat = c["key"], c["cat"]
+        if key in CLIPS_FIGES:  # fichier choisi a l'ecoute : jamais regenere (deploy_lot PINNED_DIR)
+            continue
         texte = nettoyer(c.get("spoken") or c["text"])
         cid = clip_id(texte, voice)
         manifest["keys"][key] = cid
