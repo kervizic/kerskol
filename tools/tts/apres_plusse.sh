@@ -66,12 +66,15 @@ log "generation : ${FAITS}/${TOTAL} cles"
 
 if [ "$FAITS" -lt "$TOTAL" ]; then
   # vitesse : horodatages des dernieres lignes de progression du journal manu-win
-  win "Get-Content C:\\kerskol-tts\\gen_plusse.log -Tail 400 | Select-String '^\[\d\d:\d\d:\d\d\] +\d+/'" \
+  win "Get-Content C:\\kerskol-tts\\gen_plusse.log -Tail 400 | Select-String '^\[\d\d:\d\d:\d\d\] +\d+/|=== START'" \
     > "$TMP/prog.txt" 2>/dev/null
   python3 - "$TMP/prog.txt" "$FAITS" "$TOTAL" <<'EOF'
 import re, sys
 from datetime import datetime, timedelta
-t = [l for l in open(sys.argv[1], encoding="utf-8", errors="replace") if re.match(r"\[\d\d:", l.strip())]
+lignes = [l.strip() for l in open(sys.argv[1], encoding="utf-8", errors="replace")]
+starts = [i for i, l in enumerate(lignes) if "=== START" in l]
+lignes = lignes[starts[-1] + 1:] if starts else lignes  # session en cours uniquement
+t = [l for l in lignes if re.match(r"\[\d\d:", l)]
 faits, total = int(sys.argv[2]), int(sys.argv[3])
 if len(t) >= 2:
     h = [datetime.strptime(l.strip()[1:9], "%H:%M:%S") for l in t[-30:]]
