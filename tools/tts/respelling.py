@@ -19,14 +19,35 @@ Regles :
   10 nombres ou la normale etait moins bonne gardent « vinte- ».
 - operateur « plus » lu « pu » -> « plusse » (vote de Manu du 30/11, remplace
   « pluss ») : clip op:plus, donc tous les calculs assembles en briques.
+- SIGNE « + » dans la prose lue d'un bloc (corrections de maths « 3 + 4 = 7 »,
+  fragments « reste + donné ») : le modele le lisait « pu » -> « plusse ».
+  UNIQUEMENT le signe isole (entoure d'espaces) ou colle entre deux chiffres ;
+  le MOT « plus » (« le plus grand », « de plus ») n'est jamais touche, ni
+  « C++ », « +33 ». L'affichage garde « + » (cf. gen_kerskol : manifest.text).
 - consignes encourageantes : point final -> « ! ».
 - lettre isolee prononcee comme un son : « s » -> « esse » (message « mille »,
   accords). Fait par cle (surgical) pour ne pas toucher les « a » verbe, etc.
 """
 from __future__ import annotations
+import os
 import re
 
-OPERATEUR = {"op:plus": "plusse"}
+# Ecriture prononcee de l'operateur d'addition (op:plus ET signe « + » en prose).
+# Surchargeable (KERSKOL_PLUS) uniquement pour comparer des variantes en pilote.
+PLUS_PRONONCE = os.environ.get("KERSKOL_PLUS", "plusse")
+
+OPERATEUR = {"op:plus": PLUS_PRONONCE}
+
+# signe « + » isole (espaces / debut / fin de chaine de part et d'autre)
+_PLUS_ISOLE = re.compile(r"(?<!\S)\+(?!\S)")
+# signe « + » colle entre deux chiffres (« 3+4 »)
+_PLUS_COLLE = re.compile(r"(?<=\d)\+(?=\d)")
+
+
+def signe_plus(t: str) -> str:
+    """Verbalise le SIGNE « + » (operateur) ; ne touche jamais le mot « plus »."""
+    t = _PLUS_ISOLE.sub(PLUS_PRONONCE, t)
+    return _PLUS_COLLE.sub(f" {PLUS_PRONONCE} ", t)
 
 # Nombres prononces tels qu'ecrits (aucun respelling), cf. docstring.
 ECRITURE_NORMALE_VOTEE = {124, 221, 324, 522, 924}
@@ -69,7 +90,7 @@ def respeller(key: str, cat: str, text: str) -> str:
         if s.endswith("!"):
             return s
         return re.sub(r"\.\s*$", "", s).rstrip() + " !"
-    return text
+    return signe_plus(text)
 
 
 if __name__ == "__main__":

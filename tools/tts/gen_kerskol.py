@@ -26,6 +26,7 @@ Controles par bloc (recette + adaptation Manu) :
 
 Usage (PC Windows, venv C:\\Audiobooks\\venv) :
   python gen_kerskol.py --out C:\\kerskol-tts\\sortie [--pilot] [--only KEY,KEY]
+                        [--keys-file cles.txt]
 """
 from __future__ import annotations
 
@@ -121,7 +122,9 @@ def _encoder_mp3(wav: Path, mp3: Path, core) -> None:
 
 def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = False,
             ref_json: str | None = None, voice: str | None = None,
-            wait_gpu: bool = False, frags_only: bool = False) -> dict:
+            wait_gpu: bool = False, frags_only: bool = False,
+            keys_file: str | None = None, regen_suspect: bool = True,
+            seeds: list[int] | None = None) -> dict:
     import core
     from voix import VoixEngine
 
@@ -143,6 +146,10 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
     clips = construire(pilot=pilot)
     if only:
         clips = [c for c in clips if c["key"] in only]
+    if keys_file:  # liste de cles (une par ligne, # = commentaire)
+        voulues = {l.strip() for l in Path(keys_file).read_text(encoding="utf-8").splitlines()
+                   if l.strip() and not l.lstrip().startswith("#")}
+        clips = [c for c in clips if c["key"] in voulues]
     if frags_only:  # ne generer QUE les fragments de correction (frag:<slug>)
         clips = [c for c in clips if c["cat"] == "fragment"]
     _log(f"catalogue : {len(clips)} cles ({'pilote' if pilot else 'complet'})")
@@ -173,12 +180,16 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
             _wait_for_gpu()
 
         meilleur = None
-        for sd in SEEDS:
+        for sd in (seeds or SEEDS):
             t = time.time()
             w, sr, cap, d, pk, muet, emballe = engine.generer_bloc(texte, seed=sd)
             gen_total += time.time() - t; n_gen += 1
             suspect = not (lo <= d <= hi)
-            ok = (not muet) and (not emballe) and (not suspect)
+            # --sans-regen-suspect : la duree attendue (caracteres/20,3) sous-estime
+            # la prose a chiffres (« 2 000 + 792 ») -> SUSPECT quasi systematique,
+            # 5 graines pour garder in fine la 1234. On ne regenere alors que sur
+            # vrai defaut (MUET / EMBALLE) ; SUSPECT reste trace dans le journal.
+            ok = (not muet) and (not emballe) and (not suspect or not regen_suspect)
             if meilleur is None or ok:
                 meilleur = (sd, w, sr, cap, d, pk, muet, emballe, suspect)
             if ok:
@@ -199,7 +210,7 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         _encoder_mp3(wav, mp3, core)
         ms = int(round(d * 1000))
 
-        manifest["clips"][cid] = {"text": texte, "ms": ms, "cat": cat}
+        manifest["clips"][cid] = entree_manifest(key, c["text"], texte, ms, cat)
         if muet:    journal["muets"].append({"key": key, "cid": cid, "crete_db": round(pk, 1)})
         if emballe: journal["emballes"].append({"key": key, "cid": cid, "duree_s": round(d, 2), "cap": cap})
         if suspect: journal["suspects"].append({"key": key, "cid": cid, "duree_s": round(d, 2),
@@ -226,6 +237,21 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
     return journal
 
 
+def entree_manifest(key: str, affiche: str, texte: str, ms: int, cat: str) -> dict:
+    """Entree clips[cid] du manifest.
+
+    Le front retrouve un clip PROSE (txt:) par clips[].text == nettoyer(affichage)
+    (manifest.ts : urlPourTexte). Si le respelling change le texte prononce (signe
+    « + » -> « plusse »), on garde donc l'AFFICHAGE nettoye dans « text » et on
+    trace le texte prononce dans « spoken ». Les autres cles (num:, op:, frag:...)
+    sont jouees par cle : « text » reste le texte prononce, comme avant."""
+    if key.startswith("txt:"):
+        aff = nettoyer(affiche)
+        if aff != texte:
+            return {"text": aff, "spoken": texte, "ms": ms, "cat": cat}
+    return {"text": texte, "ms": ms, "cat": cat}
+
+
 def _ecrire_atomic(path: Path, obj) -> None:
     tmp = path.with_suffix(path.suffix + ".partiel")
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -245,12 +271,20 @@ def main(argv=None) -> int:
                     help="version de voix (sous-dossier + manifest.voice). Defaut : VOICE_VERSION")
     ap.add_argument("--wait-gpu", action="store_true",
                     help="attendre que le GPU soit libre avant chaque clip (ne tue jamais)")
+    ap.add_argument("--sans-regen-suspect", action="store_true",
+                    help="ne pas changer de graine pour un clip seulement SUSPECT (duree)")
+    ap.add_argument("--seeds", default=None,
+                    help="graines a essayer dans l'ordre (ex. 4321,2025) ; defaut 1234,4321,2025,777,9999")
+    ap.add_argument("--keys-file", default=None,
+                    help="fichier texte : une cle par ligne (lot cible, ex. lot plusse)")
     ap.add_argument("--frags-only", action="store_true",
                     help="ne generer que les fragments de correction (cat=fragment)")
     a = ap.parse_args(argv)
     only = set(x.strip() for x in a.only.split(",") if x.strip()) if a.only else None
     generer(Path(a.out), a.pilot, only, force=a.force, ref_json=a.ref, voice=a.voice,
-            wait_gpu=a.wait_gpu, frags_only=a.frags_only)
+            wait_gpu=a.wait_gpu, frags_only=a.frags_only, keys_file=a.keys_file,
+            regen_suspect=not a.sans_regen_suspect,
+            seeds=[int(x) for x in a.seeds.split(",")] if a.seeds else None)
     return 0
 
 

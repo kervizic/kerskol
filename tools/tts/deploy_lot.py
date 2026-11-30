@@ -112,17 +112,27 @@ def main() -> int:
     # du manifest de gen, dont le cid est absent du manifest committe.
     old_cids = set(committed["clips"].keys())
     new = {}  # key -> cid
+    # ALIAS : cle a ajouter/remplacer dont le cid (meme texte prononce) est DEJA
+    # en prod (ex. frag:moins == op:moins, frag:dans == prose « dans »). On se
+    # contente de rattacher la cle au mp3 existant : jamais de copie mp3 (ne pas
+    # ecraser un clip approuve par une autre prise). Bug du 30/11 : le mode normal
+    # ignorait ces cles (cid deja connu) -> 8 fragments absents du manifest.
+    alias = {}  # key -> cid existant
     deploy_keys = os.environ.get("DEPLOY_KEYS", "").strip()
     voulues = None if deploy_keys in ("", "all") else {
         k.strip() for k in deploy_keys.split(",") if k.strip()}
     for k, cid in gen["keys"].items():
         if deploy_keys:
             if (voulues is None or k in voulues) and committed["keys"].get(k) != cid:
+                (alias if cid in old_cids else new)[k] = cid
+        elif k.startswith(("txt:", "frag:")):
+            if cid not in old_cids:
                 new[k] = cid
-        elif k.startswith(("txt:", "frag:")) and cid not in old_cids:
-            new[k] = cid
+            elif k not in committed["keys"]:
+                alias[k] = cid
     new_cids = sorted(set(new.values()))
-    log(f"clips committes : {len(old_cids)} ; nouveaux a traiter : {len(new_cids)}")
+    log(f"clips committes : {len(old_cids)} ; nouveaux a traiter : {len(new_cids)} ; "
+        f"cles rattachees a un clip existant : {len(alias)}")
 
     retenus = set()  # cids valides a deployer
     if new_cids:
@@ -158,43 +168,49 @@ def main() -> int:
                     log("ERREUR : copie mp3 vers le VPS a echoue.")
                     return 1
                 log(f"mp3 copies sur le VPS : {len(mp3s)}")
-            # d. fusion manifest committe (en memoire d'abord, uniquement les
-            # cids retenus)
-            for k, cid in new.items():
-                if cid in retenus:
-                    committed["keys"][k] = cid
-                    committed["clips"][cid] = gen["clips"][cid]
-            # remplacement : retirer les clips devenus orphelins (aucune cle)
-            refs = set(committed["keys"].values())
-            orphelins = [c for c in committed["clips"] if c not in refs]
-            for c in orphelins:
-                del committed["clips"][c]
-            if orphelins:
-                log(f"clips remplaces retires du manifest : {len(orphelins)} "
-                    "(mp3 conserves sur le VPS)")
-            # GARDE-FOU : avant de publier le manifest, verifier que CHAQUE clip
-            # du manifest (anciens + nouveaux) a bien son mp3 sur le VPS. Si un
-            # seul manque, on NE commit pas, NE pousse pas et NE sert pas le
-            # manifest (sinon 404 silencieux cote appli, voix muette).
-            manquants = verifier_fichiers_vps(vps, sorted(committed["clips"].keys()), tmp)
-            if manquants:
-                log(f"ECHEC : {len(manquants)} clip(s) du manifest sans mp3 valide sur "
-                    f"le VPS (ex. {manquants[:5]}).")
-                log("Manifest NON publie (ni commit, ni push, ni dist). Restaurez les "
-                    "mp3 manquants (sauvegarde /opt/kerskol/backups/audio, "
-                    "sources manu-win) puis relancez deploy_lot.")
-                return 1
-            MANIFEST.write_text(json.dumps(committed, ensure_ascii=False, indent=2),
-                                encoding="utf-8")
-            if not os.environ.get("NO_COMMIT"):
-                commit_push(len(retenus), vps)
-            # service immediat : copie du manifest dans dist (pas de rebuild appli)
-            r = run(["scp", *VPS_OPTS, str(MANIFEST),
-                     f"{vps}:/opt/kerskol/frontend/dist/voix/manifest.json"])
-            if r.returncode == 0:
-                log("manifest servi immediatement (copie dans dist).")
-            else:
-                log("NB : copie dist echouee ; le prochain deploy habituel le servira.")
+
+    if retenus or alias:
+        # d. fusion manifest committe (en memoire d'abord, uniquement les
+        # cids retenus + les alias vers des clips existants)
+        for k, cid in new.items():
+            if cid in retenus:
+                committed["keys"][k] = cid
+                committed["clips"][cid] = gen["clips"][cid]
+        for k, cid in alias.items():
+            committed["keys"][k] = cid
+        if alias:
+            log(f"cles rattachees a un clip existant : {sorted(alias)}")
+        # remplacement : retirer les clips devenus orphelins (aucune cle)
+        refs = set(committed["keys"].values())
+        orphelins = [c for c in committed["clips"] if c not in refs]
+        for c in orphelins:
+            del committed["clips"][c]
+        if orphelins:
+            log(f"clips remplaces retires du manifest : {len(orphelins)} "
+                "(mp3 conserves sur le VPS)")
+        # GARDE-FOU : avant de publier le manifest, verifier que CHAQUE clip
+        # du manifest (anciens + nouveaux) a bien son mp3 sur le VPS. Si un
+        # seul manque, on NE commit pas, NE pousse pas et NE sert pas le
+        # manifest (sinon 404 silencieux cote appli, voix muette).
+        manquants = verifier_fichiers_vps(vps, sorted(committed["clips"].keys()), tmp)
+        if manquants:
+            log(f"ECHEC : {len(manquants)} clip(s) du manifest sans mp3 valide sur "
+                f"le VPS (ex. {manquants[:5]}).")
+            log("Manifest NON publie (ni commit, ni push, ni dist). Restaurez les "
+                "mp3 manquants (sauvegarde /opt/kerskol/backups/audio, "
+                "sources manu-win) puis relancez deploy_lot.")
+            return 1
+        MANIFEST.write_text(json.dumps(committed, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
+        if not os.environ.get("NO_COMMIT"):
+            commit_push(len(retenus), vps, len(alias))
+        # service immediat : copie du manifest dans dist (pas de rebuild appli)
+        r = run(["scp", *VPS_OPTS, str(MANIFEST),
+                 f"{vps}:/opt/kerskol/frontend/dist/voix/manifest.json"])
+        if r.returncode == 0:
+            log("manifest servi immediatement (copie dans dist).")
+        else:
+            log("NB : copie dist echouee ; le prochain deploy habituel le servira.")
 
     # e. verifications HTTP
     verif_http(sorted(retenus))
@@ -344,9 +360,10 @@ def verifier_fichiers_vps(vps: str, cids: list[str], tmp: Path) -> list[str]:
     return [c for c in r.stdout.split() if c]
 
 
-def commit_push(n: int, vps: str):
+def commit_push(n: int, vps: str, n_alias: int = 0):
     subprocess.run(["git", "-C", str(REPO), "add", "frontend/public/voix/manifest.json"])
-    msg = (f"feat(voix): lot de {n} clips deployes (manifest +{n})\n\n"
+    extra = f", {n_alias} cles rattachees a un clip existant" if n_alias else ""
+    msg = (f"feat(voix): lot de {n} clips deployes (manifest +{n}{extra})\n\n"
            "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
     subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", msg])
     subprocess.run(["git", "-C", str(REPO), "pull", "--rebase"])

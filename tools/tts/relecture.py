@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 import wave
 from datetime import datetime
@@ -38,6 +39,14 @@ def _lire_wav(path: Path):
     if ch > 1:
         a = a.reshape(-1, ch).mean(axis=1)
     return a, sr
+
+
+def _plus_en_mot(t: str) -> str:
+    """Compare l'operateur d'addition au MOT « plus » des deux cotes : signe « + »
+    (affichage, ou transcription Whisper « 3 + 4 ») et graphies de respelling
+    (« plusse », « pluss »). toks() supprime sinon le signe (faux ecart WER)."""
+    t = re.sub(r"(?<!\S)\+(?!\S)|(?<=\d)\+(?=\d)", " plus ", t)
+    return re.sub(r"\bpluss?e?\b", "plus", t)
 
 
 def _wer(ref: list[str], hyp: list[str]) -> float:
@@ -93,6 +102,9 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--model", default=r"C:\Audiobooks\models_asr\large-v3")
+    ap.add_argument("--download-root", default=None,
+                    help="cache local pour un --model donne par nom (ex. small, base) ; "
+                         "ignore si --model est deja un chemin local")
     ap.add_argument("--prefix", default=None,
                     help="ne controle que les clips dont la cle logique commence par ce prefixe (ex. txt:)")
     ap.add_argument("--device", default="cpu", help="cpu ou cuda")
@@ -120,7 +132,8 @@ def main() -> int:
 
     ctype = a.compute_type or ("float16" if a.device == "cuda" else "int8")
     print(f"[{datetime.now():%H:%M:%S}] relecture {len(clips)} clips (Whisper {a.device} {ctype})")
-    model = WhisperModel(a.model, device=a.device, compute_type=ctype)
+    model = WhisperModel(a.model, device=a.device, compute_type=ctype,
+                         download_root=a.download_root)
 
     SEUIL_FR = 0.5  # en-deca (ou langue != fr), on soupconne un accent non francais
 
@@ -143,9 +156,9 @@ def main() -> int:
         duree = len(wav) / sr if sr else 0.0
         pk, rms_db = _niveau(wav)
         cl_niv = _classe_niveau(pk, rms_db, duree, len(texte))
-        attendu = toks(texte)
+        attendu = toks(_plus_en_mot(texte))
         entendu_txt, lang, lang_prob = transcrire(wavp)
-        entendu = toks(entendu_txt)
+        entendu = toks(_plus_en_mot(entendu_txt))
         wer = _wer(attendu, entendu)
         couv = (len(entendu) / len(attendu)) if attendu else 1.0
         cl = _classe_wer(wer, couv)

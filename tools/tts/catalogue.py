@@ -82,6 +82,7 @@ def construire(pilot: bool = False) -> list[dict]:
             "frag:h": "heures", "frag:min": "minutes", "frag:cm": "centimetres",
             "frag:mm": "millimetres", "frag:km": "kilometres", "frag:kg": "kilos",
             "frag:g": "grammes", "frag:l": "litres", "frag:m": "metres",
+            "frag:cl": "centilitres", "frag:dl": "décilitres",
         }
         frag_path = _DATA.parent / "voix-fragments.json"
         if frag_path.exists():
