@@ -11,7 +11,14 @@ Regles :
 - nombres : le t de « vingt » doit s'entendre devant 2..9 (vingt-quatre lu
   « vin-quatre ») -> « vinte- » ; JAMAIS dans quatre-vingt (81-89 : pas de t).
   « X et un/onze » (21,31,41,51,61,71) relie par des traits d'union.
-- operateur « plus » lu « pu » -> « pluss » (toutes les operations).
+- nombres en ECRITURE NORMALE (vote de Manu du 30/11) : pour 124, 221, 324, 522,
+  924 la version « lettres normales » (graine 1234) a ete preferee a « vinte- ».
+  Generalisation prudente aux autres nombres >= 100 en vingt-deux..vingt-neuf :
+  ne sont listes que ceux dont la version normale est au moins aussi bonne a
+  l'ASR (whisper small : nombre reconnu, langue fr, pause interne). 122 et les
+  10 nombres ou la normale etait moins bonne gardent « vinte- ».
+- operateur « plus » lu « pu » -> « plusse » (vote de Manu du 30/11, remplace
+  « pluss ») : clip op:plus, donc tous les calculs assembles en briques.
 - consignes encourageantes : point final -> « ! ».
 - lettre isolee prononcee comme un son : « s » -> « esse » (message « mille »,
   accords). Fait par cle (surgical) pour ne pas toucher les « a » verbe, etc.
@@ -19,7 +26,12 @@ Regles :
 from __future__ import annotations
 import re
 
-OPERATEUR = {"op:plus": "pluss"}
+OPERATEUR = {"op:plus": "plusse"}
+
+# Nombres prononces tels qu'ecrits (aucun respelling), cf. docstring.
+ECRITURE_NORMALE_VOTEE = {124, 221, 324, 522, 924}
+ECRITURE_NORMALE_ASR = {125, 127, 128, 129, 222, 223, 224, 225, 226, 227, 228, 229, 322, 323, 325, 326, 328, 329, 422, 423, 424, 425, 426, 427, 428, 523, 524, 525, 527, 528, 623, 624, 627, 628, 629, 723, 724, 725, 726, 727, 728, 729, 822, 823, 824, 825, 826, 827, 828, 829, 922, 923, 925, 926, 927, 928, 929}
+ECRITURE_NORMALE = ECRITURE_NORMALE_VOTEE | ECRITURE_NORMALE_ASR
 
 EXCLAM = {
     "consigne:ecoute-bien", "consigne:a-toi-de-jouer",
@@ -49,6 +61,8 @@ def respeller(key: str, cat: str, text: str) -> str:
     if key in OPERATEUR:
         return OPERATEUR[key]
     if cat == "nombre":
+        if key.startswith("num:") and key[4:].isdigit() and int(key[4:]) in ECRITURE_NORMALE:
+            return text
         return _nombre(text)
     if key in EXCLAM:
         s = text.rstrip()
@@ -70,9 +84,13 @@ if __name__ == "__main__":
         ("num:81", "nombre", "quatre-vingt-un", "quatre-vingt-un"),
         ("num:85", "nombre", "quatre-vingt-cinq", "quatre-vingt-cinq"),
         ("num:122", "nombre", "cent vingt-deux", "cent vinte-deux"),
-        ("num:324", "nombre", "trois cent vingt-quatre", "trois cent vinte-quatre"),
+        ("num:123", "nombre", "cent vingt-trois", "cent vinte-trois"),
+        ("num:124", "nombre", "cent vingt-quatre", "cent vingt-quatre"),
+        ("num:221", "nombre", "deux cent vingt et un", "deux cent vingt et un"),
+        ("num:324", "nombre", "trois cent vingt-quatre", "trois cent vingt-quatre"),
+        ("num:725", "nombre", "sept cent vingt-cinq", "sept cent vingt-cinq"),
         ("num:457", "nombre", "quatre cent cinquante-sept", "quatre cent cinquante-sept"),
-        ("op:plus", "operateur", "plus", "pluss"),
+        ("op:plus", "operateur", "plus", "plusse"),
         ("op:moins", "operateur", "moins", "moins"),
         ("consigne:ecoute-bien", "consigne", "Écoute bien.", "Écoute bien !"),
         ("consigne:a-toi-de-jouer", "consigne", "À toi de jouer.", "À toi de jouer !"),
@@ -87,3 +105,4 @@ if __name__ == "__main__":
         if got == exp: ok += 1
         print(f"{flag} {key:22} {inp!r:30} -> {got!r}")
     print(f"{ok}/{len(cas)} ok")
+    raise SystemExit(0 if ok == len(cas) else 1)

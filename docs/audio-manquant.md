@@ -10,7 +10,8 @@
 - Emplacement sur le VPS : `/opt/kerskol/audio/c1s33-v1/<clip_id>.mp3`.
 - `clip_id = sha1("{voix}\x1f" + texte_prononcé)[:16]` (cf. `tools/tts/nettoyage.py`).
   Le **texte prononcé** passe par `tools/tts/respelling.py` (corrections d'écoute :
-  « vinte-quatre » pour que le t de vingt s'entende, « pluss », « ! » sur les
+  « vinte-quatre » pour que le t de vingt s'entende (sauf les nombres passés en
+  écriture normale le 30/11, voir plus bas), « plusse », « ! » sur les
   consignes encourageantes, « esse » pour la lettre s). L'affichage reste inchangé.
 - Format : mp3 mono 24 kHz 64 kbit/s, normalisé EBU R128.
 
@@ -32,14 +33,24 @@ Tous ces clips sont générés et déployés en `c1s33-v1`. Les fichiers Naf
 
 ## Clips à générer (en attente)
 
-| Clé | Texte | Où | Ajouté le |
-|---|---|---|---|
-| `consigne:relie-les-fruits` | « Relie les fruits pareils ! Remplis toutes les cases. » | Maison des jeux, « Relie les fruits » (lue à l'arrivée + bouton haut-parleur) | 2026-11-30 |
+Aucun. `consigne:relie-les-fruits` (« Relie les fruits pareils ! Remplis toutes
+les cases. ») a été générée (graine 1234, ASR conforme) et déployée le 30/11.
 
-Absente du manifest au 30/11 (le bouton haut-parleur est grisé, rien n'est joué).
-Ajoutée au catalogue `tools/tts/data/phrases.json` (catégorie `consigne`) : elle
-sera prise par le prochain lot `catalogue.py` / `gen_kerskol.py`. Rien n'a été
-généré.
+## Lot du 30/11 (votes de Manu)
+
+Déployé par `deploy_lot.py` en mode remplacement (`WIN_OUT=C:\kerskol-tts\sortie_1130
+DEPLOY_KEYS=all`), sources des sons dans `C:\kerskol-tts\pilot3` (versions
+approuvées du 27/10, réutilisées telles quelles) et `C:\kerskol-tts\lot1130`.
+
+- `op:plus` : « plusse » (approuvé) au lieu de « pluss » ; vaut pour tous les
+  calculs lus en briques. Les ~400 corrections en prose entière contenant « + »
+  restent lues par le modèle (non régénérées).
+- 124, 221, 324, 522, 924 : écriture normale approuvée.
+- Généralisation aux autres nombres ≥ 100 en vingt-deux…vingt-neuf : 57 sur 67
+  remplacés (ASR whisper small au moins aussi bon : nombre reconnu, langue fr à
+  0,05 près, pause interne non allongée). Gardés en « vinte- » : 122 (vote), 123,
+  126, 327, 429, 526, 529, 622, 625, 626, 722. Liste : `respelling.ECRITURE_NORMALE`.
+- À refaire (candidats en écoute, rien de déployé) : 31, 61, 101, « Écoute bien ».
 
 ## Régénération
 

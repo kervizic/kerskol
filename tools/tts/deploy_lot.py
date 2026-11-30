@@ -24,6 +24,13 @@ Reglages par variables d'environnement (optionnel) :
   SKIP_ASR=1       : saute le controle ASR (ex. si trop long), ne retient que la
                      duree non nulle ;
   NO_COMMIT=1      : ne commit/push pas (test a blanc).
+  DEPLOY_KEYS=k1,k2 | all : mode REMPLACEMENT (ex. lot du 30/11 : nombres en
+                     ecriture normale, op:plus « plusse ») : traite ces cles
+                     (ou toutes celles du manifest de gen pour « all »), quel que
+                     soit leur prefixe, des que leur cid differe du manifest
+                     committe. Les anciens cid qui ne sont plus references par
+                     aucune cle sont retires de « clips » (les mp3 restent sur le
+                     VPS : on ne supprime jamais rien dans /opt/kerskol/audio).
 """
 from __future__ import annotations
 
@@ -105,8 +112,14 @@ def main() -> int:
     # du manifest de gen, dont le cid est absent du manifest committe.
     old_cids = set(committed["clips"].keys())
     new = {}  # key -> cid
+    deploy_keys = os.environ.get("DEPLOY_KEYS", "").strip()
+    voulues = None if deploy_keys in ("", "all") else {
+        k.strip() for k in deploy_keys.split(",") if k.strip()}
     for k, cid in gen["keys"].items():
-        if k.startswith(("txt:", "frag:")) and cid not in old_cids:
+        if deploy_keys:
+            if (voulues is None or k in voulues) and committed["keys"].get(k) != cid:
+                new[k] = cid
+        elif k.startswith(("txt:", "frag:")) and cid not in old_cids:
             new[k] = cid
     new_cids = sorted(set(new.values()))
     log(f"clips committes : {len(old_cids)} ; nouveaux a traiter : {len(new_cids)}")
@@ -151,6 +164,14 @@ def main() -> int:
                 if cid in retenus:
                     committed["keys"][k] = cid
                     committed["clips"][cid] = gen["clips"][cid]
+            # remplacement : retirer les clips devenus orphelins (aucune cle)
+            refs = set(committed["keys"].values())
+            orphelins = [c for c in committed["clips"] if c not in refs]
+            for c in orphelins:
+                del committed["clips"][c]
+            if orphelins:
+                log(f"clips remplaces retires du manifest : {len(orphelins)} "
+                    "(mp3 conserves sur le VPS)")
             # GARDE-FOU : avant de publier le manifest, verifier que CHAQUE clip
             # du manifest (anciens + nouveaux) a bien son mp3 sur le VPS. Si un
             # seul manque, on NE commit pas, NE pousse pas et NE sert pas le
@@ -325,8 +346,8 @@ def verifier_fichiers_vps(vps: str, cids: list[str], tmp: Path) -> list[str]:
 
 def commit_push(n: int, vps: str):
     subprocess.run(["git", "-C", str(REPO), "add", "frontend/public/voix/manifest.json"])
-    msg = (f"feat(voix): lot de {n} clips prose deployes (manifest +{n})\n\n"
-           "Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>")
+    msg = (f"feat(voix): lot de {n} clips deployes (manifest +{n})\n\n"
+           "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
     subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", msg])
     subprocess.run(["git", "-C", str(REPO), "pull", "--rebase"])
     subprocess.run(["git", "-C", str(REPO), "push", "origin", "main"])
