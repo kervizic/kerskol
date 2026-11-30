@@ -1,0 +1,53 @@
+{
+  "_doc": "Clips FIGES : fichier choisi a l'ecoute (vote de Manu du 30/11, kit REFAIRE 20261130-1124), deploye tel quel, jamais regenere. cid = clip_id_fige(texte, graine) (nom distinct de l'ancien clip : cache nginx immutable). Les mp3 sources viennent de la page d'ecoute (base64, eid B:<candidat>) et sont verifies par sha256 ; deploy_lot (PINNED_DIR) les copie sur le VPS.",
+  "clips": {
+    "num:31": {
+      "cat": "nombre",
+      "text": "trente-et-un",
+      "seed": 77,
+      "pause_max_ms": 30,
+      "candidate": "b31_v0_s77",
+      "kit": "kit_VOIX_C1s33_REFAIRE_20261130-1124.html",
+      "eid": "B:b31_v0_s77",
+      "cid": "93de1e2719047ed3",
+      "sha256": "224b7a5a062a2f08fa57b5d8ef2474897928c9cf1eb0d1fe93a4636809e03d75",
+      "bytes": 10220
+    },
+    "num:61": {
+      "cat": "nombre",
+      "text": "soixante-et-un",
+      "seed": 555,
+      "pause_max_ms": 40,
+      "candidate": "b61_v0_s555",
+      "kit": "kit_VOIX_C1s33_REFAIRE_20261130-1124.html",
+      "eid": "B:b61_v0_s555",
+      "cid": "f048bbbeb4e86ce4",
+      "sha256": "3349049a2b568e3f15d80c0aaa3ba1581ca09dfb8c6e15c8025d061e7fb38b88",
+      "bytes": 9644
+    },
+    "num:101": {
+      "cat": "nombre",
+      "text": "cent-un",
+      "seed": 2024,
+      "pause_max_ms": 80,
+      "candidate": "b101_v1_s2024",
+      "kit": "kit_VOIX_C1s33_REFAIRE_20261130-1124.html",
+      "eid": "B:b101_v1_s2024",
+      "cid": "bcde883f4aaf47fc",
+      "sha256": "48c57814954c651ea310f4d7bd5bf8a6992a0a762944281579aa392930eb42ff",
+      "bytes": 7148
+    },
+    "consigne:ecoute-bien": {
+      "cat": "consigne",
+      "text": "Écoute bien :",
+      "seed": 2024,
+      "pause_max_ms": 30,
+      "candidate": "ec_v0_s2024",
+      "kit": "kit_VOIX_C1s33_REFAIRE_20261130-1124.html",
+      "eid": "B:ec_v0_s2024",
+      "cid": "3a75deb279b32051",
+      "sha256": "796f43d3f1380d6618863bf30f68fa316a33d5c91e19c71a2d09c91137278dc7",
+      "bytes": 7724
+    }
+  }
+}
