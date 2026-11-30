@@ -18,7 +18,7 @@
 // Usage :  node tools/jeux/generate.mjs [--count 45] [--palier N]
 // (Node seul, aucune dependance npm — conforme « pas d'install locale ».)
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,11 +33,19 @@ const OUT_DIR = resolve(__dirname, "../../frontend/src/domain/jeux/grilles");
 // admettent un raccourci laissant une case vide (ce qui a casse la grille
 // p2-038 pour Iris).
 const PALIERS = [
-  { palier: 1, w: 4, h: 4, nPaires: 4 },
-  { palier: 2, w: 5, h: 5, nPaires: 5 },
-  { palier: 3, w: 6, h: 6, nPaires: 7 },
-  { palier: 4, w: 7, h: 7, nPaires: 10 },
-  { palier: 5, w: 7, h: 7, nPaires: 12 },
+  // Echelle 2 (30/11) calee sur la progression des jeux de reference type Flow
+  // (5x5/4-5 -> 6x6/5-6 -> 7x7/6-7) : MOINS de paires, chemins PLUS LONGS,
+  // montee plus douce (6 paliers). A taille egale, MOINS de paires = plus dur.
+  // Contrainte de Manu conservee : chaque grille est « sans raccourci ».
+  // Minimums atteignables (sans raccourci, >= 40 grilles) mesures par --probe :
+  // 7x7/6 et 8x8 (<= 11 paires) ne donnent AUCUNE grille sur des dizaines de
+  // milliers d'essais -> 7 paires minimum en 7x7, pas de 8x8.
+  { palier: 1, w: 4, h: 4, nPaires: 3 },
+  { palier: 2, w: 5, h: 5, nPaires: 4 },
+  { palier: 3, w: 6, h: 6, nPaires: 6 },
+  { palier: 4, w: 6, h: 6, nPaires: 5 },
+  { palier: 5, w: 7, h: 7, nPaires: 8 },
+  { palier: 6, w: 7, h: 7, nPaires: 7 },
 ];
 
 // Fruits disponibles (cles d'emoji Fluent, voir frontend/src/domain/images.ts
@@ -326,6 +334,22 @@ function compterSolutionsRelache(w, h, endpoints, limit) {
 }
 
 // --------------------------- Signature (dedup) -----------------------------
+// Signature CANONIQUE a symetrie pres (grille carree : 4 rotations x miroir) :
+// deux grilles qui se deduisent l'une de l'autre par rotation/miroir comptent
+// pour une seule (sinon l'enfant reverrait la « meme » grille tournee).
+function signatureSym(segs, w, h) {
+  const transfos = [];
+  const T = [
+    (r, c) => [r, c], (r, c) => [c, w - 1 - r], (r, c) => [h - 1 - r, w - 1 - c], (r, c) => [w - 1 - c, r],
+    (r, c) => [r, w - 1 - c], (r, c) => [h - 1 - r, c], (r, c) => [c, r], (r, c) => [w - 1 - c, h - 1 - r],
+  ];
+  for (const t of w === h ? T : T.filter((_, k) => k === 0 || k === 2 || k === 4 || k === 5)) {
+    const m = segs.map((sg) => sg.map((cell) => { const [r, c] = t(Math.floor(cell / w), cell % w); return r * w + c; }));
+    transfos.push(signature(m));
+  }
+  return transfos.sort()[0];
+}
+
 function signature(segs) {
   // Canonique : chaque segment par sa paire de bouts triee, puis l'ensemble trie.
   return segs
@@ -339,41 +363,62 @@ function signature(segs) {
 }
 
 // --------------------------- Generation d'un palier ------------------------
-function genererPalier(def, count, seed) {
+function genererPalier(def, count, seed, importees = []) {
   const rng = mulberry32(seed);
   const { w, h, nPaires, palier } = def;
   const grilles = [];
   const vus = new Set();
   let attempts = 0;
-  const MAX_ATTEMPTS = count * 8000 + 50000;
+  const MAX_ATTEMPTS = count * 40000 + 50000;
 
+  const ajouter = (segs, source) => {
+    const fruits = shuffle(FRUITS, rng).slice(0, nPaires);
+    const idx = String(grilles.length + 1).padStart(3, "0");
+    const g = {
+      id: `r${palier}-${idx}`,
+      palier,
+      w,
+      h,
+      paires: segs.map((sg, i) => ({
+        fruit: fruits[i],
+        chemin: sg.map((cell) => [Math.floor(cell / w), cell % w]),
+      })),
+    };
+    if (source) g.source = source;
+    grilles.push(g);
+  };
+
+  // 1. Grilles open source importees (deja passees au verificateur), si elles
+  //    ont EXACTEMENT le profil du palier. Re-verifiees ici par prudence.
+  for (const imp of importees) {
+    if (grilles.length >= count) break;
+    if (imp.w !== w || imp.h !== h || imp.chemins.length !== nPaires) continue;
+    const segs = imp.chemins.map((c) => c.map(([r, col]) => r * w + col));
+    const sig = signatureSym(segs, w, h);
+    if (vus.has(sig)) continue;
+    const ep = segs.map((sg) => [sg[0], sg[sg.length - 1]]);
+    if (compterSolutionsRelache(w, h, ep, 2) !== 1) continue;
+    vus.add(sig);
+    ajouter(segs, imp.source);
+  }
+
+  // 2. Completees par notre generateur.
   while (grilles.length < count && attempts < MAX_ATTEMPTS) {
     attempts += 1;
     const ham = randomHamiltonian(w, h, rng);
     if (!ham) continue;
     const segs = decouper(ham, nPaires, rng);
     if (!segs) continue;
-    const sig = signature(segs);
+    const sig = signatureSym(segs, w, h);
     if (vus.has(sig)) continue;
-    const endpoints = segs.map((s) => [s[0], s[s.length - 1]]);
+    const endpoints = segs.map((sg) => [sg[0], sg[sg.length - 1]]);
     // « Sans raccourci » : UNE seule solution MEME sans la regle de remplissage.
     // Cela implique deja l'unicite de la solution couvrante stockee, donc inutile
     // de rappeler compterSolutions (strict) : relache==1 => strict==1 & couvrant.
     const n = compterSolutionsRelache(w, h, endpoints, 2);
     if (n !== 1) continue; // 0, >=2, ou -1 (non prouve) : rejete
     vus.add(sig);
-    const fruits = shuffle(FRUITS, rng).slice(0, nPaires);
-    const idx = String(grilles.length + 1).padStart(3, "0");
-    grilles.push({
-      id: `p${palier}-${idx}`,
-      palier,
-      w,
-      h,
-      paires: segs.map((s, i) => ({
-        fruit: fruits[i],
-        chemin: s.map((cell) => [Math.floor(cell / w), cell % w]),
-      })),
-    });
+    ajouter(segs, null);
   }
   return { grilles, attempts };
 }
@@ -383,9 +428,11 @@ function main() {
   const args = process.argv.slice(2);
   let count = 45;
   let onlyPalier = null;
+  let importFile = null;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--count") count = parseInt(args[++i], 10);
     else if (args[i] === "--palier") onlyPalier = parseInt(args[++i], 10);
+    else if (args[i] === "--import") importFile = args[++i];
   }
   const probe = args.includes("--probe");
   if (probe) {
@@ -416,7 +463,8 @@ function main() {
   for (const def of cibles) {
     const t0 = Date.now();
     const seed = 0x5e3d00 + def.palier; // graine fixe par palier
-    const { grilles, attempts } = genererPalier(def, count, seed);
+    const importees = importFile ? JSON.parse(readFileSync(importFile, "utf8")) : [];
+    const { grilles, attempts } = genererPalier(def, count, seed, importees);
     const dt = ((Date.now() - t0) / 1000).toFixed(1);
     const file = resolve(OUT_DIR, `relie-p${def.palier}.json`);
     writeFileSync(file, JSON.stringify(grilles) + "\n");

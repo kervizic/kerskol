@@ -6,8 +6,10 @@ import {
   grillesDejaReussies,
   derniersTemps,
   PALIER_MAX,
+  palierDef,
   type Partie,
 } from "./difficulte";
+import { grillesDuPalier } from "./registre";
 
 function reussite(palier: number, temps: number, id: string, indice = false): Partie {
   return { palier, temps_ms: temps, avec_indice: indice, abandon: false, reussi: true, grille_id: id };
@@ -122,3 +124,33 @@ describe("difficulte — choix de grille (ne pas resservir)", () => {
     expect(derniersTemps(parties, 1, 2)).toEqual([30_000, 20_000]);
   });
 });
+
+describe("echelle 2 : la progression reelle d'Iris est conservee", () => {
+  // Historique prod (30/11) de « Relie les fruits » : 5 grilles au palier 1,
+  // puis 7 au palier 2 (dont un abandon). Rejoue sur la NOUVELLE echelle.
+  const iris: Partie[] = [
+    [1, "p1-025", 45098], [1, "p1-008", 41657], [1, "p1-001", 15797], [1, "p1-045", 22774],
+    [1, "p1-016", 6594], [2, "p2-040", 24221], [2, "p2-038", 66636], [2, "p2-008", 17307],
+    [2, "p2-004", 0, true], [2, "p2-010", 15955], [2, "p2-012", 9388], [2, "p2-026", 28101],
+  ].map(([palier, grille_id, temps_ms, abandon]) => ({
+    palier: palier as number,
+    grille_id: grille_id as string,
+    temps_ms: temps_ms as number,
+    avec_indice: false,
+    abandon: Boolean(abandon),
+    reussi: !abandon,
+  }));
+
+  it("reste au moins au palier 2 (5x5) : aucune regression vers 4x4", () => {
+    const p = calculerProgression(iris);
+    expect(p.palier).toBeGreaterThanOrEqual(2);
+    expect(palierDef(p.palier).w).toBeGreaterThanOrEqual(5);
+  });
+
+  it("ses grilles deja faites (anciens ids) ne bloquent aucune grille de l'echelle 2", () => {
+    const p = calculerProgression(iris);
+    const g = choisirGrille(grillesDuPalier(p.palier), iris, p.palier, 0);
+    expect(g?.id.startsWith(`r${p.palier}-`)).toBe(true);
+  });
+});
+

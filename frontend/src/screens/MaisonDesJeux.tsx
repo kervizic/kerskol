@@ -1,7 +1,7 @@
 // « Maison des jeux » : lieu de l'appli enfant (univers « à la maison »).
 // Registre de jeux :
 //   * « Relie les fruits » (type grille) : une partie = une grille, difficulte
-//     adaptative par palier (1..5) derivee de l'historique.
+//     adaptative par palier (1..6) derivee de l'historique.
 //   * « Les briques » (type arcade) : une partie = 3 minutes max ou blocage, la
 //     vitesse de depart s'adapte prudemment au dernier palier atteint.
 // Dans les DEUX cas, une partie coute PRIX_PARTIE bonbons debites a l'ENTREE

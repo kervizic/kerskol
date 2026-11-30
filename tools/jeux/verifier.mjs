@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const GRILLES_DIR = resolve(__dirname, "../../frontend/src/domain/jeux/grilles");
 
-const NODE_CAP = 8_000_000;
+const NODE_CAP = Number(process.env.VERIF_CAP) || 8_000_000;
 
 function makeGrid(w, h) {
   const n = w * h;
@@ -111,6 +111,65 @@ export function compterSolutionsRelache(w, h, endpoints, limit = 2) {
   return cap ? -1 : solutions;
 }
 
+// Renvoie les chemins de la PREMIERE solution relachee trouvee (ou null), et
+// si elle couvre toute la grille. A combiner avec compterSolutionsRelache == 1
+// pour importer une grille externe (on ne connait que ses bouts).
+export function solutionRelache(w, h, endpoints) {
+  const { n, adj } = makeGrid(w, h);
+  const owner = new Int16Array(n).fill(-1);
+  const nPairs = endpoints.length;
+  for (let i = 0; i < nPairs; i++) {
+    owner[endpoints[i][0]] = i;
+    owner[endpoints[i][1]] = i;
+  }
+  const chemins = endpoints.map((e) => [e[0]]);
+  let trouve = false;
+  let nodes = 0;
+  function relieViaVide(a, b) {
+    if (adj[a].includes(b)) return true;
+    const seen = new Uint8Array(n);
+    const stack = [];
+    for (const x of adj[a]) if (owner[x] === -1) { seen[x] = 1; stack.push(x); }
+    while (stack.length) {
+      const c = stack.pop();
+      if (adj[c].includes(b)) return true;
+      for (const x of adj[c]) if (owner[x] === -1 && !seen[x]) { seen[x] = 1; stack.push(x); }
+    }
+    return false;
+  }
+  function croit(i, head) {
+    if (trouve || ++nodes > NODE_CAP) return;
+    const target = endpoints[i][1];
+    if (head === target) {
+      if (i + 1 >= nPairs) { trouve = true; return; }
+      croit(i + 1, endpoints[i + 1][0]);
+      return;
+    }
+    for (const nb of adj[head]) {
+      if (nb === target) {
+        chemins[i].push(nb);
+        croit(i, nb);
+        if (trouve) return;
+        chemins[i].pop();
+        continue;
+      }
+      if (owner[nb] !== -1) continue;
+      owner[nb] = i;
+      chemins[i].push(nb);
+      let ok = relieViaVide(nb, target);
+      for (let j = i + 1; ok && j < nPairs; j++) ok = relieViaVide(endpoints[j][0], endpoints[j][1]);
+      if (ok) croit(i, nb);
+      if (trouve) return;
+      chemins[i].pop();
+      owner[nb] = -1;
+    }
+  }
+  croit(0, endpoints[0][0]);
+  if (!trouve) return null;
+  const couvertes = chemins.reduce((s, c) => s + c.length, 0);
+  return { chemins, couvre: couvertes === n };
+}
+
 export function boutsDeGrille(g) {
   return g.paires.map((p) => {
     const a = p.chemin[0];
@@ -126,7 +185,7 @@ export function sansRaccourci(g) {
 
 function main() {
   const args = process.argv.slice(2);
-  const paliers = [1, 2, 3, 4, 5];
+  const paliers = [1, 2, 3, 4, 5, 6];
   let totalOk = 0, total = 0;
   const parPalier = {};
   for (const p of paliers) {

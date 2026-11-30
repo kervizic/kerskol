@@ -26,7 +26,8 @@ export interface PaireRelie {
 
 export interface GrilleRelie {
   id: string;
-  palier: number; // 1..5
+  palier: number; // 1..6 (voir difficulte.ts)
+  source?: string; // grille importee d'un depot open source (credit)
   w: number;
   h: number;
   paires: PaireRelie[];

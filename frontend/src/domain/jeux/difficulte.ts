@@ -1,15 +1,20 @@
 // Difficulte adaptative du jeu « Relie les fruits » (logique PURE, testable).
 //
-// Paliers (taille de grille / nombre de paires) :
-//   1 = 4x4 / 4 paires
-//   2 = 5x5 / 5 paires
-//   3 = 6x6 / 7 paires
-//   4 = 7x7 / 10 paires
-//   5 = 7x7 / 12 paires (chemins serres)
-// Le nombre de paires a ete RELEVE (origine 3/4/5/6/7) : c'est la condition pour
-// disposer de grilles « sans raccourci » (solution unique MEME sans la regle de
-// remplissage). Avec peu de paires, presque toutes les grilles laissaient un
-// raccourci possible (cas p2-038). Voir tools/jeux/generate.mjs.
+// Paliers (taille de grille / nombre de paires) — echelle 2 (30/11), calee sur
+// la progression des jeux de reference type Flow (moins de paires, chemins plus
+// longs, montee plus douce ; a taille egale, MOINS de paires = plus dur) :
+//   1 = 4x4 / 3 paires
+//   2 = 5x5 / 4 paires
+//   3 = 6x6 / 6 paires
+//   4 = 6x6 / 5 paires
+//   5 = 7x7 / 8 paires
+//   6 = 7x7 / 7 paires
+// Toutes les grilles restent « sans raccourci » (solution unique MEME sans la
+// regle de remplissage, cas p2-038). 7x7/6 et 8x8 : aucune grille sans
+// raccourci trouvee -> non proposes. Voir tools/jeux/README.md.
+// Historique : l'echelle 1 (4x4/4, 5x5/5, 6x6/7, 7x7/10, 7x7/12) est remplacee ;
+// la progression est REJOUEE depuis l'historique (indices de palier), donc un
+// enfant au palier 2 reste au palier 2 (meme taille 5x5).
 //
 // Montee : 3 grilles reussies d'affilee SOUS le temps cible, SANS indice.
 // Descente (douce) : 2 « difficultes » d'affilee (abandon, ou grille reussie en
@@ -28,11 +33,12 @@ export interface PalierDef {
 }
 
 export const PALIERS: PalierDef[] = [
-  { palier: 1, w: 4, h: 4, nPaires: 4, cibleDefautMs: 30_000 },
-  { palier: 2, w: 5, h: 5, nPaires: 5, cibleDefautMs: 45_000 },
-  { palier: 3, w: 6, h: 6, nPaires: 7, cibleDefautMs: 75_000 },
-  { palier: 4, w: 7, h: 7, nPaires: 10, cibleDefautMs: 120_000 },
-  { palier: 5, w: 7, h: 7, nPaires: 12, cibleDefautMs: 120_000 },
+  { palier: 1, w: 4, h: 4, nPaires: 3, cibleDefautMs: 30_000 },
+  { palier: 2, w: 5, h: 5, nPaires: 4, cibleDefautMs: 45_000 },
+  { palier: 3, w: 6, h: 6, nPaires: 6, cibleDefautMs: 75_000 },
+  { palier: 4, w: 6, h: 6, nPaires: 5, cibleDefautMs: 90_000 },
+  { palier: 5, w: 7, h: 7, nPaires: 8, cibleDefautMs: 120_000 },
+  { palier: 6, w: 7, h: 7, nPaires: 7, cibleDefautMs: 150_000 },
 ];
 
 export const PALIER_MIN = 1;
@@ -81,7 +87,7 @@ export function cibleMs(palier: number, tempsReussis: number[]): number {
 }
 
 export interface Progression {
-  palier: number; // palier courant (1..5)
+  palier: number; // palier courant (1..PALIER_MAX)
   cibleMs: number; // cible actuelle du palier courant (ms)
   reussitesSuite: number; // reussites rapides sans indice d'affilee (au palier courant)
   difficultesSuite: number; // difficultes d'affilee (au palier courant)

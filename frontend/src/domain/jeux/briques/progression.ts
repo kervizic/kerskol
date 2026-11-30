@@ -1,6 +1,6 @@
 // Progression adaptative de « Les briques » (logique PURE, testable).
 //
-// Contrairement a « Relie les fruits » (paliers 1..5 fixes), le palier de
+// Contrairement a « Relie les fruits » (paliers 1..6 fixes), le palier de
 // briques est un NIVEAU DE VITESSE qui grandit librement pendant une partie
 // (+1 tous les 5 lignes, voir moteur.ts). On ne « monte » donc pas de palier
 // entre deux parties : on choisit juste une VITESSE DE DEPART adaptee a ce que

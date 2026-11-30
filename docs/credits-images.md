@@ -170,6 +170,20 @@ Garde-fou : `frontend/src/domain/ordre-regles.test.ts` vérifie que deux
 Règle de bienveillance (testée, `frontend/src/domain/mascotte.test.ts`) : après
 une erreur de l'enfant, l'hermine **encourage** ; jamais triste, fâchée ni apeurée.
 
+## Maison des jeux — grilles de « Relie les fruits » issues de l'open source
+
+Les grilles sont générées par `tools/jeux/generate.mjs` (Kerskol). Une grille du
+palier 3 (6×6, 6 paires) provient d'un dépôt open source, après passage au
+vérificateur « sans raccourci » :
+
+| Dépôt | Licence | Grille reprise | Où |
+| --- | --- | --- | --- |
+| [Craftoonix/numberlink-generator-solver](https://github.com/Craftoonix/numberlink-generator-solver) (© 2025 JOwOsh) | MIT | `example_puzzles/size6/pairs6.txt`, ligne 24 (bouts ; chemins recalculés) | `relie-p3.json`, champ `source` |
+
+Dépôts étudiés **sans rien reprendre** : `thomasahle/numberlink` (AGPL-3.0),
+`xpxcd-14/flow3ds` (code MIT, mais packs = niveaux du jeu commercial Flow Free),
+`mzucker/flow_solver` (niveaux du jeu commercial). Voir `tools/jeux/README.md`.
+
 ## Sources autorisées pour les lots suivants
 
 En priorité **Fluent Emoji** (MIT, style homogène). Également autorisés : Noto

@@ -9,6 +9,7 @@ import p2 from "./grilles/relie-p2.json";
 import p3 from "./grilles/relie-p3.json";
 import p4 from "./grilles/relie-p4.json";
 import p5 from "./grilles/relie-p5.json";
+import p6 from "./grilles/relie-p6.json";
 
 const GRILLES_PAR_PALIER: Record<number, GrilleRelie[]> = {
   1: p1 as unknown as GrilleRelie[],
@@ -16,6 +17,7 @@ const GRILLES_PAR_PALIER: Record<number, GrilleRelie[]> = {
   3: p3 as unknown as GrilleRelie[],
   4: p4 as unknown as GrilleRelie[],
   5: p5 as unknown as GrilleRelie[],
+  6: p6 as unknown as GrilleRelie[],
 };
 
 export function grillesDuPalier(palier: number): GrilleRelie[] {
@@ -78,7 +80,7 @@ export function fruitDef(id: string): FruitDef {
 export type JeuId = "relie-les-fruits" | "les-briques";
 
 // Type de jeu : « grille » (Relie les fruits, difficulte adaptative par palier
-// 1..5) ou « arcade » (Les briques, partie chronometree a 3 min / blocage). Le
+// 1..6) ou « arcade » (Les briques, partie chronometree a 3 min / blocage). Le
 // type decide du branchement dans la Maison des jeux.
 export type JeuType = "grille" | "arcade";
 

@@ -17,6 +17,8 @@ import {
   type GrilleRelie,
 } from "./relie";
 import grillesP2 from "./grilles/relie-p2.json";
+import { PALIERS } from "./difficulte";
+import { grillesDuPalier } from "./registre";
 
 // Grille 3x3, 2 paires, entierement remplie :
 //   A (pomme) : (0,0)=0 ... (2,2)=8  -> 0,3,6,7,8
@@ -267,15 +269,16 @@ describe("relie — indice, annuler, recommencer", () => {
     expect(paireComplete(etat, 0)).toBe(true);
   });
 
-  it("appliquer l'indice sur toutes les paires mene a une solution couvrante gagnante", () => {
-    const G38 = (grillesP2 as GrilleRelie[]).find((g) => g.id === "p2-038")!;
-    let s = creerEtat(G38);
-    for (let k = 0; k < G38.paires.length; k++) {
-      const { etat } = indice(s);
-      s = etat;
+  it("sur CHAQUE grille servie, l'indice applique a toutes les paires mene a la victoire", () => {
+    for (const def of PALIERS) {
+      for (const g of grillesDuPalier(def.palier)) {
+        let s = creerEtat(g);
+        for (let k = 0; k < g.paires.length; k++) s = indice(s).etat;
+        expect(casesRemplies(s), g.id).toBe(g.w * g.h);
+        expect(estGagne(s), g.id).toBe(true);
+      }
     }
-    expect(casesRemplies(s)).toBe(G38.w * G38.h);
-    expect(estGagne(s)).toBe(true);
+    expect((grillesP2 as GrilleRelie[]).length).toBeGreaterThanOrEqual(40);
   });
 
   it("indice sur grille deja juste ne revele rien", () => {

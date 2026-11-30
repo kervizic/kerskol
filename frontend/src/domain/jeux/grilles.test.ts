@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PALIERS } from "./difficulte";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { grillesDuPalier, nbGrillesParPalier, FRUITS } from "./registre";
 import { compterSolutions, compterSolutionsRelache, boutsDeGrille } from "./solveur";
 import type { GrilleRelie } from "./relie";
@@ -95,6 +97,59 @@ describe("grilles livrees — SANS RACCOURCI (solution unique meme sans rempliss
       expect(fautives).toEqual([]);
     }, 120_000);
   }
+});
+
+describe("echelle 2 (30/11) : identifiants, symetries, sources", () => {
+  const toutes = PALIERS.flatMap((d) => grillesDuPalier(d.palier));
+
+  it("identifiants r<palier>-NNN (jamais confondus avec l'historique p<palier>-NNN)", () => {
+    for (const g of toutes) expect(g.id, g.id).toMatch(new RegExp(`^r${g.palier}-\\d{3}$`));
+  });
+
+  it("aucune grille n'est la rotation ou le miroir d'une autre du meme palier", () => {
+    for (const def of PALIERS) {
+      const vues = new Set<string>();
+      for (const g of grillesDuPalier(def.palier)) {
+        const n = g.w;
+        const T = [
+          (r: number, c: number) => [r, c], (r: number, c: number) => [c, n - 1 - r],
+          (r: number, c: number) => [n - 1 - r, n - 1 - c], (r: number, c: number) => [n - 1 - c, r],
+          (r: number, c: number) => [r, n - 1 - c], (r: number, c: number) => [n - 1 - r, c],
+          (r: number, c: number) => [c, r], (r: number, c: number) => [n - 1 - c, n - 1 - r],
+        ];
+        const sigs = T.map((t) =>
+          g.paires
+            .map((p) => {
+              const [a, b] = [p.chemin[0], p.chemin[p.chemin.length - 1]].map(([r, c]) => t(r, c).join(","));
+              return [a, b].sort().join("-");
+            })
+            .sort()
+            .join("|")
+        );
+        const canon = [...sigs].sort()[0];
+        expect(vues.has(canon), `${g.id} doublon par symetrie`).toBe(false);
+        vues.add(canon);
+      }
+    }
+  });
+
+  it("grilles importees : licence permissive (MIT/BSD/Apache/zlib/CC0/CC-BY) et creditees", () => {
+    const credits = readFileSync(resolve(__dirname, "../../../../docs/credits-images.md"), "utf8");
+    for (const g of toutes.filter((x) => (x as { source?: string }).source)) {
+      const src = (g as { source?: string }).source!;
+      expect(src, g.id).toMatch(/\((MIT|BSD|Apache|zlib|CC0|CC-BY)/);
+      const depot = src.split(" ")[0];
+      expect(credits.includes(depot), `${depot} absent de docs/credits-images.md`).toBe(true);
+    }
+  });
+
+  it("chemins plus longs qu'avant : longueur moyenne >= 5 cases a chaque palier", () => {
+    for (const def of PALIERS) {
+      const gs = grillesDuPalier(def.palier);
+      const moy = gs.reduce((s, g) => s + (g.w * g.h) / g.paires.length, 0) / gs.length;
+      expect(moy, `palier ${def.palier}`).toBeGreaterThanOrEqual(5);
+    }
+  });
 });
 
 describe("verificateur sans raccourci — regression p2-038", () => {
