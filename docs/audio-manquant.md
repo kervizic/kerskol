@@ -104,3 +104,31 @@ nohup caffeinate -i ssh -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliv
 ```
 Vérifier l'avancement : `nvidia-smi` sur manu-win (GPU chargé) ou compter les
 `.wav` dans `C:\kerskol-tts\sortie_c1s33`.
+
+## Voix des textes de la Bibliothèque (lecture rythmée, 01/12)
+
+État au 01/12 03:15 : **47/60 textes avec voix** (CE2 39/39, CE1 8/8, CM1 0/13 en
+génération sur manu-win). Chaque phrase est générée en C1_s33 (graine 1234, puis
+4321, 2025, 77, 9999, 31337 si refusée) et contrôlée par Whisper small CPU (WER
+<= 0,25 ou écart phonétique <= 12 %, langue fr) ; un texte n'est assemblé, aligné
+et servi que si **toutes** ses phrases passent (jamais de lecture partielle).
+
+Correctif du 01/12 : l'alignement aeneas coupait la fin de 27 textes (détection
+d'« outro » LibriVox) ; corrigé dans `aligner.py`, les 44 textes alors servis ont
+été réalignés, et un contrôle rejette désormais tout alignement qui ne couvre pas
+l'audio jusqu'au bout.
+
+**Reprise (une seule commande, depuis le Mac, autant de fois que nécessaire) :**
+```
+bash tools/lecture/apres_lecture.sh
+```
+Elle affiche l'avancement par classe, relance la génération si elle est arrêtée
+(reprenable), aligne en Docker sur le VPS les textes prêts, commite, lance
+`backup.sh` puis `deploy.sh`, et vérifie version.json, manifeste, audio servi,
+tests lecture et kertec ×4. `--statut` : avancement seul ; `--realigner` : refait
+aussi l'alignement des textes déjà servis. Journal :
+`~/Library/Logs/kerskol_apres_lecture.log`.
+
+Textes refusés (KO) : détail par phrase dans `C:\kerskol-tts\lecture_etat\<id>.json`
+(essais, graines, ce que Whisper a entendu). Capture de contrôle :
+`node stories/capture_biblio.mjs` (Playwright en Docker sur le VPS, voir l'en-tête).
