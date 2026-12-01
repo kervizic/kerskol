@@ -1,0 +1,239 @@
+{
+  "id": "c2-034",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-034.opus",
+    "m4a": "c2-034.m4a",
+    "duree_ms": 8306
+  },
+  "mots": [
+    {
+      "mot": "I",
+      "debut_ms": 150,
+      "fin_ms": 270,
+      "index": 0
+    },
+    {
+      "mot": "Du",
+      "debut_ms": 270,
+      "fin_ms": 350,
+      "index": 1
+    },
+    {
+      "mot": "panache",
+      "debut_ms": 350,
+      "fin_ms": 1230,
+      "index": 2
+    },
+    {
+      "mot": "du",
+      "debut_ms": 1230,
+      "fin_ms": 1430,
+      "index": 3
+    },
+    {
+      "mot": "panache",
+      "debut_ms": 1430,
+      "fin_ms": 2590,
+      "index": 4
+    },
+    {
+      "mot": "oui",
+      "debut_ms": 2590,
+      "fin_ms": 2950,
+      "index": 5
+    },
+    {
+      "mot": "sans",
+      "debut_ms": 2950,
+      "fin_ms": 3230,
+      "index": 6
+    },
+    {
+      "mot": "doute",
+      "debut_ms": 3230,
+      "fin_ms": 3270,
+      "index": 7
+    },
+    {
+      "mot": "mais",
+      "debut_ms": 3270,
+      "fin_ms": 3310,
+      "index": 8
+    },
+    {
+      "mot": "mon",
+      "debut_ms": 3310,
+      "fin_ms": 3430,
+      "index": 9
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 3430,
+      "fin_ms": 3470,
+      "index": 10
+    },
+    {
+      "mot": "ami",
+      "debut_ms": 3470,
+      "fin_ms": 3550,
+      "index": 11
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 3550,
+      "fin_ms": 3590,
+      "index": 12
+    },
+    {
+      "mot": "n’est",
+      "debut_ms": 3590,
+      "fin_ms": 3630,
+      "index": 13
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 3630,
+      "fin_ms": 3670,
+      "index": 14
+    },
+    {
+      "mot": "là",
+      "debut_ms": 3670,
+      "fin_ms": 3710,
+      "index": 15
+    },
+    {
+      "mot": "que",
+      "debut_ms": 3710,
+      "fin_ms": 3950,
+      "index": 16
+    },
+    {
+      "mot": "ça",
+      "debut_ms": 3950,
+      "fin_ms": 3990,
+      "index": 17
+    },
+    {
+      "mot": "se",
+      "debut_ms": 3990,
+      "fin_ms": 4150,
+      "index": 18
+    },
+    {
+      "mot": "met",
+      "debut_ms": 4150,
+      "fin_ms": 4630,
+      "index": 19
+    },
+    {
+      "mot": "II",
+      "debut_ms": 4630,
+      "fin_ms": 4870,
+      "index": 20
+    },
+    {
+      "mot": "Leste",
+      "debut_ms": 4870,
+      "fin_ms": 5110,
+      "index": 21
+    },
+    {
+      "mot": "allumeur",
+      "debut_ms": 5110,
+      "fin_ms": 5150,
+      "index": 22
+    },
+    {
+      "mot": "de",
+      "debut_ms": 5150,
+      "fin_ms": 5190,
+      "index": 23
+    },
+    {
+      "mot": "l’automne",
+      "debut_ms": 5190,
+      "fin_ms": 5350,
+      "index": 24
+    },
+    {
+      "mot": "il",
+      "debut_ms": 5350,
+      "fin_ms": 5550,
+      "index": 25
+    },
+    {
+      "mot": "passe",
+      "debut_ms": 5550,
+      "fin_ms": 5590,
+      "index": 26
+    },
+    {
+      "mot": "et",
+      "debut_ms": 5590,
+      "fin_ms": 5630,
+      "index": 27
+    },
+    {
+      "mot": "repasse",
+      "debut_ms": 5630,
+      "fin_ms": 5790,
+      "index": 28
+    },
+    {
+      "mot": "sous",
+      "debut_ms": 5790,
+      "fin_ms": 6110,
+      "index": 29
+    },
+    {
+      "mot": "les",
+      "debut_ms": 6110,
+      "fin_ms": 6150,
+      "index": 30
+    },
+    {
+      "mot": "feuilles",
+      "debut_ms": 6150,
+      "fin_ms": 6510,
+      "index": 31
+    },
+    {
+      "mot": "la",
+      "debut_ms": 6510,
+      "fin_ms": 6550,
+      "index": 32
+    },
+    {
+      "mot": "petite",
+      "debut_ms": 6550,
+      "fin_ms": 6990,
+      "index": 33
+    },
+    {
+      "mot": "torche",
+      "debut_ms": 6990,
+      "fin_ms": 7830,
+      "index": 34
+    },
+    {
+      "mot": "de",
+      "debut_ms": 7830,
+      "fin_ms": 7950,
+      "index": 35
+    },
+    {
+      "mot": "sa",
+      "debut_ms": 7950,
+      "fin_ms": 7990,
+      "index": 36
+    },
+    {
+      "mot": "queue",
+      "debut_ms": 7990,
+      "fin_ms": 8150,
+      "index": 37
+    }
+  ]
+}

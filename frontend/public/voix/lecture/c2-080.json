@@ -1,0 +1,569 @@
+{
+  "id": "c2-080",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-080.opus",
+    "m4a": "c2-080.m4a",
+    "duree_ms": 33946
+  },
+  "mots": [
+    {
+      "mot": "Je",
+      "debut_ms": 150,
+      "fin_ms": 550,
+      "index": 0
+    },
+    {
+      "mot": "dois",
+      "debut_ms": 550,
+      "fin_ms": 950,
+      "index": 1
+    },
+    {
+      "mot": "avouer",
+      "debut_ms": 950,
+      "fin_ms": 1390,
+      "index": 2
+    },
+    {
+      "mot": "pourtant",
+      "debut_ms": 1390,
+      "fin_ms": 1790,
+      "index": 3
+    },
+    {
+      "mot": "que",
+      "debut_ms": 1790,
+      "fin_ms": 2190,
+      "index": 4
+    },
+    {
+      "mot": "je",
+      "debut_ms": 2190,
+      "fin_ms": 2470,
+      "index": 5
+    },
+    {
+      "mot": "n'avais",
+      "debut_ms": 2470,
+      "fin_ms": 2670,
+      "index": 6
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 2670,
+      "fin_ms": 2910,
+      "index": 7
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 2910,
+      "fin_ms": 3110,
+      "index": 8
+    },
+    {
+      "mot": "tous",
+      "debut_ms": 3110,
+      "fin_ms": 3590,
+      "index": 9
+    },
+    {
+      "mot": "une",
+      "debut_ms": 3590,
+      "fin_ms": 3910,
+      "index": 10
+    },
+    {
+      "mot": "amitié",
+      "debut_ms": 3910,
+      "fin_ms": 4230,
+      "index": 11
+    },
+    {
+      "mot": "égale",
+      "debut_ms": 4230,
+      "fin_ms": 5510,
+      "index": 12
+    },
+    {
+      "mot": "Les",
+      "debut_ms": 5510,
+      "fin_ms": 5670,
+      "index": 13
+    },
+    {
+      "mot": "papetiers",
+      "debut_ms": 5670,
+      "fin_ms": 6190,
+      "index": 14
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 6190,
+      "fin_ms": 6510,
+      "index": 15
+    },
+    {
+      "mot": "étalent",
+      "debut_ms": 6510,
+      "fin_ms": 6750,
+      "index": 16
+    },
+    {
+      "mot": "à",
+      "debut_ms": 6750,
+      "fin_ms": 7150,
+      "index": 17
+    },
+    {
+      "mot": "la",
+      "debut_ms": 7150,
+      "fin_ms": 7310,
+      "index": 18
+    },
+    {
+      "mot": "devanture",
+      "debut_ms": 7310,
+      "fin_ms": 7590,
+      "index": 19
+    },
+    {
+      "mot": "de",
+      "debut_ms": 7590,
+      "fin_ms": 7950,
+      "index": 20
+    },
+    {
+      "mot": "leur",
+      "debut_ms": 7950,
+      "fin_ms": 8070,
+      "index": 21
+    },
+    {
+      "mot": "boutique",
+      "debut_ms": 8070,
+      "fin_ms": 8230,
+      "index": 22
+    },
+    {
+      "mot": "des",
+      "debut_ms": 8230,
+      "fin_ms": 8590,
+      "index": 23
+    },
+    {
+      "mot": "images",
+      "debut_ms": 8590,
+      "fin_ms": 9030,
+      "index": 24
+    },
+    {
+      "mot": "d'Épinal",
+      "debut_ms": 9030,
+      "fin_ms": 9510,
+      "index": 25
+    },
+    {
+      "mot": "furent",
+      "debut_ms": 9510,
+      "fin_ms": 9750,
+      "index": 26
+    },
+    {
+      "mot": "d'abord",
+      "debut_ms": 9750,
+      "fin_ms": 10270,
+      "index": 27
+    },
+    {
+      "mot": "mes",
+      "debut_ms": 10270,
+      "fin_ms": 10310,
+      "index": 28
+    },
+    {
+      "mot": "préférés",
+      "debut_ms": 10310,
+      "fin_ms": 10910,
+      "index": 29
+    },
+    {
+      "mot": "Que",
+      "debut_ms": 10910,
+      "fin_ms": 11870,
+      "index": 30
+    },
+    {
+      "mot": "de",
+      "debut_ms": 11870,
+      "fin_ms": 12110,
+      "index": 31
+    },
+    {
+      "mot": "fois",
+      "debut_ms": 12110,
+      "fin_ms": 12630,
+      "index": 32
+    },
+    {
+      "mot": "le",
+      "debut_ms": 12630,
+      "fin_ms": 12870,
+      "index": 33
+    },
+    {
+      "mot": "nez",
+      "debut_ms": 12870,
+      "fin_ms": 13190,
+      "index": 34
+    },
+    {
+      "mot": "collé",
+      "debut_ms": 13190,
+      "fin_ms": 13510,
+      "index": 35
+    },
+    {
+      "mot": "contre",
+      "debut_ms": 13510,
+      "fin_ms": 14190,
+      "index": 36
+    },
+    {
+      "mot": "la",
+      "debut_ms": 14190,
+      "fin_ms": 14350,
+      "index": 37
+    },
+    {
+      "mot": "vitre",
+      "debut_ms": 14350,
+      "fin_ms": 14710,
+      "index": 38
+    },
+    {
+      "mot": "j'ai",
+      "debut_ms": 14710,
+      "fin_ms": 15110,
+      "index": 39
+    },
+    {
+      "mot": "lu",
+      "debut_ms": 15110,
+      "fin_ms": 15150,
+      "index": 40
+    },
+    {
+      "mot": "d'un",
+      "debut_ms": 15150,
+      "fin_ms": 15190,
+      "index": 41
+    },
+    {
+      "mot": "bout",
+      "debut_ms": 15190,
+      "fin_ms": 15230,
+      "index": 42
+    },
+    {
+      "mot": "à",
+      "debut_ms": 15230,
+      "fin_ms": 15830,
+      "index": 43
+    },
+    {
+      "mot": "l'autre",
+      "debut_ms": 15830,
+      "fin_ms": 15910,
+      "index": 44
+    },
+    {
+      "mot": "la",
+      "debut_ms": 15910,
+      "fin_ms": 16190,
+      "index": 45
+    },
+    {
+      "mot": "légende",
+      "debut_ms": 16190,
+      "fin_ms": 16670,
+      "index": 46
+    },
+    {
+      "mot": "de",
+      "debut_ms": 16670,
+      "fin_ms": 16790,
+      "index": 47
+    },
+    {
+      "mot": "ces",
+      "debut_ms": 16790,
+      "fin_ms": 16990,
+      "index": 48
+    },
+    {
+      "mot": "petits",
+      "debut_ms": 16990,
+      "fin_ms": 17310,
+      "index": 49
+    },
+    {
+      "mot": "drames",
+      "debut_ms": 17310,
+      "fin_ms": 17670,
+      "index": 50
+    },
+    {
+      "mot": "figurés",
+      "debut_ms": 17670,
+      "fin_ms": 18350,
+      "index": 51
+    },
+    {
+      "mot": "J'en",
+      "debut_ms": 18350,
+      "fin_ms": 19830,
+      "index": 52
+    },
+    {
+      "mot": "connus",
+      "debut_ms": 19830,
+      "fin_ms": 20110,
+      "index": 53
+    },
+    {
+      "mot": "beaucoup",
+      "debut_ms": 20110,
+      "fin_ms": 20310,
+      "index": 54
+    },
+    {
+      "mot": "en",
+      "debut_ms": 20310,
+      "fin_ms": 20630,
+      "index": 55
+    },
+    {
+      "mot": "peu",
+      "debut_ms": 20630,
+      "fin_ms": 20790,
+      "index": 56
+    },
+    {
+      "mot": "de",
+      "debut_ms": 20790,
+      "fin_ms": 20910,
+      "index": 57
+    },
+    {
+      "mot": "temps",
+      "debut_ms": 20910,
+      "fin_ms": 21910,
+      "index": 58
+    },
+    {
+      "mot": "il",
+      "debut_ms": 21910,
+      "fin_ms": 22070,
+      "index": 59
+    },
+    {
+      "mot": "y",
+      "debut_ms": 22070,
+      "fin_ms": 22470,
+      "index": 60
+    },
+    {
+      "mot": "en",
+      "debut_ms": 22470,
+      "fin_ms": 22550,
+      "index": 61
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 22550,
+      "fin_ms": 22590,
+      "index": 62
+    },
+    {
+      "mot": "de",
+      "debut_ms": 22590,
+      "fin_ms": 22630,
+      "index": 63
+    },
+    {
+      "mot": "fantastiques",
+      "debut_ms": 22630,
+      "fin_ms": 23350,
+      "index": 64
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 23350,
+      "fin_ms": 23550,
+      "index": 65
+    },
+    {
+      "mot": "faisaient",
+      "debut_ms": 23550,
+      "fin_ms": 23990,
+      "index": 66
+    },
+    {
+      "mot": "travailler",
+      "debut_ms": 23990,
+      "fin_ms": 24590,
+      "index": 67
+    },
+    {
+      "mot": "mon",
+      "debut_ms": 24590,
+      "fin_ms": 24830,
+      "index": 68
+    },
+    {
+      "mot": "imagination",
+      "debut_ms": 24830,
+      "fin_ms": 25590,
+      "index": 69
+    },
+    {
+      "mot": "et",
+      "debut_ms": 25590,
+      "fin_ms": 25830,
+      "index": 70
+    },
+    {
+      "mot": "développaient",
+      "debut_ms": 25830,
+      "fin_ms": 26390,
+      "index": 71
+    },
+    {
+      "mot": "en",
+      "debut_ms": 26390,
+      "fin_ms": 26590,
+      "index": 72
+    },
+    {
+      "mot": "moi",
+      "debut_ms": 26590,
+      "fin_ms": 26910,
+      "index": 73
+    },
+    {
+      "mot": "cette",
+      "debut_ms": 26910,
+      "fin_ms": 27350,
+      "index": 74
+    },
+    {
+      "mot": "faculté",
+      "debut_ms": 27350,
+      "fin_ms": 27990,
+      "index": 75
+    },
+    {
+      "mot": "sans",
+      "debut_ms": 27990,
+      "fin_ms": 28510,
+      "index": 76
+    },
+    {
+      "mot": "laquelle",
+      "debut_ms": 28510,
+      "fin_ms": 28790,
+      "index": 77
+    },
+    {
+      "mot": "on",
+      "debut_ms": 28790,
+      "fin_ms": 29110,
+      "index": 78
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 29110,
+      "fin_ms": 29150,
+      "index": 79
+    },
+    {
+      "mot": "trouve",
+      "debut_ms": 29150,
+      "fin_ms": 29590,
+      "index": 80
+    },
+    {
+      "mot": "rien",
+      "debut_ms": 29590,
+      "fin_ms": 30070,
+      "index": 81
+    },
+    {
+      "mot": "même",
+      "debut_ms": 30070,
+      "fin_ms": 30510,
+      "index": 82
+    },
+    {
+      "mot": "en",
+      "debut_ms": 30510,
+      "fin_ms": 30590,
+      "index": 83
+    },
+    {
+      "mot": "matière",
+      "debut_ms": 30590,
+      "fin_ms": 30910,
+      "index": 84
+    },
+    {
+      "mot": "d'expériences",
+      "debut_ms": 30910,
+      "fin_ms": 31790,
+      "index": 85
+    },
+    {
+      "mot": "et",
+      "debut_ms": 31790,
+      "fin_ms": 31830,
+      "index": 86
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 31830,
+      "fin_ms": 31870,
+      "index": 87
+    },
+    {
+      "mot": "le",
+      "debut_ms": 31870,
+      "fin_ms": 31950,
+      "index": 88
+    },
+    {
+      "mot": "domaine",
+      "debut_ms": 31950,
+      "fin_ms": 32270,
+      "index": 89
+    },
+    {
+      "mot": "des",
+      "debut_ms": 32270,
+      "fin_ms": 32630,
+      "index": 90
+    },
+    {
+      "mot": "sciences",
+      "debut_ms": 32630,
+      "fin_ms": 33110,
+      "index": 91
+    },
+    {
+      "mot": "exactes",
+      "debut_ms": 33110,
+      "fin_ms": 33790,
+      "index": 92
+    }
+  ]
+}

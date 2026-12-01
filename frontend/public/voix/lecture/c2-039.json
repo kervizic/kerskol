@@ -1,0 +1,539 @@
+{
+  "id": "c2-039",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-039.opus",
+    "m4a": "c2-039.m4a",
+    "duree_ms": 21626
+  },
+  "mots": [
+    {
+      "mot": "Ça",
+      "debut_ms": 150,
+      "fin_ms": 550,
+      "index": 0
+    },
+    {
+      "mot": "n’a",
+      "debut_ms": 550,
+      "fin_ms": 630,
+      "index": 1
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 630,
+      "fin_ms": 670,
+      "index": 2
+    },
+    {
+      "mot": "mordu",
+      "debut_ms": 670,
+      "fin_ms": 710,
+      "index": 3
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 710,
+      "fin_ms": 750,
+      "index": 4
+    },
+    {
+      "mot": "soir",
+      "debut_ms": 750,
+      "fin_ms": 910,
+      "index": 5
+    },
+    {
+      "mot": "mais",
+      "debut_ms": 910,
+      "fin_ms": 1070,
+      "index": 6
+    },
+    {
+      "mot": "je",
+      "debut_ms": 1070,
+      "fin_ms": 1270,
+      "index": 7
+    },
+    {
+      "mot": "rapporte",
+      "debut_ms": 1270,
+      "fin_ms": 1310,
+      "index": 8
+    },
+    {
+      "mot": "une",
+      "debut_ms": 1310,
+      "fin_ms": 1350,
+      "index": 9
+    },
+    {
+      "mot": "rare",
+      "debut_ms": 1350,
+      "fin_ms": 1390,
+      "index": 10
+    },
+    {
+      "mot": "émotion",
+      "debut_ms": 1390,
+      "fin_ms": 1710,
+      "index": 11
+    },
+    {
+      "mot": "Comme",
+      "debut_ms": 1710,
+      "fin_ms": 1990,
+      "index": 12
+    },
+    {
+      "mot": "je",
+      "debut_ms": 1990,
+      "fin_ms": 2230,
+      "index": 13
+    },
+    {
+      "mot": "tenais",
+      "debut_ms": 2230,
+      "fin_ms": 2270,
+      "index": 14
+    },
+    {
+      "mot": "ma",
+      "debut_ms": 2270,
+      "fin_ms": 2310,
+      "index": 15
+    },
+    {
+      "mot": "perche",
+      "debut_ms": 2310,
+      "fin_ms": 3230,
+      "index": 16
+    },
+    {
+      "mot": "de",
+      "debut_ms": 3230,
+      "fin_ms": 3470,
+      "index": 17
+    },
+    {
+      "mot": "ligne",
+      "debut_ms": 3470,
+      "fin_ms": 3590,
+      "index": 18
+    },
+    {
+      "mot": "tendue",
+      "debut_ms": 3590,
+      "fin_ms": 3630,
+      "index": 19
+    },
+    {
+      "mot": "un",
+      "debut_ms": 3630,
+      "fin_ms": 3670,
+      "index": 20
+    },
+    {
+      "mot": "martin-pêcheur",
+      "debut_ms": 3670,
+      "fin_ms": 4310,
+      "index": 21
+    },
+    {
+      "mot": "est",
+      "debut_ms": 4310,
+      "fin_ms": 4350,
+      "index": 22
+    },
+    {
+      "mot": "venu",
+      "debut_ms": 4350,
+      "fin_ms": 4390,
+      "index": 23
+    },
+    {
+      "mot": "s’y",
+      "debut_ms": 4390,
+      "fin_ms": 4430,
+      "index": 24
+    },
+    {
+      "mot": "poser",
+      "debut_ms": 4430,
+      "fin_ms": 4470,
+      "index": 25
+    },
+    {
+      "mot": "Nous",
+      "debut_ms": 4470,
+      "fin_ms": 4510,
+      "index": 26
+    },
+    {
+      "mot": "n’avons",
+      "debut_ms": 4510,
+      "fin_ms": 4630,
+      "index": 27
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 4630,
+      "fin_ms": 4670,
+      "index": 28
+    },
+    {
+      "mot": "d’oiseau",
+      "debut_ms": 4670,
+      "fin_ms": 4710,
+      "index": 29
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 4710,
+      "fin_ms": 4750,
+      "index": 30
+    },
+    {
+      "mot": "éclatant",
+      "debut_ms": 4750,
+      "fin_ms": 4830,
+      "index": 31
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 4830,
+      "fin_ms": 4870,
+      "index": 32
+    },
+    {
+      "mot": "semblait",
+      "debut_ms": 4870,
+      "fin_ms": 4950,
+      "index": 33
+    },
+    {
+      "mot": "une",
+      "debut_ms": 4950,
+      "fin_ms": 5270,
+      "index": 34
+    },
+    {
+      "mot": "grosse",
+      "debut_ms": 5270,
+      "fin_ms": 5550,
+      "index": 35
+    },
+    {
+      "mot": "fleur",
+      "debut_ms": 5550,
+      "fin_ms": 5590,
+      "index": 36
+    },
+    {
+      "mot": "bleue",
+      "debut_ms": 5590,
+      "fin_ms": 5630,
+      "index": 37
+    },
+    {
+      "mot": "au",
+      "debut_ms": 5630,
+      "fin_ms": 5670,
+      "index": 38
+    },
+    {
+      "mot": "bout",
+      "debut_ms": 5670,
+      "fin_ms": 5710,
+      "index": 39
+    },
+    {
+      "mot": "d’une",
+      "debut_ms": 5710,
+      "fin_ms": 5750,
+      "index": 40
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 5750,
+      "fin_ms": 5790,
+      "index": 41
+    },
+    {
+      "mot": "tige",
+      "debut_ms": 5790,
+      "fin_ms": 6790,
+      "index": 42
+    },
+    {
+      "mot": "La",
+      "debut_ms": 6790,
+      "fin_ms": 6950,
+      "index": 43
+    },
+    {
+      "mot": "perche",
+      "debut_ms": 6950,
+      "fin_ms": 7430,
+      "index": 44
+    },
+    {
+      "mot": "pliait",
+      "debut_ms": 7430,
+      "fin_ms": 7870,
+      "index": 45
+    },
+    {
+      "mot": "sous",
+      "debut_ms": 7870,
+      "fin_ms": 8150,
+      "index": 46
+    },
+    {
+      "mot": "le",
+      "debut_ms": 8150,
+      "fin_ms": 8190,
+      "index": 47
+    },
+    {
+      "mot": "poids",
+      "debut_ms": 8190,
+      "fin_ms": 9470,
+      "index": 48
+    },
+    {
+      "mot": "Je",
+      "debut_ms": 9470,
+      "fin_ms": 9750,
+      "index": 49
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 9750,
+      "fin_ms": 10070,
+      "index": 50
+    },
+    {
+      "mot": "respirais",
+      "debut_ms": 10070,
+      "fin_ms": 10470,
+      "index": 51
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 10470,
+      "fin_ms": 10830,
+      "index": 52
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 10830,
+      "fin_ms": 11190,
+      "index": 53
+    },
+    {
+      "mot": "fier",
+      "debut_ms": 11190,
+      "fin_ms": 11870,
+      "index": 54
+    },
+    {
+      "mot": "d’être",
+      "debut_ms": 11870,
+      "fin_ms": 12150,
+      "index": 55
+    },
+    {
+      "mot": "pris",
+      "debut_ms": 12150,
+      "fin_ms": 12390,
+      "index": 56
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 12390,
+      "fin_ms": 12470,
+      "index": 57
+    },
+    {
+      "mot": "un",
+      "debut_ms": 12470,
+      "fin_ms": 12790,
+      "index": 58
+    },
+    {
+      "mot": "arbre",
+      "debut_ms": 12790,
+      "fin_ms": 12990,
+      "index": 59
+    },
+    {
+      "mot": "par",
+      "debut_ms": 12990,
+      "fin_ms": 13230,
+      "index": 60
+    },
+    {
+      "mot": "un",
+      "debut_ms": 13230,
+      "fin_ms": 13630,
+      "index": 61
+    },
+    {
+      "mot": "martin-pêcheur",
+      "debut_ms": 13630,
+      "fin_ms": 14470,
+      "index": 62
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 14470,
+      "fin_ms": 15590,
+      "index": 63
+    },
+    {
+      "mot": "je",
+      "debut_ms": 15590,
+      "fin_ms": 15750,
+      "index": 64
+    },
+    {
+      "mot": "suis",
+      "debut_ms": 15750,
+      "fin_ms": 15950,
+      "index": 65
+    },
+    {
+      "mot": "sûr",
+      "debut_ms": 15950,
+      "fin_ms": 16430,
+      "index": 66
+    },
+    {
+      "mot": "qu’il",
+      "debut_ms": 16430,
+      "fin_ms": 16550,
+      "index": 67
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 16550,
+      "fin_ms": 16670,
+      "index": 68
+    },
+    {
+      "mot": "s’est",
+      "debut_ms": 16670,
+      "fin_ms": 16830,
+      "index": 69
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 16830,
+      "fin_ms": 17270,
+      "index": 70
+    },
+    {
+      "mot": "envolé",
+      "debut_ms": 17270,
+      "fin_ms": 17550,
+      "index": 71
+    },
+    {
+      "mot": "de",
+      "debut_ms": 17550,
+      "fin_ms": 17590,
+      "index": 72
+    },
+    {
+      "mot": "peur",
+      "debut_ms": 17590,
+      "fin_ms": 17630,
+      "index": 73
+    },
+    {
+      "mot": "mais",
+      "debut_ms": 17630,
+      "fin_ms": 17670,
+      "index": 74
+    },
+    {
+      "mot": "qu’il",
+      "debut_ms": 17670,
+      "fin_ms": 17710,
+      "index": 75
+    },
+    {
+      "mot": "a",
+      "debut_ms": 17710,
+      "fin_ms": 17990,
+      "index": 76
+    },
+    {
+      "mot": "cru",
+      "debut_ms": 17990,
+      "fin_ms": 18390,
+      "index": 77
+    },
+    {
+      "mot": "qu’il",
+      "debut_ms": 18390,
+      "fin_ms": 18590,
+      "index": 78
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 18590,
+      "fin_ms": 18630,
+      "index": 79
+    },
+    {
+      "mot": "faisait",
+      "debut_ms": 18630,
+      "fin_ms": 18950,
+      "index": 80
+    },
+    {
+      "mot": "que",
+      "debut_ms": 18950,
+      "fin_ms": 19110,
+      "index": 81
+    },
+    {
+      "mot": "passer",
+      "debut_ms": 19110,
+      "fin_ms": 19750,
+      "index": 82
+    },
+    {
+      "mot": "d’une",
+      "debut_ms": 19750,
+      "fin_ms": 19910,
+      "index": 83
+    },
+    {
+      "mot": "branche",
+      "debut_ms": 19910,
+      "fin_ms": 20430,
+      "index": 84
+    },
+    {
+      "mot": "à",
+      "debut_ms": 20430,
+      "fin_ms": 21350,
+      "index": 85
+    },
+    {
+      "mot": "une",
+      "debut_ms": 21350,
+      "fin_ms": 21390,
+      "index": 86
+    },
+    {
+      "mot": "autre",
+      "debut_ms": 21390,
+      "fin_ms": 21470,
+      "index": 87
+    }
+  ]
+}

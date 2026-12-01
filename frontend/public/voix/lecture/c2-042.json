@@ -1,0 +1,575 @@
+{
+  "id": "c2-042",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-042.opus",
+    "m4a": "c2-042.m4a",
+    "duree_ms": 14186
+  },
+  "mots": [
+    {
+      "mot": "Sophie",
+      "debut_ms": 150,
+      "fin_ms": 910,
+      "index": 0
+    },
+    {
+      "mot": "et",
+      "debut_ms": 910,
+      "fin_ms": 950,
+      "index": 1
+    },
+    {
+      "mot": "son",
+      "debut_ms": 950,
+      "fin_ms": 990,
+      "index": 2
+    },
+    {
+      "mot": "cousin",
+      "debut_ms": 990,
+      "fin_ms": 1270,
+      "index": 3
+    },
+    {
+      "mot": "Paul",
+      "debut_ms": 1270,
+      "fin_ms": 1310,
+      "index": 4
+    },
+    {
+      "mot": "jouaient",
+      "debut_ms": 1310,
+      "fin_ms": 1630,
+      "index": 5
+    },
+    {
+      "mot": "un",
+      "debut_ms": 1630,
+      "fin_ms": 1670,
+      "index": 6
+    },
+    {
+      "mot": "jour",
+      "debut_ms": 1670,
+      "fin_ms": 1710,
+      "index": 7
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 1710,
+      "fin_ms": 1750,
+      "index": 8
+    },
+    {
+      "mot": "leur",
+      "debut_ms": 1750,
+      "fin_ms": 1790,
+      "index": 9
+    },
+    {
+      "mot": "chambre",
+      "debut_ms": 1790,
+      "fin_ms": 1990,
+      "index": 10
+    },
+    {
+      "mot": "ils",
+      "debut_ms": 1990,
+      "fin_ms": 2030,
+      "index": 11
+    },
+    {
+      "mot": "s’amusaient",
+      "debut_ms": 2030,
+      "fin_ms": 2590,
+      "index": 12
+    },
+    {
+      "mot": "à",
+      "debut_ms": 2590,
+      "fin_ms": 3190,
+      "index": 13
+    },
+    {
+      "mot": "attraper",
+      "debut_ms": 3190,
+      "fin_ms": 3350,
+      "index": 14
+    },
+    {
+      "mot": "des",
+      "debut_ms": 3350,
+      "fin_ms": 3390,
+      "index": 15
+    },
+    {
+      "mot": "mouches",
+      "debut_ms": 3390,
+      "fin_ms": 3430,
+      "index": 16
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 3430,
+      "fin_ms": 3470,
+      "index": 17
+    },
+    {
+      "mot": "se",
+      "debut_ms": 3470,
+      "fin_ms": 3510,
+      "index": 18
+    },
+    {
+      "mot": "promenaient",
+      "debut_ms": 3510,
+      "fin_ms": 3550,
+      "index": 19
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 3550,
+      "fin_ms": 3590,
+      "index": 20
+    },
+    {
+      "mot": "les",
+      "debut_ms": 3590,
+      "fin_ms": 3630,
+      "index": 21
+    },
+    {
+      "mot": "carreaux",
+      "debut_ms": 3630,
+      "fin_ms": 3670,
+      "index": 22
+    },
+    {
+      "mot": "de",
+      "debut_ms": 3670,
+      "fin_ms": 3710,
+      "index": 23
+    },
+    {
+      "mot": "la",
+      "debut_ms": 3710,
+      "fin_ms": 3950,
+      "index": 24
+    },
+    {
+      "mot": "fenêtre",
+      "debut_ms": 3950,
+      "fin_ms": 4630,
+      "index": 25
+    },
+    {
+      "mot": "à",
+      "debut_ms": 4630,
+      "fin_ms": 4990,
+      "index": 26
+    },
+    {
+      "mot": "mesure",
+      "debut_ms": 4990,
+      "fin_ms": 5030,
+      "index": 27
+    },
+    {
+      "mot": "qu’ils",
+      "debut_ms": 5030,
+      "fin_ms": 5070,
+      "index": 28
+    },
+    {
+      "mot": "en",
+      "debut_ms": 5070,
+      "fin_ms": 5110,
+      "index": 29
+    },
+    {
+      "mot": "attrapaient",
+      "debut_ms": 5110,
+      "fin_ms": 5150,
+      "index": 30
+    },
+    {
+      "mot": "ils",
+      "debut_ms": 5150,
+      "fin_ms": 5190,
+      "index": 31
+    },
+    {
+      "mot": "les",
+      "debut_ms": 5190,
+      "fin_ms": 5230,
+      "index": 32
+    },
+    {
+      "mot": "mettaient",
+      "debut_ms": 5230,
+      "fin_ms": 5270,
+      "index": 33
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 5270,
+      "fin_ms": 5310,
+      "index": 34
+    },
+    {
+      "mot": "une",
+      "debut_ms": 5310,
+      "fin_ms": 5350,
+      "index": 35
+    },
+    {
+      "mot": "petite",
+      "debut_ms": 5350,
+      "fin_ms": 5390,
+      "index": 36
+    },
+    {
+      "mot": "boîte",
+      "debut_ms": 5390,
+      "fin_ms": 5430,
+      "index": 37
+    },
+    {
+      "mot": "en",
+      "debut_ms": 5430,
+      "fin_ms": 5470,
+      "index": 38
+    },
+    {
+      "mot": "papier",
+      "debut_ms": 5470,
+      "fin_ms": 5510,
+      "index": 39
+    },
+    {
+      "mot": "que",
+      "debut_ms": 5510,
+      "fin_ms": 5550,
+      "index": 40
+    },
+    {
+      "mot": "leur",
+      "debut_ms": 5550,
+      "fin_ms": 5590,
+      "index": 41
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 5590,
+      "fin_ms": 5630,
+      "index": 42
+    },
+    {
+      "mot": "faite",
+      "debut_ms": 5630,
+      "fin_ms": 5990,
+      "index": 43
+    },
+    {
+      "mot": "leur",
+      "debut_ms": 5990,
+      "fin_ms": 6030,
+      "index": 44
+    },
+    {
+      "mot": "papa",
+      "debut_ms": 6030,
+      "fin_ms": 6070,
+      "index": 45
+    },
+    {
+      "mot": "Quand",
+      "debut_ms": 6070,
+      "fin_ms": 6110,
+      "index": 46
+    },
+    {
+      "mot": "ils",
+      "debut_ms": 6110,
+      "fin_ms": 6150,
+      "index": 47
+    },
+    {
+      "mot": "en",
+      "debut_ms": 6150,
+      "fin_ms": 6190,
+      "index": 48
+    },
+    {
+      "mot": "eurent",
+      "debut_ms": 6190,
+      "fin_ms": 6230,
+      "index": 49
+    },
+    {
+      "mot": "attrapé",
+      "debut_ms": 6230,
+      "fin_ms": 6270,
+      "index": 50
+    },
+    {
+      "mot": "beaucoup",
+      "debut_ms": 6270,
+      "fin_ms": 6710,
+      "index": 51
+    },
+    {
+      "mot": "Paul",
+      "debut_ms": 6710,
+      "fin_ms": 7070,
+      "index": 52
+    },
+    {
+      "mot": "voulut",
+      "debut_ms": 7070,
+      "fin_ms": 7430,
+      "index": 53
+    },
+    {
+      "mot": "voir",
+      "debut_ms": 7430,
+      "fin_ms": 7670,
+      "index": 54
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 7670,
+      "fin_ms": 7830,
+      "index": 55
+    },
+    {
+      "mot": "qu’elles",
+      "debut_ms": 7830,
+      "fin_ms": 8510,
+      "index": 56
+    },
+    {
+      "mot": "faisaient",
+      "debut_ms": 8510,
+      "fin_ms": 8550,
+      "index": 57
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 8550,
+      "fin_ms": 8590,
+      "index": 58
+    },
+    {
+      "mot": "la",
+      "debut_ms": 8590,
+      "fin_ms": 8630,
+      "index": 59
+    },
+    {
+      "mot": "boîte",
+      "debut_ms": 8630,
+      "fin_ms": 8670,
+      "index": 60
+    },
+    {
+      "mot": "Donne-moi",
+      "debut_ms": 8670,
+      "fin_ms": 8710,
+      "index": 61
+    },
+    {
+      "mot": "la",
+      "debut_ms": 8710,
+      "fin_ms": 8750,
+      "index": 62
+    },
+    {
+      "mot": "boîte",
+      "debut_ms": 8750,
+      "fin_ms": 9030,
+      "index": 63
+    },
+    {
+      "mot": "dit-il",
+      "debut_ms": 9030,
+      "fin_ms": 9430,
+      "index": 64
+    },
+    {
+      "mot": "à",
+      "debut_ms": 9430,
+      "fin_ms": 9870,
+      "index": 65
+    },
+    {
+      "mot": "Sophie",
+      "debut_ms": 9870,
+      "fin_ms": 10110,
+      "index": 66
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 10110,
+      "fin_ms": 10430,
+      "index": 67
+    },
+    {
+      "mot": "la",
+      "debut_ms": 10430,
+      "fin_ms": 10470,
+      "index": 68
+    },
+    {
+      "mot": "tenait",
+      "debut_ms": 10470,
+      "fin_ms": 10510,
+      "index": 69
+    },
+    {
+      "mot": "nous",
+      "debut_ms": 10510,
+      "fin_ms": 10550,
+      "index": 70
+    },
+    {
+      "mot": "allons",
+      "debut_ms": 10550,
+      "fin_ms": 10710,
+      "index": 71
+    },
+    {
+      "mot": "regarder",
+      "debut_ms": 10710,
+      "fin_ms": 10950,
+      "index": 72
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 10950,
+      "fin_ms": 10990,
+      "index": 73
+    },
+    {
+      "mot": "que",
+      "debut_ms": 10990,
+      "fin_ms": 11310,
+      "index": 74
+    },
+    {
+      "mot": "font",
+      "debut_ms": 11310,
+      "fin_ms": 11470,
+      "index": 75
+    },
+    {
+      "mot": "les",
+      "debut_ms": 11470,
+      "fin_ms": 11590,
+      "index": 76
+    },
+    {
+      "mot": "mouches",
+      "debut_ms": 11590,
+      "fin_ms": 11710,
+      "index": 77
+    },
+    {
+      "mot": "Sophie",
+      "debut_ms": 11710,
+      "fin_ms": 11830,
+      "index": 78
+    },
+    {
+      "mot": "la",
+      "debut_ms": 11830,
+      "fin_ms": 12030,
+      "index": 79
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 12030,
+      "fin_ms": 12070,
+      "index": 80
+    },
+    {
+      "mot": "donna",
+      "debut_ms": 12070,
+      "fin_ms": 12190,
+      "index": 81
+    },
+    {
+      "mot": "ils",
+      "debut_ms": 12190,
+      "fin_ms": 12230,
+      "index": 82
+    },
+    {
+      "mot": "entr’ouvrirent",
+      "debut_ms": 12230,
+      "fin_ms": 12350,
+      "index": 83
+    },
+    {
+      "mot": "avec",
+      "debut_ms": 12350,
+      "fin_ms": 12390,
+      "index": 84
+    },
+    {
+      "mot": "beaucoup",
+      "debut_ms": 12390,
+      "fin_ms": 12630,
+      "index": 85
+    },
+    {
+      "mot": "de",
+      "debut_ms": 12630,
+      "fin_ms": 12670,
+      "index": 86
+    },
+    {
+      "mot": "précaution",
+      "debut_ms": 12670,
+      "fin_ms": 13390,
+      "index": 87
+    },
+    {
+      "mot": "la",
+      "debut_ms": 13390,
+      "fin_ms": 13430,
+      "index": 88
+    },
+    {
+      "mot": "petite",
+      "debut_ms": 13430,
+      "fin_ms": 13670,
+      "index": 89
+    },
+    {
+      "mot": "porte",
+      "debut_ms": 13670,
+      "fin_ms": 13710,
+      "index": 90
+    },
+    {
+      "mot": "de",
+      "debut_ms": 13710,
+      "fin_ms": 13750,
+      "index": 91
+    },
+    {
+      "mot": "la",
+      "debut_ms": 13750,
+      "fin_ms": 13790,
+      "index": 92
+    },
+    {
+      "mot": "boîte",
+      "debut_ms": 13790,
+      "fin_ms": 14030,
+      "index": 93
+    }
+  ]
+}

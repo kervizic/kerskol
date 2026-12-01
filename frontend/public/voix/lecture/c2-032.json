@@ -1,0 +1,215 @@
+{
+  "id": "c2-032",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-032.opus",
+    "m4a": "c2-032.m4a",
+    "duree_ms": 5786
+  },
+  "mots": [
+    {
+      "mot": "I",
+      "debut_ms": 150,
+      "fin_ms": 430,
+      "index": 0
+    },
+    {
+      "mot": "Chacune",
+      "debut_ms": 430,
+      "fin_ms": 470,
+      "index": 1
+    },
+    {
+      "mot": "d’elles",
+      "debut_ms": 470,
+      "fin_ms": 510,
+      "index": 2
+    },
+    {
+      "mot": "ressemble",
+      "debut_ms": 510,
+      "fin_ms": 830,
+      "index": 3
+    },
+    {
+      "mot": "au",
+      "debut_ms": 830,
+      "fin_ms": 870,
+      "index": 4
+    },
+    {
+      "mot": "chiffre",
+      "debut_ms": 870,
+      "fin_ms": 910,
+      "index": 5
+    },
+    {
+      "mot": "3",
+      "debut_ms": 910,
+      "fin_ms": 950,
+      "index": 6
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 950,
+      "fin_ms": 990,
+      "index": 7
+    },
+    {
+      "mot": "il",
+      "debut_ms": 990,
+      "fin_ms": 1030,
+      "index": 8
+    },
+    {
+      "mot": "y",
+      "debut_ms": 1030,
+      "fin_ms": 1070,
+      "index": 9
+    },
+    {
+      "mot": "en",
+      "debut_ms": 1070,
+      "fin_ms": 1110,
+      "index": 10
+    },
+    {
+      "mot": "a",
+      "debut_ms": 1110,
+      "fin_ms": 1150,
+      "index": 11
+    },
+    {
+      "mot": "il",
+      "debut_ms": 1150,
+      "fin_ms": 1190,
+      "index": 12
+    },
+    {
+      "mot": "y",
+      "debut_ms": 1190,
+      "fin_ms": 1230,
+      "index": 13
+    },
+    {
+      "mot": "en",
+      "debut_ms": 1230,
+      "fin_ms": 1270,
+      "index": 14
+    },
+    {
+      "mot": "a",
+      "debut_ms": 1270,
+      "fin_ms": 1310,
+      "index": 15
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 1310,
+      "fin_ms": 1350,
+      "index": 16
+    },
+    {
+      "mot": "y",
+      "debut_ms": 1350,
+      "fin_ms": 1390,
+      "index": 17
+    },
+    {
+      "mot": "en",
+      "debut_ms": 1390,
+      "fin_ms": 1430,
+      "index": 18
+    },
+    {
+      "mot": "a",
+      "debut_ms": 1430,
+      "fin_ms": 1470,
+      "index": 19
+    },
+    {
+      "mot": "3",
+      "debut_ms": 1470,
+      "fin_ms": 1510,
+      "index": 20
+    },
+    {
+      "mot": "3",
+      "debut_ms": 1510,
+      "fin_ms": 1670,
+      "index": 21
+    },
+    {
+      "mot": "3",
+      "debut_ms": 1670,
+      "fin_ms": 1790,
+      "index": 22
+    },
+    {
+      "mot": "3",
+      "debut_ms": 1790,
+      "fin_ms": 2070,
+      "index": 23
+    },
+    {
+      "mot": "3",
+      "debut_ms": 2070,
+      "fin_ms": 2310,
+      "index": 24
+    },
+    {
+      "mot": "3",
+      "debut_ms": 2310,
+      "fin_ms": 2590,
+      "index": 25
+    },
+    {
+      "mot": "3",
+      "debut_ms": 2590,
+      "fin_ms": 2670,
+      "index": 26
+    },
+    {
+      "mot": "3",
+      "debut_ms": 2670,
+      "fin_ms": 3150,
+      "index": 27
+    },
+    {
+      "mot": "3",
+      "debut_ms": 3150,
+      "fin_ms": 3470,
+      "index": 28
+    },
+    {
+      "mot": "3",
+      "debut_ms": 3470,
+      "fin_ms": 3510,
+      "index": 29
+    },
+    {
+      "mot": "3",
+      "debut_ms": 3510,
+      "fin_ms": 3590,
+      "index": 30
+    },
+    {
+      "mot": "3",
+      "debut_ms": 3590,
+      "fin_ms": 4590,
+      "index": 31
+    },
+    {
+      "mot": "jusqu’à",
+      "debut_ms": 4590,
+      "fin_ms": 5230,
+      "index": 32
+    },
+    {
+      "mot": "l’infini",
+      "debut_ms": 5230,
+      "fin_ms": 5630,
+      "index": 33
+    }
+  ]
+}

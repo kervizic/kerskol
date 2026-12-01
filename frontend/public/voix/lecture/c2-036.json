@@ -1,0 +1,113 @@
+{
+  "id": "c2-036",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-036.opus",
+    "m4a": "c2-036.m4a",
+    "duree_ms": 4506
+  },
+  "mots": [
+    {
+      "mot": "Essuyez",
+      "debut_ms": 150,
+      "fin_ms": 750,
+      "index": 0
+    },
+    {
+      "mot": "votre",
+      "debut_ms": 750,
+      "fin_ms": 790,
+      "index": 1
+    },
+    {
+      "mot": "S",
+      "debut_ms": 790,
+      "fin_ms": 830,
+      "index": 2
+    },
+    {
+      "mot": "V",
+      "debut_ms": 830,
+      "fin_ms": 870,
+      "index": 3
+    },
+    {
+      "mot": "P",
+      "debut_ms": 870,
+      "fin_ms": 910,
+      "index": 4
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 910,
+      "fin_ms": 1310,
+      "index": 5
+    },
+    {
+      "mot": "faut",
+      "debut_ms": 1310,
+      "fin_ms": 1510,
+      "index": 6
+    },
+    {
+      "mot": "me",
+      "debut_ms": 1510,
+      "fin_ms": 1990,
+      "index": 7
+    },
+    {
+      "mot": "prendre",
+      "debut_ms": 1990,
+      "fin_ms": 2310,
+      "index": 8
+    },
+    {
+      "mot": "comme",
+      "debut_ms": 2310,
+      "fin_ms": 2750,
+      "index": 9
+    },
+    {
+      "mot": "je",
+      "debut_ms": 2750,
+      "fin_ms": 3070,
+      "index": 10
+    },
+    {
+      "mot": "suis",
+      "debut_ms": 3070,
+      "fin_ms": 3510,
+      "index": 11
+    },
+    {
+      "mot": "et",
+      "debut_ms": 3510,
+      "fin_ms": 3670,
+      "index": 12
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 3670,
+      "fin_ms": 3710,
+      "index": 13
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 3710,
+      "fin_ms": 3830,
+      "index": 14
+    },
+    {
+      "mot": "trop",
+      "debut_ms": 3830,
+      "fin_ms": 4030,
+      "index": 15
+    },
+    {
+      "mot": "serrer",
+      "debut_ms": 4030,
+      "fin_ms": 4350,
+      "index": 16
+    }
+  ]
+}

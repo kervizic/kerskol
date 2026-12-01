@@ -1,0 +1,89 @@
+{
+  "id": "c2-037",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-037.opus",
+    "m4a": "c2-037.m4a",
+    "duree_ms": 5026
+  },
+  "mots": [
+    {
+      "mot": "I",
+      "debut_ms": 150,
+      "fin_ms": 310,
+      "index": 0
+    },
+    {
+      "mot": "Trop",
+      "debut_ms": 310,
+      "fin_ms": 1430,
+      "index": 1
+    },
+    {
+      "mot": "long",
+      "debut_ms": 1430,
+      "fin_ms": 1630,
+      "index": 2
+    },
+    {
+      "mot": "II",
+      "debut_ms": 1630,
+      "fin_ms": 2070,
+      "index": 3
+    },
+    {
+      "mot": "La",
+      "debut_ms": 2070,
+      "fin_ms": 2270,
+      "index": 4
+    },
+    {
+      "mot": "dix",
+      "debut_ms": 2270,
+      "fin_ms": 2590,
+      "index": 5
+    },
+    {
+      "mot": "millionième",
+      "debut_ms": 2590,
+      "fin_ms": 3030,
+      "index": 6
+    },
+    {
+      "mot": "partie",
+      "debut_ms": 3030,
+      "fin_ms": 3350,
+      "index": 7
+    },
+    {
+      "mot": "du",
+      "debut_ms": 3350,
+      "fin_ms": 3470,
+      "index": 8
+    },
+    {
+      "mot": "quart",
+      "debut_ms": 3470,
+      "fin_ms": 3830,
+      "index": 9
+    },
+    {
+      "mot": "du",
+      "debut_ms": 3830,
+      "fin_ms": 3870,
+      "index": 10
+    },
+    {
+      "mot": "méridien",
+      "debut_ms": 3870,
+      "fin_ms": 4350,
+      "index": 11
+    },
+    {
+      "mot": "terrestre",
+      "debut_ms": 4350,
+      "fin_ms": 4870,
+      "index": 12
+    }
+  ]
+}

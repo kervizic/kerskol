@@ -1,0 +1,347 @@
+{
+  "id": "c2-040",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-040.opus",
+    "m4a": "c2-040.m4a",
+    "duree_ms": 13586
+  },
+  "mots": [
+    {
+      "mot": "Fils",
+      "debut_ms": 150,
+      "fin_ms": 430,
+      "index": 0
+    },
+    {
+      "mot": "spontané",
+      "debut_ms": 430,
+      "fin_ms": 1430,
+      "index": 1
+    },
+    {
+      "mot": "de",
+      "debut_ms": 1430,
+      "fin_ms": 1470,
+      "index": 2
+    },
+    {
+      "mot": "la",
+      "debut_ms": 1470,
+      "fin_ms": 1510,
+      "index": 3
+    },
+    {
+      "mot": "pierre",
+      "debut_ms": 1510,
+      "fin_ms": 1670,
+      "index": 4
+    },
+    {
+      "mot": "fendue",
+      "debut_ms": 1670,
+      "fin_ms": 1710,
+      "index": 5
+    },
+    {
+      "mot": "où",
+      "debut_ms": 1710,
+      "fin_ms": 1750,
+      "index": 6
+    },
+    {
+      "mot": "je",
+      "debut_ms": 1750,
+      "fin_ms": 1790,
+      "index": 7
+    },
+    {
+      "mot": "m’appuie",
+      "debut_ms": 1790,
+      "fin_ms": 1830,
+      "index": 8
+    },
+    {
+      "mot": "il",
+      "debut_ms": 1830,
+      "fin_ms": 1870,
+      "index": 9
+    },
+    {
+      "mot": "me",
+      "debut_ms": 1870,
+      "fin_ms": 1910,
+      "index": 10
+    },
+    {
+      "mot": "grimpe",
+      "debut_ms": 1910,
+      "fin_ms": 2270,
+      "index": 11
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 2270,
+      "fin_ms": 2550,
+      "index": 12
+    },
+    {
+      "mot": "l’épaule",
+      "debut_ms": 2550,
+      "fin_ms": 2950,
+      "index": 13
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 2950,
+      "fin_ms": 3230,
+      "index": 14
+    },
+    {
+      "mot": "a",
+      "debut_ms": 3230,
+      "fin_ms": 3270,
+      "index": 15
+    },
+    {
+      "mot": "cru",
+      "debut_ms": 3270,
+      "fin_ms": 3310,
+      "index": 16
+    },
+    {
+      "mot": "que",
+      "debut_ms": 3310,
+      "fin_ms": 3470,
+      "index": 17
+    },
+    {
+      "mot": "je",
+      "debut_ms": 3470,
+      "fin_ms": 3510,
+      "index": 18
+    },
+    {
+      "mot": "continuais",
+      "debut_ms": 3510,
+      "fin_ms": 3830,
+      "index": 19
+    },
+    {
+      "mot": "le",
+      "debut_ms": 3830,
+      "fin_ms": 3870,
+      "index": 20
+    },
+    {
+      "mot": "mur",
+      "debut_ms": 3870,
+      "fin_ms": 3950,
+      "index": 21
+    },
+    {
+      "mot": "parce",
+      "debut_ms": 3950,
+      "fin_ms": 4550,
+      "index": 22
+    },
+    {
+      "mot": "que",
+      "debut_ms": 4550,
+      "fin_ms": 4590,
+      "index": 23
+    },
+    {
+      "mot": "je",
+      "debut_ms": 4590,
+      "fin_ms": 4630,
+      "index": 24
+    },
+    {
+      "mot": "reste",
+      "debut_ms": 4630,
+      "fin_ms": 4670,
+      "index": 25
+    },
+    {
+      "mot": "immobile",
+      "debut_ms": 4670,
+      "fin_ms": 5630,
+      "index": 26
+    },
+    {
+      "mot": "et",
+      "debut_ms": 5630,
+      "fin_ms": 5790,
+      "index": 27
+    },
+    {
+      "mot": "que",
+      "debut_ms": 5790,
+      "fin_ms": 6150,
+      "index": 28
+    },
+    {
+      "mot": "j’ai",
+      "debut_ms": 6150,
+      "fin_ms": 6310,
+      "index": 29
+    },
+    {
+      "mot": "un",
+      "debut_ms": 6310,
+      "fin_ms": 6350,
+      "index": 30
+    },
+    {
+      "mot": "paletot",
+      "debut_ms": 6350,
+      "fin_ms": 6710,
+      "index": 31
+    },
+    {
+      "mot": "couleur",
+      "debut_ms": 6710,
+      "fin_ms": 7390,
+      "index": 32
+    },
+    {
+      "mot": "de",
+      "debut_ms": 7390,
+      "fin_ms": 7430,
+      "index": 33
+    },
+    {
+      "mot": "muraille",
+      "debut_ms": 7430,
+      "fin_ms": 7470,
+      "index": 34
+    },
+    {
+      "mot": "Ça",
+      "debut_ms": 7470,
+      "fin_ms": 7790,
+      "index": 35
+    },
+    {
+      "mot": "flatte",
+      "debut_ms": 7790,
+      "fin_ms": 8350,
+      "index": 36
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 8350,
+      "fin_ms": 8430,
+      "index": 37
+    },
+    {
+      "mot": "de",
+      "debut_ms": 8430,
+      "fin_ms": 8470,
+      "index": 38
+    },
+    {
+      "mot": "même",
+      "debut_ms": 8470,
+      "fin_ms": 8830,
+      "index": 39
+    },
+    {
+      "mot": "Le",
+      "debut_ms": 8830,
+      "fin_ms": 9070,
+      "index": 40
+    },
+    {
+      "mot": "Mur",
+      "debut_ms": 9070,
+      "fin_ms": 9150,
+      "index": 41
+    },
+    {
+      "mot": "Je",
+      "debut_ms": 9150,
+      "fin_ms": 9310,
+      "index": 42
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 9310,
+      "fin_ms": 9350,
+      "index": 43
+    },
+    {
+      "mot": "sais",
+      "debut_ms": 9350,
+      "fin_ms": 9390,
+      "index": 44
+    },
+    {
+      "mot": "quel",
+      "debut_ms": 9390,
+      "fin_ms": 9510,
+      "index": 45
+    },
+    {
+      "mot": "frisson",
+      "debut_ms": 9510,
+      "fin_ms": 9990,
+      "index": 46
+    },
+    {
+      "mot": "me",
+      "debut_ms": 9990,
+      "fin_ms": 10190,
+      "index": 47
+    },
+    {
+      "mot": "passe",
+      "debut_ms": 10190,
+      "fin_ms": 10510,
+      "index": 48
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 10510,
+      "fin_ms": 10870,
+      "index": 49
+    },
+    {
+      "mot": "le",
+      "debut_ms": 10870,
+      "fin_ms": 10910,
+      "index": 50
+    },
+    {
+      "mot": "dos",
+      "debut_ms": 10910,
+      "fin_ms": 11470,
+      "index": 51
+    },
+    {
+      "mot": "Le",
+      "debut_ms": 11470,
+      "fin_ms": 12350,
+      "index": 52
+    },
+    {
+      "mot": "Lézard",
+      "debut_ms": 12350,
+      "fin_ms": 12830,
+      "index": 53
+    },
+    {
+      "mot": "C’est",
+      "debut_ms": 12830,
+      "fin_ms": 12990,
+      "index": 54
+    },
+    {
+      "mot": "moi",
+      "debut_ms": 12990,
+      "fin_ms": 13430,
+      "index": 55
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "c2-031",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-031.opus",
+    "m4a": "c2-031.m4a",
+    "duree_ms": 8306
+  },
+  "mots": [
+    {
+      "mot": "I",
+      "debut_ms": 150,
+      "fin_ms": 390,
+      "index": 0
+    },
+    {
+      "mot": "Que",
+      "debut_ms": 390,
+      "fin_ms": 430,
+      "index": 1
+    },
+    {
+      "mot": "se",
+      "debut_ms": 430,
+      "fin_ms": 470,
+      "index": 2
+    },
+    {
+      "mot": "passe-t-il",
+      "debut_ms": 470,
+      "fin_ms": 1990,
+      "index": 3
+    },
+    {
+      "mot": "Neuf",
+      "debut_ms": 1990,
+      "fin_ms": 2230,
+      "index": 4
+    },
+    {
+      "mot": "heures",
+      "debut_ms": 2230,
+      "fin_ms": 2470,
+      "index": 5
+    },
+    {
+      "mot": "du",
+      "debut_ms": 2470,
+      "fin_ms": 2790,
+      "index": 6
+    },
+    {
+      "mot": "soir",
+      "debut_ms": 2790,
+      "fin_ms": 3310,
+      "index": 7
+    },
+    {
+      "mot": "et",
+      "debut_ms": 3310,
+      "fin_ms": 3350,
+      "index": 8
+    },
+    {
+      "mot": "il",
+      "debut_ms": 3350,
+      "fin_ms": 3630,
+      "index": 9
+    },
+    {
+      "mot": "y",
+      "debut_ms": 3630,
+      "fin_ms": 3830,
+      "index": 10
+    },
+    {
+      "mot": "a",
+      "debut_ms": 3830,
+      "fin_ms": 3990,
+      "index": 11
+    },
+    {
+      "mot": "encore",
+      "debut_ms": 3990,
+      "fin_ms": 4030,
+      "index": 12
+    },
+    {
+      "mot": "de",
+      "debut_ms": 4030,
+      "fin_ms": 4110,
+      "index": 13
+    },
+    {
+      "mot": "la",
+      "debut_ms": 4110,
+      "fin_ms": 4390,
+      "index": 14
+    },
+    {
+      "mot": "lumière",
+      "debut_ms": 4390,
+      "fin_ms": 4990,
+      "index": 15
+    },
+    {
+      "mot": "chez",
+      "debut_ms": 4990,
+      "fin_ms": 5310,
+      "index": 16
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 5310,
+      "fin_ms": 6110,
+      "index": 17
+    },
+    {
+      "mot": "II",
+      "debut_ms": 6110,
+      "fin_ms": 6590,
+      "index": 18
+    },
+    {
+      "mot": "Cette",
+      "debut_ms": 6590,
+      "fin_ms": 6830,
+      "index": 19
+    },
+    {
+      "mot": "goutte",
+      "debut_ms": 6830,
+      "fin_ms": 7230,
+      "index": 20
+    },
+    {
+      "mot": "de",
+      "debut_ms": 7230,
+      "fin_ms": 7350,
+      "index": 21
+    },
+    {
+      "mot": "lune",
+      "debut_ms": 7350,
+      "fin_ms": 7630,
+      "index": 22
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 7630,
+      "fin_ms": 7830,
+      "index": 23
+    },
+    {
+      "mot": "l’herbe",
+      "debut_ms": 7830,
+      "fin_ms": 8150,
+      "index": 24
+    }
+  ]
+}

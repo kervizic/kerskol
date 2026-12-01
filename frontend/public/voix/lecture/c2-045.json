@@ -1,0 +1,617 @@
+{
+  "id": "c2-045",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-045.opus",
+    "m4a": "c2-045.m4a",
+    "duree_ms": 15826
+  },
+  "mots": [
+    {
+      "mot": "Il",
+      "debut_ms": 150,
+      "fin_ms": 470,
+      "index": 0
+    },
+    {
+      "mot": "y",
+      "debut_ms": 470,
+      "fin_ms": 790,
+      "index": 1
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 790,
+      "fin_ms": 990,
+      "index": 2
+    },
+    {
+      "mot": "une",
+      "debut_ms": 990,
+      "fin_ms": 1030,
+      "index": 3
+    },
+    {
+      "mot": "fois",
+      "debut_ms": 1030,
+      "fin_ms": 1070,
+      "index": 4
+    },
+    {
+      "mot": "un",
+      "debut_ms": 1070,
+      "fin_ms": 1110,
+      "index": 5
+    },
+    {
+      "mot": "père",
+      "debut_ms": 1110,
+      "fin_ms": 1150,
+      "index": 6
+    },
+    {
+      "mot": "et",
+      "debut_ms": 1150,
+      "fin_ms": 1190,
+      "index": 7
+    },
+    {
+      "mot": "une",
+      "debut_ms": 1190,
+      "fin_ms": 1230,
+      "index": 8
+    },
+    {
+      "mot": "mère",
+      "debut_ms": 1230,
+      "fin_ms": 1270,
+      "index": 9
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 1270,
+      "fin_ms": 1310,
+      "index": 10
+    },
+    {
+      "mot": "avaient",
+      "debut_ms": 1310,
+      "fin_ms": 1350,
+      "index": 11
+    },
+    {
+      "mot": "un",
+      "debut_ms": 1350,
+      "fin_ms": 1390,
+      "index": 12
+    },
+    {
+      "mot": "fils",
+      "debut_ms": 1390,
+      "fin_ms": 1430,
+      "index": 13
+    },
+    {
+      "mot": "Le",
+      "debut_ms": 1430,
+      "fin_ms": 1470,
+      "index": 14
+    },
+    {
+      "mot": "fils",
+      "debut_ms": 1470,
+      "fin_ms": 1510,
+      "index": 15
+    },
+    {
+      "mot": "s’appelait",
+      "debut_ms": 1510,
+      "fin_ms": 1550,
+      "index": 16
+    },
+    {
+      "mot": "Gribouille",
+      "debut_ms": 1550,
+      "fin_ms": 1590,
+      "index": 17
+    },
+    {
+      "mot": "la",
+      "debut_ms": 1590,
+      "fin_ms": 2350,
+      "index": 18
+    },
+    {
+      "mot": "mère",
+      "debut_ms": 2350,
+      "fin_ms": 2630,
+      "index": 19
+    },
+    {
+      "mot": "s’appelait",
+      "debut_ms": 2630,
+      "fin_ms": 2670,
+      "index": 20
+    },
+    {
+      "mot": "Brigoule",
+      "debut_ms": 2670,
+      "fin_ms": 2830,
+      "index": 21
+    },
+    {
+      "mot": "et",
+      "debut_ms": 2830,
+      "fin_ms": 2870,
+      "index": 22
+    },
+    {
+      "mot": "le",
+      "debut_ms": 2870,
+      "fin_ms": 2910,
+      "index": 23
+    },
+    {
+      "mot": "père",
+      "debut_ms": 2910,
+      "fin_ms": 2950,
+      "index": 24
+    },
+    {
+      "mot": "Bredouille",
+      "debut_ms": 2950,
+      "fin_ms": 2990,
+      "index": 25
+    },
+    {
+      "mot": "Le",
+      "debut_ms": 2990,
+      "fin_ms": 3030,
+      "index": 26
+    },
+    {
+      "mot": "père",
+      "debut_ms": 3030,
+      "fin_ms": 3070,
+      "index": 27
+    },
+    {
+      "mot": "et",
+      "debut_ms": 3070,
+      "fin_ms": 3110,
+      "index": 28
+    },
+    {
+      "mot": "la",
+      "debut_ms": 3110,
+      "fin_ms": 3150,
+      "index": 29
+    },
+    {
+      "mot": "mère",
+      "debut_ms": 3150,
+      "fin_ms": 3310,
+      "index": 30
+    },
+    {
+      "mot": "avaient",
+      "debut_ms": 3310,
+      "fin_ms": 3910,
+      "index": 31
+    },
+    {
+      "mot": "six",
+      "debut_ms": 3910,
+      "fin_ms": 4430,
+      "index": 32
+    },
+    {
+      "mot": "autres",
+      "debut_ms": 4430,
+      "fin_ms": 4670,
+      "index": 33
+    },
+    {
+      "mot": "enfants",
+      "debut_ms": 4670,
+      "fin_ms": 5430,
+      "index": 34
+    },
+    {
+      "mot": "trois",
+      "debut_ms": 5430,
+      "fin_ms": 5710,
+      "index": 35
+    },
+    {
+      "mot": "garçons",
+      "debut_ms": 5710,
+      "fin_ms": 6350,
+      "index": 36
+    },
+    {
+      "mot": "et",
+      "debut_ms": 6350,
+      "fin_ms": 6390,
+      "index": 37
+    },
+    {
+      "mot": "trois",
+      "debut_ms": 6390,
+      "fin_ms": 6590,
+      "index": 38
+    },
+    {
+      "mot": "filles",
+      "debut_ms": 6590,
+      "fin_ms": 7110,
+      "index": 39
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 7110,
+      "fin_ms": 7350,
+      "index": 40
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 7350,
+      "fin_ms": 7590,
+      "index": 41
+    },
+    {
+      "mot": "faisait",
+      "debut_ms": 7590,
+      "fin_ms": 7950,
+      "index": 42
+    },
+    {
+      "mot": "sept",
+      "debut_ms": 7950,
+      "fin_ms": 8270,
+      "index": 43
+    },
+    {
+      "mot": "en",
+      "debut_ms": 8270,
+      "fin_ms": 8310,
+      "index": 44
+    },
+    {
+      "mot": "comptant",
+      "debut_ms": 8310,
+      "fin_ms": 8350,
+      "index": 45
+    },
+    {
+      "mot": "Gribouille",
+      "debut_ms": 8350,
+      "fin_ms": 8390,
+      "index": 46
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 8390,
+      "fin_ms": 8430,
+      "index": 47
+    },
+    {
+      "mot": "était",
+      "debut_ms": 8430,
+      "fin_ms": 8470,
+      "index": 48
+    },
+    {
+      "mot": "le",
+      "debut_ms": 8470,
+      "fin_ms": 8510,
+      "index": 49
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 8510,
+      "fin_ms": 8550,
+      "index": 50
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 8550,
+      "fin_ms": 8590,
+      "index": 51
+    },
+    {
+      "mot": "Le",
+      "debut_ms": 8590,
+      "fin_ms": 8630,
+      "index": 52
+    },
+    {
+      "mot": "père",
+      "debut_ms": 8630,
+      "fin_ms": 8670,
+      "index": 53
+    },
+    {
+      "mot": "Bredouille",
+      "debut_ms": 8670,
+      "fin_ms": 8710,
+      "index": 54
+    },
+    {
+      "mot": "était",
+      "debut_ms": 8710,
+      "fin_ms": 8750,
+      "index": 55
+    },
+    {
+      "mot": "garde-chasse",
+      "debut_ms": 8750,
+      "fin_ms": 8790,
+      "index": 56
+    },
+    {
+      "mot": "du",
+      "debut_ms": 8790,
+      "fin_ms": 8830,
+      "index": 57
+    },
+    {
+      "mot": "roi",
+      "debut_ms": 8830,
+      "fin_ms": 8870,
+      "index": 58
+    },
+    {
+      "mot": "de",
+      "debut_ms": 8870,
+      "fin_ms": 8910,
+      "index": 59
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 8910,
+      "fin_ms": 8950,
+      "index": 60
+    },
+    {
+      "mot": "pays-là",
+      "debut_ms": 8950,
+      "fin_ms": 8990,
+      "index": 61
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 8990,
+      "fin_ms": 9030,
+      "index": 62
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 9030,
+      "fin_ms": 9070,
+      "index": 63
+    },
+    {
+      "mot": "le",
+      "debut_ms": 9070,
+      "fin_ms": 9110,
+      "index": 64
+    },
+    {
+      "mot": "mettait",
+      "debut_ms": 9110,
+      "fin_ms": 9150,
+      "index": 65
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 9150,
+      "fin_ms": 9190,
+      "index": 66
+    },
+    {
+      "mot": "à",
+      "debut_ms": 9190,
+      "fin_ms": 9710,
+      "index": 67
+    },
+    {
+      "mot": "son",
+      "debut_ms": 9710,
+      "fin_ms": 9910,
+      "index": 68
+    },
+    {
+      "mot": "aise",
+      "debut_ms": 9910,
+      "fin_ms": 9950,
+      "index": 69
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 9950,
+      "fin_ms": 10150,
+      "index": 70
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 10150,
+      "fin_ms": 10230,
+      "index": 71
+    },
+    {
+      "mot": "une",
+      "debut_ms": 10230,
+      "fin_ms": 10390,
+      "index": 72
+    },
+    {
+      "mot": "jolie",
+      "debut_ms": 10390,
+      "fin_ms": 10550,
+      "index": 73
+    },
+    {
+      "mot": "maison",
+      "debut_ms": 10550,
+      "fin_ms": 10790,
+      "index": 74
+    },
+    {
+      "mot": "au",
+      "debut_ms": 10790,
+      "fin_ms": 10830,
+      "index": 75
+    },
+    {
+      "mot": "beau",
+      "debut_ms": 10830,
+      "fin_ms": 11790,
+      "index": 76
+    },
+    {
+      "mot": "milieu",
+      "debut_ms": 11790,
+      "fin_ms": 11950,
+      "index": 77
+    },
+    {
+      "mot": "de",
+      "debut_ms": 11950,
+      "fin_ms": 11990,
+      "index": 78
+    },
+    {
+      "mot": "la",
+      "debut_ms": 11990,
+      "fin_ms": 12030,
+      "index": 79
+    },
+    {
+      "mot": "forêt",
+      "debut_ms": 12030,
+      "fin_ms": 12230,
+      "index": 80
+    },
+    {
+      "mot": "avec",
+      "debut_ms": 12230,
+      "fin_ms": 12510,
+      "index": 81
+    },
+    {
+      "mot": "un",
+      "debut_ms": 12510,
+      "fin_ms": 12710,
+      "index": 82
+    },
+    {
+      "mot": "joli",
+      "debut_ms": 12710,
+      "fin_ms": 13030,
+      "index": 83
+    },
+    {
+      "mot": "jardin",
+      "debut_ms": 13030,
+      "fin_ms": 13070,
+      "index": 84
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 13070,
+      "fin_ms": 13110,
+      "index": 85
+    },
+    {
+      "mot": "une",
+      "debut_ms": 13110,
+      "fin_ms": 13150,
+      "index": 86
+    },
+    {
+      "mot": "jolie",
+      "debut_ms": 13150,
+      "fin_ms": 13190,
+      "index": 87
+    },
+    {
+      "mot": "clairière",
+      "debut_ms": 13190,
+      "fin_ms": 13350,
+      "index": 88
+    },
+    {
+      "mot": "au",
+      "debut_ms": 13350,
+      "fin_ms": 13550,
+      "index": 89
+    },
+    {
+      "mot": "bord",
+      "debut_ms": 13550,
+      "fin_ms": 13590,
+      "index": 90
+    },
+    {
+      "mot": "d’un",
+      "debut_ms": 13590,
+      "fin_ms": 13630,
+      "index": 91
+    },
+    {
+      "mot": "joli",
+      "debut_ms": 13630,
+      "fin_ms": 13790,
+      "index": 92
+    },
+    {
+      "mot": "ruisseau",
+      "debut_ms": 13790,
+      "fin_ms": 14070,
+      "index": 93
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 14070,
+      "fin_ms": 14310,
+      "index": 94
+    },
+    {
+      "mot": "passait",
+      "debut_ms": 14310,
+      "fin_ms": 14710,
+      "index": 95
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 14710,
+      "fin_ms": 14950,
+      "index": 96
+    },
+    {
+      "mot": "au",
+      "debut_ms": 14950,
+      "fin_ms": 14990,
+      "index": 97
+    },
+    {
+      "mot": "travers",
+      "debut_ms": 14990,
+      "fin_ms": 15030,
+      "index": 98
+    },
+    {
+      "mot": "du",
+      "debut_ms": 15030,
+      "fin_ms": 15070,
+      "index": 99
+    },
+    {
+      "mot": "bois",
+      "debut_ms": 15070,
+      "fin_ms": 15670,
+      "index": 100
+    }
+  ]
+}

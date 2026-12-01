@@ -1,0 +1,77 @@
+{
+  "id": "c2-033",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-033.opus",
+    "m4a": "c2-033.m4a",
+    "duree_ms": 3386
+  },
+  "mots": [
+    {
+      "mot": "Ce",
+      "debut_ms": 150,
+      "fin_ms": 430,
+      "index": 0
+    },
+    {
+      "mot": "billet",
+      "debut_ms": 430,
+      "fin_ms": 790,
+      "index": 1
+    },
+    {
+      "mot": "doux",
+      "debut_ms": 790,
+      "fin_ms": 990,
+      "index": 2
+    },
+    {
+      "mot": "plié",
+      "debut_ms": 990,
+      "fin_ms": 1510,
+      "index": 3
+    },
+    {
+      "mot": "en",
+      "debut_ms": 1510,
+      "fin_ms": 1670,
+      "index": 4
+    },
+    {
+      "mot": "deux",
+      "debut_ms": 1670,
+      "fin_ms": 1910,
+      "index": 5
+    },
+    {
+      "mot": "cherche",
+      "debut_ms": 1910,
+      "fin_ms": 2470,
+      "index": 6
+    },
+    {
+      "mot": "une",
+      "debut_ms": 2470,
+      "fin_ms": 2590,
+      "index": 7
+    },
+    {
+      "mot": "adresse",
+      "debut_ms": 2590,
+      "fin_ms": 2710,
+      "index": 8
+    },
+    {
+      "mot": "de",
+      "debut_ms": 2710,
+      "fin_ms": 2830,
+      "index": 9
+    },
+    {
+      "mot": "fleur",
+      "debut_ms": 2830,
+      "fin_ms": 3230,
+      "index": 10
+    }
+  ]
+}

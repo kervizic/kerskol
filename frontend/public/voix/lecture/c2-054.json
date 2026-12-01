@@ -1,0 +1,599 @@
+{
+  "id": "c2-054",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-054.opus",
+    "m4a": "c2-054.m4a",
+    "duree_ms": 21666
+  },
+  "mots": [
+    {
+      "mot": "Une",
+      "debut_ms": 150,
+      "fin_ms": 310,
+      "index": 0
+    },
+    {
+      "mot": "femme",
+      "debut_ms": 310,
+      "fin_ms": 710,
+      "index": 1
+    },
+    {
+      "mot": "désirait",
+      "debut_ms": 710,
+      "fin_ms": 1190,
+      "index": 2
+    },
+    {
+      "mot": "beaucoup",
+      "debut_ms": 1190,
+      "fin_ms": 1510,
+      "index": 3
+    },
+    {
+      "mot": "avoir",
+      "debut_ms": 1510,
+      "fin_ms": 1870,
+      "index": 4
+    },
+    {
+      "mot": "un",
+      "debut_ms": 1870,
+      "fin_ms": 2110,
+      "index": 5
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 2110,
+      "fin_ms": 2470,
+      "index": 6
+    },
+    {
+      "mot": "enfant",
+      "debut_ms": 2470,
+      "fin_ms": 2870,
+      "index": 7
+    },
+    {
+      "mot": "mais",
+      "debut_ms": 2870,
+      "fin_ms": 3230,
+      "index": 8
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 3230,
+      "fin_ms": 3830,
+      "index": 9
+    },
+    {
+      "mot": "sachant",
+      "debut_ms": 3830,
+      "fin_ms": 4310,
+      "index": 10
+    },
+    {
+      "mot": "comment",
+      "debut_ms": 4310,
+      "fin_ms": 4630,
+      "index": 11
+    },
+    {
+      "mot": "y",
+      "debut_ms": 4630,
+      "fin_ms": 4750,
+      "index": 12
+    },
+    {
+      "mot": "parvenir",
+      "debut_ms": 4750,
+      "fin_ms": 5470,
+      "index": 13
+    },
+    {
+      "mot": "elle",
+      "debut_ms": 5470,
+      "fin_ms": 5750,
+      "index": 14
+    },
+    {
+      "mot": "alla",
+      "debut_ms": 5750,
+      "fin_ms": 6070,
+      "index": 15
+    },
+    {
+      "mot": "trouver",
+      "debut_ms": 6070,
+      "fin_ms": 6470,
+      "index": 16
+    },
+    {
+      "mot": "une",
+      "debut_ms": 6470,
+      "fin_ms": 6510,
+      "index": 17
+    },
+    {
+      "mot": "vieille",
+      "debut_ms": 6510,
+      "fin_ms": 6870,
+      "index": 18
+    },
+    {
+      "mot": "sorcière",
+      "debut_ms": 6870,
+      "fin_ms": 7590,
+      "index": 19
+    },
+    {
+      "mot": "et",
+      "debut_ms": 7590,
+      "fin_ms": 7830,
+      "index": 20
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 7830,
+      "fin_ms": 8110,
+      "index": 21
+    },
+    {
+      "mot": "dit",
+      "debut_ms": 8110,
+      "fin_ms": 8470,
+      "index": 22
+    },
+    {
+      "mot": "Je",
+      "debut_ms": 8470,
+      "fin_ms": 8670,
+      "index": 23
+    },
+    {
+      "mot": "voudrais",
+      "debut_ms": 8670,
+      "fin_ms": 9190,
+      "index": 24
+    },
+    {
+      "mot": "avoir",
+      "debut_ms": 9190,
+      "fin_ms": 9350,
+      "index": 25
+    },
+    {
+      "mot": "un",
+      "debut_ms": 9350,
+      "fin_ms": 9430,
+      "index": 26
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 9430,
+      "fin_ms": 9630,
+      "index": 27
+    },
+    {
+      "mot": "enfant",
+      "debut_ms": 9630,
+      "fin_ms": 10070,
+      "index": 28
+    },
+    {
+      "mot": "dis-moi",
+      "debut_ms": 10070,
+      "fin_ms": 10630,
+      "index": 29
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 10630,
+      "fin_ms": 10750,
+      "index": 30
+    },
+    {
+      "mot": "qu’il",
+      "debut_ms": 10750,
+      "fin_ms": 10910,
+      "index": 31
+    },
+    {
+      "mot": "faut",
+      "debut_ms": 10910,
+      "fin_ms": 11110,
+      "index": 32
+    },
+    {
+      "mot": "faire",
+      "debut_ms": 11110,
+      "fin_ms": 11350,
+      "index": 33
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 11350,
+      "fin_ms": 11470,
+      "index": 34
+    },
+    {
+      "mot": "cela",
+      "debut_ms": 11470,
+      "fin_ms": 12550,
+      "index": 35
+    },
+    {
+      "mot": "Ce",
+      "debut_ms": 12550,
+      "fin_ms": 12830,
+      "index": 36
+    },
+    {
+      "mot": "n’est",
+      "debut_ms": 12830,
+      "fin_ms": 12870,
+      "index": 37
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 12870,
+      "fin_ms": 13070,
+      "index": 38
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 13070,
+      "fin_ms": 13230,
+      "index": 39
+    },
+    {
+      "mot": "difficile",
+      "debut_ms": 13230,
+      "fin_ms": 13870,
+      "index": 40
+    },
+    {
+      "mot": "répondit",
+      "debut_ms": 13870,
+      "fin_ms": 14230,
+      "index": 41
+    },
+    {
+      "mot": "la",
+      "debut_ms": 14230,
+      "fin_ms": 14590,
+      "index": 42
+    },
+    {
+      "mot": "sorcière",
+      "debut_ms": 14590,
+      "fin_ms": 15710,
+      "index": 43
+    },
+    {
+      "mot": "voici",
+      "debut_ms": 15710,
+      "fin_ms": 16390,
+      "index": 44
+    },
+    {
+      "mot": "un",
+      "debut_ms": 16390,
+      "fin_ms": 16510,
+      "index": 45
+    },
+    {
+      "mot": "grain",
+      "debut_ms": 16510,
+      "fin_ms": 16550,
+      "index": 46
+    },
+    {
+      "mot": "d’orge",
+      "debut_ms": 16550,
+      "fin_ms": 16870,
+      "index": 47
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 16870,
+      "fin_ms": 16910,
+      "index": 48
+    },
+    {
+      "mot": "n’est",
+      "debut_ms": 16910,
+      "fin_ms": 16950,
+      "index": 49
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 16950,
+      "fin_ms": 16990,
+      "index": 50
+    },
+    {
+      "mot": "de",
+      "debut_ms": 16990,
+      "fin_ms": 17030,
+      "index": 51
+    },
+    {
+      "mot": "la",
+      "debut_ms": 17030,
+      "fin_ms": 17070,
+      "index": 52
+    },
+    {
+      "mot": "nature",
+      "debut_ms": 17070,
+      "fin_ms": 17110,
+      "index": 53
+    },
+    {
+      "mot": "de",
+      "debut_ms": 17110,
+      "fin_ms": 17150,
+      "index": 54
+    },
+    {
+      "mot": "celle",
+      "debut_ms": 17150,
+      "fin_ms": 17190,
+      "index": 55
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 17190,
+      "fin_ms": 17230,
+      "index": 56
+    },
+    {
+      "mot": "croît",
+      "debut_ms": 17230,
+      "fin_ms": 17270,
+      "index": 57
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 17270,
+      "fin_ms": 17310,
+      "index": 58
+    },
+    {
+      "mot": "les",
+      "debut_ms": 17310,
+      "fin_ms": 17350,
+      "index": 59
+    },
+    {
+      "mot": "champs",
+      "debut_ms": 17350,
+      "fin_ms": 17390,
+      "index": 60
+    },
+    {
+      "mot": "du",
+      "debut_ms": 17390,
+      "fin_ms": 17430,
+      "index": 61
+    },
+    {
+      "mot": "paysan",
+      "debut_ms": 17430,
+      "fin_ms": 17590,
+      "index": 62
+    },
+    {
+      "mot": "ou",
+      "debut_ms": 17590,
+      "fin_ms": 17670,
+      "index": 63
+    },
+    {
+      "mot": "que",
+      "debut_ms": 17670,
+      "fin_ms": 17710,
+      "index": 64
+    },
+    {
+      "mot": "mangent",
+      "debut_ms": 17710,
+      "fin_ms": 17750,
+      "index": 65
+    },
+    {
+      "mot": "les",
+      "debut_ms": 17750,
+      "fin_ms": 17790,
+      "index": 66
+    },
+    {
+      "mot": "poules",
+      "debut_ms": 17790,
+      "fin_ms": 17830,
+      "index": 67
+    },
+    {
+      "mot": "Mets-le",
+      "debut_ms": 17830,
+      "fin_ms": 17870,
+      "index": 68
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 17870,
+      "fin_ms": 17910,
+      "index": 69
+    },
+    {
+      "mot": "un",
+      "debut_ms": 17910,
+      "fin_ms": 17950,
+      "index": 70
+    },
+    {
+      "mot": "pot",
+      "debut_ms": 17950,
+      "fin_ms": 17990,
+      "index": 71
+    },
+    {
+      "mot": "de",
+      "debut_ms": 17990,
+      "fin_ms": 18030,
+      "index": 72
+    },
+    {
+      "mot": "fleurs",
+      "debut_ms": 18030,
+      "fin_ms": 18070,
+      "index": 73
+    },
+    {
+      "mot": "et",
+      "debut_ms": 18070,
+      "fin_ms": 18110,
+      "index": 74
+    },
+    {
+      "mot": "tu",
+      "debut_ms": 18110,
+      "fin_ms": 18150,
+      "index": 75
+    },
+    {
+      "mot": "verras",
+      "debut_ms": 18150,
+      "fin_ms": 18190,
+      "index": 76
+    },
+    {
+      "mot": "Merci",
+      "debut_ms": 18190,
+      "fin_ms": 18310,
+      "index": 77
+    },
+    {
+      "mot": "dit",
+      "debut_ms": 18310,
+      "fin_ms": 18350,
+      "index": 78
+    },
+    {
+      "mot": "la",
+      "debut_ms": 18350,
+      "fin_ms": 18390,
+      "index": 79
+    },
+    {
+      "mot": "femme",
+      "debut_ms": 18390,
+      "fin_ms": 18430,
+      "index": 80
+    },
+    {
+      "mot": "en",
+      "debut_ms": 18430,
+      "fin_ms": 18470,
+      "index": 81
+    },
+    {
+      "mot": "donnant",
+      "debut_ms": 18470,
+      "fin_ms": 18510,
+      "index": 82
+    },
+    {
+      "mot": "douze",
+      "debut_ms": 18510,
+      "fin_ms": 18550,
+      "index": 83
+    },
+    {
+      "mot": "sous",
+      "debut_ms": 18550,
+      "fin_ms": 18590,
+      "index": 84
+    },
+    {
+      "mot": "à",
+      "debut_ms": 18590,
+      "fin_ms": 18790,
+      "index": 85
+    },
+    {
+      "mot": "la",
+      "debut_ms": 18790,
+      "fin_ms": 19030,
+      "index": 86
+    },
+    {
+      "mot": "sorcière",
+      "debut_ms": 19030,
+      "fin_ms": 19470,
+      "index": 87
+    },
+    {
+      "mot": "Puis",
+      "debut_ms": 19470,
+      "fin_ms": 19510,
+      "index": 88
+    },
+    {
+      "mot": "elle",
+      "debut_ms": 19510,
+      "fin_ms": 19550,
+      "index": 89
+    },
+    {
+      "mot": "rentra",
+      "debut_ms": 19550,
+      "fin_ms": 20070,
+      "index": 90
+    },
+    {
+      "mot": "chez",
+      "debut_ms": 20070,
+      "fin_ms": 20390,
+      "index": 91
+    },
+    {
+      "mot": "elle",
+      "debut_ms": 20390,
+      "fin_ms": 20470,
+      "index": 92
+    },
+    {
+      "mot": "et",
+      "debut_ms": 20470,
+      "fin_ms": 20510,
+      "index": 93
+    },
+    {
+      "mot": "planta",
+      "debut_ms": 20510,
+      "fin_ms": 20990,
+      "index": 94
+    },
+    {
+      "mot": "le",
+      "debut_ms": 20990,
+      "fin_ms": 21190,
+      "index": 95
+    },
+    {
+      "mot": "grain",
+      "debut_ms": 21190,
+      "fin_ms": 21430,
+      "index": 96
+    },
+    {
+      "mot": "d’orge",
+      "debut_ms": 21430,
+      "fin_ms": 21510,
+      "index": 97
+    }
+  ]
+}

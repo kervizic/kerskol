@@ -1,0 +1,599 @@
+{
+  "id": "c2-068",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-068.opus",
+    "m4a": "c2-068.m4a",
+    "duree_ms": 27306
+  },
+  "mots": [
+    {
+      "mot": "Jacques",
+      "debut_ms": 150,
+      "fin_ms": 430,
+      "index": 0
+    },
+    {
+      "mot": "s'approcha",
+      "debut_ms": 430,
+      "fin_ms": 1070,
+      "index": 1
+    },
+    {
+      "mot": "de",
+      "debut_ms": 1070,
+      "fin_ms": 1110,
+      "index": 2
+    },
+    {
+      "mot": "mon",
+      "debut_ms": 1110,
+      "fin_ms": 1350,
+      "index": 3
+    },
+    {
+      "mot": "oreille",
+      "debut_ms": 1350,
+      "fin_ms": 1430,
+      "index": 4
+    },
+    {
+      "mot": "et",
+      "debut_ms": 1430,
+      "fin_ms": 1510,
+      "index": 5
+    },
+    {
+      "mot": "me",
+      "debut_ms": 1510,
+      "fin_ms": 1550,
+      "index": 6
+    },
+    {
+      "mot": "dit",
+      "debut_ms": 1550,
+      "fin_ms": 1590,
+      "index": 7
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 1590,
+      "fin_ms": 1630,
+      "index": 8
+    },
+    {
+      "mot": "bas",
+      "debut_ms": 1630,
+      "fin_ms": 1670,
+      "index": 9
+    },
+    {
+      "mot": "en",
+      "debut_ms": 1670,
+      "fin_ms": 1710,
+      "index": 10
+    },
+    {
+      "mot": "me",
+      "debut_ms": 1710,
+      "fin_ms": 1750,
+      "index": 11
+    },
+    {
+      "mot": "caressant",
+      "debut_ms": 1750,
+      "fin_ms": 2270,
+      "index": 12
+    },
+    {
+      "mot": "Marche",
+      "debut_ms": 2270,
+      "fin_ms": 2470,
+      "index": 13
+    },
+    {
+      "mot": "mon",
+      "debut_ms": 2470,
+      "fin_ms": 2550,
+      "index": 14
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 2550,
+      "fin_ms": 2670,
+      "index": 15
+    },
+    {
+      "mot": "Cadichon",
+      "debut_ms": 2670,
+      "fin_ms": 3550,
+      "index": 16
+    },
+    {
+      "mot": "je",
+      "debut_ms": 3550,
+      "fin_ms": 3710,
+      "index": 17
+    },
+    {
+      "mot": "t'en",
+      "debut_ms": 3710,
+      "fin_ms": 3910,
+      "index": 18
+    },
+    {
+      "mot": "prie",
+      "debut_ms": 3910,
+      "fin_ms": 4390,
+      "index": 19
+    },
+    {
+      "mot": "marche",
+      "debut_ms": 4390,
+      "fin_ms": 6230,
+      "index": 20
+    },
+    {
+      "mot": "La",
+      "debut_ms": 6230,
+      "fin_ms": 6350,
+      "index": 21
+    },
+    {
+      "mot": "confiance",
+      "debut_ms": 6350,
+      "fin_ms": 7190,
+      "index": 22
+    },
+    {
+      "mot": "de",
+      "debut_ms": 7190,
+      "fin_ms": 7230,
+      "index": 23
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 7230,
+      "fin_ms": 7270,
+      "index": 24
+    },
+    {
+      "mot": "bon",
+      "debut_ms": 7270,
+      "fin_ms": 7430,
+      "index": 25
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 7430,
+      "fin_ms": 7670,
+      "index": 26
+    },
+    {
+      "mot": "garçon",
+      "debut_ms": 7670,
+      "fin_ms": 8150,
+      "index": 27
+    },
+    {
+      "mot": "me",
+      "debut_ms": 8150,
+      "fin_ms": 8230,
+      "index": 28
+    },
+    {
+      "mot": "toucha",
+      "debut_ms": 8230,
+      "fin_ms": 8750,
+      "index": 29
+    },
+    {
+      "mot": "je",
+      "debut_ms": 8750,
+      "fin_ms": 9070,
+      "index": 30
+    },
+    {
+      "mot": "remarquai",
+      "debut_ms": 9070,
+      "fin_ms": 9430,
+      "index": 31
+    },
+    {
+      "mot": "avec",
+      "debut_ms": 9430,
+      "fin_ms": 9590,
+      "index": 32
+    },
+    {
+      "mot": "plaisir",
+      "debut_ms": 9590,
+      "fin_ms": 9990,
+      "index": 33
+    },
+    {
+      "mot": "qu'au",
+      "debut_ms": 9990,
+      "fin_ms": 10350,
+      "index": 34
+    },
+    {
+      "mot": "lieu",
+      "debut_ms": 10350,
+      "fin_ms": 10550,
+      "index": 35
+    },
+    {
+      "mot": "de",
+      "debut_ms": 10550,
+      "fin_ms": 10590,
+      "index": 36
+    },
+    {
+      "mot": "demander",
+      "debut_ms": 10590,
+      "fin_ms": 11030,
+      "index": 37
+    },
+    {
+      "mot": "un",
+      "debut_ms": 11030,
+      "fin_ms": 11310,
+      "index": 38
+    },
+    {
+      "mot": "bâton",
+      "debut_ms": 11310,
+      "fin_ms": 11670,
+      "index": 39
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 11670,
+      "fin_ms": 11950,
+      "index": 40
+    },
+    {
+      "mot": "me",
+      "debut_ms": 11950,
+      "fin_ms": 12150,
+      "index": 41
+    },
+    {
+      "mot": "faire",
+      "debut_ms": 12150,
+      "fin_ms": 12470,
+      "index": 42
+    },
+    {
+      "mot": "avancer",
+      "debut_ms": 12470,
+      "fin_ms": 12950,
+      "index": 43
+    },
+    {
+      "mot": "il",
+      "debut_ms": 12950,
+      "fin_ms": 13390,
+      "index": 44
+    },
+    {
+      "mot": "n'avait",
+      "debut_ms": 13390,
+      "fin_ms": 13790,
+      "index": 45
+    },
+    {
+      "mot": "songé",
+      "debut_ms": 13790,
+      "fin_ms": 14190,
+      "index": 46
+    },
+    {
+      "mot": "qu'aux",
+      "debut_ms": 14190,
+      "fin_ms": 14230,
+      "index": 47
+    },
+    {
+      "mot": "moyens",
+      "debut_ms": 14230,
+      "fin_ms": 14790,
+      "index": 48
+    },
+    {
+      "mot": "de",
+      "debut_ms": 14790,
+      "fin_ms": 14830,
+      "index": 49
+    },
+    {
+      "mot": "douceur",
+      "debut_ms": 14830,
+      "fin_ms": 15430,
+      "index": 50
+    },
+    {
+      "mot": "et",
+      "debut_ms": 15430,
+      "fin_ms": 15630,
+      "index": 51
+    },
+    {
+      "mot": "d'amitié",
+      "debut_ms": 15630,
+      "fin_ms": 17550,
+      "index": 52
+    },
+    {
+      "mot": "Aussi",
+      "debut_ms": 17550,
+      "fin_ms": 17990,
+      "index": 53
+    },
+    {
+      "mot": "à",
+      "debut_ms": 17990,
+      "fin_ms": 18430,
+      "index": 54
+    },
+    {
+      "mot": "peine",
+      "debut_ms": 18430,
+      "fin_ms": 18830,
+      "index": 55
+    },
+    {
+      "mot": "avait-il",
+      "debut_ms": 18830,
+      "fin_ms": 19190,
+      "index": 56
+    },
+    {
+      "mot": "achevé",
+      "debut_ms": 19190,
+      "fin_ms": 19550,
+      "index": 57
+    },
+    {
+      "mot": "sa",
+      "debut_ms": 19550,
+      "fin_ms": 19750,
+      "index": 58
+    },
+    {
+      "mot": "phrase",
+      "debut_ms": 19750,
+      "fin_ms": 20230,
+      "index": 59
+    },
+    {
+      "mot": "et",
+      "debut_ms": 20230,
+      "fin_ms": 20350,
+      "index": 60
+    },
+    {
+      "mot": "sa",
+      "debut_ms": 20350,
+      "fin_ms": 20550,
+      "index": 61
+    },
+    {
+      "mot": "petite",
+      "debut_ms": 20550,
+      "fin_ms": 20670,
+      "index": 62
+    },
+    {
+      "mot": "caresse",
+      "debut_ms": 20670,
+      "fin_ms": 20910,
+      "index": 63
+    },
+    {
+      "mot": "que",
+      "debut_ms": 20910,
+      "fin_ms": 20950,
+      "index": 64
+    },
+    {
+      "mot": "je",
+      "debut_ms": 20950,
+      "fin_ms": 20990,
+      "index": 65
+    },
+    {
+      "mot": "me",
+      "debut_ms": 20990,
+      "fin_ms": 21030,
+      "index": 66
+    },
+    {
+      "mot": "mis",
+      "debut_ms": 21030,
+      "fin_ms": 21070,
+      "index": 67
+    },
+    {
+      "mot": "en",
+      "debut_ms": 21070,
+      "fin_ms": 21110,
+      "index": 68
+    },
+    {
+      "mot": "marche",
+      "debut_ms": 21110,
+      "fin_ms": 21430,
+      "index": 69
+    },
+    {
+      "mot": "Vous",
+      "debut_ms": 21430,
+      "fin_ms": 21470,
+      "index": 70
+    },
+    {
+      "mot": "voyez",
+      "debut_ms": 21470,
+      "fin_ms": 21670,
+      "index": 71
+    },
+    {
+      "mot": "ma",
+      "debut_ms": 21670,
+      "fin_ms": 21710,
+      "index": 72
+    },
+    {
+      "mot": "bonne",
+      "debut_ms": 21710,
+      "fin_ms": 21750,
+      "index": 73
+    },
+    {
+      "mot": "il",
+      "debut_ms": 21750,
+      "fin_ms": 21790,
+      "index": 74
+    },
+    {
+      "mot": "me",
+      "debut_ms": 21790,
+      "fin_ms": 21830,
+      "index": 75
+    },
+    {
+      "mot": "comprend",
+      "debut_ms": 21830,
+      "fin_ms": 21870,
+      "index": 76
+    },
+    {
+      "mot": "il",
+      "debut_ms": 21870,
+      "fin_ms": 21910,
+      "index": 77
+    },
+    {
+      "mot": "m'aime",
+      "debut_ms": 21910,
+      "fin_ms": 21950,
+      "index": 78
+    },
+    {
+      "mot": "s'écria",
+      "debut_ms": 21950,
+      "fin_ms": 22270,
+      "index": 79
+    },
+    {
+      "mot": "Jacques",
+      "debut_ms": 22270,
+      "fin_ms": 23070,
+      "index": 80
+    },
+    {
+      "mot": "rouge",
+      "debut_ms": 23070,
+      "fin_ms": 24230,
+      "index": 81
+    },
+    {
+      "mot": "de",
+      "debut_ms": 24230,
+      "fin_ms": 24310,
+      "index": 82
+    },
+    {
+      "mot": "joie",
+      "debut_ms": 24310,
+      "fin_ms": 24510,
+      "index": 83
+    },
+    {
+      "mot": "les",
+      "debut_ms": 24510,
+      "fin_ms": 24670,
+      "index": 84
+    },
+    {
+      "mot": "yeux",
+      "debut_ms": 24670,
+      "fin_ms": 25070,
+      "index": 85
+    },
+    {
+      "mot": "brillants",
+      "debut_ms": 25070,
+      "fin_ms": 25430,
+      "index": 86
+    },
+    {
+      "mot": "de",
+      "debut_ms": 25430,
+      "fin_ms": 25670,
+      "index": 87
+    },
+    {
+      "mot": "bonheur",
+      "debut_ms": 25670,
+      "fin_ms": 25950,
+      "index": 88
+    },
+    {
+      "mot": "et",
+      "debut_ms": 25950,
+      "fin_ms": 25990,
+      "index": 89
+    },
+    {
+      "mot": "courant",
+      "debut_ms": 25990,
+      "fin_ms": 26190,
+      "index": 90
+    },
+    {
+      "mot": "en",
+      "debut_ms": 26190,
+      "fin_ms": 26390,
+      "index": 91
+    },
+    {
+      "mot": "avant",
+      "debut_ms": 26390,
+      "fin_ms": 26430,
+      "index": 92
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 26430,
+      "fin_ms": 26470,
+      "index": 93
+    },
+    {
+      "mot": "me",
+      "debut_ms": 26470,
+      "fin_ms": 26510,
+      "index": 94
+    },
+    {
+      "mot": "montrer",
+      "debut_ms": 26510,
+      "fin_ms": 26550,
+      "index": 95
+    },
+    {
+      "mot": "le",
+      "debut_ms": 26550,
+      "fin_ms": 26590,
+      "index": 96
+    },
+    {
+      "mot": "chemin",
+      "debut_ms": 26590,
+      "fin_ms": 27150,
+      "index": 97
+    }
+  ]
+}
