@@ -6,7 +6,15 @@ public), l'audio de diffusion (Opus/OGG + repli AAC/M4A) et un fichier de
 
 Tout tourne **en Docker, sur le VPS, en CPU**, avec des **outils libres**
 (aeneas pour l'alignement force ; ffmpeg pour l'audio ; espeak pour la synthese
-interne d'aeneas). **Rien sur manu-win.** Un seul traitement a la fois (`nice`).
+interne d'aeneas). Un seul traitement a la fois (`nice`).
+
+**Voix C1_s33 (depuis le 26/10, 60 textes le 01/12)** : la source audio est
+generee sur manu-win par `gen_lecture.py` (phrase par phrase, controle ASR) et
+toute la chaine (statut, relance, alignement, deploy, verifs) tient en une
+commande depuis le Mac : `bash tools/lecture/apres_lecture.sh` (voir
+docs/audio-manquant.md). `extraire_bibliotheque.py` ajoute a `extraits.json` les
+textes de `bibliotheque.ts` qui n'y sont pas encore. Pas de detection de
+tete/queue a l'alignement (`--tete-queue` reserve a un LibriVox non rogne).
 
 ## Pourquoi « rythmee » et pas « ralentie »
 
