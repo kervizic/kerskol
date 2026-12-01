@@ -4,7 +4,7 @@
   "audio": {
     "opus": "c2-057.opus",
     "m4a": "c2-057.m4a",
-    "duree_ms": 38346
+    "duree_ms": 39346
   },
   "mots": [
     {
@@ -154,361 +154,361 @@
     {
       "mot": "Toby-Chien",
       "debut_ms": 10480,
-      "fin_ms": 11800,
+      "fin_ms": 12000,
       "index": 24
     },
     {
       "mot": "en",
-      "debut_ms": 11800,
-      "fin_ms": 12000,
+      "debut_ms": 12000,
+      "fin_ms": 12200,
       "index": 25
     },
     {
       "mot": "laisse",
-      "debut_ms": 12000,
-      "fin_ms": 12440,
+      "debut_ms": 12200,
+      "fin_ms": 12640,
       "index": 26
     },
     {
       "mot": "lève",
-      "debut_ms": 12440,
-      "fin_ms": 12800,
+      "debut_ms": 12640,
+      "fin_ms": 12960,
       "index": 27
     },
     {
       "mot": "vers",
-      "debut_ms": 12800,
-      "fin_ms": 13280,
+      "debut_ms": 12960,
+      "fin_ms": 13480,
       "index": 28
     },
     {
       "mot": "la",
-      "debut_ms": 13280,
-      "fin_ms": 13600,
+      "debut_ms": 13480,
+      "fin_ms": 13760,
       "index": 29
     },
     {
       "mot": "vitre",
-      "debut_ms": 13600,
-      "fin_ms": 13760,
+      "debut_ms": 13760,
+      "fin_ms": 13960,
       "index": 30
     },
     {
       "mot": "un",
-      "debut_ms": 13760,
-      "fin_ms": 13840,
+      "debut_ms": 13960,
+      "fin_ms": 14040,
       "index": 31
     },
     {
       "mot": "nez",
-      "debut_ms": 13840,
-      "fin_ms": 14280,
+      "debut_ms": 14040,
+      "fin_ms": 14480,
       "index": 32
     },
     {
       "mot": "affairé",
-      "debut_ms": 14280,
-      "fin_ms": 14840,
+      "debut_ms": 14480,
+      "fin_ms": 15080,
       "index": 33
     },
     {
       "mot": "Toby-Chien",
-      "debut_ms": 14840,
-      "fin_ms": 16120,
+      "debut_ms": 15080,
+      "fin_ms": 16520,
       "index": 34
     },
     {
       "mot": "Comme",
-      "debut_ms": 16120,
-      "fin_ms": 16760,
+      "debut_ms": 16520,
+      "fin_ms": 17440,
       "index": 35
     },
     {
       "mot": "cette",
-      "debut_ms": 16760,
-      "fin_ms": 17000,
+      "debut_ms": 17440,
+      "fin_ms": 17640,
       "index": 36
     },
     {
       "mot": "voiture",
-      "debut_ms": 17000,
-      "fin_ms": 17400,
+      "debut_ms": 17640,
+      "fin_ms": 17960,
       "index": 37
     },
     {
       "mot": "va",
-      "debut_ms": 17400,
-      "fin_ms": 17800,
+      "debut_ms": 17960,
+      "fin_ms": 18000,
       "index": 38
     },
     {
       "mot": "vite",
-      "debut_ms": 17800,
-      "fin_ms": 18800,
+      "debut_ms": 18000,
+      "fin_ms": 18920,
       "index": 39
     },
     {
       "mot": "Ce",
-      "debut_ms": 18800,
-      "fin_ms": 19000,
+      "debut_ms": 18920,
+      "fin_ms": 19200,
       "index": 40
     },
     {
       "mot": "n’est",
-      "debut_ms": 19000,
-      "fin_ms": 19080,
+      "debut_ms": 19200,
+      "fin_ms": 19240,
       "index": 41
     },
     {
       "mot": "pas",
-      "debut_ms": 19080,
-      "fin_ms": 19120,
+      "debut_ms": 19240,
+      "fin_ms": 19280,
       "index": 42
     },
     {
       "mot": "le",
-      "debut_ms": 19120,
-      "fin_ms": 19200,
+      "debut_ms": 19280,
+      "fin_ms": 19360,
       "index": 43
     },
     {
       "mot": "même",
-      "debut_ms": 19200,
-      "fin_ms": 19680,
+      "debut_ms": 19360,
+      "fin_ms": 19800,
       "index": 44
     },
     {
       "mot": "cocher",
-      "debut_ms": 19680,
-      "fin_ms": 20120,
+      "debut_ms": 19800,
+      "fin_ms": 20240,
       "index": 45
     },
     {
       "mot": "que",
-      "debut_ms": 20120,
-      "fin_ms": 20240,
+      "debut_ms": 20240,
+      "fin_ms": 20400,
       "index": 46
     },
     {
       "mot": "d’habitude",
-      "debut_ms": 20240,
-      "fin_ms": 20560,
+      "debut_ms": 20400,
+      "fin_ms": 21960,
       "index": 47
     },
     {
       "mot": "Je",
-      "debut_ms": 20560,
-      "fin_ms": 20840,
+      "debut_ms": 21960,
+      "fin_ms": 22320,
       "index": 48
     },
     {
       "mot": "n’ai",
-      "debut_ms": 20840,
-      "fin_ms": 20920,
+      "debut_ms": 22320,
+      "fin_ms": 22640,
       "index": 49
     },
     {
       "mot": "pas",
-      "debut_ms": 20920,
-      "fin_ms": 22160,
+      "debut_ms": 22640,
+      "fin_ms": 22760,
       "index": 50
     },
     {
       "mot": "vu",
-      "debut_ms": 22160,
-      "fin_ms": 22480,
+      "debut_ms": 22760,
+      "fin_ms": 22800,
       "index": 51
     },
     {
       "mot": "les",
-      "debut_ms": 22480,
-      "fin_ms": 22880,
+      "debut_ms": 22800,
+      "fin_ms": 23040,
       "index": 52
     },
     {
       "mot": "chevaux",
-      "debut_ms": 22880,
-      "fin_ms": 23520,
+      "debut_ms": 23040,
+      "fin_ms": 23640,
       "index": 53
     },
     {
       "mot": "mais",
-      "debut_ms": 23520,
-      "fin_ms": 23920,
+      "debut_ms": 23640,
+      "fin_ms": 24040,
       "index": 54
     },
     {
       "mot": "ils",
-      "debut_ms": 23920,
-      "fin_ms": 24160,
+      "debut_ms": 24040,
+      "fin_ms": 24320,
       "index": 55
     },
     {
       "mot": "sentent",
-      "debut_ms": 24160,
-      "fin_ms": 24560,
+      "debut_ms": 24320,
+      "fin_ms": 24720,
       "index": 56
     },
     {
       "mot": "bien",
-      "debut_ms": 24560,
-      "fin_ms": 24960,
+      "debut_ms": 24720,
+      "fin_ms": 25080,
       "index": 57
     },
     {
       "mot": "mauvais",
-      "debut_ms": 24960,
-      "fin_ms": 25360,
+      "debut_ms": 25080,
+      "fin_ms": 25480,
       "index": 58
     },
     {
       "mot": "et",
-      "debut_ms": 25360,
-      "fin_ms": 25480,
+      "debut_ms": 25480,
+      "fin_ms": 25640,
       "index": 59
     },
     {
       "mot": "fument",
-      "debut_ms": 25480,
+      "debut_ms": 25640,
       "fin_ms": 25920,
       "index": 60
     },
     {
       "mot": "noir",
       "debut_ms": 25920,
-      "fin_ms": 27000,
+      "fin_ms": 26200,
       "index": 61
     },
     {
       "mot": "Arrivera-t-on",
-      "debut_ms": 27000,
-      "fin_ms": 27480,
+      "debut_ms": 26200,
+      "fin_ms": 27120,
       "index": 62
     },
     {
       "mot": "bientôt",
-      "debut_ms": 27480,
-      "fin_ms": 27560,
+      "debut_ms": 27120,
+      "fin_ms": 27520,
       "index": 63
     },
     {
       "mot": "ô",
-      "debut_ms": 27560,
-      "fin_ms": 28560,
+      "debut_ms": 27520,
+      "fin_ms": 28680,
       "index": 64
     },
     {
       "mot": "Toi",
-      "debut_ms": 28560,
-      "fin_ms": 29160,
+      "debut_ms": 28680,
+      "fin_ms": 29280,
       "index": 65
     },
     {
       "mot": "qui",
-      "debut_ms": 29160,
-      "fin_ms": 29520,
+      "debut_ms": 29280,
+      "fin_ms": 29400,
       "index": 66
     },
     {
       "mot": "rêves",
-      "debut_ms": 29520,
-      "fin_ms": 29560,
+      "debut_ms": 29400,
+      "fin_ms": 29680,
       "index": 67
     },
     {
       "mot": "silencieuse",
-      "debut_ms": 29560,
-      "fin_ms": 30440,
+      "debut_ms": 29680,
+      "fin_ms": 30600,
       "index": 68
     },
     {
       "mot": "et",
-      "debut_ms": 30440,
-      "fin_ms": 30480,
+      "debut_ms": 30600,
+      "fin_ms": 30640,
       "index": 69
     },
     {
       "mot": "ne",
-      "debut_ms": 30480,
-      "fin_ms": 30520,
+      "debut_ms": 30640,
+      "fin_ms": 30720,
       "index": 70
     },
     {
       "mot": "me",
-      "debut_ms": 30520,
-      "fin_ms": 30880,
+      "debut_ms": 30720,
+      "fin_ms": 31160,
       "index": 71
     },
     {
       "mot": "regardes",
-      "debut_ms": 30880,
-      "fin_ms": 31320,
+      "debut_ms": 31160,
+      "fin_ms": 31480,
       "index": 72
     },
     {
       "mot": "pas",
-      "debut_ms": 31320,
-      "fin_ms": 32240,
+      "debut_ms": 31480,
+      "fin_ms": 32360,
       "index": 73
     },
     {
       "mot": "Elle",
-      "debut_ms": 32240,
-      "fin_ms": 33120,
+      "debut_ms": 32360,
+      "fin_ms": 33040,
       "index": 74
     },
     {
       "mot": "Chut",
-      "debut_ms": 33120,
-      "fin_ms": 33480,
+      "debut_ms": 33040,
+      "fin_ms": 33440,
       "index": 75
     },
     {
       "mot": "Toby-Chien",
-      "debut_ms": 33480,
-      "fin_ms": 35080,
+      "debut_ms": 33440,
+      "fin_ms": 35680,
       "index": 76
     },
     {
       "mot": "Je",
-      "debut_ms": 35080,
-      "fin_ms": 35360,
+      "debut_ms": 35680,
+      "fin_ms": 35960,
       "index": 77
     },
     {
       "mot": "n’ai",
-      "debut_ms": 35360,
-      "fin_ms": 35640,
+      "debut_ms": 35960,
+      "fin_ms": 36240,
       "index": 78
     },
     {
       "mot": "presque",
-      "debut_ms": 35640,
-      "fin_ms": 36000,
+      "debut_ms": 36240,
+      "fin_ms": 36920,
       "index": 79
     },
     {
       "mot": "rien",
-      "debut_ms": 36000,
-      "fin_ms": 36320,
+      "debut_ms": 36920,
+      "fin_ms": 37000,
       "index": 80
     },
     {
       "mot": "dit",
-      "debut_ms": 36320,
-      "fin_ms": 37000,
+      "debut_ms": 37000,
+      "fin_ms": 38120,
       "index": 81
     },
     {
       "mot": "Arriverons-nous",
-      "debut_ms": 37000,
-      "fin_ms": 37720,
+      "debut_ms": 38120,
+      "fin_ms": 38840,
       "index": 82
     },
     {
       "mot": "bientôt",
-      "debut_ms": 37720,
-      "fin_ms": 38320,
+      "debut_ms": 38840,
+      "fin_ms": 39320,
       "index": 83
     }
   ]
