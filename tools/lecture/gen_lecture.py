@@ -52,7 +52,13 @@ def log(m):
     print(f"[LEC] {m}", flush=True)
 
 
+ROMAINS = {"I": "Un.", "II": "Deux.", "III": "Trois.", "IV": "Quatre.", "V": "Cinq."}
+
+
 def phrases(corps):
+    # Un paragraphe reduit a un chiffre romain (sections « I », « II » de Jules
+    # Renard) est dit « Un. », « Deux. » (sinon lu « i » / « et »).
+    corps = [ROMAINS.get(p.strip().rstrip("."), p) for p in corps]
     t = " ".join(corps)
     t = re.sub(r"[—–]", " ", t)  # tirets de dialogue
     t = re.sub(r"\s+", " ", t).strip()
@@ -75,13 +81,14 @@ def phrases(corps):
     # Une phrase de moins de COURTE mots (« Elle. Chut ! ») est collee a la
     # suivante (ou a la precedente en fin de texte) : prosodie plus naturelle et
     # Whisper, sans contexte, confond les homophones (« Elle » -> « L »).
+    nmots = lambda x: len(re.findall(r"\w+", x))
     fus = []
     for p in res:
-        if fus and len(fus[-1].split()) < COURTE:
+        if fus and nmots(fus[-1]) < COURTE:
             fus[-1] = f"{fus[-1]} {p}"
         else:
             fus.append(p)
-    if len(fus) > 1 and len(fus[-1].split()) < COURTE:
+    if len(fus) > 1 and nmots(fus[-1]) < COURTE:
         fus[-2:] = [f"{fus[-2]} {fus[-1]}"]
     return fus
 
