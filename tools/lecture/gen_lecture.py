@@ -9,7 +9,7 @@ Pour chaque extrait de tools/lecture/extraits.json qui n'a pas encore sa source
      1234, langue French ; chiffres dits en lettres ;
   3. CONTROLE AUTOMATIQUE par phrase : Whisper small CPU (int8), langue detectee
      (accent : langue != fr ou proba < 0.5 => KO), WER sur toks() <= 0.25 OU
-     erreurs sur les lettres <= 12 % (homophones de l'ASR) ; une
+     ecart phonetique approche <= 12 % (homophones de l'ASR) ; une
      phrase KO est regeneree avec une autre graine (4321, 2025, 77, 9999, 31337) ;
   4. le texte n'est ASSEMBLE (lecture_src/<id>.wav) QUE si TOUTES ses phrases
      sont bonnes. Sinon il reste KO (jamais de lecture partielle).
@@ -44,7 +44,7 @@ SEEDS = (1234, 4321, 2025, 77, 9999, 31337)
 SEUIL_WER = 0.25
 SEUIL_FR = 0.5
 COURTE = 4  # mots : en-deca, la phrase est fusionnee avec sa voisine
-SEUIL_CER = 0.12  # erreurs sur les LETTRES (sans accents ni espaces) : homophones
+SEUIL_CER = 0.12  # ecart phonetique approche (homophones de l'ASR)
 LONGUE = 250  # caracteres : au-dela, on coupe aussi sur ; et : (moteur seulement)
 
 
@@ -111,17 +111,34 @@ def _edit(a, b):
     return d[len(b)]
 
 
+def _phon_mot(m):
+    """Forme sonore approchee d'un mot francais (sans accents) : finales muettes
+    retirees, graphies equivalentes ramenees a une seule (homophones)."""
+    for a, b in (("eaux", "o"), ("eau", "o"), ("aux", "o"), ("au", "o"), ("ph", "f"),
+                 ("qu", "k"), ("ai", "e"), ("ei", "e"), ("y", "i"), ("oeu", "e"), ("eu", "e")):
+        m = m.replace(a, b)
+    m = re.sub(r"(.)\1+", r"\1", m)  # lettres doublees
+    if len(m) > 3 and m.endswith("ent"):  # finale verbale muette (revent)
+        m = m[:-3]
+    m = re.sub(r"(?<=.)[sxtdp]+$", "", m)
+    m = re.sub(r"(?<=.)(er|ez|et)$", "e", m)
+    m = re.sub(r"(?<=.)e+$", "", m)
+    m = re.sub(r"(?<=.)[sxtd]+$", "", m)
+    return m.replace("h", "")
+
+
 def cer(ref, hyp):
-    """Taux d'erreur sur les lettres seules (sans accents, espaces ni ponctuation) :
-    tolere les homophones / coupures de mots de l'ASR (« Minet-Cheri » ->
-    « Minecherie »), pas un mot manquant ou change."""
+    """Ecart PHONETIQUE approche (lettres d'une forme sonore simplifiee, sans
+    espaces) : tolere les homophones de l'ASR (« o Toi qui reves » -> « aux toits
+    qui revent », « Elle. Chut ! » -> « L, chute »), pas un mot manquant ou faux."""
     import unicodedata
 
     from toks import toks
 
     def plier(t):
-        t = unicodedata.normalize("NFD", "".join(toks(t)))
-        return "".join(c for c in t if unicodedata.category(c) != "Mn")
+        t = unicodedata.normalize("NFD", " ".join(toks(t)))
+        t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+        return "".join(_phon_mot(w) for w in t.split())
 
     r, h = plier(ref), plier(hyp)
     return _edit(r, h) / max(1, len(r))
