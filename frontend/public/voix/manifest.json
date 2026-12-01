@@ -5594,11 +5594,6 @@
       "ms": 1920,
       "cat": "nombre"
     },
-    "37e322b2e72f39a7": {
-      "text": "cent trente-et-un",
-      "ms": 1600,
-      "cat": "nombre"
-    },
     "6b4f8d900e91f65c": {
       "text": "cent quarante-et-un",
       "ms": 1520,
@@ -5609,19 +5604,9 @@
       "ms": 1520,
       "cat": "nombre"
     },
-    "1e738b1f293bc14c": {
-      "text": "cent soixante-et-un",
-      "ms": 1920,
-      "cat": "nombre"
-    },
     "bb9d93733d7a8f82": {
       "text": "cent soixante-et-onze",
       "ms": 2160,
-      "cat": "nombre"
-    },
-    "29c17ffb69c04ba0": {
-      "text": "deux cent trente-et-un",
-      "ms": 1520,
       "cat": "nombre"
     },
     "db96e354ecaa24c5": {
@@ -5631,11 +5616,6 @@
     },
     "bb0038497244b1cc": {
       "text": "deux cent cinquante-et-un",
-      "ms": 1440,
-      "cat": "nombre"
-    },
-    "0aa8ffdabb750587": {
-      "text": "deux cent soixante-et-un",
       "ms": 1440,
       "cat": "nombre"
     },
@@ -5654,11 +5634,6 @@
       "ms": 1600,
       "cat": "nombre"
     },
-    "676a923f39557b20": {
-      "text": "trois cent trente-et-un",
-      "ms": 1760,
-      "cat": "nombre"
-    },
     "1e62f30af93a90bc": {
       "text": "trois cent quarante-et-un",
       "ms": 1840,
@@ -5667,11 +5642,6 @@
     "67d5e546d4dc1ac9": {
       "text": "trois cent cinquante-et-un",
       "ms": 2000,
-      "cat": "nombre"
-    },
-    "5b9ed6fdd472c7a2": {
-      "text": "trois cent soixante-et-un",
-      "ms": 1760,
       "cat": "nombre"
     },
     "ca7c76ca4939dd8a": {
@@ -5689,11 +5659,6 @@
       "ms": 1840,
       "cat": "nombre"
     },
-    "ef9e778a09e0a9b0": {
-      "text": "quatre cent trente-et-un",
-      "ms": 2400,
-      "cat": "nombre"
-    },
     "b1d4e50b777968f3": {
       "text": "quatre cent quarante-et-un",
       "ms": 2000,
@@ -5701,11 +5666,6 @@
     },
     "ca423f4e8a31a0f4": {
       "text": "quatre cent cinquante-et-un",
-      "ms": 2400,
-      "cat": "nombre"
-    },
-    "4981a5676365e5bf": {
-      "text": "quatre cent soixante-et-un",
       "ms": 2400,
       "cat": "nombre"
     },
@@ -5729,11 +5689,6 @@
       "ms": 1840,
       "cat": "nombre"
     },
-    "4eed638ccab98da7": {
-      "text": "cinq cent trente-et-un",
-      "ms": 1520,
-      "cat": "nombre"
-    },
     "f5cf8da8600d9992": {
       "text": "cinq cent quarante-et-un",
       "ms": 1760,
@@ -5742,11 +5697,6 @@
     "8e0bfbb43650b95b": {
       "text": "cinq cent cinquante-et-un",
       "ms": 1760,
-      "cat": "nombre"
-    },
-    "3a9bb6e5e97eab9f": {
-      "text": "cinq cent soixante-et-un",
-      "ms": 2000,
       "cat": "nombre"
     },
     "74da9b6c9f33db72": {
@@ -5774,11 +5724,6 @@
       "ms": 1840,
       "cat": "nombre"
     },
-    "5a8c68877e2f07e3": {
-      "text": "six cent trente-et-un",
-      "ms": 1760,
-      "cat": "nombre"
-    },
     "5b4a0628c9e8e2de": {
       "text": "six cent quarante-et-un",
       "ms": 1760,
@@ -5787,11 +5732,6 @@
     "0ca66167a088721c": {
       "text": "six cent cinquante-et-un",
       "ms": 1840,
-      "cat": "nombre"
-    },
-    "0d68bc1f3df27d01": {
-      "text": "six cent soixante-et-un",
-      "ms": 1760,
       "cat": "nombre"
     },
     "eaba1af77b4f0671": {
@@ -5809,11 +5749,6 @@
       "ms": 1920,
       "cat": "nombre"
     },
-    "59be76676d2608a2": {
-      "text": "sept cent trente-et-un",
-      "ms": 1920,
-      "cat": "nombre"
-    },
     "dc9604b3a50efc1f": {
       "text": "sept cent quarante-et-un",
       "ms": 1920,
@@ -5824,11 +5759,6 @@
       "ms": 1760,
       "cat": "nombre"
     },
-    "ab5526579da976ad": {
-      "text": "sept cent soixante-et-un",
-      "ms": 1920,
-      "cat": "nombre"
-    },
     "176a46f5302ce2d6": {
       "text": "sept cent soixante-et-onze",
       "ms": 2480,
@@ -5836,11 +5766,6 @@
     },
     "e2f82ccdf5f3bf18": {
       "text": "huit cent vinte-et-un",
-      "ms": 1920,
-      "cat": "nombre"
-    },
-    "aac5f01c448e6dbc": {
-      "text": "huit cent trente-et-un",
       "ms": 1920,
       "cat": "nombre"
     },
@@ -5854,11 +5779,6 @@
       "ms": 2720,
       "cat": "nombre"
     },
-    "d51cabd6deff2fe1": {
-      "text": "huit cent soixante-et-un",
-      "ms": 2080,
-      "cat": "nombre"
-    },
     "a5cf0d57f7b39489": {
       "text": "huit cent soixante-et-onze",
       "ms": 2640,
@@ -5869,11 +5789,6 @@
       "ms": 2320,
       "cat": "nombre"
     },
-    "916320263b3297e0": {
-      "text": "neuf cent trente-et-un",
-      "ms": 1920,
-      "cat": "nombre"
-    },
     "ad2a441c0f361585": {
       "text": "neuf cent quarante-et-un",
       "ms": 1840,
@@ -5882,11 +5797,6 @@
     "7a4180780939f4df": {
       "text": "neuf cent cinquante-et-un",
       "ms": 1760,
-      "cat": "nombre"
-    },
-    "c87166d06e94bc59": {
-      "text": "neuf cent soixante-et-un",
-      "ms": 2080,
       "cat": "nombre"
     },
     "c794dde2a5ff2c87": {
@@ -36268,6 +36178,96 @@
       "text": "neuf cent-un",
       "ms": 1040,
       "cat": "nombre"
+    },
+    "eff435e51c70eae3": {
+      "text": "cent trente-et-un",
+      "ms": 1280,
+      "cat": "nombre"
+    },
+    "c90ac356a6207258": {
+      "text": "cent soixante-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "c9996f010302f9f1": {
+      "text": "deux cent trente-et-un",
+      "ms": 1680,
+      "cat": "nombre"
+    },
+    "8d5aa84bf599f795": {
+      "text": "deux cent soixante-et-un",
+      "ms": 2000,
+      "cat": "nombre"
+    },
+    "272f0f0454f45d71": {
+      "text": "trois cent trente-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "2eda1867f32dff96": {
+      "text": "trois cent soixante-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "a97a2d4015492a39": {
+      "text": "quatre cent trente-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "1dbe7aa08e9053e9": {
+      "text": "quatre cent soixante-et-un",
+      "ms": 1680,
+      "cat": "nombre"
+    },
+    "434e64e607a26f1e": {
+      "text": "cinq cent trente-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "fa39c00f8f358851": {
+      "text": "cinq cent soixante-et-un",
+      "ms": 1680,
+      "cat": "nombre"
+    },
+    "f6e38311d6f85d68": {
+      "text": "six cent trente-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "8ea21162a4fb02f7": {
+      "text": "six cent soixante-et-un",
+      "ms": 2240,
+      "cat": "nombre"
+    },
+    "0d1637f81d064af1": {
+      "text": "sept cent trente-et-un",
+      "ms": 1520,
+      "cat": "nombre"
+    },
+    "71950197acf072c7": {
+      "text": "sept cent soixante-et-un",
+      "ms": 1440,
+      "cat": "nombre"
+    },
+    "7391203042e5d8e2": {
+      "text": "huit cent trente-et-un",
+      "ms": 1360,
+      "cat": "nombre"
+    },
+    "6d5f8a5a554e15f7": {
+      "text": "huit cent soixante-et-un",
+      "ms": 2160,
+      "cat": "nombre"
+    },
+    "11a6db587a6b4958": {
+      "text": "neuf cent trente-et-un",
+      "ms": 1520,
+      "cat": "nombre"
+    },
+    "ddc11c0dd0fb2f0d": {
+      "text": "neuf cent soixante-et-un",
+      "ms": 1920,
+      "cat": "nombre"
     }
   },
   "keys": {
@@ -36404,7 +36404,7 @@
     "num:128": "4f3758cadfce2ae9",
     "num:129": "22c746f841146824",
     "num:130": "77f17437768eee1b",
-    "num:131": "37e322b2e72f39a7",
+    "num:131": "eff435e51c70eae3",
     "num:132": "7080a61ff83308a2",
     "num:133": "061a1b965529a63a",
     "num:134": "e5cb969a62bcc046",
@@ -36434,7 +36434,7 @@
     "num:158": "a57a98e1b1f9c558",
     "num:159": "5f6cd6cc253e1bbe",
     "num:160": "7d11f449c4134f1e",
-    "num:161": "1e738b1f293bc14c",
+    "num:161": "c90ac356a6207258",
     "num:162": "71bc8e7fb01ccf8d",
     "num:163": "affc044eb46bea66",
     "num:164": "a70b2efc323dd1a4",
@@ -36504,7 +36504,7 @@
     "num:228": "e1014b05db070a96",
     "num:229": "685100c44662c62e",
     "num:230": "cbba660209de3e1f",
-    "num:231": "29c17ffb69c04ba0",
+    "num:231": "c9996f010302f9f1",
     "num:232": "cb8fd8d71162ffe5",
     "num:233": "055ef6dcdc7ab932",
     "num:234": "2eb0c6726a9c48a4",
@@ -36534,7 +36534,7 @@
     "num:258": "1994ca6d336ecb87",
     "num:259": "974c5a08d3294a23",
     "num:260": "f8baedeae0eeac73",
-    "num:261": "0aa8ffdabb750587",
+    "num:261": "8d5aa84bf599f795",
     "num:262": "e36112bfe65247cd",
     "num:263": "b61bea0f2ba7c92f",
     "num:264": "95da18110caaaaab",
@@ -36604,7 +36604,7 @@
     "num:328": "27a0056feb64ce36",
     "num:329": "ab43adb1d3bb5436",
     "num:330": "80a30a28ac3a3e41",
-    "num:331": "676a923f39557b20",
+    "num:331": "272f0f0454f45d71",
     "num:332": "7cd55206aa19a093",
     "num:333": "77e4d8b06e29b61e",
     "num:334": "24e6043443e2265d",
@@ -36634,7 +36634,7 @@
     "num:358": "528eac588941cf14",
     "num:359": "c7d829734351323c",
     "num:360": "504fda2d165eb5db",
-    "num:361": "5b9ed6fdd472c7a2",
+    "num:361": "2eda1867f32dff96",
     "num:362": "9c79ed79d73bc821",
     "num:363": "4161c2e5b9eb0d1f",
     "num:364": "67427299192ee4de",
@@ -36704,7 +36704,7 @@
     "num:428": "99a8f47953797ecd",
     "num:429": "e5e734c272c822df",
     "num:430": "18ae6b7e300d45fa",
-    "num:431": "ef9e778a09e0a9b0",
+    "num:431": "a97a2d4015492a39",
     "num:432": "7fe939e3ff89453c",
     "num:433": "766908903bf91cfb",
     "num:434": "e8b9afa0c63b2959",
@@ -36734,7 +36734,7 @@
     "num:458": "c8dbc541e8444acf",
     "num:459": "6d5d65b4632d60f3",
     "num:460": "de5c5ffdce79a0f8",
-    "num:461": "4981a5676365e5bf",
+    "num:461": "1dbe7aa08e9053e9",
     "num:462": "9c6bb2f8cf1bc498",
     "num:463": "02401cc6eb444343",
     "num:464": "ccb9818f6879a8d3",
@@ -36804,7 +36804,7 @@
     "num:528": "b0d3a62d479375b4",
     "num:529": "cef3dc1f2d6b28fd",
     "num:530": "aa09f251315dd0f1",
-    "num:531": "4eed638ccab98da7",
+    "num:531": "434e64e607a26f1e",
     "num:532": "911d8d2b1f7c65a8",
     "num:533": "27e8da90873cb1dc",
     "num:534": "976f130ba62ba2d2",
@@ -36834,7 +36834,7 @@
     "num:558": "f2635f9e8d2fa8e5",
     "num:559": "766f4f108ca175e6",
     "num:560": "7ce445da0886881f",
-    "num:561": "3a9bb6e5e97eab9f",
+    "num:561": "fa39c00f8f358851",
     "num:562": "c3ebad056214e0ed",
     "num:563": "fd28e76a8ff74e5e",
     "num:564": "cc964f84bbad3f16",
@@ -36904,7 +36904,7 @@
     "num:628": "d2d0528043bb449b",
     "num:629": "bda982e3165dc06e",
     "num:630": "f864d798e6da1ac2",
-    "num:631": "5a8c68877e2f07e3",
+    "num:631": "f6e38311d6f85d68",
     "num:632": "b29515ef6301baa5",
     "num:633": "a2e9475e7c93f35c",
     "num:634": "cbb04613366d5920",
@@ -36934,7 +36934,7 @@
     "num:658": "86b66b5efab00f17",
     "num:659": "26d3b1012e4a9d31",
     "num:660": "e5ad2a867cd56228",
-    "num:661": "0d68bc1f3df27d01",
+    "num:661": "8ea21162a4fb02f7",
     "num:662": "b7683f127e43984c",
     "num:663": "5d2c8c1a1a693aa8",
     "num:664": "f80302269c645bca",
@@ -37004,7 +37004,7 @@
     "num:728": "7b71b250625e25db",
     "num:729": "e0d80d6af574190f",
     "num:730": "03024721818f80ff",
-    "num:731": "59be76676d2608a2",
+    "num:731": "0d1637f81d064af1",
     "num:732": "f36a781a88475abb",
     "num:733": "43ae96c6ca2cc0db",
     "num:734": "970c2450794b7e48",
@@ -37034,7 +37034,7 @@
     "num:758": "259dac41526bf38c",
     "num:759": "713936124a568057",
     "num:760": "5f78c5cb15879d10",
-    "num:761": "ab5526579da976ad",
+    "num:761": "71950197acf072c7",
     "num:762": "6a2364b4cd9512ff",
     "num:763": "d700ca704370e21b",
     "num:764": "1ee2a936c871acb5",
@@ -37104,7 +37104,7 @@
     "num:828": "0ad900a9711d94c0",
     "num:829": "992d8cc2e96e072b",
     "num:830": "433bdbf173677e75",
-    "num:831": "aac5f01c448e6dbc",
+    "num:831": "7391203042e5d8e2",
     "num:832": "659188935d933eff",
     "num:833": "9e7d763e4a706073",
     "num:834": "6a49c686c7e2e250",
@@ -37134,7 +37134,7 @@
     "num:858": "c9fe3daaff9797e4",
     "num:859": "3847a9c9ecaa59f6",
     "num:860": "7a61e2e0436a123e",
-    "num:861": "d51cabd6deff2fe1",
+    "num:861": "6d5f8a5a554e15f7",
     "num:862": "99ad89200d6dba12",
     "num:863": "0e0150f855fc1d80",
     "num:864": "1d2c02dbe7a99995",
@@ -37204,7 +37204,7 @@
     "num:928": "9ec302c0274b8f96",
     "num:929": "c19538a9e768b5ac",
     "num:930": "4f80a202befb9346",
-    "num:931": "916320263b3297e0",
+    "num:931": "11a6db587a6b4958",
     "num:932": "9f4a7b20746f064a",
     "num:933": "9ec23b27b02f0fd3",
     "num:934": "273042cf0f672dce",
@@ -37234,7 +37234,7 @@
     "num:958": "bfd80004e089bcef",
     "num:959": "1a22ff2af6a29b94",
     "num:960": "8910e5bb8319d385",
-    "num:961": "c87166d06e94bc59",
+    "num:961": "ddc11c0dd0fb2f0d",
     "num:962": "11355f5f933ec1d8",
     "num:963": "dc3a2e1e90dd350a",
     "num:964": "a89f4d648c09d126",
