@@ -18,6 +18,7 @@ import Parcours from "../src/components/Parcours";
 import Frise from "../src/components/Frise";
 import RemiseEnOrdre from "../src/components/RemiseEnOrdre";
 import { RelieLesFruits } from "../src/components/RelieLesFruits";
+import { Bibliotheque } from "../src/screens/Bibliotheque";
 import { grillesDuPalier } from "../src/domain/jeux/registre";
 import { chapitreParCle, friseCartesToutes } from "../src/domain/histoire/parcours";
 import { chapitreGeoParCle } from "../src/domain/geographie/parcours";
@@ -402,4 +403,9 @@ export const STORIES: Story[] = [
     node: <RelieLesFruits grille={grillesDuPalier(1)[0]} profil={null} onTermine={noop} /> },
   { id: "relie-fruits-p5", label: "Relie les fruits — palier 5 (7×7)",
     node: <RelieLesFruits grille={grillesDuPalier(5)[0]} profil={null} onTermine={noop} /> },
+
+  // Bibliotheque (lecture rythmee) : liste des textes ; stories/capture_biblio.mjs
+  // ouvre un texte DOTE D'UNE VOIX, lance l'ecoute et capture le surlignage.
+  { id: "biblio-lecture-voix", label: "Bibliothèque — lecture rythmée avec voix (C1_s33)",
+    node: <Bibliotheque onExit={noop} /> },
 ];
