@@ -1,0 +1,305 @@
+{
+  "id": "c3-052",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c3-052.opus",
+    "m4a": "c3-052.m4a",
+    "duree_ms": 23826
+  },
+  "mots": [
+    {
+      "mot": "La",
+      "debut_ms": 0,
+      "fin_ms": 440,
+      "index": 0
+    },
+    {
+      "mot": "lune",
+      "debut_ms": 440,
+      "fin_ms": 960,
+      "index": 1
+    },
+    {
+      "mot": "blanche",
+      "debut_ms": 960,
+      "fin_ms": 1440,
+      "index": 2
+    },
+    {
+      "mot": "Luit",
+      "debut_ms": 1440,
+      "fin_ms": 1800,
+      "index": 3
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 1800,
+      "fin_ms": 2080,
+      "index": 4
+    },
+    {
+      "mot": "les",
+      "debut_ms": 2080,
+      "fin_ms": 2120,
+      "index": 5
+    },
+    {
+      "mot": "bois",
+      "debut_ms": 2120,
+      "fin_ms": 2800,
+      "index": 6
+    },
+    {
+      "mot": "De",
+      "debut_ms": 2800,
+      "fin_ms": 3000,
+      "index": 7
+    },
+    {
+      "mot": "chaque",
+      "debut_ms": 3000,
+      "fin_ms": 3360,
+      "index": 8
+    },
+    {
+      "mot": "branche",
+      "debut_ms": 3360,
+      "fin_ms": 3840,
+      "index": 9
+    },
+    {
+      "mot": "Part",
+      "debut_ms": 3840,
+      "fin_ms": 4160,
+      "index": 10
+    },
+    {
+      "mot": "une",
+      "debut_ms": 4160,
+      "fin_ms": 4240,
+      "index": 11
+    },
+    {
+      "mot": "voix",
+      "debut_ms": 4240,
+      "fin_ms": 4440,
+      "index": 12
+    },
+    {
+      "mot": "Sous",
+      "debut_ms": 4440,
+      "fin_ms": 4640,
+      "index": 13
+    },
+    {
+      "mot": "la",
+      "debut_ms": 4640,
+      "fin_ms": 4840,
+      "index": 14
+    },
+    {
+      "mot": "ramée",
+      "debut_ms": 4840,
+      "fin_ms": 6600,
+      "index": 15
+    },
+    {
+      "mot": "O",
+      "debut_ms": 6600,
+      "fin_ms": 6840,
+      "index": 16
+    },
+    {
+      "mot": "bien-aimée",
+      "debut_ms": 6840,
+      "fin_ms": 8040,
+      "index": 17
+    },
+    {
+      "mot": "L'étang",
+      "debut_ms": 8040,
+      "fin_ms": 8560,
+      "index": 18
+    },
+    {
+      "mot": "reflète",
+      "debut_ms": 8560,
+      "fin_ms": 9320,
+      "index": 19
+    },
+    {
+      "mot": "Profond",
+      "debut_ms": 9320,
+      "fin_ms": 9920,
+      "index": 20
+    },
+    {
+      "mot": "miroir",
+      "debut_ms": 9920,
+      "fin_ms": 10520,
+      "index": 21
+    },
+    {
+      "mot": "La",
+      "debut_ms": 10520,
+      "fin_ms": 10680,
+      "index": 22
+    },
+    {
+      "mot": "silhouette",
+      "debut_ms": 10680,
+      "fin_ms": 11240,
+      "index": 23
+    },
+    {
+      "mot": "Du",
+      "debut_ms": 11240,
+      "fin_ms": 11400,
+      "index": 24
+    },
+    {
+      "mot": "saule",
+      "debut_ms": 11400,
+      "fin_ms": 11760,
+      "index": 25
+    },
+    {
+      "mot": "noir",
+      "debut_ms": 11760,
+      "fin_ms": 12200,
+      "index": 26
+    },
+    {
+      "mot": "Où",
+      "debut_ms": 12200,
+      "fin_ms": 12480,
+      "index": 27
+    },
+    {
+      "mot": "le",
+      "debut_ms": 12480,
+      "fin_ms": 12760,
+      "index": 28
+    },
+    {
+      "mot": "vent",
+      "debut_ms": 12760,
+      "fin_ms": 13240,
+      "index": 29
+    },
+    {
+      "mot": "pleure",
+      "debut_ms": 13240,
+      "fin_ms": 14320,
+      "index": 30
+    },
+    {
+      "mot": "Rêvons",
+      "debut_ms": 14320,
+      "fin_ms": 14960,
+      "index": 31
+    },
+    {
+      "mot": "c'est",
+      "debut_ms": 14960,
+      "fin_ms": 15160,
+      "index": 32
+    },
+    {
+      "mot": "l'heure",
+      "debut_ms": 15160,
+      "fin_ms": 16000,
+      "index": 33
+    },
+    {
+      "mot": "Un",
+      "debut_ms": 16000,
+      "fin_ms": 16280,
+      "index": 34
+    },
+    {
+      "mot": "vaste",
+      "debut_ms": 16280,
+      "fin_ms": 16600,
+      "index": 35
+    },
+    {
+      "mot": "et",
+      "debut_ms": 16600,
+      "fin_ms": 16840,
+      "index": 36
+    },
+    {
+      "mot": "tendre",
+      "debut_ms": 16840,
+      "fin_ms": 17320,
+      "index": 37
+    },
+    {
+      "mot": "Apaisement",
+      "debut_ms": 17320,
+      "fin_ms": 17880,
+      "index": 38
+    },
+    {
+      "mot": "Semble",
+      "debut_ms": 17880,
+      "fin_ms": 18440,
+      "index": 39
+    },
+    {
+      "mot": "descendre",
+      "debut_ms": 18440,
+      "fin_ms": 18960,
+      "index": 40
+    },
+    {
+      "mot": "Du",
+      "debut_ms": 18960,
+      "fin_ms": 19000,
+      "index": 41
+    },
+    {
+      "mot": "firmament",
+      "debut_ms": 19000,
+      "fin_ms": 19760,
+      "index": 42
+    },
+    {
+      "mot": "Que",
+      "debut_ms": 19760,
+      "fin_ms": 20040,
+      "index": 43
+    },
+    {
+      "mot": "l'astre",
+      "debut_ms": 20040,
+      "fin_ms": 20560,
+      "index": 44
+    },
+    {
+      "mot": "irise",
+      "debut_ms": 20560,
+      "fin_ms": 22120,
+      "index": 45
+    },
+    {
+      "mot": "C'est",
+      "debut_ms": 22120,
+      "fin_ms": 22760,
+      "index": 46
+    },
+    {
+      "mot": "l'heure",
+      "debut_ms": 22760,
+      "fin_ms": 22880,
+      "index": 47
+    },
+    {
+      "mot": "exquise",
+      "debut_ms": 22880,
+      "fin_ms": 23800,
+      "index": 48
+    }
+  ]
+}

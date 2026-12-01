@@ -1,0 +1,329 @@
+{
+  "id": "c3-014",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c3-014.opus",
+    "m4a": "c3-014.m4a",
+    "duree_ms": 23886
+  },
+  "mots": [
+    {
+      "mot": "Endormons-nous",
+      "debut_ms": 0,
+      "fin_ms": 1200,
+      "index": 0
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 1200,
+      "fin_ms": 1760,
+      "index": 1
+    },
+    {
+      "mot": "chat",
+      "debut_ms": 1760,
+      "fin_ms": 1960,
+      "index": 2
+    },
+    {
+      "mot": "noir",
+      "debut_ms": 1960,
+      "fin_ms": 2960,
+      "index": 3
+    },
+    {
+      "mot": "Voici",
+      "debut_ms": 2960,
+      "fin_ms": 3400,
+      "index": 4
+    },
+    {
+      "mot": "que",
+      "debut_ms": 3400,
+      "fin_ms": 3480,
+      "index": 5
+    },
+    {
+      "mot": "j'ai",
+      "debut_ms": 3480,
+      "fin_ms": 3880,
+      "index": 6
+    },
+    {
+      "mot": "mis",
+      "debut_ms": 3880,
+      "fin_ms": 4000,
+      "index": 7
+    },
+    {
+      "mot": "l'éteignoir",
+      "debut_ms": 4000,
+      "fin_ms": 4520,
+      "index": 8
+    },
+    {
+      "mot": "Sur",
+      "debut_ms": 4520,
+      "fin_ms": 4720,
+      "index": 9
+    },
+    {
+      "mot": "la",
+      "debut_ms": 4720,
+      "fin_ms": 4880,
+      "index": 10
+    },
+    {
+      "mot": "chandelle",
+      "debut_ms": 4880,
+      "fin_ms": 5440,
+      "index": 11
+    },
+    {
+      "mot": "Tu",
+      "debut_ms": 5440,
+      "fin_ms": 5480,
+      "index": 12
+    },
+    {
+      "mot": "vas",
+      "debut_ms": 5480,
+      "fin_ms": 5520,
+      "index": 13
+    },
+    {
+      "mot": "penser",
+      "debut_ms": 5520,
+      "fin_ms": 6440,
+      "index": 14
+    },
+    {
+      "mot": "à",
+      "debut_ms": 6440,
+      "fin_ms": 7000,
+      "index": 15
+    },
+    {
+      "mot": "des",
+      "debut_ms": 7000,
+      "fin_ms": 7160,
+      "index": 16
+    },
+    {
+      "mot": "oiseaux",
+      "debut_ms": 7160,
+      "fin_ms": 7640,
+      "index": 17
+    },
+    {
+      "mot": "Sous",
+      "debut_ms": 7640,
+      "fin_ms": 8040,
+      "index": 18
+    },
+    {
+      "mot": "bois",
+      "debut_ms": 8040,
+      "fin_ms": 8400,
+      "index": 19
+    },
+    {
+      "mot": "à",
+      "debut_ms": 8400,
+      "fin_ms": 8840,
+      "index": 20
+    },
+    {
+      "mot": "de",
+      "debut_ms": 8840,
+      "fin_ms": 8960,
+      "index": 21
+    },
+    {
+      "mot": "félins",
+      "debut_ms": 8960,
+      "fin_ms": 9520,
+      "index": 22
+    },
+    {
+      "mot": "museaux",
+      "debut_ms": 9520,
+      "fin_ms": 10680,
+      "index": 23
+    },
+    {
+      "mot": "Moi",
+      "debut_ms": 10680,
+      "fin_ms": 11120,
+      "index": 24
+    },
+    {
+      "mot": "rêver",
+      "debut_ms": 11120,
+      "fin_ms": 11440,
+      "index": 25
+    },
+    {
+      "mot": "d'Elle",
+      "debut_ms": 11440,
+      "fin_ms": 12720,
+      "index": 26
+    },
+    {
+      "mot": "Nous",
+      "debut_ms": 12720,
+      "fin_ms": 13080,
+      "index": 27
+    },
+    {
+      "mot": "n'avons",
+      "debut_ms": 13080,
+      "fin_ms": 13480,
+      "index": 28
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 13480,
+      "fin_ms": 13640,
+      "index": 29
+    },
+    {
+      "mot": "pris",
+      "debut_ms": 13640,
+      "fin_ms": 13920,
+      "index": 30
+    },
+    {
+      "mot": "de",
+      "debut_ms": 13920,
+      "fin_ms": 13960,
+      "index": 31
+    },
+    {
+      "mot": "café",
+      "debut_ms": 13960,
+      "fin_ms": 14640,
+      "index": 32
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 14640,
+      "fin_ms": 14920,
+      "index": 33
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 14920,
+      "fin_ms": 15240,
+      "index": 34
+    },
+    {
+      "mot": "notre",
+      "debut_ms": 15240,
+      "fin_ms": 15600,
+      "index": 35
+    },
+    {
+      "mot": "lit",
+      "debut_ms": 15600,
+      "fin_ms": 15920,
+      "index": 36
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 15920,
+      "fin_ms": 16120,
+      "index": 37
+    },
+    {
+      "mot": "chauffé",
+      "debut_ms": 16120,
+      "fin_ms": 16920,
+      "index": 38
+    },
+    {
+      "mot": "Qui",
+      "debut_ms": 16920,
+      "fin_ms": 17280,
+      "index": 39
+    },
+    {
+      "mot": "veille",
+      "debut_ms": 17280,
+      "fin_ms": 17400,
+      "index": 40
+    },
+    {
+      "mot": "pleure",
+      "debut_ms": 17400,
+      "fin_ms": 18200,
+      "index": 41
+    },
+    {
+      "mot": "Nous",
+      "debut_ms": 18200,
+      "fin_ms": 18400,
+      "index": 42
+    },
+    {
+      "mot": "dormirons",
+      "debut_ms": 18400,
+      "fin_ms": 19040,
+      "index": 43
+    },
+    {
+      "mot": "pattes",
+      "debut_ms": 19040,
+      "fin_ms": 19640,
+      "index": 44
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 19640,
+      "fin_ms": 19920,
+      "index": 45
+    },
+    {
+      "mot": "bras",
+      "debut_ms": 19920,
+      "fin_ms": 20160,
+      "index": 46
+    },
+    {
+      "mot": "Pendant",
+      "debut_ms": 20160,
+      "fin_ms": 21280,
+      "index": 47
+    },
+    {
+      "mot": "que",
+      "debut_ms": 21280,
+      "fin_ms": 21400,
+      "index": 48
+    },
+    {
+      "mot": "tu",
+      "debut_ms": 21400,
+      "fin_ms": 21840,
+      "index": 49
+    },
+    {
+      "mot": "ronronneras",
+      "debut_ms": 21840,
+      "fin_ms": 22600,
+      "index": 50
+    },
+    {
+      "mot": "J'oublierai",
+      "debut_ms": 22600,
+      "fin_ms": 23240,
+      "index": 51
+    },
+    {
+      "mot": "l'heure",
+      "debut_ms": 23240,
+      "fin_ms": 23880,
+      "index": 52
+    }
+  ]
+}

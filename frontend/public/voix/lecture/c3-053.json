@@ -1,0 +1,827 @@
+{
+  "id": "c3-053",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c3-053.opus",
+    "m4a": "c3-053.m4a",
+    "duree_ms": 57066
+  },
+  "mots": [
+    {
+      "mot": "Un",
+      "debut_ms": 0,
+      "fin_ms": 40,
+      "index": 0
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 40,
+      "fin_ms": 440,
+      "index": 1
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 440,
+      "fin_ms": 520,
+      "index": 2
+    },
+    {
+      "mot": "enfant",
+      "debut_ms": 520,
+      "fin_ms": 920,
+      "index": 3
+    },
+    {
+      "mot": "s'en",
+      "debut_ms": 920,
+      "fin_ms": 1080,
+      "index": 4
+    },
+    {
+      "mot": "allait",
+      "debut_ms": 1080,
+      "fin_ms": 1320,
+      "index": 5
+    },
+    {
+      "mot": "à",
+      "debut_ms": 1320,
+      "fin_ms": 2040,
+      "index": 6
+    },
+    {
+      "mot": "l'école",
+      "debut_ms": 2040,
+      "fin_ms": 2440,
+      "index": 7
+    },
+    {
+      "mot": "On",
+      "debut_ms": 2440,
+      "fin_ms": 3320,
+      "index": 8
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 3320,
+      "fin_ms": 3760,
+      "index": 9
+    },
+    {
+      "mot": "dit",
+      "debut_ms": 3760,
+      "fin_ms": 4640,
+      "index": 10
+    },
+    {
+      "mot": "Allez",
+      "debut_ms": 4640,
+      "fin_ms": 6320,
+      "index": 11
+    },
+    {
+      "mot": "il",
+      "debut_ms": 6320,
+      "fin_ms": 6440,
+      "index": 12
+    },
+    {
+      "mot": "tâchait",
+      "debut_ms": 6440,
+      "fin_ms": 6960,
+      "index": 13
+    },
+    {
+      "mot": "d'obéir",
+      "debut_ms": 6960,
+      "fin_ms": 7520,
+      "index": 14
+    },
+    {
+      "mot": "Mais",
+      "debut_ms": 7520,
+      "fin_ms": 8080,
+      "index": 15
+    },
+    {
+      "mot": "son",
+      "debut_ms": 8080,
+      "fin_ms": 8320,
+      "index": 16
+    },
+    {
+      "mot": "livre",
+      "debut_ms": 8320,
+      "fin_ms": 8760,
+      "index": 17
+    },
+    {
+      "mot": "était",
+      "debut_ms": 8760,
+      "fin_ms": 8920,
+      "index": 18
+    },
+    {
+      "mot": "lourd",
+      "debut_ms": 8920,
+      "fin_ms": 9320,
+      "index": 19
+    },
+    {
+      "mot": "il",
+      "debut_ms": 9320,
+      "fin_ms": 9560,
+      "index": 20
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 9560,
+      "fin_ms": 9800,
+      "index": 21
+    },
+    {
+      "mot": "pouvait",
+      "debut_ms": 9800,
+      "fin_ms": 10120,
+      "index": 22
+    },
+    {
+      "mot": "courir",
+      "debut_ms": 10120,
+      "fin_ms": 12000,
+      "index": 23
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 12000,
+      "fin_ms": 12160,
+      "index": 24
+    },
+    {
+      "mot": "pleure",
+      "debut_ms": 12160,
+      "fin_ms": 12680,
+      "index": 25
+    },
+    {
+      "mot": "et",
+      "debut_ms": 12680,
+      "fin_ms": 12880,
+      "index": 26
+    },
+    {
+      "mot": "suit",
+      "debut_ms": 12880,
+      "fin_ms": 13240,
+      "index": 27
+    },
+    {
+      "mot": "des",
+      "debut_ms": 13240,
+      "fin_ms": 13680,
+      "index": 28
+    },
+    {
+      "mot": "yeux",
+      "debut_ms": 13680,
+      "fin_ms": 13960,
+      "index": 29
+    },
+    {
+      "mot": "une",
+      "debut_ms": 13960,
+      "fin_ms": 14000,
+      "index": 30
+    },
+    {
+      "mot": "abeille",
+      "debut_ms": 14000,
+      "fin_ms": 14240,
+      "index": 31
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 14240,
+      "fin_ms": 14520,
+      "index": 32
+    },
+    {
+      "mot": "vole",
+      "debut_ms": 14520,
+      "fin_ms": 15440,
+      "index": 33
+    },
+    {
+      "mot": "Abeille",
+      "debut_ms": 15440,
+      "fin_ms": 16160,
+      "index": 34
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 16160,
+      "fin_ms": 16320,
+      "index": 35
+    },
+    {
+      "mot": "dit-il",
+      "debut_ms": 16320,
+      "fin_ms": 17240,
+      "index": 36
+    },
+    {
+      "mot": "voulez-vous",
+      "debut_ms": 17240,
+      "fin_ms": 17720,
+      "index": 37
+    },
+    {
+      "mot": "me",
+      "debut_ms": 17720,
+      "fin_ms": 17760,
+      "index": 38
+    },
+    {
+      "mot": "parler",
+      "debut_ms": 17760,
+      "fin_ms": 18600,
+      "index": 39
+    },
+    {
+      "mot": "Moi",
+      "debut_ms": 18600,
+      "fin_ms": 18960,
+      "index": 40
+    },
+    {
+      "mot": "je",
+      "debut_ms": 18960,
+      "fin_ms": 19000,
+      "index": 41
+    },
+    {
+      "mot": "vais",
+      "debut_ms": 19000,
+      "fin_ms": 19240,
+      "index": 42
+    },
+    {
+      "mot": "à",
+      "debut_ms": 19240,
+      "fin_ms": 19880,
+      "index": 43
+    },
+    {
+      "mot": "l'école",
+      "debut_ms": 19880,
+      "fin_ms": 20320,
+      "index": 44
+    },
+    {
+      "mot": "il",
+      "debut_ms": 20320,
+      "fin_ms": 20600,
+      "index": 45
+    },
+    {
+      "mot": "faut",
+      "debut_ms": 20600,
+      "fin_ms": 20920,
+      "index": 46
+    },
+    {
+      "mot": "apprendre",
+      "debut_ms": 20920,
+      "fin_ms": 21200,
+      "index": 47
+    },
+    {
+      "mot": "à",
+      "debut_ms": 21200,
+      "fin_ms": 21640,
+      "index": 48
+    },
+    {
+      "mot": "lire",
+      "debut_ms": 21640,
+      "fin_ms": 21960,
+      "index": 49
+    },
+    {
+      "mot": "Mais",
+      "debut_ms": 21960,
+      "fin_ms": 22200,
+      "index": 50
+    },
+    {
+      "mot": "le",
+      "debut_ms": 22200,
+      "fin_ms": 22520,
+      "index": 51
+    },
+    {
+      "mot": "maître",
+      "debut_ms": 22520,
+      "fin_ms": 22720,
+      "index": 52
+    },
+    {
+      "mot": "est",
+      "debut_ms": 22720,
+      "fin_ms": 22840,
+      "index": 53
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 22840,
+      "fin_ms": 23160,
+      "index": 54
+    },
+    {
+      "mot": "noir",
+      "debut_ms": 23160,
+      "fin_ms": 23720,
+      "index": 55
+    },
+    {
+      "mot": "et",
+      "debut_ms": 23720,
+      "fin_ms": 24080,
+      "index": 56
+    },
+    {
+      "mot": "je",
+      "debut_ms": 24080,
+      "fin_ms": 24240,
+      "index": 57
+    },
+    {
+      "mot": "n'ose",
+      "debut_ms": 24240,
+      "fin_ms": 24480,
+      "index": 58
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 24480,
+      "fin_ms": 24720,
+      "index": 59
+    },
+    {
+      "mot": "rire",
+      "debut_ms": 24720,
+      "fin_ms": 25440,
+      "index": 60
+    },
+    {
+      "mot": "Voulez-vous",
+      "debut_ms": 25440,
+      "fin_ms": 25880,
+      "index": 61
+    },
+    {
+      "mot": "rire",
+      "debut_ms": 25880,
+      "fin_ms": 26520,
+      "index": 62
+    },
+    {
+      "mot": "abeille",
+      "debut_ms": 26520,
+      "fin_ms": 27080,
+      "index": 63
+    },
+    {
+      "mot": "et",
+      "debut_ms": 27080,
+      "fin_ms": 27200,
+      "index": 64
+    },
+    {
+      "mot": "m'apprendre",
+      "debut_ms": 27200,
+      "fin_ms": 27520,
+      "index": 65
+    },
+    {
+      "mot": "à",
+      "debut_ms": 27520,
+      "fin_ms": 27960,
+      "index": 66
+    },
+    {
+      "mot": "voler",
+      "debut_ms": 27960,
+      "fin_ms": 29400,
+      "index": 67
+    },
+    {
+      "mot": "Non",
+      "debut_ms": 29400,
+      "fin_ms": 29920,
+      "index": 68
+    },
+    {
+      "mot": "dit-elle",
+      "debut_ms": 29920,
+      "fin_ms": 30600,
+      "index": 69
+    },
+    {
+      "mot": "j'arrive",
+      "debut_ms": 30600,
+      "fin_ms": 31240,
+      "index": 70
+    },
+    {
+      "mot": "et",
+      "debut_ms": 31240,
+      "fin_ms": 31400,
+      "index": 71
+    },
+    {
+      "mot": "je",
+      "debut_ms": 31400,
+      "fin_ms": 32000,
+      "index": 72
+    },
+    {
+      "mot": "suis",
+      "debut_ms": 32000,
+      "fin_ms": 32280,
+      "index": 73
+    },
+    {
+      "mot": "très-pressée",
+      "debut_ms": 32280,
+      "fin_ms": 34120,
+      "index": 74
+    },
+    {
+      "mot": "J'avais",
+      "debut_ms": 34120,
+      "fin_ms": 34400,
+      "index": 75
+    },
+    {
+      "mot": "froid",
+      "debut_ms": 34400,
+      "fin_ms": 35680,
+      "index": 76
+    },
+    {
+      "mot": "l'aquilon",
+      "debut_ms": 35680,
+      "fin_ms": 36280,
+      "index": 77
+    },
+    {
+      "mot": "m'a",
+      "debut_ms": 36280,
+      "fin_ms": 36600,
+      "index": 78
+    },
+    {
+      "mot": "long-temps",
+      "debut_ms": 36600,
+      "fin_ms": 36840,
+      "index": 79
+    },
+    {
+      "mot": "oppressée",
+      "debut_ms": 36840,
+      "fin_ms": 38520,
+      "index": 80
+    },
+    {
+      "mot": "Enfin",
+      "debut_ms": 38520,
+      "fin_ms": 39000,
+      "index": 81
+    },
+    {
+      "mot": "j'ai",
+      "debut_ms": 39000,
+      "fin_ms": 39280,
+      "index": 82
+    },
+    {
+      "mot": "vu",
+      "debut_ms": 39280,
+      "fin_ms": 39320,
+      "index": 83
+    },
+    {
+      "mot": "les",
+      "debut_ms": 39320,
+      "fin_ms": 39760,
+      "index": 84
+    },
+    {
+      "mot": "fleurs",
+      "debut_ms": 39760,
+      "fin_ms": 40400,
+      "index": 85
+    },
+    {
+      "mot": "je",
+      "debut_ms": 40400,
+      "fin_ms": 40560,
+      "index": 86
+    },
+    {
+      "mot": "redescends",
+      "debut_ms": 40560,
+      "fin_ms": 40920,
+      "index": 87
+    },
+    {
+      "mot": "du",
+      "debut_ms": 40920,
+      "fin_ms": 41320,
+      "index": 88
+    },
+    {
+      "mot": "ciel",
+      "debut_ms": 41320,
+      "fin_ms": 41840,
+      "index": 89
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 41840,
+      "fin_ms": 41880,
+      "index": 90
+    },
+    {
+      "mot": "je",
+      "debut_ms": 41880,
+      "fin_ms": 42080,
+      "index": 91
+    },
+    {
+      "mot": "vais",
+      "debut_ms": 42080,
+      "fin_ms": 42480,
+      "index": 92
+    },
+    {
+      "mot": "commencer",
+      "debut_ms": 42480,
+      "fin_ms": 43000,
+      "index": 93
+    },
+    {
+      "mot": "mon",
+      "debut_ms": 43000,
+      "fin_ms": 43200,
+      "index": 94
+    },
+    {
+      "mot": "doux",
+      "debut_ms": 43200,
+      "fin_ms": 43680,
+      "index": 95
+    },
+    {
+      "mot": "rayon",
+      "debut_ms": 43680,
+      "fin_ms": 44320,
+      "index": 96
+    },
+    {
+      "mot": "de",
+      "debut_ms": 44320,
+      "fin_ms": 44360,
+      "index": 97
+    },
+    {
+      "mot": "miel",
+      "debut_ms": 44360,
+      "fin_ms": 45000,
+      "index": 98
+    },
+    {
+      "mot": "Voyez",
+      "debut_ms": 45000,
+      "fin_ms": 45240,
+      "index": 99
+    },
+    {
+      "mot": "j'en",
+      "debut_ms": 45240,
+      "fin_ms": 45720,
+      "index": 100
+    },
+    {
+      "mot": "ai",
+      "debut_ms": 45720,
+      "fin_ms": 45840,
+      "index": 101
+    },
+    {
+      "mot": "déjà",
+      "debut_ms": 45840,
+      "fin_ms": 46080,
+      "index": 102
+    },
+    {
+      "mot": "puisé",
+      "debut_ms": 46080,
+      "fin_ms": 46440,
+      "index": 103
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 46440,
+      "fin_ms": 46600,
+      "index": 104
+    },
+    {
+      "mot": "quatre",
+      "debut_ms": 46600,
+      "fin_ms": 46840,
+      "index": 105
+    },
+    {
+      "mot": "roses",
+      "debut_ms": 46840,
+      "fin_ms": 47480,
+      "index": 106
+    },
+    {
+      "mot": "Avant",
+      "debut_ms": 47480,
+      "fin_ms": 48080,
+      "index": 107
+    },
+    {
+      "mot": "une",
+      "debut_ms": 48080,
+      "fin_ms": 48440,
+      "index": 108
+    },
+    {
+      "mot": "heure",
+      "debut_ms": 48440,
+      "fin_ms": 48720,
+      "index": 109
+    },
+    {
+      "mot": "encor",
+      "debut_ms": 48720,
+      "fin_ms": 49320,
+      "index": 110
+    },
+    {
+      "mot": "nous",
+      "debut_ms": 49320,
+      "fin_ms": 49480,
+      "index": 111
+    },
+    {
+      "mot": "en",
+      "debut_ms": 49480,
+      "fin_ms": 49640,
+      "index": 112
+    },
+    {
+      "mot": "aurons",
+      "debut_ms": 49640,
+      "fin_ms": 49760,
+      "index": 113
+    },
+    {
+      "mot": "d'écloses",
+      "debut_ms": 49760,
+      "fin_ms": 50280,
+      "index": 114
+    },
+    {
+      "mot": "Vite",
+      "debut_ms": 50280,
+      "fin_ms": 50920,
+      "index": 115
+    },
+    {
+      "mot": "vite",
+      "debut_ms": 50920,
+      "fin_ms": 51160,
+      "index": 116
+    },
+    {
+      "mot": "à",
+      "debut_ms": 51160,
+      "fin_ms": 51440,
+      "index": 117
+    },
+    {
+      "mot": "la",
+      "debut_ms": 51440,
+      "fin_ms": 51680,
+      "index": 118
+    },
+    {
+      "mot": "ruche",
+      "debut_ms": 51680,
+      "fin_ms": 52160,
+      "index": 119
+    },
+    {
+      "mot": "on",
+      "debut_ms": 52160,
+      "fin_ms": 52200,
+      "index": 120
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 52200,
+      "fin_ms": 52240,
+      "index": 121
+    },
+    {
+      "mot": "rit",
+      "debut_ms": 52240,
+      "fin_ms": 53320,
+      "index": 122
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 53320,
+      "fin_ms": 53520,
+      "index": 123
+    },
+    {
+      "mot": "toujours",
+      "debut_ms": 53520,
+      "fin_ms": 54120,
+      "index": 124
+    },
+    {
+      "mot": "C'est",
+      "debut_ms": 54120,
+      "fin_ms": 54640,
+      "index": 125
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 54640,
+      "fin_ms": 54680,
+      "index": 126
+    },
+    {
+      "mot": "faire",
+      "debut_ms": 54680,
+      "fin_ms": 55120,
+      "index": 127
+    },
+    {
+      "mot": "le",
+      "debut_ms": 55120,
+      "fin_ms": 55160,
+      "index": 128
+    },
+    {
+      "mot": "miel",
+      "debut_ms": 55160,
+      "fin_ms": 55520,
+      "index": 129
+    },
+    {
+      "mot": "qu'on",
+      "debut_ms": 55520,
+      "fin_ms": 55560,
+      "index": 130
+    },
+    {
+      "mot": "nous",
+      "debut_ms": 55560,
+      "fin_ms": 55600,
+      "index": 131
+    },
+    {
+      "mot": "rend",
+      "debut_ms": 55600,
+      "fin_ms": 56040,
+      "index": 132
+    },
+    {
+      "mot": "les",
+      "debut_ms": 56040,
+      "fin_ms": 56240,
+      "index": 133
+    },
+    {
+      "mot": "beaux",
+      "debut_ms": 56240,
+      "fin_ms": 56400,
+      "index": 134
+    },
+    {
+      "mot": "jours",
+      "debut_ms": 56400,
+      "fin_ms": 57040,
+      "index": 135
+    }
+  ]
+}

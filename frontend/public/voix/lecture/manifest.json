@@ -46,7 +46,20 @@
     "c2-077",
     "c2-078",
     "c2-079",
-    "c2-080"
+    "c2-080",
+    "c3-010",
+    "c3-014",
+    "c3-020",
+    "c3-021",
+    "c3-037",
+    "c3-047",
+    "c3-052",
+    "c3-053",
+    "c3-055",
+    "c3-059",
+    "c3-071",
+    "c3-075",
+    "c3-081"
   ],
   "_doc": "Textes de la Bibliotheque disposant d'un audio + timings valides (QC passe). Genere par tools/lecture/aligner.py. Le bouton Ecouter n'apparait que pour ces ids."
 }

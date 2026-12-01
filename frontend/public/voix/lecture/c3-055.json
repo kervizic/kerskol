@@ -1,0 +1,1613 @@
+{
+  "id": "c3-055",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c3-055.opus",
+    "m4a": "c3-055.m4a",
+    "duree_ms": 84786
+  },
+  "mots": [
+    {
+      "mot": "Il",
+      "debut_ms": 0,
+      "fin_ms": 640,
+      "index": 0
+    },
+    {
+      "mot": "y",
+      "debut_ms": 640,
+      "fin_ms": 1120,
+      "index": 1
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 1120,
+      "fin_ms": 1320,
+      "index": 2
+    },
+    {
+      "mot": "une",
+      "debut_ms": 1320,
+      "fin_ms": 1520,
+      "index": 3
+    },
+    {
+      "mot": "fois",
+      "debut_ms": 1520,
+      "fin_ms": 1760,
+      "index": 4
+    },
+    {
+      "mot": "la",
+      "debut_ms": 1760,
+      "fin_ms": 1920,
+      "index": 5
+    },
+    {
+      "mot": "fille",
+      "debut_ms": 1920,
+      "fin_ms": 2240,
+      "index": 6
+    },
+    {
+      "mot": "d'un",
+      "debut_ms": 2240,
+      "fin_ms": 2520,
+      "index": 7
+    },
+    {
+      "mot": "roi",
+      "debut_ms": 2520,
+      "fin_ms": 2800,
+      "index": 8
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 2800,
+      "fin_ms": 3000,
+      "index": 9
+    },
+    {
+      "mot": "était",
+      "debut_ms": 3000,
+      "fin_ms": 3200,
+      "index": 10
+    },
+    {
+      "mot": "si",
+      "debut_ms": 3200,
+      "fin_ms": 3520,
+      "index": 11
+    },
+    {
+      "mot": "belle",
+      "debut_ms": 3520,
+      "fin_ms": 3880,
+      "index": 12
+    },
+    {
+      "mot": "qu'il",
+      "debut_ms": 3880,
+      "fin_ms": 4160,
+      "index": 13
+    },
+    {
+      "mot": "n'y",
+      "debut_ms": 4160,
+      "fin_ms": 4280,
+      "index": 14
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 4280,
+      "fin_ms": 4560,
+      "index": 15
+    },
+    {
+      "mot": "rien",
+      "debut_ms": 4560,
+      "fin_ms": 4880,
+      "index": 16
+    },
+    {
+      "mot": "de",
+      "debut_ms": 4880,
+      "fin_ms": 5160,
+      "index": 17
+    },
+    {
+      "mot": "si",
+      "debut_ms": 5160,
+      "fin_ms": 5280,
+      "index": 18
+    },
+    {
+      "mot": "beau",
+      "debut_ms": 5280,
+      "fin_ms": 5440,
+      "index": 19
+    },
+    {
+      "mot": "au",
+      "debut_ms": 5440,
+      "fin_ms": 5680,
+      "index": 20
+    },
+    {
+      "mot": "monde",
+      "debut_ms": 5680,
+      "fin_ms": 6960,
+      "index": 21
+    },
+    {
+      "mot": "et",
+      "debut_ms": 6960,
+      "fin_ms": 7160,
+      "index": 22
+    },
+    {
+      "mot": "à",
+      "debut_ms": 7160,
+      "fin_ms": 7280,
+      "index": 23
+    },
+    {
+      "mot": "cause",
+      "debut_ms": 7280,
+      "fin_ms": 7600,
+      "index": 24
+    },
+    {
+      "mot": "qu'elle",
+      "debut_ms": 7600,
+      "fin_ms": 7840,
+      "index": 25
+    },
+    {
+      "mot": "était",
+      "debut_ms": 7840,
+      "fin_ms": 7960,
+      "index": 26
+    },
+    {
+      "mot": "si",
+      "debut_ms": 7960,
+      "fin_ms": 8240,
+      "index": 27
+    },
+    {
+      "mot": "belle",
+      "debut_ms": 8240,
+      "fin_ms": 8560,
+      "index": 28
+    },
+    {
+      "mot": "on",
+      "debut_ms": 8560,
+      "fin_ms": 8680,
+      "index": 29
+    },
+    {
+      "mot": "la",
+      "debut_ms": 8680,
+      "fin_ms": 8920,
+      "index": 30
+    },
+    {
+      "mot": "nommait",
+      "debut_ms": 8920,
+      "fin_ms": 9440,
+      "index": 31
+    },
+    {
+      "mot": "la",
+      "debut_ms": 9440,
+      "fin_ms": 9640,
+      "index": 32
+    },
+    {
+      "mot": "Belle",
+      "debut_ms": 9640,
+      "fin_ms": 9760,
+      "index": 33
+    },
+    {
+      "mot": "aux",
+      "debut_ms": 9760,
+      "fin_ms": 10160,
+      "index": 34
+    },
+    {
+      "mot": "cheveux",
+      "debut_ms": 10160,
+      "fin_ms": 10440,
+      "index": 35
+    },
+    {
+      "mot": "d'or",
+      "debut_ms": 10440,
+      "fin_ms": 10600,
+      "index": 36
+    },
+    {
+      "mot": "car",
+      "debut_ms": 10600,
+      "fin_ms": 11080,
+      "index": 37
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 11080,
+      "fin_ms": 11320,
+      "index": 38
+    },
+    {
+      "mot": "cheveux",
+      "debut_ms": 11320,
+      "fin_ms": 11800,
+      "index": 39
+    },
+    {
+      "mot": "étaient",
+      "debut_ms": 11800,
+      "fin_ms": 12040,
+      "index": 40
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 12040,
+      "fin_ms": 12200,
+      "index": 41
+    },
+    {
+      "mot": "fins",
+      "debut_ms": 12200,
+      "fin_ms": 12560,
+      "index": 42
+    },
+    {
+      "mot": "que",
+      "debut_ms": 12560,
+      "fin_ms": 12920,
+      "index": 43
+    },
+    {
+      "mot": "de",
+      "debut_ms": 12920,
+      "fin_ms": 13000,
+      "index": 44
+    },
+    {
+      "mot": "l'or",
+      "debut_ms": 13000,
+      "fin_ms": 13680,
+      "index": 45
+    },
+    {
+      "mot": "et",
+      "debut_ms": 13680,
+      "fin_ms": 13920,
+      "index": 46
+    },
+    {
+      "mot": "blonds",
+      "debut_ms": 13920,
+      "fin_ms": 14040,
+      "index": 47
+    },
+    {
+      "mot": "par",
+      "debut_ms": 14040,
+      "fin_ms": 14520,
+      "index": 48
+    },
+    {
+      "mot": "merveille",
+      "debut_ms": 14520,
+      "fin_ms": 14960,
+      "index": 49
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 14960,
+      "fin_ms": 15800,
+      "index": 50
+    },
+    {
+      "mot": "frisés",
+      "debut_ms": 15800,
+      "fin_ms": 16360,
+      "index": 51
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 16360,
+      "fin_ms": 16720,
+      "index": 52
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 16720,
+      "fin_ms": 17000,
+      "index": 53
+    },
+    {
+      "mot": "tombaient",
+      "debut_ms": 17000,
+      "fin_ms": 17520,
+      "index": 54
+    },
+    {
+      "mot": "jusque",
+      "debut_ms": 17520,
+      "fin_ms": 17880,
+      "index": 55
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 17880,
+      "fin_ms": 18360,
+      "index": 56
+    },
+    {
+      "mot": "les",
+      "debut_ms": 18360,
+      "fin_ms": 18520,
+      "index": 57
+    },
+    {
+      "mot": "pieds",
+      "debut_ms": 18520,
+      "fin_ms": 19640,
+      "index": 58
+    },
+    {
+      "mot": "Elle",
+      "debut_ms": 19640,
+      "fin_ms": 20000,
+      "index": 59
+    },
+    {
+      "mot": "allait",
+      "debut_ms": 20000,
+      "fin_ms": 20480,
+      "index": 60
+    },
+    {
+      "mot": "toujours",
+      "debut_ms": 20480,
+      "fin_ms": 21320,
+      "index": 61
+    },
+    {
+      "mot": "couverte",
+      "debut_ms": 21320,
+      "fin_ms": 21600,
+      "index": 62
+    },
+    {
+      "mot": "de",
+      "debut_ms": 21600,
+      "fin_ms": 21640,
+      "index": 63
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 21640,
+      "fin_ms": 21680,
+      "index": 64
+    },
+    {
+      "mot": "cheveux",
+      "debut_ms": 21680,
+      "fin_ms": 21920,
+      "index": 65
+    },
+    {
+      "mot": "bouclés",
+      "debut_ms": 21920,
+      "fin_ms": 21960,
+      "index": 66
+    },
+    {
+      "mot": "avec",
+      "debut_ms": 21960,
+      "fin_ms": 22160,
+      "index": 67
+    },
+    {
+      "mot": "une",
+      "debut_ms": 22160,
+      "fin_ms": 22200,
+      "index": 68
+    },
+    {
+      "mot": "couronne",
+      "debut_ms": 22200,
+      "fin_ms": 22360,
+      "index": 69
+    },
+    {
+      "mot": "de",
+      "debut_ms": 22360,
+      "fin_ms": 22400,
+      "index": 70
+    },
+    {
+      "mot": "fleurs",
+      "debut_ms": 22400,
+      "fin_ms": 22880,
+      "index": 71
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 22880,
+      "fin_ms": 23400,
+      "index": 72
+    },
+    {
+      "mot": "la",
+      "debut_ms": 23400,
+      "fin_ms": 23600,
+      "index": 73
+    },
+    {
+      "mot": "tête",
+      "debut_ms": 23600,
+      "fin_ms": 23880,
+      "index": 74
+    },
+    {
+      "mot": "et",
+      "debut_ms": 23880,
+      "fin_ms": 24160,
+      "index": 75
+    },
+    {
+      "mot": "des",
+      "debut_ms": 24160,
+      "fin_ms": 24440,
+      "index": 76
+    },
+    {
+      "mot": "habits",
+      "debut_ms": 24440,
+      "fin_ms": 24720,
+      "index": 77
+    },
+    {
+      "mot": "brodés",
+      "debut_ms": 24720,
+      "fin_ms": 25080,
+      "index": 78
+    },
+    {
+      "mot": "de",
+      "debut_ms": 25080,
+      "fin_ms": 25280,
+      "index": 79
+    },
+    {
+      "mot": "diamants",
+      "debut_ms": 25280,
+      "fin_ms": 25720,
+      "index": 80
+    },
+    {
+      "mot": "et",
+      "debut_ms": 25720,
+      "fin_ms": 25800,
+      "index": 81
+    },
+    {
+      "mot": "de",
+      "debut_ms": 25800,
+      "fin_ms": 25840,
+      "index": 82
+    },
+    {
+      "mot": "perles",
+      "debut_ms": 25840,
+      "fin_ms": 25920,
+      "index": 83
+    },
+    {
+      "mot": "tant",
+      "debut_ms": 25920,
+      "fin_ms": 26000,
+      "index": 84
+    },
+    {
+      "mot": "y",
+      "debut_ms": 26000,
+      "fin_ms": 26440,
+      "index": 85
+    },
+    {
+      "mot": "a",
+      "debut_ms": 26440,
+      "fin_ms": 26560,
+      "index": 86
+    },
+    {
+      "mot": "qu'on",
+      "debut_ms": 26560,
+      "fin_ms": 26960,
+      "index": 87
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 26960,
+      "fin_ms": 27000,
+      "index": 88
+    },
+    {
+      "mot": "pouvait",
+      "debut_ms": 27000,
+      "fin_ms": 27400,
+      "index": 89
+    },
+    {
+      "mot": "la",
+      "debut_ms": 27400,
+      "fin_ms": 27800,
+      "index": 90
+    },
+    {
+      "mot": "voir",
+      "debut_ms": 27800,
+      "fin_ms": 28400,
+      "index": 91
+    },
+    {
+      "mot": "sans",
+      "debut_ms": 28400,
+      "fin_ms": 28960,
+      "index": 92
+    },
+    {
+      "mot": "l'aimer",
+      "debut_ms": 28960,
+      "fin_ms": 29160,
+      "index": 93
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 29160,
+      "fin_ms": 30560,
+      "index": 94
+    },
+    {
+      "mot": "y",
+      "debut_ms": 30560,
+      "fin_ms": 30840,
+      "index": 95
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 30840,
+      "fin_ms": 31000,
+      "index": 96
+    },
+    {
+      "mot": "un",
+      "debut_ms": 31000,
+      "fin_ms": 31040,
+      "index": 97
+    },
+    {
+      "mot": "jeune",
+      "debut_ms": 31040,
+      "fin_ms": 31560,
+      "index": 98
+    },
+    {
+      "mot": "roi",
+      "debut_ms": 31560,
+      "fin_ms": 31760,
+      "index": 99
+    },
+    {
+      "mot": "de",
+      "debut_ms": 31760,
+      "fin_ms": 31880,
+      "index": 100
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 31880,
+      "fin_ms": 32040,
+      "index": 101
+    },
+    {
+      "mot": "voisins",
+      "debut_ms": 32040,
+      "fin_ms": 32560,
+      "index": 102
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 32560,
+      "fin_ms": 32800,
+      "index": 103
+    },
+    {
+      "mot": "n'était",
+      "debut_ms": 32800,
+      "fin_ms": 32960,
+      "index": 104
+    },
+    {
+      "mot": "point",
+      "debut_ms": 32960,
+      "fin_ms": 33280,
+      "index": 105
+    },
+    {
+      "mot": "marié",
+      "debut_ms": 33280,
+      "fin_ms": 34240,
+      "index": 106
+    },
+    {
+      "mot": "et",
+      "debut_ms": 34240,
+      "fin_ms": 34320,
+      "index": 107
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 34320,
+      "fin_ms": 34600,
+      "index": 108
+    },
+    {
+      "mot": "était",
+      "debut_ms": 34600,
+      "fin_ms": 34720,
+      "index": 109
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 34720,
+      "fin_ms": 35000,
+      "index": 110
+    },
+    {
+      "mot": "fait",
+      "debut_ms": 35000,
+      "fin_ms": 35440,
+      "index": 111
+    },
+    {
+      "mot": "et",
+      "debut_ms": 35440,
+      "fin_ms": 35640,
+      "index": 112
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 35640,
+      "fin_ms": 36080,
+      "index": 113
+    },
+    {
+      "mot": "riche",
+      "debut_ms": 36080,
+      "fin_ms": 36480,
+      "index": 114
+    },
+    {
+      "mot": "Quand",
+      "debut_ms": 36480,
+      "fin_ms": 37200,
+      "index": 115
+    },
+    {
+      "mot": "il",
+      "debut_ms": 37200,
+      "fin_ms": 37240,
+      "index": 116
+    },
+    {
+      "mot": "eut",
+      "debut_ms": 37240,
+      "fin_ms": 37280,
+      "index": 117
+    },
+    {
+      "mot": "appris",
+      "debut_ms": 37280,
+      "fin_ms": 37320,
+      "index": 118
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 37320,
+      "fin_ms": 37360,
+      "index": 119
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 37360,
+      "fin_ms": 37560,
+      "index": 120
+    },
+    {
+      "mot": "qu'on",
+      "debut_ms": 37560,
+      "fin_ms": 37800,
+      "index": 121
+    },
+    {
+      "mot": "disait",
+      "debut_ms": 37800,
+      "fin_ms": 38280,
+      "index": 122
+    },
+    {
+      "mot": "de",
+      "debut_ms": 38280,
+      "fin_ms": 38320,
+      "index": 123
+    },
+    {
+      "mot": "la",
+      "debut_ms": 38320,
+      "fin_ms": 38680,
+      "index": 124
+    },
+    {
+      "mot": "Belle",
+      "debut_ms": 38680,
+      "fin_ms": 39080,
+      "index": 125
+    },
+    {
+      "mot": "aux",
+      "debut_ms": 39080,
+      "fin_ms": 39480,
+      "index": 126
+    },
+    {
+      "mot": "cheveux",
+      "debut_ms": 39480,
+      "fin_ms": 39920,
+      "index": 127
+    },
+    {
+      "mot": "d'or",
+      "debut_ms": 39920,
+      "fin_ms": 39960,
+      "index": 128
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 39960,
+      "fin_ms": 40280,
+      "index": 129
+    },
+    {
+      "mot": "qu'il",
+      "debut_ms": 40280,
+      "fin_ms": 40640,
+      "index": 130
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 40640,
+      "fin_ms": 41200,
+      "index": 131
+    },
+    {
+      "mot": "l'eût",
+      "debut_ms": 41200,
+      "fin_ms": 41440,
+      "index": 132
+    },
+    {
+      "mot": "point",
+      "debut_ms": 41440,
+      "fin_ms": 41840,
+      "index": 133
+    },
+    {
+      "mot": "encore",
+      "debut_ms": 41840,
+      "fin_ms": 42320,
+      "index": 134
+    },
+    {
+      "mot": "vue",
+      "debut_ms": 42320,
+      "fin_ms": 42360,
+      "index": 135
+    },
+    {
+      "mot": "il",
+      "debut_ms": 42360,
+      "fin_ms": 42760,
+      "index": 136
+    },
+    {
+      "mot": "se",
+      "debut_ms": 42760,
+      "fin_ms": 42960,
+      "index": 137
+    },
+    {
+      "mot": "prit",
+      "debut_ms": 42960,
+      "fin_ms": 43440,
+      "index": 138
+    },
+    {
+      "mot": "à",
+      "debut_ms": 43440,
+      "fin_ms": 44360,
+      "index": 139
+    },
+    {
+      "mot": "l'aimer",
+      "debut_ms": 44360,
+      "fin_ms": 44400,
+      "index": 140
+    },
+    {
+      "mot": "si",
+      "debut_ms": 44400,
+      "fin_ms": 44440,
+      "index": 141
+    },
+    {
+      "mot": "fort",
+      "debut_ms": 44440,
+      "fin_ms": 44480,
+      "index": 142
+    },
+    {
+      "mot": "qu'il",
+      "debut_ms": 44480,
+      "fin_ms": 44680,
+      "index": 143
+    },
+    {
+      "mot": "résolut",
+      "debut_ms": 44680,
+      "fin_ms": 45160,
+      "index": 144
+    },
+    {
+      "mot": "de",
+      "debut_ms": 45160,
+      "fin_ms": 45200,
+      "index": 145
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 45200,
+      "fin_ms": 45400,
+      "index": 146
+    },
+    {
+      "mot": "envoyer",
+      "debut_ms": 45400,
+      "fin_ms": 46000,
+      "index": 147
+    },
+    {
+      "mot": "un",
+      "debut_ms": 46000,
+      "fin_ms": 46120,
+      "index": 148
+    },
+    {
+      "mot": "ambassadeur",
+      "debut_ms": 46120,
+      "fin_ms": 46440,
+      "index": 149
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 46440,
+      "fin_ms": 46480,
+      "index": 150
+    },
+    {
+      "mot": "la",
+      "debut_ms": 46480,
+      "fin_ms": 46720,
+      "index": 151
+    },
+    {
+      "mot": "demander",
+      "debut_ms": 46720,
+      "fin_ms": 47320,
+      "index": 152
+    },
+    {
+      "mot": "en",
+      "debut_ms": 47320,
+      "fin_ms": 47760,
+      "index": 153
+    },
+    {
+      "mot": "mariage",
+      "debut_ms": 47760,
+      "fin_ms": 48200,
+      "index": 154
+    },
+    {
+      "mot": "L'ambassadeur",
+      "debut_ms": 48200,
+      "fin_ms": 50240,
+      "index": 155
+    },
+    {
+      "mot": "arrivé",
+      "debut_ms": 50240,
+      "fin_ms": 50600,
+      "index": 156
+    },
+    {
+      "mot": "chez",
+      "debut_ms": 50600,
+      "fin_ms": 51000,
+      "index": 157
+    },
+    {
+      "mot": "la",
+      "debut_ms": 51000,
+      "fin_ms": 51040,
+      "index": 158
+    },
+    {
+      "mot": "Belle",
+      "debut_ms": 51040,
+      "fin_ms": 51080,
+      "index": 159
+    },
+    {
+      "mot": "aux",
+      "debut_ms": 51080,
+      "fin_ms": 51280,
+      "index": 160
+    },
+    {
+      "mot": "cheveux",
+      "debut_ms": 51280,
+      "fin_ms": 51640,
+      "index": 161
+    },
+    {
+      "mot": "d'or",
+      "debut_ms": 51640,
+      "fin_ms": 51960,
+      "index": 162
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 51960,
+      "fin_ms": 52240,
+      "index": 163
+    },
+    {
+      "mot": "fit",
+      "debut_ms": 52240,
+      "fin_ms": 52400,
+      "index": 164
+    },
+    {
+      "mot": "son",
+      "debut_ms": 52400,
+      "fin_ms": 52840,
+      "index": 165
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 52840,
+      "fin_ms": 53080,
+      "index": 166
+    },
+    {
+      "mot": "message",
+      "debut_ms": 53080,
+      "fin_ms": 53720,
+      "index": 167
+    },
+    {
+      "mot": "mais",
+      "debut_ms": 53720,
+      "fin_ms": 54680,
+      "index": 168
+    },
+    {
+      "mot": "soit",
+      "debut_ms": 54680,
+      "fin_ms": 55320,
+      "index": 169
+    },
+    {
+      "mot": "qu'elle",
+      "debut_ms": 55320,
+      "fin_ms": 55480,
+      "index": 170
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 55480,
+      "fin_ms": 55520,
+      "index": 171
+    },
+    {
+      "mot": "fût",
+      "debut_ms": 55520,
+      "fin_ms": 55800,
+      "index": 172
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 55800,
+      "fin_ms": 56080,
+      "index": 173
+    },
+    {
+      "mot": "de",
+      "debut_ms": 56080,
+      "fin_ms": 56320,
+      "index": 174
+    },
+    {
+      "mot": "bonne",
+      "debut_ms": 56320,
+      "fin_ms": 56920,
+      "index": 175
+    },
+    {
+      "mot": "humeur",
+      "debut_ms": 56920,
+      "fin_ms": 57160,
+      "index": 176
+    },
+    {
+      "mot": "ou",
+      "debut_ms": 57160,
+      "fin_ms": 57320,
+      "index": 177
+    },
+    {
+      "mot": "que",
+      "debut_ms": 57320,
+      "fin_ms": 57560,
+      "index": 178
+    },
+    {
+      "mot": "le",
+      "debut_ms": 57560,
+      "fin_ms": 57600,
+      "index": 179
+    },
+    {
+      "mot": "compliment",
+      "debut_ms": 57600,
+      "fin_ms": 58120,
+      "index": 180
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 58120,
+      "fin_ms": 58160,
+      "index": 181
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 58160,
+      "fin_ms": 58280,
+      "index": 182
+    },
+    {
+      "mot": "semblât",
+      "debut_ms": 58280,
+      "fin_ms": 58760,
+      "index": 183
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 58760,
+      "fin_ms": 59040,
+      "index": 184
+    },
+    {
+      "mot": "à",
+      "debut_ms": 59040,
+      "fin_ms": 59480,
+      "index": 185
+    },
+    {
+      "mot": "son",
+      "debut_ms": 59480,
+      "fin_ms": 59680,
+      "index": 186
+    },
+    {
+      "mot": "gré",
+      "debut_ms": 59680,
+      "fin_ms": 60040,
+      "index": 187
+    },
+    {
+      "mot": "elle",
+      "debut_ms": 60040,
+      "fin_ms": 60080,
+      "index": 188
+    },
+    {
+      "mot": "répondit",
+      "debut_ms": 60080,
+      "fin_ms": 60440,
+      "index": 189
+    },
+    {
+      "mot": "à",
+      "debut_ms": 60440,
+      "fin_ms": 61000,
+      "index": 190
+    },
+    {
+      "mot": "l'ambassadeur",
+      "debut_ms": 61000,
+      "fin_ms": 61600,
+      "index": 191
+    },
+    {
+      "mot": "qu'elle",
+      "debut_ms": 61600,
+      "fin_ms": 61840,
+      "index": 192
+    },
+    {
+      "mot": "remerciait",
+      "debut_ms": 61840,
+      "fin_ms": 62360,
+      "index": 193
+    },
+    {
+      "mot": "le",
+      "debut_ms": 62360,
+      "fin_ms": 62520,
+      "index": 194
+    },
+    {
+      "mot": "roi",
+      "debut_ms": 62520,
+      "fin_ms": 62800,
+      "index": 195
+    },
+    {
+      "mot": "mais",
+      "debut_ms": 62800,
+      "fin_ms": 62920,
+      "index": 196
+    },
+    {
+      "mot": "qu'elle",
+      "debut_ms": 62920,
+      "fin_ms": 63320,
+      "index": 197
+    },
+    {
+      "mot": "n'avait",
+      "debut_ms": 63320,
+      "fin_ms": 63760,
+      "index": 198
+    },
+    {
+      "mot": "point",
+      "debut_ms": 63760,
+      "fin_ms": 64080,
+      "index": 199
+    },
+    {
+      "mot": "envie",
+      "debut_ms": 64080,
+      "fin_ms": 64400,
+      "index": 200
+    },
+    {
+      "mot": "de",
+      "debut_ms": 64400,
+      "fin_ms": 64440,
+      "index": 201
+    },
+    {
+      "mot": "se",
+      "debut_ms": 64440,
+      "fin_ms": 64680,
+      "index": 202
+    },
+    {
+      "mot": "marier",
+      "debut_ms": 64680,
+      "fin_ms": 65120,
+      "index": 203
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 65120,
+      "fin_ms": 65160,
+      "index": 204
+    },
+    {
+      "mot": "y",
+      "debut_ms": 65160,
+      "fin_ms": 66400,
+      "index": 205
+    },
+    {
+      "mot": "avait",
+      "debut_ms": 66400,
+      "fin_ms": 66520,
+      "index": 206
+    },
+    {
+      "mot": "un",
+      "debut_ms": 66520,
+      "fin_ms": 66680,
+      "index": 207
+    },
+    {
+      "mot": "jeune",
+      "debut_ms": 66680,
+      "fin_ms": 66920,
+      "index": 208
+    },
+    {
+      "mot": "garçon",
+      "debut_ms": 66920,
+      "fin_ms": 67440,
+      "index": 209
+    },
+    {
+      "mot": "à",
+      "debut_ms": 67440,
+      "fin_ms": 67720,
+      "index": 210
+    },
+    {
+      "mot": "la",
+      "debut_ms": 67720,
+      "fin_ms": 67760,
+      "index": 211
+    },
+    {
+      "mot": "cour",
+      "debut_ms": 67760,
+      "fin_ms": 68080,
+      "index": 212
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 68080,
+      "fin_ms": 68280,
+      "index": 213
+    },
+    {
+      "mot": "était",
+      "debut_ms": 68280,
+      "fin_ms": 68320,
+      "index": 214
+    },
+    {
+      "mot": "beau",
+      "debut_ms": 68320,
+      "fin_ms": 68520,
+      "index": 215
+    },
+    {
+      "mot": "comme",
+      "debut_ms": 68520,
+      "fin_ms": 68680,
+      "index": 216
+    },
+    {
+      "mot": "le",
+      "debut_ms": 68680,
+      "fin_ms": 68960,
+      "index": 217
+    },
+    {
+      "mot": "soleil",
+      "debut_ms": 68960,
+      "fin_ms": 69560,
+      "index": 218
+    },
+    {
+      "mot": "et",
+      "debut_ms": 69560,
+      "fin_ms": 69920,
+      "index": 219
+    },
+    {
+      "mot": "le",
+      "debut_ms": 69920,
+      "fin_ms": 70320,
+      "index": 220
+    },
+    {
+      "mot": "mieux",
+      "debut_ms": 70320,
+      "fin_ms": 70600,
+      "index": 221
+    },
+    {
+      "mot": "fait",
+      "debut_ms": 70600,
+      "fin_ms": 70880,
+      "index": 222
+    },
+    {
+      "mot": "de",
+      "debut_ms": 70880,
+      "fin_ms": 70920,
+      "index": 223
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 70920,
+      "fin_ms": 70960,
+      "index": 224
+    },
+    {
+      "mot": "le",
+      "debut_ms": 70960,
+      "fin_ms": 71000,
+      "index": 225
+    },
+    {
+      "mot": "royaume",
+      "debut_ms": 71000,
+      "fin_ms": 71400,
+      "index": 226
+    },
+    {
+      "mot": "à",
+      "debut_ms": 71400,
+      "fin_ms": 72000,
+      "index": 227
+    },
+    {
+      "mot": "cause",
+      "debut_ms": 72000,
+      "fin_ms": 72880,
+      "index": 228
+    },
+    {
+      "mot": "de",
+      "debut_ms": 72880,
+      "fin_ms": 72920,
+      "index": 229
+    },
+    {
+      "mot": "sa",
+      "debut_ms": 72920,
+      "fin_ms": 73240,
+      "index": 230
+    },
+    {
+      "mot": "bonne",
+      "debut_ms": 73240,
+      "fin_ms": 73440,
+      "index": 231
+    },
+    {
+      "mot": "grâce",
+      "debut_ms": 73440,
+      "fin_ms": 74040,
+      "index": 232
+    },
+    {
+      "mot": "et",
+      "debut_ms": 74040,
+      "fin_ms": 74440,
+      "index": 233
+    },
+    {
+      "mot": "de",
+      "debut_ms": 74440,
+      "fin_ms": 74480,
+      "index": 234
+    },
+    {
+      "mot": "son",
+      "debut_ms": 74480,
+      "fin_ms": 74720,
+      "index": 235
+    },
+    {
+      "mot": "esprit",
+      "debut_ms": 74720,
+      "fin_ms": 75000,
+      "index": 236
+    },
+    {
+      "mot": "on",
+      "debut_ms": 75000,
+      "fin_ms": 75040,
+      "index": 237
+    },
+    {
+      "mot": "le",
+      "debut_ms": 75040,
+      "fin_ms": 75400,
+      "index": 238
+    },
+    {
+      "mot": "nommait",
+      "debut_ms": 75400,
+      "fin_ms": 75760,
+      "index": 239
+    },
+    {
+      "mot": "Avenant",
+      "debut_ms": 75760,
+      "fin_ms": 76440,
+      "index": 240
+    },
+    {
+      "mot": "Tout",
+      "debut_ms": 76440,
+      "fin_ms": 77360,
+      "index": 241
+    },
+    {
+      "mot": "le",
+      "debut_ms": 77360,
+      "fin_ms": 77400,
+      "index": 242
+    },
+    {
+      "mot": "monde",
+      "debut_ms": 77400,
+      "fin_ms": 77560,
+      "index": 243
+    },
+    {
+      "mot": "l'aimait",
+      "debut_ms": 77560,
+      "fin_ms": 77800,
+      "index": 244
+    },
+    {
+      "mot": "hors",
+      "debut_ms": 77800,
+      "fin_ms": 78160,
+      "index": 245
+    },
+    {
+      "mot": "les",
+      "debut_ms": 78160,
+      "fin_ms": 78920,
+      "index": 246
+    },
+    {
+      "mot": "envieux",
+      "debut_ms": 78920,
+      "fin_ms": 79400,
+      "index": 247
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 79400,
+      "fin_ms": 79720,
+      "index": 248
+    },
+    {
+      "mot": "étaient",
+      "debut_ms": 79720,
+      "fin_ms": 80000,
+      "index": 249
+    },
+    {
+      "mot": "fâchés",
+      "debut_ms": 80000,
+      "fin_ms": 80720,
+      "index": 250
+    },
+    {
+      "mot": "que",
+      "debut_ms": 80720,
+      "fin_ms": 80760,
+      "index": 251
+    },
+    {
+      "mot": "le",
+      "debut_ms": 80760,
+      "fin_ms": 80800,
+      "index": 252
+    },
+    {
+      "mot": "roi",
+      "debut_ms": 80800,
+      "fin_ms": 81200,
+      "index": 253
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 81200,
+      "fin_ms": 81520,
+      "index": 254
+    },
+    {
+      "mot": "fît",
+      "debut_ms": 81520,
+      "fin_ms": 81680,
+      "index": 255
+    },
+    {
+      "mot": "du",
+      "debut_ms": 81680,
+      "fin_ms": 81720,
+      "index": 256
+    },
+    {
+      "mot": "bien",
+      "debut_ms": 81720,
+      "fin_ms": 82000,
+      "index": 257
+    },
+    {
+      "mot": "et",
+      "debut_ms": 82000,
+      "fin_ms": 82320,
+      "index": 258
+    },
+    {
+      "mot": "qu'il",
+      "debut_ms": 82320,
+      "fin_ms": 82480,
+      "index": 259
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 82480,
+      "fin_ms": 82800,
+      "index": 260
+    },
+    {
+      "mot": "confiât",
+      "debut_ms": 82800,
+      "fin_ms": 83240,
+      "index": 261
+    },
+    {
+      "mot": "tous",
+      "debut_ms": 83240,
+      "fin_ms": 83280,
+      "index": 262
+    },
+    {
+      "mot": "les",
+      "debut_ms": 83280,
+      "fin_ms": 83320,
+      "index": 263
+    },
+    {
+      "mot": "jours",
+      "debut_ms": 83320,
+      "fin_ms": 83720,
+      "index": 264
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 83720,
+      "fin_ms": 83960,
+      "index": 265
+    },
+    {
+      "mot": "affaires",
+      "debut_ms": 83960,
+      "fin_ms": 84760,
+      "index": 266
+    }
+  ]
+}
