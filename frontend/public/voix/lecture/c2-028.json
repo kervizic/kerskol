@@ -4,18 +4,18 @@
   "audio": {
     "opus": "c2-028.opus",
     "m4a": "c2-028.m4a",
-    "duree_ms": 81396
+    "duree_ms": 92626
   },
   "mots": [
     {
       "mot": "Dans",
       "debut_ms": 0,
-      "fin_ms": 200,
+      "fin_ms": 240,
       "index": 0
     },
     {
       "mot": "un",
-      "debut_ms": 200,
+      "debut_ms": 240,
       "fin_ms": 560,
       "index": 1
     },
@@ -46,18 +46,18 @@
     {
       "mot": "Et",
       "debut_ms": 2480,
-      "fin_ms": 2520,
+      "fin_ms": 2600,
       "index": 6
     },
     {
       "mot": "de",
-      "debut_ms": 2520,
-      "fin_ms": 2960,
+      "debut_ms": 2600,
+      "fin_ms": 3000,
       "index": 7
     },
     {
       "mot": "tous",
-      "debut_ms": 2960,
+      "debut_ms": 3000,
       "fin_ms": 3720,
       "index": 8
     },
@@ -82,18 +82,18 @@
     {
       "mot": "soleil",
       "debut_ms": 4560,
-      "fin_ms": 5200,
+      "fin_ms": 5160,
       "index": 12
     },
     {
       "mot": "exposé",
-      "debut_ms": 5200,
-      "fin_ms": 5920,
+      "debut_ms": 5160,
+      "fin_ms": 5960,
       "index": 13
     },
     {
       "mot": "Six",
-      "debut_ms": 5920,
+      "debut_ms": 5960,
       "fin_ms": 6120,
       "index": 14
     },
@@ -118,12 +118,12 @@
     {
       "mot": "un",
       "debut_ms": 7800,
-      "fin_ms": 7960,
+      "fin_ms": 8000,
       "index": 18
     },
     {
       "mot": "coche",
-      "debut_ms": 7960,
+      "debut_ms": 8000,
       "fin_ms": 9320,
       "index": 19
     },
@@ -136,30 +136,30 @@
     {
       "mot": "moine",
       "debut_ms": 10120,
-      "fin_ms": 10960,
+      "fin_ms": 10920,
       "index": 21
     },
     {
       "mot": "vieillards",
-      "debut_ms": 10960,
-      "fin_ms": 11920,
+      "debut_ms": 10920,
+      "fin_ms": 12120,
       "index": 22
     },
     {
       "mot": "tout",
-      "debut_ms": 11920,
-      "fin_ms": 12440,
+      "debut_ms": 12120,
+      "fin_ms": 12320,
       "index": 23
     },
     {
       "mot": "était",
-      "debut_ms": 12440,
-      "fin_ms": 12720,
+      "debut_ms": 12320,
+      "fin_ms": 12760,
       "index": 24
     },
     {
       "mot": "descendu",
-      "debut_ms": 12720,
+      "debut_ms": 12760,
       "fin_ms": 13880,
       "index": 25
     },
@@ -172,24 +172,24 @@
     {
       "mot": "suait",
       "debut_ms": 14480,
-      "fin_ms": 15360,
+      "fin_ms": 15440,
       "index": 27
     },
     {
       "mot": "soufflait",
-      "debut_ms": 15360,
+      "debut_ms": 15440,
       "fin_ms": 16440,
       "index": 28
     },
     {
       "mot": "était",
       "debut_ms": 16440,
-      "fin_ms": 16800,
+      "fin_ms": 16760,
       "index": 29
     },
     {
       "mot": "rendu",
-      "debut_ms": 16800,
+      "debut_ms": 16760,
       "fin_ms": 18000,
       "index": 30
     },
@@ -208,12 +208,12 @@
     {
       "mot": "survient",
       "debut_ms": 18840,
-      "fin_ms": 19240,
+      "fin_ms": 19200,
       "index": 33
     },
     {
       "mot": "et",
-      "debut_ms": 19240,
+      "debut_ms": 19200,
       "fin_ms": 19560,
       "index": 34
     },
@@ -226,12 +226,12 @@
     {
       "mot": "chevaux",
       "debut_ms": 19760,
-      "fin_ms": 20480,
+      "fin_ms": 20200,
       "index": 36
     },
     {
       "mot": "s’approche",
-      "debut_ms": 20480,
+      "debut_ms": 20200,
       "fin_ms": 20960,
       "index": 37
     },
@@ -244,30 +244,30 @@
     {
       "mot": "les",
       "debut_ms": 21160,
-      "fin_ms": 21440,
+      "fin_ms": 21400,
       "index": 39
     },
     {
       "mot": "animer",
-      "debut_ms": 21440,
-      "fin_ms": 21840,
+      "debut_ms": 21400,
+      "fin_ms": 21920,
       "index": 40
     },
     {
       "mot": "par",
-      "debut_ms": 21840,
+      "debut_ms": 21920,
       "fin_ms": 22240,
       "index": 41
     },
     {
       "mot": "son",
       "debut_ms": 22240,
-      "fin_ms": 22560,
+      "fin_ms": 22600,
       "index": 42
     },
     {
       "mot": "bourdonnement",
-      "debut_ms": 22560,
+      "debut_ms": 22600,
       "fin_ms": 23160,
       "index": 43
     },
@@ -286,12 +286,12 @@
     {
       "mot": "pique",
       "debut_ms": 24200,
-      "fin_ms": 24720,
+      "fin_ms": 24640,
       "index": 46
     },
     {
       "mot": "l’autre",
-      "debut_ms": 24720,
+      "debut_ms": 24640,
       "fin_ms": 25520,
       "index": 47
     },
@@ -328,12 +328,12 @@
     {
       "mot": "Qu’elle",
       "debut_ms": 26680,
-      "fin_ms": 26800,
+      "fin_ms": 26840,
       "index": 53
     },
     {
       "mot": "fait",
-      "debut_ms": 26800,
+      "debut_ms": 26840,
       "fin_ms": 27080,
       "index": 54
     },
@@ -358,12 +358,12 @@
     {
       "mot": "S’assied",
       "debut_ms": 28360,
-      "fin_ms": 28840,
+      "fin_ms": 28800,
       "index": 58
     },
     {
       "mot": "sur",
-      "debut_ms": 28840,
+      "debut_ms": 28800,
       "fin_ms": 29120,
       "index": 59
     },
@@ -376,12 +376,12 @@
     {
       "mot": "timon",
       "debut_ms": 29160,
-      "fin_ms": 29920,
+      "fin_ms": 29600,
       "index": 61
     },
     {
       "mot": "sur",
-      "debut_ms": 29920,
+      "debut_ms": 29600,
       "fin_ms": 30360,
       "index": 62
     },
@@ -406,12 +406,12 @@
     {
       "mot": "cocher",
       "debut_ms": 30600,
-      "fin_ms": 31840,
+      "fin_ms": 31800,
       "index": 66
     },
     {
       "mot": "Aussitôt",
-      "debut_ms": 31840,
+      "debut_ms": 31800,
       "fin_ms": 32120,
       "index": 67
     },
@@ -460,12 +460,12 @@
     {
       "mot": "les",
       "debut_ms": 33840,
-      "fin_ms": 34040,
+      "fin_ms": 34000,
       "index": 75
     },
     {
       "mot": "gens",
-      "debut_ms": 34040,
+      "debut_ms": 34000,
       "fin_ms": 34480,
       "index": 76
     },
@@ -514,30 +514,30 @@
     {
       "mot": "Va",
       "debut_ms": 37440,
-      "fin_ms": 38360,
+      "fin_ms": 38240,
       "index": 84
     },
     {
       "mot": "vient",
-      "debut_ms": 38360,
+      "debut_ms": 38240,
       "fin_ms": 39000,
       "index": 85
     },
     {
       "mot": "fait",
       "debut_ms": 39000,
-      "fin_ms": 39440,
+      "fin_ms": 39480,
       "index": 86
     },
     {
       "mot": "l’empressée",
-      "debut_ms": 39440,
-      "fin_ms": 40080,
+      "debut_ms": 39480,
+      "fin_ms": 39880,
       "index": 87
     },
     {
       "mot": "il",
-      "debut_ms": 40080,
+      "debut_ms": 39880,
       "fin_ms": 40280,
       "index": 88
     },
@@ -550,66 +550,66 @@
     {
       "mot": "que",
       "debut_ms": 40800,
-      "fin_ms": 40840,
+      "fin_ms": 40880,
       "index": 90
     },
     {
       "mot": "ce",
-      "debut_ms": 40840,
-      "fin_ms": 40880,
+      "debut_ms": 40880,
+      "fin_ms": 41680,
       "index": 91
     },
     {
       "mot": "soit",
-      "debut_ms": 40880,
-      "fin_ms": 41560,
+      "debut_ms": 41680,
+      "fin_ms": 41960,
       "index": 92
     },
     {
       "mot": "Un",
-      "debut_ms": 41560,
-      "fin_ms": 41680,
+      "debut_ms": 41960,
+      "fin_ms": 42120,
       "index": 93
     },
     {
       "mot": "sergent",
-      "debut_ms": 41680,
-      "fin_ms": 41880,
+      "debut_ms": 42120,
+      "fin_ms": 42480,
       "index": 94
     },
     {
       "mot": "de",
-      "debut_ms": 41880,
-      "fin_ms": 41920,
+      "debut_ms": 42480,
+      "fin_ms": 42520,
       "index": 95
     },
     {
       "mot": "bataille",
-      "debut_ms": 41920,
-      "fin_ms": 42240,
+      "debut_ms": 42520,
+      "fin_ms": 42560,
       "index": 96
     },
     {
       "mot": "allant",
-      "debut_ms": 42240,
-      "fin_ms": 42520,
+      "debut_ms": 42560,
+      "fin_ms": 42760,
       "index": 97
     },
     {
       "mot": "en",
-      "debut_ms": 42520,
+      "debut_ms": 42760,
       "fin_ms": 42880,
       "index": 98
     },
     {
       "mot": "chaque",
       "debut_ms": 42880,
-      "fin_ms": 43120,
+      "fin_ms": 43080,
       "index": 99
     },
     {
       "mot": "endroit",
-      "debut_ms": 43120,
+      "debut_ms": 43080,
       "fin_ms": 43480,
       "index": 100
     },
@@ -634,12 +634,12 @@
     {
       "mot": "gens",
       "debut_ms": 44440,
-      "fin_ms": 44880,
+      "fin_ms": 44720,
       "index": 104
     },
     {
       "mot": "et",
-      "debut_ms": 44880,
+      "debut_ms": 44720,
       "fin_ms": 45000,
       "index": 105
     },
@@ -712,18 +712,18 @@
     {
       "mot": "qu’elle",
       "debut_ms": 49240,
-      "fin_ms": 49640,
+      "fin_ms": 49720,
       "index": 117
     },
     {
       "mot": "agit",
-      "debut_ms": 49640,
-      "fin_ms": 49800,
+      "debut_ms": 49720,
+      "fin_ms": 49960,
       "index": 118
     },
     {
       "mot": "seule",
-      "debut_ms": 49800,
+      "debut_ms": 49960,
       "fin_ms": 50480,
       "index": 119
     },
@@ -784,24 +784,24 @@
     {
       "mot": "chevaux",
       "debut_ms": 52640,
-      "fin_ms": 53280,
+      "fin_ms": 53240,
       "index": 129
     },
     {
       "mot": "à",
-      "debut_ms": 53280,
+      "debut_ms": 53240,
       "fin_ms": 53920,
       "index": 130
     },
     {
       "mot": "se",
       "debut_ms": 53920,
-      "fin_ms": 54200,
+      "fin_ms": 54160,
       "index": 131
     },
     {
       "mot": "tirer",
-      "debut_ms": 54200,
+      "debut_ms": 54160,
       "fin_ms": 54480,
       "index": 132
     },
@@ -898,12 +898,12 @@
     {
       "mot": "bien",
       "debut_ms": 61760,
-      "fin_ms": 61960,
+      "fin_ms": 61920,
       "index": 148
     },
     {
       "mot": "de",
-      "debut_ms": 61960,
+      "debut_ms": 61920,
       "fin_ms": 62240,
       "index": 149
     },
@@ -916,12 +916,12 @@
     {
       "mot": "qu’alors",
       "debut_ms": 62760,
-      "fin_ms": 63120,
+      "fin_ms": 63080,
       "index": 151
     },
     {
       "mot": "il",
-      "debut_ms": 63120,
+      "debut_ms": 63080,
       "fin_ms": 63160,
       "index": 152
     },
@@ -946,24 +946,24 @@
     {
       "mot": "s’en",
       "debut_ms": 65440,
-      "fin_ms": 65760,
+      "fin_ms": 65720,
       "index": 156
     },
     {
       "mot": "va",
-      "debut_ms": 65760,
-      "fin_ms": 65800,
+      "debut_ms": 65720,
+      "fin_ms": 65760,
       "index": 157
     },
     {
       "mot": "chanter",
-      "debut_ms": 65800,
-      "fin_ms": 66080,
+      "debut_ms": 65760,
+      "fin_ms": 66040,
       "index": 158
     },
     {
       "mot": "à",
-      "debut_ms": 66080,
+      "debut_ms": 66040,
       "fin_ms": 66760,
       "index": 159
     },
@@ -982,24 +982,24 @@
     {
       "mot": "Et",
       "debut_ms": 66840,
-      "fin_ms": 66880,
+      "fin_ms": 67120,
       "index": 162
     },
     {
       "mot": "fait",
-      "debut_ms": 66880,
-      "fin_ms": 67120,
+      "debut_ms": 67120,
+      "fin_ms": 67480,
       "index": 163
     },
     {
       "mot": "cent",
-      "debut_ms": 67120,
-      "fin_ms": 67480,
+      "debut_ms": 67480,
+      "fin_ms": 68080,
       "index": 164
     },
     {
       "mot": "sottises",
-      "debut_ms": 67480,
+      "debut_ms": 68080,
       "fin_ms": 68320,
       "index": 165
     },
@@ -1036,307 +1036,307 @@
     {
       "mot": "le",
       "debut_ms": 70680,
-      "fin_ms": 70720,
+      "fin_ms": 70960,
       "index": 171
     },
     {
       "mot": "coche",
-      "debut_ms": 70720,
-      "fin_ms": 70960,
+      "debut_ms": 70960,
+      "fin_ms": 71480,
       "index": 172
     },
     {
       "mot": "arrive",
-      "debut_ms": 70960,
-      "fin_ms": 71120,
+      "debut_ms": 71480,
+      "fin_ms": 71960,
       "index": 173
     },
     {
       "mot": "au",
-      "debut_ms": 71120,
-      "fin_ms": 71160,
+      "debut_ms": 71960,
+      "fin_ms": 72200,
       "index": 174
     },
     {
       "mot": "haut",
-      "debut_ms": 71160,
-      "fin_ms": 71200,
+      "debut_ms": 72200,
+      "fin_ms": 72480,
       "index": 175
     },
     {
       "mot": "Respirons",
-      "debut_ms": 71200,
-      "fin_ms": 71440,
+      "debut_ms": 72480,
+      "fin_ms": 73920,
       "index": 176
     },
     {
       "mot": "maintenant",
-      "debut_ms": 71440,
-      "fin_ms": 71960,
+      "debut_ms": 73920,
+      "fin_ms": 74320,
       "index": 177
     },
     {
       "mot": "dit",
-      "debut_ms": 71960,
-      "fin_ms": 72000,
+      "debut_ms": 74320,
+      "fin_ms": 74360,
       "index": 178
     },
     {
       "mot": "la",
-      "debut_ms": 72000,
-      "fin_ms": 72160,
+      "debut_ms": 74360,
+      "fin_ms": 75240,
       "index": 179
     },
     {
       "mot": "mouche",
-      "debut_ms": 72160,
-      "fin_ms": 72200,
+      "debut_ms": 75240,
+      "fin_ms": 75560,
       "index": 180
     },
     {
       "mot": "aussitôt",
-      "debut_ms": 72200,
-      "fin_ms": 72480,
+      "debut_ms": 75560,
+      "fin_ms": 76200,
       "index": 181
     },
     {
       "mot": "J’ai",
-      "debut_ms": 72480,
-      "fin_ms": 73360,
+      "debut_ms": 76200,
+      "fin_ms": 76800,
       "index": 182
     },
     {
       "mot": "tant",
-      "debut_ms": 73360,
-      "fin_ms": 73400,
+      "debut_ms": 76800,
+      "fin_ms": 76840,
       "index": 183
     },
     {
       "mot": "fait",
-      "debut_ms": 73400,
-      "fin_ms": 73440,
+      "debut_ms": 76840,
+      "fin_ms": 77240,
       "index": 184
     },
     {
       "mot": "que",
-      "debut_ms": 73440,
-      "fin_ms": 73480,
+      "debut_ms": 77240,
+      "fin_ms": 77280,
       "index": 185
     },
     {
       "mot": "nos",
-      "debut_ms": 73480,
-      "fin_ms": 73520,
+      "debut_ms": 77280,
+      "fin_ms": 77320,
       "index": 186
     },
     {
       "mot": "gens",
-      "debut_ms": 73520,
-      "fin_ms": 73560,
+      "debut_ms": 77320,
+      "fin_ms": 77680,
       "index": 187
     },
     {
       "mot": "sont",
-      "debut_ms": 73560,
-      "fin_ms": 73600,
+      "debut_ms": 77680,
+      "fin_ms": 77960,
       "index": 188
     },
     {
       "mot": "enfin",
-      "debut_ms": 73600,
-      "fin_ms": 73920,
+      "debut_ms": 77960,
+      "fin_ms": 78400,
       "index": 189
     },
     {
       "mot": "dans",
-      "debut_ms": 73920,
-      "fin_ms": 73960,
+      "debut_ms": 78400,
+      "fin_ms": 78640,
       "index": 190
     },
     {
       "mot": "la",
-      "debut_ms": 73960,
-      "fin_ms": 74000,
+      "debut_ms": 78640,
+      "fin_ms": 78680,
       "index": 191
     },
     {
       "mot": "plaine",
-      "debut_ms": 74000,
-      "fin_ms": 74040,
+      "debut_ms": 78680,
+      "fin_ms": 79120,
       "index": 192
     },
     {
       "mot": "Çà",
-      "debut_ms": 74040,
-      "fin_ms": 74320,
+      "debut_ms": 79120,
+      "fin_ms": 80160,
       "index": 193
     },
     {
       "mot": "messieurs",
-      "debut_ms": 74320,
-      "fin_ms": 75240,
+      "debut_ms": 80160,
+      "fin_ms": 80680,
       "index": 194
     },
     {
       "mot": "les",
-      "debut_ms": 75240,
-      "fin_ms": 75320,
+      "debut_ms": 80680,
+      "fin_ms": 80720,
       "index": 195
     },
     {
       "mot": "chevaux",
-      "debut_ms": 75320,
-      "fin_ms": 75560,
+      "debut_ms": 80720,
+      "fin_ms": 81280,
       "index": 196
     },
     {
       "mot": "payez-moi",
-      "debut_ms": 75560,
-      "fin_ms": 75600,
+      "debut_ms": 81280,
+      "fin_ms": 82160,
       "index": 197
     },
     {
       "mot": "de",
-      "debut_ms": 75600,
-      "fin_ms": 75640,
+      "debut_ms": 82160,
+      "fin_ms": 82400,
       "index": 198
     },
     {
       "mot": "ma",
-      "debut_ms": 75640,
-      "fin_ms": 75680,
+      "debut_ms": 82400,
+      "fin_ms": 82440,
       "index": 199
     },
     {
       "mot": "peine",
-      "debut_ms": 75680,
-      "fin_ms": 75720,
+      "debut_ms": 82440,
+      "fin_ms": 82840,
       "index": 200
     },
     {
       "mot": "Ainsi",
-      "debut_ms": 75720,
-      "fin_ms": 75880,
+      "debut_ms": 82840,
+      "fin_ms": 83720,
       "index": 201
     },
     {
       "mot": "certaines",
-      "debut_ms": 75880,
-      "fin_ms": 75920,
+      "debut_ms": 83720,
+      "fin_ms": 84200,
       "index": 202
     },
     {
       "mot": "gens",
-      "debut_ms": 75920,
-      "fin_ms": 76200,
+      "debut_ms": 84200,
+      "fin_ms": 84640,
       "index": 203
     },
     {
       "mot": "faisant",
-      "debut_ms": 76200,
-      "fin_ms": 76800,
+      "debut_ms": 84640,
+      "fin_ms": 85280,
       "index": 204
     },
     {
       "mot": "les",
-      "debut_ms": 76800,
-      "fin_ms": 76840,
+      "debut_ms": 85280,
+      "fin_ms": 85320,
       "index": 205
     },
     {
       "mot": "empressés",
-      "debut_ms": 76840,
-      "fin_ms": 77240,
+      "debut_ms": 85320,
+      "fin_ms": 85760,
       "index": 206
     },
     {
       "mot": "S’introduisent",
-      "debut_ms": 77240,
-      "fin_ms": 77760,
+      "debut_ms": 85760,
+      "fin_ms": 86760,
       "index": 207
     },
     {
       "mot": "dans",
-      "debut_ms": 77760,
-      "fin_ms": 77960,
+      "debut_ms": 86760,
+      "fin_ms": 86920,
       "index": 208
     },
     {
       "mot": "les",
-      "debut_ms": 77960,
-      "fin_ms": 78000,
+      "debut_ms": 86920,
+      "fin_ms": 87160,
       "index": 209
     },
     {
       "mot": "affaires",
-      "debut_ms": 78000,
-      "fin_ms": 78400,
+      "debut_ms": 87160,
+      "fin_ms": 87600,
       "index": 210
     },
     {
       "mot": "Ils",
-      "debut_ms": 78400,
-      "fin_ms": 78440,
+      "debut_ms": 87600,
+      "fin_ms": 87880,
       "index": 211
     },
     {
       "mot": "font",
-      "debut_ms": 78440,
-      "fin_ms": 78640,
+      "debut_ms": 87880,
+      "fin_ms": 88240,
       "index": 212
     },
     {
       "mot": "partout",
-      "debut_ms": 78640,
-      "fin_ms": 78680,
+      "debut_ms": 88240,
+      "fin_ms": 88480,
       "index": 213
     },
     {
       "mot": "les",
-      "debut_ms": 78680,
-      "fin_ms": 78720,
+      "debut_ms": 88480,
+      "fin_ms": 88720,
       "index": 214
     },
     {
       "mot": "nécessaires",
-      "debut_ms": 78720,
-      "fin_ms": 79080,
+      "debut_ms": 88720,
+      "fin_ms": 89440,
       "index": 215
     },
     {
       "mot": "Et",
-      "debut_ms": 79080,
-      "fin_ms": 79120,
+      "debut_ms": 89440,
+      "fin_ms": 89920,
       "index": 216
     },
     {
       "mot": "partout",
-      "debut_ms": 79120,
-      "fin_ms": 79160,
+      "debut_ms": 89920,
+      "fin_ms": 90440,
       "index": 217
     },
     {
       "mot": "importuns",
-      "debut_ms": 79160,
-      "fin_ms": 80120,
+      "debut_ms": 90440,
+      "fin_ms": 91080,
       "index": 218
     },
     {
       "mot": "devraient",
-      "debut_ms": 80120,
-      "fin_ms": 80160,
+      "debut_ms": 91080,
+      "fin_ms": 91440,
       "index": 219
     },
     {
       "mot": "être",
-      "debut_ms": 80160,
-      "fin_ms": 80720,
+      "debut_ms": 91440,
+      "fin_ms": 91640,
       "index": 220
     },
     {
       "mot": "chassés",
-      "debut_ms": 80720,
-      "fin_ms": 81240,
+      "debut_ms": 91640,
+      "fin_ms": 92600,
       "index": 221
     }
   ]

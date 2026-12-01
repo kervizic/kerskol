@@ -4,109 +4,109 @@
   "audio": {
     "opus": "c2-036.opus",
     "m4a": "c2-036.m4a",
-    "duree_ms": 4506
+    "duree_ms": 7646
   },
   "mots": [
     {
       "mot": "Essuyez",
-      "debut_ms": 150,
-      "fin_ms": 750,
+      "debut_ms": 0,
+      "fin_ms": 1200,
       "index": 0
     },
     {
       "mot": "votre",
-      "debut_ms": 750,
-      "fin_ms": 790,
+      "debut_ms": 1200,
+      "fin_ms": 1840,
       "index": 1
     },
     {
       "mot": "S",
-      "debut_ms": 790,
-      "fin_ms": 830,
+      "debut_ms": 1840,
+      "fin_ms": 2200,
       "index": 2
     },
     {
       "mot": "V",
-      "debut_ms": 830,
-      "fin_ms": 870,
+      "debut_ms": 2200,
+      "fin_ms": 2440,
       "index": 3
     },
     {
       "mot": "P",
-      "debut_ms": 870,
-      "fin_ms": 910,
+      "debut_ms": 2440,
+      "fin_ms": 3400,
       "index": 4
     },
     {
       "mot": "Il",
-      "debut_ms": 910,
-      "fin_ms": 1310,
+      "debut_ms": 3400,
+      "fin_ms": 4120,
       "index": 5
     },
     {
       "mot": "faut",
-      "debut_ms": 1310,
-      "fin_ms": 1510,
+      "debut_ms": 4120,
+      "fin_ms": 4320,
       "index": 6
     },
     {
       "mot": "me",
-      "debut_ms": 1510,
-      "fin_ms": 1990,
+      "debut_ms": 4320,
+      "fin_ms": 4360,
       "index": 7
     },
     {
       "mot": "prendre",
-      "debut_ms": 1990,
-      "fin_ms": 2310,
+      "debut_ms": 4360,
+      "fin_ms": 5120,
       "index": 8
     },
     {
       "mot": "comme",
-      "debut_ms": 2310,
-      "fin_ms": 2750,
+      "debut_ms": 5120,
+      "fin_ms": 5560,
       "index": 9
     },
     {
       "mot": "je",
-      "debut_ms": 2750,
-      "fin_ms": 3070,
+      "debut_ms": 5560,
+      "fin_ms": 5880,
       "index": 10
     },
     {
       "mot": "suis",
-      "debut_ms": 3070,
-      "fin_ms": 3510,
+      "debut_ms": 5880,
+      "fin_ms": 6320,
       "index": 11
     },
     {
       "mot": "et",
-      "debut_ms": 3510,
-      "fin_ms": 3670,
+      "debut_ms": 6320,
+      "fin_ms": 6480,
       "index": 12
     },
     {
       "mot": "ne",
-      "debut_ms": 3670,
-      "fin_ms": 3710,
+      "debut_ms": 6480,
+      "fin_ms": 6520,
       "index": 13
     },
     {
       "mot": "pas",
-      "debut_ms": 3710,
-      "fin_ms": 3830,
+      "debut_ms": 6520,
+      "fin_ms": 6640,
       "index": 14
     },
     {
       "mot": "trop",
-      "debut_ms": 3830,
-      "fin_ms": 4030,
+      "debut_ms": 6640,
+      "fin_ms": 6840,
       "index": 15
     },
     {
       "mot": "serrer",
-      "debut_ms": 4030,
-      "fin_ms": 4350,
+      "debut_ms": 6840,
+      "fin_ms": 7640,
       "index": 16
     }
   ]

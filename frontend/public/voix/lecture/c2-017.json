@@ -1,0 +1,1055 @@
+{
+  "id": "c2-017",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-017.opus",
+    "m4a": "c2-017.m4a",
+    "duree_ms": 83706
+  },
+  "mots": [
+    {
+      "mot": "Il",
+      "debut_ms": 0,
+      "fin_ms": 600,
+      "index": 0
+    },
+    {
+      "mot": "était",
+      "debut_ms": 600,
+      "fin_ms": 840,
+      "index": 1
+    },
+    {
+      "mot": "un",
+      "debut_ms": 840,
+      "fin_ms": 960,
+      "index": 2
+    },
+    {
+      "mot": "grand",
+      "debut_ms": 960,
+      "fin_ms": 1320,
+      "index": 3
+    },
+    {
+      "mot": "mur",
+      "debut_ms": 1320,
+      "fin_ms": 1800,
+      "index": 4
+    },
+    {
+      "mot": "blanc",
+      "debut_ms": 1800,
+      "fin_ms": 2640,
+      "index": 5
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 2640,
+      "fin_ms": 3200,
+      "index": 6
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 3200,
+      "fin_ms": 3400,
+      "index": 7
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 3400,
+      "fin_ms": 3440,
+      "index": 8
+    },
+    {
+      "mot": "Contre",
+      "debut_ms": 3440,
+      "fin_ms": 3680,
+      "index": 9
+    },
+    {
+      "mot": "le",
+      "debut_ms": 3680,
+      "fin_ms": 3960,
+      "index": 10
+    },
+    {
+      "mot": "mur",
+      "debut_ms": 3960,
+      "fin_ms": 4280,
+      "index": 11
+    },
+    {
+      "mot": "une",
+      "debut_ms": 4280,
+      "fin_ms": 4560,
+      "index": 12
+    },
+    {
+      "mot": "échelle",
+      "debut_ms": 4560,
+      "fin_ms": 5160,
+      "index": 13
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 5160,
+      "fin_ms": 5640,
+      "index": 14
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 5640,
+      "fin_ms": 6000,
+      "index": 15
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 6000,
+      "fin_ms": 6560,
+      "index": 16
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 6560,
+      "fin_ms": 6840,
+      "index": 17
+    },
+    {
+      "mot": "par",
+      "debut_ms": 6840,
+      "fin_ms": 7120,
+      "index": 18
+    },
+    {
+      "mot": "terre",
+      "debut_ms": 7120,
+      "fin_ms": 7640,
+      "index": 19
+    },
+    {
+      "mot": "un",
+      "debut_ms": 7640,
+      "fin_ms": 7920,
+      "index": 20
+    },
+    {
+      "mot": "hareng",
+      "debut_ms": 7920,
+      "fin_ms": 8440,
+      "index": 21
+    },
+    {
+      "mot": "saur",
+      "debut_ms": 8440,
+      "fin_ms": 9000,
+      "index": 22
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 9000,
+      "fin_ms": 9520,
+      "index": 23
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 9520,
+      "fin_ms": 9840,
+      "index": 24
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 9840,
+      "fin_ms": 11280,
+      "index": 25
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 11280,
+      "fin_ms": 11560,
+      "index": 26
+    },
+    {
+      "mot": "vient",
+      "debut_ms": 11560,
+      "fin_ms": 12400,
+      "index": 27
+    },
+    {
+      "mot": "tenant",
+      "debut_ms": 12400,
+      "fin_ms": 12680,
+      "index": 28
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 12680,
+      "fin_ms": 12840,
+      "index": 29
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 12840,
+      "fin_ms": 13120,
+      "index": 30
+    },
+    {
+      "mot": "mains",
+      "debut_ms": 13120,
+      "fin_ms": 13640,
+      "index": 31
+    },
+    {
+      "mot": "sales",
+      "debut_ms": 13640,
+      "fin_ms": 14360,
+      "index": 32
+    },
+    {
+      "mot": "sales",
+      "debut_ms": 14360,
+      "fin_ms": 14960,
+      "index": 33
+    },
+    {
+      "mot": "sales",
+      "debut_ms": 14960,
+      "fin_ms": 15600,
+      "index": 34
+    },
+    {
+      "mot": "Un",
+      "debut_ms": 15600,
+      "fin_ms": 16040,
+      "index": 35
+    },
+    {
+      "mot": "marteau",
+      "debut_ms": 16040,
+      "fin_ms": 16880,
+      "index": 36
+    },
+    {
+      "mot": "lourd",
+      "debut_ms": 16880,
+      "fin_ms": 17120,
+      "index": 37
+    },
+    {
+      "mot": "un",
+      "debut_ms": 17120,
+      "fin_ms": 17360,
+      "index": 38
+    },
+    {
+      "mot": "grand",
+      "debut_ms": 17360,
+      "fin_ms": 17680,
+      "index": 39
+    },
+    {
+      "mot": "clou",
+      "debut_ms": 17680,
+      "fin_ms": 18120,
+      "index": 40
+    },
+    {
+      "mot": "pointu",
+      "debut_ms": 18120,
+      "fin_ms": 18680,
+      "index": 41
+    },
+    {
+      "mot": "pointu",
+      "debut_ms": 18680,
+      "fin_ms": 19240,
+      "index": 42
+    },
+    {
+      "mot": "pointu",
+      "debut_ms": 19240,
+      "fin_ms": 20160,
+      "index": 43
+    },
+    {
+      "mot": "Un",
+      "debut_ms": 20160,
+      "fin_ms": 20280,
+      "index": 44
+    },
+    {
+      "mot": "peloton",
+      "debut_ms": 20280,
+      "fin_ms": 20640,
+      "index": 45
+    },
+    {
+      "mot": "de",
+      "debut_ms": 20640,
+      "fin_ms": 20840,
+      "index": 46
+    },
+    {
+      "mot": "ficelle",
+      "debut_ms": 20840,
+      "fin_ms": 21480,
+      "index": 47
+    },
+    {
+      "mot": "gros",
+      "debut_ms": 21480,
+      "fin_ms": 21800,
+      "index": 48
+    },
+    {
+      "mot": "gros",
+      "debut_ms": 21800,
+      "fin_ms": 22040,
+      "index": 49
+    },
+    {
+      "mot": "gros",
+      "debut_ms": 22040,
+      "fin_ms": 22520,
+      "index": 50
+    },
+    {
+      "mot": "Alors",
+      "debut_ms": 22520,
+      "fin_ms": 22880,
+      "index": 51
+    },
+    {
+      "mot": "il",
+      "debut_ms": 22880,
+      "fin_ms": 22920,
+      "index": 52
+    },
+    {
+      "mot": "monte",
+      "debut_ms": 22920,
+      "fin_ms": 23880,
+      "index": 53
+    },
+    {
+      "mot": "à",
+      "debut_ms": 23880,
+      "fin_ms": 24880,
+      "index": 54
+    },
+    {
+      "mot": "l'échelle",
+      "debut_ms": 24880,
+      "fin_ms": 25880,
+      "index": 55
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 25880,
+      "fin_ms": 26520,
+      "index": 56
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 26520,
+      "fin_ms": 27040,
+      "index": 57
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 27040,
+      "fin_ms": 27520,
+      "index": 58
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 27520,
+      "fin_ms": 27640,
+      "index": 59
+    },
+    {
+      "mot": "plante",
+      "debut_ms": 27640,
+      "fin_ms": 28280,
+      "index": 60
+    },
+    {
+      "mot": "le",
+      "debut_ms": 28280,
+      "fin_ms": 28560,
+      "index": 61
+    },
+    {
+      "mot": "clou",
+      "debut_ms": 28560,
+      "fin_ms": 28800,
+      "index": 62
+    },
+    {
+      "mot": "pointu",
+      "debut_ms": 28800,
+      "fin_ms": 29280,
+      "index": 63
+    },
+    {
+      "mot": "toc",
+      "debut_ms": 29280,
+      "fin_ms": 29840,
+      "index": 64
+    },
+    {
+      "mot": "toc",
+      "debut_ms": 29840,
+      "fin_ms": 30480,
+      "index": 65
+    },
+    {
+      "mot": "toc",
+      "debut_ms": 30480,
+      "fin_ms": 30960,
+      "index": 66
+    },
+    {
+      "mot": "Tout",
+      "debut_ms": 30960,
+      "fin_ms": 31480,
+      "index": 67
+    },
+    {
+      "mot": "en",
+      "debut_ms": 31480,
+      "fin_ms": 31640,
+      "index": 68
+    },
+    {
+      "mot": "haut",
+      "debut_ms": 31640,
+      "fin_ms": 31680,
+      "index": 69
+    },
+    {
+      "mot": "du",
+      "debut_ms": 31680,
+      "fin_ms": 31720,
+      "index": 70
+    },
+    {
+      "mot": "grand",
+      "debut_ms": 31720,
+      "fin_ms": 32080,
+      "index": 71
+    },
+    {
+      "mot": "mur",
+      "debut_ms": 32080,
+      "fin_ms": 32600,
+      "index": 72
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 32600,
+      "fin_ms": 33040,
+      "index": 73
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 33040,
+      "fin_ms": 33520,
+      "index": 74
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 33520,
+      "fin_ms": 34000,
+      "index": 75
+    },
+    {
+      "mot": "nu",
+      "debut_ms": 34000,
+      "fin_ms": 35320,
+      "index": 76
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 35320,
+      "fin_ms": 35680,
+      "index": 77
+    },
+    {
+      "mot": "laisse",
+      "debut_ms": 35680,
+      "fin_ms": 36200,
+      "index": 78
+    },
+    {
+      "mot": "aller",
+      "debut_ms": 36200,
+      "fin_ms": 36560,
+      "index": 79
+    },
+    {
+      "mot": "le",
+      "debut_ms": 36560,
+      "fin_ms": 36880,
+      "index": 80
+    },
+    {
+      "mot": "marteau",
+      "debut_ms": 36880,
+      "fin_ms": 37120,
+      "index": 81
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 37120,
+      "fin_ms": 37480,
+      "index": 82
+    },
+    {
+      "mot": "tombe",
+      "debut_ms": 37480,
+      "fin_ms": 38360,
+      "index": 83
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 38360,
+      "fin_ms": 38600,
+      "index": 84
+    },
+    {
+      "mot": "tombe",
+      "debut_ms": 38600,
+      "fin_ms": 39160,
+      "index": 85
+    },
+    {
+      "mot": "qui",
+      "debut_ms": 39160,
+      "fin_ms": 39560,
+      "index": 86
+    },
+    {
+      "mot": "tombe",
+      "debut_ms": 39560,
+      "fin_ms": 40320,
+      "index": 87
+    },
+    {
+      "mot": "Attache",
+      "debut_ms": 40320,
+      "fin_ms": 40920,
+      "index": 88
+    },
+    {
+      "mot": "au",
+      "debut_ms": 40920,
+      "fin_ms": 40960,
+      "index": 89
+    },
+    {
+      "mot": "clou",
+      "debut_ms": 40960,
+      "fin_ms": 41000,
+      "index": 90
+    },
+    {
+      "mot": "la",
+      "debut_ms": 41000,
+      "fin_ms": 41240,
+      "index": 91
+    },
+    {
+      "mot": "ficelle",
+      "debut_ms": 41240,
+      "fin_ms": 42200,
+      "index": 92
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 42200,
+      "fin_ms": 43880,
+      "index": 93
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 43880,
+      "fin_ms": 44520,
+      "index": 94
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 44520,
+      "fin_ms": 44800,
+      "index": 95
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 44800,
+      "fin_ms": 45120,
+      "index": 96
+    },
+    {
+      "mot": "au",
+      "debut_ms": 45120,
+      "fin_ms": 45280,
+      "index": 97
+    },
+    {
+      "mot": "bout",
+      "debut_ms": 45280,
+      "fin_ms": 45320,
+      "index": 98
+    },
+    {
+      "mot": "le",
+      "debut_ms": 45320,
+      "fin_ms": 45360,
+      "index": 99
+    },
+    {
+      "mot": "hareng",
+      "debut_ms": 45360,
+      "fin_ms": 45760,
+      "index": 100
+    },
+    {
+      "mot": "saur",
+      "debut_ms": 45760,
+      "fin_ms": 46320,
+      "index": 101
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 46320,
+      "fin_ms": 47000,
+      "index": 102
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 47000,
+      "fin_ms": 47480,
+      "index": 103
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 47480,
+      "fin_ms": 48640,
+      "index": 104
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 48640,
+      "fin_ms": 48880,
+      "index": 105
+    },
+    {
+      "mot": "redescend",
+      "debut_ms": 48880,
+      "fin_ms": 49360,
+      "index": 106
+    },
+    {
+      "mot": "de",
+      "debut_ms": 49360,
+      "fin_ms": 49440,
+      "index": 107
+    },
+    {
+      "mot": "l'échelle",
+      "debut_ms": 49440,
+      "fin_ms": 50360,
+      "index": 108
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 50360,
+      "fin_ms": 50760,
+      "index": 109
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 50760,
+      "fin_ms": 51320,
+      "index": 110
+    },
+    {
+      "mot": "haute",
+      "debut_ms": 51320,
+      "fin_ms": 51880,
+      "index": 111
+    },
+    {
+      "mot": "L'emporte",
+      "debut_ms": 51880,
+      "fin_ms": 52200,
+      "index": 112
+    },
+    {
+      "mot": "avec",
+      "debut_ms": 52200,
+      "fin_ms": 52680,
+      "index": 113
+    },
+    {
+      "mot": "le",
+      "debut_ms": 52680,
+      "fin_ms": 53040,
+      "index": 114
+    },
+    {
+      "mot": "marteau",
+      "debut_ms": 53040,
+      "fin_ms": 53520,
+      "index": 115
+    },
+    {
+      "mot": "lourd",
+      "debut_ms": 53520,
+      "fin_ms": 54280,
+      "index": 116
+    },
+    {
+      "mot": "lourd",
+      "debut_ms": 54280,
+      "fin_ms": 54800,
+      "index": 117
+    },
+    {
+      "mot": "lourd",
+      "debut_ms": 54800,
+      "fin_ms": 55280,
+      "index": 118
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 55280,
+      "fin_ms": 55680,
+      "index": 119
+    },
+    {
+      "mot": "puis",
+      "debut_ms": 55680,
+      "fin_ms": 55840,
+      "index": 120
+    },
+    {
+      "mot": "il",
+      "debut_ms": 55840,
+      "fin_ms": 56200,
+      "index": 121
+    },
+    {
+      "mot": "s'en",
+      "debut_ms": 56200,
+      "fin_ms": 56800,
+      "index": 122
+    },
+    {
+      "mot": "va",
+      "debut_ms": 56800,
+      "fin_ms": 57040,
+      "index": 123
+    },
+    {
+      "mot": "ailleurs",
+      "debut_ms": 57040,
+      "fin_ms": 57760,
+      "index": 124
+    },
+    {
+      "mot": "loin",
+      "debut_ms": 57760,
+      "fin_ms": 58280,
+      "index": 125
+    },
+    {
+      "mot": "loin",
+      "debut_ms": 58280,
+      "fin_ms": 58960,
+      "index": 126
+    },
+    {
+      "mot": "loin",
+      "debut_ms": 58960,
+      "fin_ms": 59680,
+      "index": 127
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 59680,
+      "fin_ms": 60520,
+      "index": 128
+    },
+    {
+      "mot": "depuis",
+      "debut_ms": 60520,
+      "fin_ms": 60880,
+      "index": 129
+    },
+    {
+      "mot": "le",
+      "debut_ms": 60880,
+      "fin_ms": 61320,
+      "index": 130
+    },
+    {
+      "mot": "hareng",
+      "debut_ms": 61320,
+      "fin_ms": 61680,
+      "index": 131
+    },
+    {
+      "mot": "saur",
+      "debut_ms": 61680,
+      "fin_ms": 62320,
+      "index": 132
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 62320,
+      "fin_ms": 63000,
+      "index": 133
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 63000,
+      "fin_ms": 63560,
+      "index": 134
+    },
+    {
+      "mot": "sec",
+      "debut_ms": 63560,
+      "fin_ms": 64200,
+      "index": 135
+    },
+    {
+      "mot": "Au",
+      "debut_ms": 64200,
+      "fin_ms": 64760,
+      "index": 136
+    },
+    {
+      "mot": "bout",
+      "debut_ms": 64760,
+      "fin_ms": 64840,
+      "index": 137
+    },
+    {
+      "mot": "de",
+      "debut_ms": 64840,
+      "fin_ms": 64960,
+      "index": 138
+    },
+    {
+      "mot": "cette",
+      "debut_ms": 64960,
+      "fin_ms": 65200,
+      "index": 139
+    },
+    {
+      "mot": "ficelle",
+      "debut_ms": 65200,
+      "fin_ms": 65800,
+      "index": 140
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 65800,
+      "fin_ms": 66560,
+      "index": 141
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 66560,
+      "fin_ms": 67200,
+      "index": 142
+    },
+    {
+      "mot": "longue",
+      "debut_ms": 67200,
+      "fin_ms": 68080,
+      "index": 143
+    },
+    {
+      "mot": "Très",
+      "debut_ms": 68080,
+      "fin_ms": 68640,
+      "index": 144
+    },
+    {
+      "mot": "lentement",
+      "debut_ms": 68640,
+      "fin_ms": 68920,
+      "index": 145
+    },
+    {
+      "mot": "se",
+      "debut_ms": 68920,
+      "fin_ms": 69160,
+      "index": 146
+    },
+    {
+      "mot": "balance",
+      "debut_ms": 69160,
+      "fin_ms": 69720,
+      "index": 147
+    },
+    {
+      "mot": "toujours",
+      "debut_ms": 69720,
+      "fin_ms": 70480,
+      "index": 148
+    },
+    {
+      "mot": "toujours",
+      "debut_ms": 70480,
+      "fin_ms": 71240,
+      "index": 149
+    },
+    {
+      "mot": "toujours",
+      "debut_ms": 71240,
+      "fin_ms": 73040,
+      "index": 150
+    },
+    {
+      "mot": "J'ai",
+      "debut_ms": 73040,
+      "fin_ms": 73320,
+      "index": 151
+    },
+    {
+      "mot": "composé",
+      "debut_ms": 73320,
+      "fin_ms": 73840,
+      "index": 152
+    },
+    {
+      "mot": "cette",
+      "debut_ms": 73840,
+      "fin_ms": 74240,
+      "index": 153
+    },
+    {
+      "mot": "histoire",
+      "debut_ms": 74240,
+      "fin_ms": 74880,
+      "index": 154
+    },
+    {
+      "mot": "simple",
+      "debut_ms": 74880,
+      "fin_ms": 75320,
+      "index": 155
+    },
+    {
+      "mot": "simple",
+      "debut_ms": 75320,
+      "fin_ms": 75840,
+      "index": 156
+    },
+    {
+      "mot": "simple",
+      "debut_ms": 75840,
+      "fin_ms": 76440,
+      "index": 157
+    },
+    {
+      "mot": "Pour",
+      "debut_ms": 76440,
+      "fin_ms": 76640,
+      "index": 158
+    },
+    {
+      "mot": "mettre",
+      "debut_ms": 76640,
+      "fin_ms": 76960,
+      "index": 159
+    },
+    {
+      "mot": "en",
+      "debut_ms": 76960,
+      "fin_ms": 77520,
+      "index": 160
+    },
+    {
+      "mot": "fureur",
+      "debut_ms": 77520,
+      "fin_ms": 78040,
+      "index": 161
+    },
+    {
+      "mot": "les",
+      "debut_ms": 78040,
+      "fin_ms": 78200,
+      "index": 162
+    },
+    {
+      "mot": "gens",
+      "debut_ms": 78200,
+      "fin_ms": 78800,
+      "index": 163
+    },
+    {
+      "mot": "graves",
+      "debut_ms": 78800,
+      "fin_ms": 79280,
+      "index": 164
+    },
+    {
+      "mot": "graves",
+      "debut_ms": 79280,
+      "fin_ms": 79800,
+      "index": 165
+    },
+    {
+      "mot": "graves",
+      "debut_ms": 79800,
+      "fin_ms": 80320,
+      "index": 166
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 80320,
+      "fin_ms": 80520,
+      "index": 167
+    },
+    {
+      "mot": "amuser",
+      "debut_ms": 80520,
+      "fin_ms": 80720,
+      "index": 168
+    },
+    {
+      "mot": "les",
+      "debut_ms": 80720,
+      "fin_ms": 81280,
+      "index": 169
+    },
+    {
+      "mot": "enfants",
+      "debut_ms": 81280,
+      "fin_ms": 81880,
+      "index": 170
+    },
+    {
+      "mot": "petits",
+      "debut_ms": 81880,
+      "fin_ms": 82560,
+      "index": 171
+    },
+    {
+      "mot": "petits",
+      "debut_ms": 82560,
+      "fin_ms": 83000,
+      "index": 172
+    },
+    {
+      "mot": "petits",
+      "debut_ms": 83000,
+      "fin_ms": 83680,
+      "index": 173
+    }
+  ]
+}

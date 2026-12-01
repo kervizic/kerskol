@@ -1,0 +1,755 @@
+{
+  "id": "c2-014",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-014.opus",
+    "m4a": "c2-014.m4a",
+    "duree_ms": 46786
+  },
+  "mots": [
+    {
+      "mot": "Il",
+      "debut_ms": 0,
+      "fin_ms": 1160,
+      "index": 0
+    },
+    {
+      "mot": "faut",
+      "debut_ms": 1160,
+      "fin_ms": 1760,
+      "index": 1
+    },
+    {
+      "mot": "autant",
+      "debut_ms": 1760,
+      "fin_ms": 2160,
+      "index": 2
+    },
+    {
+      "mot": "qu'on",
+      "debut_ms": 2160,
+      "fin_ms": 2400,
+      "index": 3
+    },
+    {
+      "mot": "peut",
+      "debut_ms": 2400,
+      "fin_ms": 2920,
+      "index": 4
+    },
+    {
+      "mot": "obliger",
+      "debut_ms": 2920,
+      "fin_ms": 3360,
+      "index": 5
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 3360,
+      "fin_ms": 3520,
+      "index": 6
+    },
+    {
+      "mot": "le",
+      "debut_ms": 3520,
+      "fin_ms": 3720,
+      "index": 7
+    },
+    {
+      "mot": "monde",
+      "debut_ms": 3720,
+      "fin_ms": 4600,
+      "index": 8
+    },
+    {
+      "mot": "On",
+      "debut_ms": 4600,
+      "fin_ms": 4640,
+      "index": 9
+    },
+    {
+      "mot": "a",
+      "debut_ms": 4640,
+      "fin_ms": 4840,
+      "index": 10
+    },
+    {
+      "mot": "souvent",
+      "debut_ms": 4840,
+      "fin_ms": 5240,
+      "index": 11
+    },
+    {
+      "mot": "besoin",
+      "debut_ms": 5240,
+      "fin_ms": 5520,
+      "index": 12
+    },
+    {
+      "mot": "d'un",
+      "debut_ms": 5520,
+      "fin_ms": 5800,
+      "index": 13
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 5800,
+      "fin_ms": 6080,
+      "index": 14
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 6080,
+      "fin_ms": 6200,
+      "index": 15
+    },
+    {
+      "mot": "que",
+      "debut_ms": 6200,
+      "fin_ms": 6720,
+      "index": 16
+    },
+    {
+      "mot": "soi",
+      "debut_ms": 6720,
+      "fin_ms": 7040,
+      "index": 17
+    },
+    {
+      "mot": "De",
+      "debut_ms": 7040,
+      "fin_ms": 7600,
+      "index": 18
+    },
+    {
+      "mot": "cette",
+      "debut_ms": 7600,
+      "fin_ms": 7880,
+      "index": 19
+    },
+    {
+      "mot": "vérité",
+      "debut_ms": 7880,
+      "fin_ms": 8400,
+      "index": 20
+    },
+    {
+      "mot": "deux",
+      "debut_ms": 8400,
+      "fin_ms": 8640,
+      "index": 21
+    },
+    {
+      "mot": "fables",
+      "debut_ms": 8640,
+      "fin_ms": 9120,
+      "index": 22
+    },
+    {
+      "mot": "feront",
+      "debut_ms": 9120,
+      "fin_ms": 9480,
+      "index": 23
+    },
+    {
+      "mot": "foi",
+      "debut_ms": 9480,
+      "fin_ms": 9840,
+      "index": 24
+    },
+    {
+      "mot": "Tant",
+      "debut_ms": 9840,
+      "fin_ms": 10240,
+      "index": 25
+    },
+    {
+      "mot": "la",
+      "debut_ms": 10240,
+      "fin_ms": 10480,
+      "index": 26
+    },
+    {
+      "mot": "chose",
+      "debut_ms": 10480,
+      "fin_ms": 10960,
+      "index": 27
+    },
+    {
+      "mot": "en",
+      "debut_ms": 10960,
+      "fin_ms": 11000,
+      "index": 28
+    },
+    {
+      "mot": "preuves",
+      "debut_ms": 11000,
+      "fin_ms": 11440,
+      "index": 29
+    },
+    {
+      "mot": "abonde",
+      "debut_ms": 11440,
+      "fin_ms": 12520,
+      "index": 30
+    },
+    {
+      "mot": "Entre",
+      "debut_ms": 12520,
+      "fin_ms": 12720,
+      "index": 31
+    },
+    {
+      "mot": "les",
+      "debut_ms": 12720,
+      "fin_ms": 12960,
+      "index": 32
+    },
+    {
+      "mot": "pattes",
+      "debut_ms": 12960,
+      "fin_ms": 13240,
+      "index": 33
+    },
+    {
+      "mot": "d'un",
+      "debut_ms": 13240,
+      "fin_ms": 13560,
+      "index": 34
+    },
+    {
+      "mot": "lion",
+      "debut_ms": 13560,
+      "fin_ms": 13880,
+      "index": 35
+    },
+    {
+      "mot": "Un",
+      "debut_ms": 13880,
+      "fin_ms": 14200,
+      "index": 36
+    },
+    {
+      "mot": "rat",
+      "debut_ms": 14200,
+      "fin_ms": 14640,
+      "index": 37
+    },
+    {
+      "mot": "sortit",
+      "debut_ms": 14640,
+      "fin_ms": 14920,
+      "index": 38
+    },
+    {
+      "mot": "de",
+      "debut_ms": 14920,
+      "fin_ms": 14960,
+      "index": 39
+    },
+    {
+      "mot": "terre",
+      "debut_ms": 14960,
+      "fin_ms": 15240,
+      "index": 40
+    },
+    {
+      "mot": "assez",
+      "debut_ms": 15240,
+      "fin_ms": 15600,
+      "index": 41
+    },
+    {
+      "mot": "à",
+      "debut_ms": 15600,
+      "fin_ms": 16200,
+      "index": 42
+    },
+    {
+      "mot": "l'étourdie",
+      "debut_ms": 16200,
+      "fin_ms": 16640,
+      "index": 43
+    },
+    {
+      "mot": "Le",
+      "debut_ms": 16640,
+      "fin_ms": 17320,
+      "index": 44
+    },
+    {
+      "mot": "roi",
+      "debut_ms": 17320,
+      "fin_ms": 17720,
+      "index": 45
+    },
+    {
+      "mot": "des",
+      "debut_ms": 17720,
+      "fin_ms": 17920,
+      "index": 46
+    },
+    {
+      "mot": "animaux",
+      "debut_ms": 17920,
+      "fin_ms": 18400,
+      "index": 47
+    },
+    {
+      "mot": "en",
+      "debut_ms": 18400,
+      "fin_ms": 18720,
+      "index": 48
+    },
+    {
+      "mot": "cette",
+      "debut_ms": 18720,
+      "fin_ms": 18800,
+      "index": 49
+    },
+    {
+      "mot": "occasion",
+      "debut_ms": 18800,
+      "fin_ms": 19200,
+      "index": 50
+    },
+    {
+      "mot": "Montra",
+      "debut_ms": 19200,
+      "fin_ms": 19760,
+      "index": 51
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 19760,
+      "fin_ms": 20200,
+      "index": 52
+    },
+    {
+      "mot": "qu'il",
+      "debut_ms": 20200,
+      "fin_ms": 20520,
+      "index": 53
+    },
+    {
+      "mot": "était",
+      "debut_ms": 20520,
+      "fin_ms": 20680,
+      "index": 54
+    },
+    {
+      "mot": "et",
+      "debut_ms": 20680,
+      "fin_ms": 21080,
+      "index": 55
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 21080,
+      "fin_ms": 21480,
+      "index": 56
+    },
+    {
+      "mot": "donna",
+      "debut_ms": 21480,
+      "fin_ms": 21960,
+      "index": 57
+    },
+    {
+      "mot": "la",
+      "debut_ms": 21960,
+      "fin_ms": 22000,
+      "index": 58
+    },
+    {
+      "mot": "vie",
+      "debut_ms": 22000,
+      "fin_ms": 22040,
+      "index": 59
+    },
+    {
+      "mot": "Ce",
+      "debut_ms": 22040,
+      "fin_ms": 23000,
+      "index": 60
+    },
+    {
+      "mot": "bienfait",
+      "debut_ms": 23000,
+      "fin_ms": 23520,
+      "index": 61
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 23520,
+      "fin_ms": 23680,
+      "index": 62
+    },
+    {
+      "mot": "fut",
+      "debut_ms": 23680,
+      "fin_ms": 23840,
+      "index": 63
+    },
+    {
+      "mot": "pas",
+      "debut_ms": 23840,
+      "fin_ms": 24040,
+      "index": 64
+    },
+    {
+      "mot": "perdu",
+      "debut_ms": 24040,
+      "fin_ms": 24560,
+      "index": 65
+    },
+    {
+      "mot": "Quelqu'un",
+      "debut_ms": 24560,
+      "fin_ms": 25200,
+      "index": 66
+    },
+    {
+      "mot": "aurait-il",
+      "debut_ms": 25200,
+      "fin_ms": 25960,
+      "index": 67
+    },
+    {
+      "mot": "jamais",
+      "debut_ms": 25960,
+      "fin_ms": 26520,
+      "index": 68
+    },
+    {
+      "mot": "cru",
+      "debut_ms": 26520,
+      "fin_ms": 26760,
+      "index": 69
+    },
+    {
+      "mot": "Qu'un",
+      "debut_ms": 26760,
+      "fin_ms": 27040,
+      "index": 70
+    },
+    {
+      "mot": "lion",
+      "debut_ms": 27040,
+      "fin_ms": 27360,
+      "index": 71
+    },
+    {
+      "mot": "d'un",
+      "debut_ms": 27360,
+      "fin_ms": 27760,
+      "index": 72
+    },
+    {
+      "mot": "rat",
+      "debut_ms": 27760,
+      "fin_ms": 28080,
+      "index": 73
+    },
+    {
+      "mot": "eût",
+      "debut_ms": 28080,
+      "fin_ms": 28200,
+      "index": 74
+    },
+    {
+      "mot": "affaire",
+      "debut_ms": 28200,
+      "fin_ms": 28800,
+      "index": 75
+    },
+    {
+      "mot": "Cependant",
+      "debut_ms": 28800,
+      "fin_ms": 30280,
+      "index": 76
+    },
+    {
+      "mot": "il",
+      "debut_ms": 30280,
+      "fin_ms": 30560,
+      "index": 77
+    },
+    {
+      "mot": "advint",
+      "debut_ms": 30560,
+      "fin_ms": 30920,
+      "index": 78
+    },
+    {
+      "mot": "qu'au",
+      "debut_ms": 30920,
+      "fin_ms": 30960,
+      "index": 79
+    },
+    {
+      "mot": "sortir",
+      "debut_ms": 30960,
+      "fin_ms": 31120,
+      "index": 80
+    },
+    {
+      "mot": "des",
+      "debut_ms": 31120,
+      "fin_ms": 31360,
+      "index": 81
+    },
+    {
+      "mot": "forêts",
+      "debut_ms": 31360,
+      "fin_ms": 31640,
+      "index": 82
+    },
+    {
+      "mot": "Ce",
+      "debut_ms": 31640,
+      "fin_ms": 31960,
+      "index": 83
+    },
+    {
+      "mot": "lion",
+      "debut_ms": 31960,
+      "fin_ms": 32160,
+      "index": 84
+    },
+    {
+      "mot": "fut",
+      "debut_ms": 32160,
+      "fin_ms": 32400,
+      "index": 85
+    },
+    {
+      "mot": "pris",
+      "debut_ms": 32400,
+      "fin_ms": 32920,
+      "index": 86
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 32920,
+      "fin_ms": 33360,
+      "index": 87
+    },
+    {
+      "mot": "des",
+      "debut_ms": 33360,
+      "fin_ms": 33600,
+      "index": 88
+    },
+    {
+      "mot": "rets",
+      "debut_ms": 33600,
+      "fin_ms": 33640,
+      "index": 89
+    },
+    {
+      "mot": "Dont",
+      "debut_ms": 33640,
+      "fin_ms": 33800,
+      "index": 90
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 33800,
+      "fin_ms": 34120,
+      "index": 91
+    },
+    {
+      "mot": "rugissements",
+      "debut_ms": 34120,
+      "fin_ms": 34680,
+      "index": 92
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 34680,
+      "fin_ms": 34800,
+      "index": 93
+    },
+    {
+      "mot": "le",
+      "debut_ms": 34800,
+      "fin_ms": 34840,
+      "index": 94
+    },
+    {
+      "mot": "purent",
+      "debut_ms": 34840,
+      "fin_ms": 35040,
+      "index": 95
+    },
+    {
+      "mot": "défaire",
+      "debut_ms": 35040,
+      "fin_ms": 35640,
+      "index": 96
+    },
+    {
+      "mot": "Sire",
+      "debut_ms": 35640,
+      "fin_ms": 36760,
+      "index": 97
+    },
+    {
+      "mot": "rat",
+      "debut_ms": 36760,
+      "fin_ms": 37040,
+      "index": 98
+    },
+    {
+      "mot": "accourut",
+      "debut_ms": 37040,
+      "fin_ms": 37560,
+      "index": 99
+    },
+    {
+      "mot": "et",
+      "debut_ms": 37560,
+      "fin_ms": 37920,
+      "index": 100
+    },
+    {
+      "mot": "fit",
+      "debut_ms": 37920,
+      "fin_ms": 38280,
+      "index": 101
+    },
+    {
+      "mot": "tant",
+      "debut_ms": 38280,
+      "fin_ms": 38320,
+      "index": 102
+    },
+    {
+      "mot": "par",
+      "debut_ms": 38320,
+      "fin_ms": 38680,
+      "index": 103
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 38680,
+      "fin_ms": 39040,
+      "index": 104
+    },
+    {
+      "mot": "dents",
+      "debut_ms": 39040,
+      "fin_ms": 39240,
+      "index": 105
+    },
+    {
+      "mot": "Qu'une",
+      "debut_ms": 39240,
+      "fin_ms": 39680,
+      "index": 106
+    },
+    {
+      "mot": "maille",
+      "debut_ms": 39680,
+      "fin_ms": 40240,
+      "index": 107
+    },
+    {
+      "mot": "rongée",
+      "debut_ms": 40240,
+      "fin_ms": 40560,
+      "index": 108
+    },
+    {
+      "mot": "emporta",
+      "debut_ms": 40560,
+      "fin_ms": 41120,
+      "index": 109
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 41120,
+      "fin_ms": 41560,
+      "index": 110
+    },
+    {
+      "mot": "l'ouvrage",
+      "debut_ms": 41560,
+      "fin_ms": 42000,
+      "index": 111
+    },
+    {
+      "mot": "Patience",
+      "debut_ms": 42000,
+      "fin_ms": 43440,
+      "index": 112
+    },
+    {
+      "mot": "et",
+      "debut_ms": 43440,
+      "fin_ms": 43760,
+      "index": 113
+    },
+    {
+      "mot": "longueur",
+      "debut_ms": 43760,
+      "fin_ms": 44000,
+      "index": 114
+    },
+    {
+      "mot": "de",
+      "debut_ms": 44000,
+      "fin_ms": 44160,
+      "index": 115
+    },
+    {
+      "mot": "temps",
+      "debut_ms": 44160,
+      "fin_ms": 44320,
+      "index": 116
+    },
+    {
+      "mot": "Font",
+      "debut_ms": 44320,
+      "fin_ms": 44680,
+      "index": 117
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 44680,
+      "fin_ms": 44720,
+      "index": 118
+    },
+    {
+      "mot": "que",
+      "debut_ms": 44720,
+      "fin_ms": 45200,
+      "index": 119
+    },
+    {
+      "mot": "force",
+      "debut_ms": 45200,
+      "fin_ms": 45800,
+      "index": 120
+    },
+    {
+      "mot": "ni",
+      "debut_ms": 45800,
+      "fin_ms": 45960,
+      "index": 121
+    },
+    {
+      "mot": "que",
+      "debut_ms": 45960,
+      "fin_ms": 46000,
+      "index": 122
+    },
+    {
+      "mot": "rage",
+      "debut_ms": 46000,
+      "fin_ms": 46760,
+      "index": 123
+    }
+  ]
+}

@@ -4,1441 +4,1441 @@
   "audio": {
     "opus": "c2-061.opus",
     "m4a": "c2-061.m4a",
-    "duree_ms": 92146
+    "duree_ms": 92626
   },
   "mots": [
     {
       "mot": "Il",
-      "debut_ms": 150,
-      "fin_ms": 310,
+      "debut_ms": 0,
+      "fin_ms": 640,
       "index": 0
     },
     {
       "mot": "n'est",
-      "debut_ms": 310,
-      "fin_ms": 430,
+      "debut_ms": 640,
+      "fin_ms": 800,
       "index": 1
     },
     {
       "mot": "pas",
-      "debut_ms": 430,
-      "fin_ms": 630,
+      "debut_ms": 800,
+      "fin_ms": 960,
       "index": 2
     },
     {
       "mot": "beau",
-      "debut_ms": 630,
-      "fin_ms": 990,
+      "debut_ms": 960,
+      "fin_ms": 1000,
       "index": 3
     },
     {
       "mot": "mon",
-      "debut_ms": 990,
-      "fin_ms": 1150,
+      "debut_ms": 1000,
+      "fin_ms": 1560,
       "index": 4
     },
     {
       "mot": "cheval",
-      "debut_ms": 1150,
-      "fin_ms": 2670,
+      "debut_ms": 1560,
+      "fin_ms": 3040,
       "index": 5
     },
     {
       "mot": "Il",
-      "debut_ms": 2670,
-      "fin_ms": 3150,
+      "debut_ms": 3040,
+      "fin_ms": 3520,
       "index": 6
     },
     {
       "mot": "a",
-      "debut_ms": 3150,
-      "fin_ms": 3230,
+      "debut_ms": 3520,
+      "fin_ms": 3600,
       "index": 7
     },
     {
       "mot": "trop",
-      "debut_ms": 3230,
-      "fin_ms": 3510,
+      "debut_ms": 3600,
+      "fin_ms": 3920,
       "index": 8
     },
     {
       "mot": "de",
-      "debut_ms": 3510,
-      "fin_ms": 3830,
+      "debut_ms": 3920,
+      "fin_ms": 4120,
       "index": 9
     },
     {
       "mot": "noeuds",
-      "debut_ms": 3830,
-      "fin_ms": 4030,
+      "debut_ms": 4120,
+      "fin_ms": 4360,
       "index": 10
     },
     {
       "mot": "et",
-      "debut_ms": 4030,
-      "fin_ms": 4070,
+      "debut_ms": 4360,
+      "fin_ms": 4440,
       "index": 11
     },
     {
       "mot": "de",
-      "debut_ms": 4070,
-      "fin_ms": 4230,
+      "debut_ms": 4440,
+      "fin_ms": 4560,
       "index": 12
     },
     {
       "mot": "salières",
-      "debut_ms": 4230,
-      "fin_ms": 4990,
+      "debut_ms": 4560,
+      "fin_ms": 5640,
       "index": 13
     },
     {
       "mot": "il",
-      "debut_ms": 4990,
-      "fin_ms": 5110,
+      "debut_ms": 5640,
+      "fin_ms": 6000,
       "index": 14
     },
     {
       "mot": "a",
-      "debut_ms": 5110,
-      "fin_ms": 5310,
+      "debut_ms": 6000,
+      "fin_ms": 6120,
       "index": 15
     },
     {
       "mot": "les",
-      "debut_ms": 5310,
-      "fin_ms": 5550,
+      "debut_ms": 6120,
+      "fin_ms": 6160,
       "index": 16
     },
     {
       "mot": "côtes",
-      "debut_ms": 5550,
-      "fin_ms": 5910,
+      "debut_ms": 6160,
+      "fin_ms": 6240,
       "index": 17
     },
     {
       "mot": "plates",
-      "debut_ms": 5910,
-      "fin_ms": 6270,
+      "debut_ms": 6240,
+      "fin_ms": 6520,
       "index": 18
     },
     {
       "mot": "une",
-      "debut_ms": 6270,
-      "fin_ms": 6310,
+      "debut_ms": 6520,
+      "fin_ms": 6560,
       "index": 19
     },
     {
       "mot": "queue",
-      "debut_ms": 6310,
-      "fin_ms": 6630,
+      "debut_ms": 6560,
+      "fin_ms": 6800,
       "index": 20
     },
     {
       "mot": "de",
-      "debut_ms": 6630,
-      "fin_ms": 6910,
+      "debut_ms": 6800,
+      "fin_ms": 7160,
       "index": 21
     },
     {
       "mot": "rat",
-      "debut_ms": 6910,
-      "fin_ms": 7190,
+      "debut_ms": 7160,
+      "fin_ms": 7560,
       "index": 22
     },
     {
       "mot": "et",
-      "debut_ms": 7190,
-      "fin_ms": 7230,
+      "debut_ms": 7560,
+      "fin_ms": 7600,
       "index": 23
     },
     {
       "mot": "des",
-      "debut_ms": 7230,
-      "fin_ms": 7470,
+      "debut_ms": 7600,
+      "fin_ms": 7840,
       "index": 24
     },
     {
       "mot": "incisives",
-      "debut_ms": 7470,
-      "fin_ms": 7910,
+      "debut_ms": 7840,
+      "fin_ms": 8280,
       "index": 25
     },
     {
       "mot": "d'Anglaise",
-      "debut_ms": 7910,
-      "fin_ms": 9390,
+      "debut_ms": 8280,
+      "fin_ms": 9760,
       "index": 26
     },
     {
       "mot": "Mais",
-      "debut_ms": 9390,
-      "fin_ms": 9910,
+      "debut_ms": 9760,
+      "fin_ms": 10320,
       "index": 27
     },
     {
       "mot": "il",
-      "debut_ms": 9910,
-      "fin_ms": 10350,
+      "debut_ms": 10320,
+      "fin_ms": 10720,
       "index": 28
     },
     {
       "mot": "m'attendrit",
-      "debut_ms": 10350,
-      "fin_ms": 11950,
+      "debut_ms": 10720,
+      "fin_ms": 12400,
       "index": 29
     },
     {
       "mot": "Je",
-      "debut_ms": 11950,
-      "fin_ms": 12390,
+      "debut_ms": 12400,
+      "fin_ms": 12760,
       "index": 30
     },
     {
       "mot": "n'en",
-      "debut_ms": 12390,
-      "fin_ms": 12630,
+      "debut_ms": 12760,
+      "fin_ms": 13000,
       "index": 31
     },
     {
       "mot": "reviens",
-      "debut_ms": 12630,
-      "fin_ms": 12870,
+      "debut_ms": 13000,
+      "fin_ms": 13240,
       "index": 32
     },
     {
       "mot": "pas",
-      "debut_ms": 12870,
-      "fin_ms": 13030,
+      "debut_ms": 13240,
+      "fin_ms": 13400,
       "index": 33
     },
     {
       "mot": "qu'il",
-      "debut_ms": 13030,
-      "fin_ms": 13350,
+      "debut_ms": 13400,
+      "fin_ms": 13680,
       "index": 34
     },
     {
       "mot": "reste",
-      "debut_ms": 13350,
-      "fin_ms": 13510,
+      "debut_ms": 13680,
+      "fin_ms": 13920,
       "index": 35
     },
     {
       "mot": "à",
-      "debut_ms": 13510,
-      "fin_ms": 14190,
+      "debut_ms": 13920,
+      "fin_ms": 14560,
       "index": 36
     },
     {
       "mot": "mon",
-      "debut_ms": 14190,
-      "fin_ms": 14550,
+      "debut_ms": 14560,
+      "fin_ms": 14960,
       "index": 37
     },
     {
       "mot": "service",
-      "debut_ms": 14550,
-      "fin_ms": 15190,
+      "debut_ms": 14960,
+      "fin_ms": 15560,
       "index": 38
     },
     {
       "mot": "et",
-      "debut_ms": 15190,
-      "fin_ms": 15270,
+      "debut_ms": 15560,
+      "fin_ms": 15640,
       "index": 39
     },
     {
       "mot": "se",
-      "debut_ms": 15270,
-      "fin_ms": 15710,
+      "debut_ms": 15640,
+      "fin_ms": 16080,
       "index": 40
     },
     {
       "mot": "laisse",
-      "debut_ms": 15710,
-      "fin_ms": 16270,
+      "debut_ms": 16080,
+      "fin_ms": 16640,
       "index": 41
     },
     {
       "mot": "sans",
-      "debut_ms": 16270,
-      "fin_ms": 16510,
+      "debut_ms": 16640,
+      "fin_ms": 16880,
       "index": 42
     },
     {
       "mot": "révolte",
-      "debut_ms": 16510,
-      "fin_ms": 16670,
+      "debut_ms": 16880,
+      "fin_ms": 17040,
       "index": 43
     },
     {
       "mot": "tourner",
-      "debut_ms": 16670,
-      "fin_ms": 16990,
+      "debut_ms": 17040,
+      "fin_ms": 17360,
       "index": 44
     },
     {
       "mot": "et",
-      "debut_ms": 16990,
-      "fin_ms": 17030,
+      "debut_ms": 17360,
+      "fin_ms": 17400,
       "index": 45
     },
     {
       "mot": "retourner",
-      "debut_ms": 17030,
-      "fin_ms": 18430,
+      "debut_ms": 17400,
+      "fin_ms": 18800,
       "index": 46
     },
     {
       "mot": "Chaque",
-      "debut_ms": 18430,
-      "fin_ms": 18750,
+      "debut_ms": 18800,
+      "fin_ms": 19120,
       "index": 47
     },
     {
       "mot": "fois",
-      "debut_ms": 18750,
-      "fin_ms": 18990,
+      "debut_ms": 19120,
+      "fin_ms": 19360,
       "index": 48
     },
     {
       "mot": "que",
-      "debut_ms": 18990,
-      "fin_ms": 19110,
+      "debut_ms": 19360,
+      "fin_ms": 19400,
       "index": 49
     },
     {
       "mot": "je",
-      "debut_ms": 19110,
-      "fin_ms": 19550,
+      "debut_ms": 19400,
+      "fin_ms": 19920,
       "index": 50
     },
     {
       "mot": "l'attelle",
-      "debut_ms": 19550,
-      "fin_ms": 19830,
+      "debut_ms": 19920,
+      "fin_ms": 20160,
       "index": 51
     },
     {
       "mot": "je",
-      "debut_ms": 19830,
-      "fin_ms": 20430,
+      "debut_ms": 20160,
+      "fin_ms": 20800,
       "index": 52
     },
     {
       "mot": "m'attends",
-      "debut_ms": 20430,
-      "fin_ms": 20670,
+      "debut_ms": 20800,
+      "fin_ms": 21040,
       "index": 53
     },
     {
       "mot": "à",
-      "debut_ms": 20670,
-      "fin_ms": 20910,
+      "debut_ms": 21040,
+      "fin_ms": 21280,
       "index": 54
     },
     {
       "mot": "ce",
-      "debut_ms": 20910,
-      "fin_ms": 20950,
+      "debut_ms": 21280,
+      "fin_ms": 21320,
       "index": 55
     },
     {
       "mot": "qu'il",
-      "debut_ms": 20950,
-      "fin_ms": 21230,
+      "debut_ms": 21320,
+      "fin_ms": 21600,
       "index": 56
     },
     {
       "mot": "me",
-      "debut_ms": 21230,
-      "fin_ms": 21270,
+      "debut_ms": 21600,
+      "fin_ms": 21640,
       "index": 57
     },
     {
       "mot": "dise",
-      "debut_ms": 21270,
-      "fin_ms": 21790,
+      "debut_ms": 21640,
+      "fin_ms": 22160,
       "index": 58
     },
     {
       "mot": "non",
-      "debut_ms": 21790,
-      "fin_ms": 22110,
+      "debut_ms": 22160,
+      "fin_ms": 22480,
       "index": 59
     },
     {
       "mot": "d'un",
-      "debut_ms": 22110,
-      "fin_ms": 22550,
+      "debut_ms": 22480,
+      "fin_ms": 22640,
       "index": 60
     },
     {
       "mot": "signe",
-      "debut_ms": 22550,
-      "fin_ms": 22870,
+      "debut_ms": 22640,
+      "fin_ms": 23240,
       "index": 61
     },
     {
       "mot": "brusque",
-      "debut_ms": 22870,
-      "fin_ms": 23670,
+      "debut_ms": 23240,
+      "fin_ms": 23880,
       "index": 62
     },
     {
       "mot": "et",
-      "debut_ms": 23670,
-      "fin_ms": 23750,
+      "debut_ms": 23880,
+      "fin_ms": 24120,
       "index": 63
     },
     {
       "mot": "détale",
-      "debut_ms": 23750,
-      "fin_ms": 24190,
+      "debut_ms": 24120,
+      "fin_ms": 24560,
       "index": 64
     },
     {
       "mot": "Point",
-      "debut_ms": 24190,
-      "fin_ms": 25230,
+      "debut_ms": 24560,
+      "fin_ms": 25600,
       "index": 65
     },
     {
       "mot": "Il",
-      "debut_ms": 25230,
-      "fin_ms": 25790,
+      "debut_ms": 25600,
+      "fin_ms": 26160,
       "index": 66
     },
     {
       "mot": "baisse",
-      "debut_ms": 25790,
-      "fin_ms": 26190,
+      "debut_ms": 26160,
+      "fin_ms": 26560,
       "index": 67
     },
     {
       "mot": "et",
-      "debut_ms": 26190,
-      "fin_ms": 26230,
+      "debut_ms": 26560,
+      "fin_ms": 26600,
       "index": 68
     },
     {
       "mot": "lève",
-      "debut_ms": 26230,
-      "fin_ms": 26590,
+      "debut_ms": 26600,
+      "fin_ms": 26960,
       "index": 69
     },
     {
       "mot": "sa",
-      "debut_ms": 26590,
-      "fin_ms": 26870,
+      "debut_ms": 26960,
+      "fin_ms": 27240,
       "index": 70
     },
     {
       "mot": "grosse",
-      "debut_ms": 26870,
-      "fin_ms": 27230,
+      "debut_ms": 27240,
+      "fin_ms": 27600,
       "index": 71
     },
     {
       "mot": "tête",
-      "debut_ms": 27230,
-      "fin_ms": 27550,
+      "debut_ms": 27600,
+      "fin_ms": 27920,
       "index": 72
     },
     {
       "mot": "comme",
-      "debut_ms": 27550,
-      "fin_ms": 27790,
+      "debut_ms": 27920,
+      "fin_ms": 28160,
       "index": 73
     },
     {
       "mot": "pour",
-      "debut_ms": 27790,
-      "fin_ms": 27830,
+      "debut_ms": 28160,
+      "fin_ms": 28480,
       "index": 74
     },
     {
       "mot": "remettre",
-      "debut_ms": 27830,
-      "fin_ms": 28750,
+      "debut_ms": 28480,
+      "fin_ms": 29000,
       "index": 75
     },
     {
       "mot": "un",
-      "debut_ms": 28750,
-      "fin_ms": 28950,
+      "debut_ms": 29000,
+      "fin_ms": 29320,
       "index": 76
     },
     {
       "mot": "chapeau",
-      "debut_ms": 28950,
-      "fin_ms": 29270,
+      "debut_ms": 29320,
+      "fin_ms": 29600,
       "index": 77
     },
     {
       "mot": "d'aplomb",
-      "debut_ms": 29270,
-      "fin_ms": 29790,
+      "debut_ms": 29600,
+      "fin_ms": 30040,
       "index": 78
     },
     {
       "mot": "recule",
-      "debut_ms": 29790,
-      "fin_ms": 30030,
+      "debut_ms": 30040,
+      "fin_ms": 30400,
       "index": 79
     },
     {
       "mot": "avec",
-      "debut_ms": 30030,
-      "fin_ms": 30350,
+      "debut_ms": 30400,
+      "fin_ms": 30720,
       "index": 80
     },
     {
       "mot": "docilité",
-      "debut_ms": 30350,
-      "fin_ms": 30990,
+      "debut_ms": 30720,
+      "fin_ms": 31320,
       "index": 81
     },
     {
       "mot": "entre",
-      "debut_ms": 30990,
-      "fin_ms": 31350,
+      "debut_ms": 31320,
+      "fin_ms": 31720,
       "index": 82
     },
     {
       "mot": "les",
-      "debut_ms": 31350,
-      "fin_ms": 31430,
+      "debut_ms": 31720,
+      "fin_ms": 31800,
       "index": 83
     },
     {
       "mot": "brancards",
-      "debut_ms": 31430,
-      "fin_ms": 33190,
+      "debut_ms": 31800,
+      "fin_ms": 33520,
       "index": 84
     },
     {
       "mot": "Aussi",
-      "debut_ms": 33190,
-      "fin_ms": 33550,
+      "debut_ms": 33520,
+      "fin_ms": 33920,
       "index": 85
     },
     {
       "mot": "je",
-      "debut_ms": 33550,
-      "fin_ms": 33830,
+      "debut_ms": 33920,
+      "fin_ms": 34200,
       "index": 86
     },
     {
       "mot": "ne",
-      "debut_ms": 33830,
-      "fin_ms": 33990,
+      "debut_ms": 34200,
+      "fin_ms": 34360,
       "index": 87
     },
     {
       "mot": "lui",
-      "debut_ms": 33990,
-      "fin_ms": 34150,
+      "debut_ms": 34360,
+      "fin_ms": 34520,
       "index": 88
     },
     {
       "mot": "ménage",
-      "debut_ms": 34150,
-      "fin_ms": 34550,
+      "debut_ms": 34520,
+      "fin_ms": 34920,
       "index": 89
     },
     {
       "mot": "ni",
-      "debut_ms": 34550,
-      "fin_ms": 35070,
+      "debut_ms": 34920,
+      "fin_ms": 35440,
       "index": 90
     },
     {
       "mot": "l'avoine",
-      "debut_ms": 35070,
-      "fin_ms": 35390,
+      "debut_ms": 35440,
+      "fin_ms": 35760,
       "index": 91
     },
     {
       "mot": "ni",
-      "debut_ms": 35390,
-      "fin_ms": 35430,
+      "debut_ms": 35760,
+      "fin_ms": 35800,
       "index": 92
     },
     {
       "mot": "le",
-      "debut_ms": 35430,
-      "fin_ms": 35790,
+      "debut_ms": 35800,
+      "fin_ms": 36160,
       "index": 93
     },
     {
       "mot": "maïs",
-      "debut_ms": 35790,
-      "fin_ms": 36350,
+      "debut_ms": 36160,
+      "fin_ms": 36720,
       "index": 94
     },
     {
       "mot": "Je",
-      "debut_ms": 36350,
-      "fin_ms": 37550,
+      "debut_ms": 36720,
+      "fin_ms": 37840,
       "index": 95
     },
     {
       "mot": "le",
-      "debut_ms": 37550,
-      "fin_ms": 37830,
+      "debut_ms": 37840,
+      "fin_ms": 38160,
       "index": 96
     },
     {
       "mot": "brosse",
-      "debut_ms": 37830,
-      "fin_ms": 38350,
+      "debut_ms": 38160,
+      "fin_ms": 38720,
       "index": 97
     },
     {
       "mot": "jusqu'à",
-      "debut_ms": 38350,
-      "fin_ms": 38590,
+      "debut_ms": 38720,
+      "fin_ms": 38960,
       "index": 98
     },
     {
       "mot": "ce",
-      "debut_ms": 38590,
-      "fin_ms": 38630,
+      "debut_ms": 38960,
+      "fin_ms": 39000,
       "index": 99
     },
     {
       "mot": "que",
-      "debut_ms": 38630,
-      "fin_ms": 38830,
+      "debut_ms": 39000,
+      "fin_ms": 39200,
       "index": 100
     },
     {
       "mot": "le",
-      "debut_ms": 38830,
-      "fin_ms": 38870,
+      "debut_ms": 39200,
+      "fin_ms": 39240,
       "index": 101
     },
     {
       "mot": "poil",
-      "debut_ms": 38870,
-      "fin_ms": 39230,
+      "debut_ms": 39240,
+      "fin_ms": 39600,
       "index": 102
     },
     {
       "mot": "brille",
-      "debut_ms": 39230,
-      "fin_ms": 39590,
+      "debut_ms": 39600,
+      "fin_ms": 39960,
       "index": 103
     },
     {
       "mot": "comme",
-      "debut_ms": 39590,
-      "fin_ms": 39630,
+      "debut_ms": 39960,
+      "fin_ms": 40000,
       "index": 104
     },
     {
       "mot": "une",
-      "debut_ms": 39630,
-      "fin_ms": 39910,
+      "debut_ms": 40000,
+      "fin_ms": 40280,
       "index": 105
     },
     {
       "mot": "cerise",
-      "debut_ms": 39910,
-      "fin_ms": 40590,
+      "debut_ms": 40280,
+      "fin_ms": 40960,
       "index": 106
     },
     {
       "mot": "Je",
-      "debut_ms": 40590,
-      "fin_ms": 42030,
+      "debut_ms": 40960,
+      "fin_ms": 42400,
       "index": 107
     },
     {
       "mot": "peigne",
-      "debut_ms": 42030,
-      "fin_ms": 42350,
+      "debut_ms": 42400,
+      "fin_ms": 42720,
       "index": 108
     },
     {
       "mot": "sa",
-      "debut_ms": 42350,
-      "fin_ms": 42590,
+      "debut_ms": 42720,
+      "fin_ms": 42960,
       "index": 109
     },
     {
       "mot": "crinière",
-      "debut_ms": 42590,
-      "fin_ms": 43190,
+      "debut_ms": 42960,
+      "fin_ms": 43560,
       "index": 110
     },
     {
       "mot": "je",
-      "debut_ms": 43190,
-      "fin_ms": 43470,
+      "debut_ms": 43560,
+      "fin_ms": 43840,
       "index": 111
     },
     {
       "mot": "tresse",
-      "debut_ms": 43470,
-      "fin_ms": 43710,
+      "debut_ms": 43840,
+      "fin_ms": 44040,
       "index": 112
     },
     {
       "mot": "sa",
-      "debut_ms": 43710,
-      "fin_ms": 44230,
+      "debut_ms": 44040,
+      "fin_ms": 44600,
       "index": 113
     },
     {
       "mot": "queue",
-      "debut_ms": 44230,
-      "fin_ms": 44710,
+      "debut_ms": 44600,
+      "fin_ms": 44640,
       "index": 114
     },
     {
       "mot": "maigre",
-      "debut_ms": 44710,
-      "fin_ms": 44910,
+      "debut_ms": 44640,
+      "fin_ms": 45080,
       "index": 115
     },
     {
       "mot": "Je",
-      "debut_ms": 44910,
-      "fin_ms": 46310,
+      "debut_ms": 45080,
+      "fin_ms": 45280,
       "index": 116
     },
     {
       "mot": "le",
-      "debut_ms": 46310,
-      "fin_ms": 46510,
+      "debut_ms": 45280,
+      "fin_ms": 46640,
       "index": 117
     },
     {
       "mot": "flatte",
-      "debut_ms": 46510,
-      "fin_ms": 46790,
+      "debut_ms": 46640,
+      "fin_ms": 47160,
       "index": 118
     },
     {
       "mot": "de",
-      "debut_ms": 46790,
-      "fin_ms": 46950,
+      "debut_ms": 47160,
+      "fin_ms": 47200,
       "index": 119
     },
     {
       "mot": "la",
-      "debut_ms": 46950,
-      "fin_ms": 47150,
+      "debut_ms": 47200,
+      "fin_ms": 47520,
       "index": 120
     },
     {
       "mot": "main",
-      "debut_ms": 47150,
-      "fin_ms": 47510,
+      "debut_ms": 47520,
+      "fin_ms": 47840,
       "index": 121
     },
     {
       "mot": "et",
-      "debut_ms": 47510,
-      "fin_ms": 47590,
+      "debut_ms": 47840,
+      "fin_ms": 47960,
       "index": 122
     },
     {
       "mot": "de",
-      "debut_ms": 47590,
-      "fin_ms": 47630,
+      "debut_ms": 47960,
+      "fin_ms": 48000,
       "index": 123
     },
     {
       "mot": "la",
-      "debut_ms": 47630,
-      "fin_ms": 47910,
+      "debut_ms": 48000,
+      "fin_ms": 48280,
       "index": 124
     },
     {
       "mot": "voix",
-      "debut_ms": 47910,
-      "fin_ms": 48150,
+      "debut_ms": 48280,
+      "fin_ms": 48520,
       "index": 125
     },
     {
       "mot": "J'éponge",
-      "debut_ms": 48150,
-      "fin_ms": 49950,
+      "debut_ms": 48520,
+      "fin_ms": 50320,
       "index": 126
     },
     {
       "mot": "ses",
-      "debut_ms": 49950,
-      "fin_ms": 50350,
+      "debut_ms": 50320,
+      "fin_ms": 50680,
       "index": 127
     },
     {
       "mot": "yeux",
-      "debut_ms": 50350,
-      "fin_ms": 50470,
+      "debut_ms": 50680,
+      "fin_ms": 50840,
       "index": 128
     },
     {
       "mot": "je",
-      "debut_ms": 50470,
-      "fin_ms": 50950,
+      "debut_ms": 50840,
+      "fin_ms": 51320,
       "index": 129
     },
     {
       "mot": "cire",
-      "debut_ms": 50950,
-      "fin_ms": 51230,
+      "debut_ms": 51320,
+      "fin_ms": 51600,
       "index": 130
     },
     {
       "mot": "ses",
-      "debut_ms": 51230,
-      "fin_ms": 51550,
+      "debut_ms": 51600,
+      "fin_ms": 51920,
       "index": 131
     },
     {
       "mot": "pieds",
-      "debut_ms": 51550,
-      "fin_ms": 51590,
+      "debut_ms": 51920,
+      "fin_ms": 51960,
       "index": 132
     },
     {
       "mot": "Est-ce",
-      "debut_ms": 51590,
-      "fin_ms": 52350,
+      "debut_ms": 51960,
+      "fin_ms": 52720,
       "index": 133
     },
     {
       "mot": "que",
-      "debut_ms": 52350,
-      "fin_ms": 52390,
+      "debut_ms": 52720,
+      "fin_ms": 52760,
       "index": 134
     },
     {
       "mot": "ça",
-      "debut_ms": 52390,
-      "fin_ms": 52790,
+      "debut_ms": 52760,
+      "fin_ms": 53160,
       "index": 135
     },
     {
       "mot": "le",
-      "debut_ms": 52790,
-      "fin_ms": 52830,
+      "debut_ms": 53160,
+      "fin_ms": 53200,
       "index": 136
     },
     {
       "mot": "touche",
-      "debut_ms": 52830,
-      "fin_ms": 53350,
+      "debut_ms": 53200,
+      "fin_ms": 53720,
       "index": 137
     },
     {
       "mot": "On",
-      "debut_ms": 53350,
-      "fin_ms": 54150,
+      "debut_ms": 53720,
+      "fin_ms": 54520,
       "index": 138
     },
     {
       "mot": "ne",
-      "debut_ms": 54150,
-      "fin_ms": 54270,
+      "debut_ms": 54520,
+      "fin_ms": 54600,
       "index": 139
     },
     {
       "mot": "sait",
-      "debut_ms": 54270,
-      "fin_ms": 54510,
+      "debut_ms": 54600,
+      "fin_ms": 54880,
       "index": 140
     },
     {
       "mot": "pas",
-      "debut_ms": 54510,
-      "fin_ms": 54830,
+      "debut_ms": 54880,
+      "fin_ms": 55200,
       "index": 141
     },
     {
       "mot": "Il",
-      "debut_ms": 54830,
-      "fin_ms": 55830,
+      "debut_ms": 55200,
+      "fin_ms": 56200,
       "index": 142
     },
     {
       "mot": "pète",
-      "debut_ms": 55830,
-      "fin_ms": 56110,
+      "debut_ms": 56200,
+      "fin_ms": 56480,
       "index": 143
     },
     {
       "mot": "C'est",
-      "debut_ms": 56110,
-      "fin_ms": 56350,
+      "debut_ms": 56480,
+      "fin_ms": 56720,
       "index": 144
     },
     {
       "mot": "surtout",
-      "debut_ms": 56350,
-      "fin_ms": 57230,
+      "debut_ms": 56720,
+      "fin_ms": 57600,
       "index": 145
     },
     {
       "mot": "quand",
-      "debut_ms": 57230,
-      "fin_ms": 57470,
+      "debut_ms": 57600,
+      "fin_ms": 57920,
       "index": 146
     },
     {
       "mot": "il",
-      "debut_ms": 57470,
-      "fin_ms": 57790,
+      "debut_ms": 57920,
+      "fin_ms": 58160,
       "index": 147
     },
     {
       "mot": "me",
-      "debut_ms": 57790,
-      "fin_ms": 57830,
+      "debut_ms": 58160,
+      "fin_ms": 58200,
       "index": 148
     },
     {
       "mot": "promène",
-      "debut_ms": 57830,
-      "fin_ms": 58270,
+      "debut_ms": 58200,
+      "fin_ms": 58640,
       "index": 149
     },
     {
       "mot": "en",
-      "debut_ms": 58270,
-      "fin_ms": 58390,
+      "debut_ms": 58640,
+      "fin_ms": 58760,
       "index": 150
     },
     {
       "mot": "voiture",
-      "debut_ms": 58390,
-      "fin_ms": 58430,
+      "debut_ms": 58760,
+      "fin_ms": 59120,
       "index": 151
     },
     {
       "mot": "que",
-      "debut_ms": 58430,
-      "fin_ms": 58750,
+      "debut_ms": 59120,
+      "fin_ms": 59160,
       "index": 152
     },
     {
       "mot": "je",
-      "debut_ms": 58750,
-      "fin_ms": 59110,
+      "debut_ms": 59160,
+      "fin_ms": 59480,
       "index": 153
     },
     {
       "mot": "l'admire",
-      "debut_ms": 59110,
-      "fin_ms": 59550,
+      "debut_ms": 59480,
+      "fin_ms": 59920,
       "index": 154
     },
     {
       "mot": "Je",
-      "debut_ms": 59550,
-      "fin_ms": 60710,
+      "debut_ms": 59920,
+      "fin_ms": 61080,
       "index": 155
     },
     {
       "mot": "le",
-      "debut_ms": 60710,
-      "fin_ms": 60990,
+      "debut_ms": 61080,
+      "fin_ms": 61360,
       "index": 156
     },
     {
       "mot": "fouette",
-      "debut_ms": 60990,
-      "fin_ms": 61550,
+      "debut_ms": 61360,
+      "fin_ms": 61920,
       "index": 157
     },
     {
       "mot": "et",
-      "debut_ms": 61550,
-      "fin_ms": 61670,
+      "debut_ms": 61920,
+      "fin_ms": 62040,
       "index": 158
     },
     {
       "mot": "il",
-      "debut_ms": 61670,
-      "fin_ms": 62030,
+      "debut_ms": 62040,
+      "fin_ms": 62400,
       "index": 159
     },
     {
       "mot": "accélère",
-      "debut_ms": 62030,
-      "fin_ms": 62430,
+      "debut_ms": 62400,
+      "fin_ms": 62800,
       "index": 160
     },
     {
       "mot": "son",
-      "debut_ms": 62430,
-      "fin_ms": 62710,
+      "debut_ms": 62800,
+      "fin_ms": 63080,
       "index": 161
     },
     {
       "mot": "allure",
-      "debut_ms": 62710,
-      "fin_ms": 63230,
+      "debut_ms": 63080,
+      "fin_ms": 63600,
       "index": 162
     },
     {
       "mot": "Je",
-      "debut_ms": 63230,
-      "fin_ms": 64830,
+      "debut_ms": 63600,
+      "fin_ms": 65160,
       "index": 163
     },
     {
       "mot": "l'arrête",
-      "debut_ms": 64830,
-      "fin_ms": 65110,
+      "debut_ms": 65160,
+      "fin_ms": 65480,
       "index": 164
     },
     {
       "mot": "et",
-      "debut_ms": 65110,
-      "fin_ms": 65350,
+      "debut_ms": 65480,
+      "fin_ms": 65720,
       "index": 165
     },
     {
       "mot": "il",
-      "debut_ms": 65350,
-      "fin_ms": 65910,
+      "debut_ms": 65720,
+      "fin_ms": 66280,
       "index": 166
     },
     {
       "mot": "m'arrête",
-      "debut_ms": 65910,
-      "fin_ms": 66310,
+      "debut_ms": 66280,
+      "fin_ms": 66680,
       "index": 167
     },
     {
       "mot": "Je",
-      "debut_ms": 66310,
-      "fin_ms": 67550,
+      "debut_ms": 66680,
+      "fin_ms": 67920,
       "index": 168
     },
     {
       "mot": "tire",
-      "debut_ms": 67550,
-      "fin_ms": 67790,
+      "debut_ms": 67920,
+      "fin_ms": 68160,
       "index": 169
     },
     {
       "mot": "la",
-      "debut_ms": 67790,
-      "fin_ms": 67830,
+      "debut_ms": 68160,
+      "fin_ms": 68200,
       "index": 170
     },
     {
       "mot": "guide",
-      "debut_ms": 67830,
-      "fin_ms": 67990,
+      "debut_ms": 68200,
+      "fin_ms": 68400,
       "index": 171
     },
     {
       "mot": "à",
-      "debut_ms": 67990,
-      "fin_ms": 68550,
+      "debut_ms": 68400,
+      "fin_ms": 68960,
       "index": 172
     },
     {
       "mot": "gauche",
-      "debut_ms": 68550,
-      "fin_ms": 69190,
+      "debut_ms": 68960,
+      "fin_ms": 69560,
       "index": 173
     },
     {
       "mot": "et",
-      "debut_ms": 69190,
-      "fin_ms": 69230,
+      "debut_ms": 69560,
+      "fin_ms": 69600,
       "index": 174
     },
     {
       "mot": "il",
-      "debut_ms": 69230,
-      "fin_ms": 69630,
+      "debut_ms": 69600,
+      "fin_ms": 70040,
       "index": 175
     },
     {
       "mot": "oblique",
-      "debut_ms": 69630,
-      "fin_ms": 69790,
+      "debut_ms": 70040,
+      "fin_ms": 70160,
       "index": 176
     },
     {
       "mot": "à",
-      "debut_ms": 69790,
-      "fin_ms": 69990,
+      "debut_ms": 70160,
+      "fin_ms": 70360,
       "index": 177
     },
     {
       "mot": "gauche",
-      "debut_ms": 69990,
-      "fin_ms": 70390,
+      "debut_ms": 70360,
+      "fin_ms": 70760,
       "index": 178
     },
     {
       "mot": "au",
-      "debut_ms": 70390,
-      "fin_ms": 70430,
+      "debut_ms": 70760,
+      "fin_ms": 70800,
       "index": 179
     },
     {
       "mot": "lieu",
-      "debut_ms": 70430,
-      "fin_ms": 70590,
+      "debut_ms": 70800,
+      "fin_ms": 70960,
       "index": 180
     },
     {
       "mot": "d'aller",
-      "debut_ms": 70590,
-      "fin_ms": 70990,
+      "debut_ms": 70960,
+      "fin_ms": 71360,
       "index": 181
     },
     {
       "mot": "à",
-      "debut_ms": 70990,
-      "fin_ms": 71550,
+      "debut_ms": 71360,
+      "fin_ms": 71920,
       "index": 182
     },
     {
       "mot": "droite",
-      "debut_ms": 71550,
-      "fin_ms": 71750,
+      "debut_ms": 71920,
+      "fin_ms": 72120,
       "index": 183
     },
     {
       "mot": "et",
-      "debut_ms": 71750,
-      "fin_ms": 71910,
+      "debut_ms": 72120,
+      "fin_ms": 72280,
       "index": 184
     },
     {
       "mot": "de",
-      "debut_ms": 71910,
-      "fin_ms": 72070,
+      "debut_ms": 72280,
+      "fin_ms": 72440,
       "index": 185
     },
     {
       "mot": "me",
-      "debut_ms": 72070,
-      "fin_ms": 72270,
+      "debut_ms": 72440,
+      "fin_ms": 72640,
       "index": 186
     },
     {
       "mot": "jeter",
-      "debut_ms": 72270,
-      "fin_ms": 72550,
+      "debut_ms": 72640,
+      "fin_ms": 72920,
       "index": 187
     },
     {
       "mot": "dans",
-      "debut_ms": 72550,
-      "fin_ms": 72590,
+      "debut_ms": 72920,
+      "fin_ms": 72960,
       "index": 188
     },
     {
       "mot": "le",
-      "debut_ms": 72590,
-      "fin_ms": 72830,
+      "debut_ms": 72960,
+      "fin_ms": 73200,
       "index": 189
     },
     {
       "mot": "fossé",
-      "debut_ms": 72830,
-      "fin_ms": 73430,
+      "debut_ms": 73200,
+      "fin_ms": 73800,
       "index": 190
     },
     {
       "mot": "avec",
-      "debut_ms": 73430,
-      "fin_ms": 73670,
+      "debut_ms": 73800,
+      "fin_ms": 74040,
       "index": 191
     },
     {
       "mot": "des",
-      "debut_ms": 73670,
-      "fin_ms": 73830,
+      "debut_ms": 74040,
+      "fin_ms": 74200,
       "index": 192
     },
     {
       "mot": "coups",
-      "debut_ms": 73830,
-      "fin_ms": 73870,
+      "debut_ms": 74200,
+      "fin_ms": 74240,
       "index": 193
     },
     {
       "mot": "de",
-      "debut_ms": 73870,
-      "fin_ms": 74110,
+      "debut_ms": 74240,
+      "fin_ms": 74480,
       "index": 194
     },
     {
       "mot": "sabots",
-      "debut_ms": 74110,
-      "fin_ms": 74630,
+      "debut_ms": 74480,
+      "fin_ms": 75000,
       "index": 195
     },
     {
       "mot": "quelque",
-      "debut_ms": 74630,
-      "fin_ms": 75070,
+      "debut_ms": 75000,
+      "fin_ms": 75440,
       "index": 196
     },
     {
       "mot": "part",
-      "debut_ms": 75070,
-      "fin_ms": 75510,
+      "debut_ms": 75440,
+      "fin_ms": 75880,
       "index": 197
     },
     {
       "mot": "Il",
-      "debut_ms": 75510,
-      "fin_ms": 75550,
+      "debut_ms": 75880,
+      "fin_ms": 75920,
       "index": 198
     },
     {
       "mot": "me",
-      "debut_ms": 75550,
-      "fin_ms": 76590,
+      "debut_ms": 75920,
+      "fin_ms": 76960,
       "index": 199
     },
     {
       "mot": "fait",
-      "debut_ms": 76590,
-      "fin_ms": 76830,
+      "debut_ms": 76960,
+      "fin_ms": 77200,
       "index": 200
     },
     {
       "mot": "peur",
-      "debut_ms": 76830,
-      "fin_ms": 77470,
+      "debut_ms": 77200,
+      "fin_ms": 77840,
       "index": 201
     },
     {
       "mot": "il",
-      "debut_ms": 77470,
-      "fin_ms": 77590,
+      "debut_ms": 77840,
+      "fin_ms": 77960,
       "index": 202
     },
     {
       "mot": "me",
-      "debut_ms": 77590,
-      "fin_ms": 77630,
+      "debut_ms": 77960,
+      "fin_ms": 78040,
       "index": 203
     },
     {
       "mot": "fait",
-      "debut_ms": 77630,
-      "fin_ms": 77990,
+      "debut_ms": 78040,
+      "fin_ms": 78360,
       "index": 204
     },
     {
       "mot": "honte",
-      "debut_ms": 77990,
-      "fin_ms": 78350,
+      "debut_ms": 78360,
+      "fin_ms": 78720,
       "index": 205
     },
     {
       "mot": "et",
-      "debut_ms": 78350,
-      "fin_ms": 78670,
+      "debut_ms": 78720,
+      "fin_ms": 79040,
       "index": 206
     },
     {
       "mot": "il",
-      "debut_ms": 78670,
-      "fin_ms": 78950,
+      "debut_ms": 79040,
+      "fin_ms": 79320,
       "index": 207
     },
     {
       "mot": "me",
-      "debut_ms": 78950,
-      "fin_ms": 79230,
+      "debut_ms": 79320,
+      "fin_ms": 79360,
       "index": 208
     },
     {
       "mot": "fait",
-      "debut_ms": 79230,
-      "fin_ms": 79590,
+      "debut_ms": 79360,
+      "fin_ms": 79600,
       "index": 209
     },
     {
       "mot": "pitié",
-      "debut_ms": 79590,
-      "fin_ms": 79630,
+      "debut_ms": 79600,
+      "fin_ms": 80000,
       "index": 210
     },
     {
       "mot": "Est-ce",
-      "debut_ms": 79630,
-      "fin_ms": 80750,
+      "debut_ms": 80000,
+      "fin_ms": 81120,
       "index": 211
     },
     {
       "mot": "qu'il",
-      "debut_ms": 80750,
-      "fin_ms": 81030,
+      "debut_ms": 81120,
+      "fin_ms": 81400,
       "index": 212
     },
     {
       "mot": "ne",
-      "debut_ms": 81030,
-      "fin_ms": 81070,
+      "debut_ms": 81400,
+      "fin_ms": 81440,
       "index": 213
     },
     {
       "mot": "va",
-      "debut_ms": 81070,
-      "fin_ms": 81190,
+      "debut_ms": 81440,
+      "fin_ms": 81560,
       "index": 214
     },
     {
       "mot": "pas",
-      "debut_ms": 81190,
-      "fin_ms": 81390,
+      "debut_ms": 81560,
+      "fin_ms": 81760,
       "index": 215
     },
     {
       "mot": "bientôt",
-      "debut_ms": 81390,
-      "fin_ms": 81590,
+      "debut_ms": 81760,
+      "fin_ms": 81960,
       "index": 216
     },
     {
       "mot": "se",
-      "debut_ms": 81590,
-      "fin_ms": 81910,
+      "debut_ms": 81960,
+      "fin_ms": 82280,
       "index": 217
     },
     {
       "mot": "réveiller",
-      "debut_ms": 81910,
-      "fin_ms": 82390,
+      "debut_ms": 82280,
+      "fin_ms": 82760,
       "index": 218
     },
     {
       "mot": "de",
-      "debut_ms": 82390,
-      "fin_ms": 82430,
+      "debut_ms": 82760,
+      "fin_ms": 82800,
       "index": 219
     },
     {
       "mot": "son",
-      "debut_ms": 82430,
-      "fin_ms": 82710,
+      "debut_ms": 82800,
+      "fin_ms": 83080,
       "index": 220
     },
     {
       "mot": "demi-sommeil",
-      "debut_ms": 82710,
-      "fin_ms": 83470,
+      "debut_ms": 83080,
+      "fin_ms": 83840,
       "index": 221
     },
     {
       "mot": "et",
-      "debut_ms": 83470,
-      "fin_ms": 83750,
+      "debut_ms": 83840,
+      "fin_ms": 84160,
       "index": 222
     },
     {
       "mot": "prenant",
-      "debut_ms": 83750,
-      "fin_ms": 84230,
+      "debut_ms": 84160,
+      "fin_ms": 84800,
       "index": 223
     },
     {
       "mot": "d'autorité",
-      "debut_ms": 84230,
-      "fin_ms": 84710,
+      "debut_ms": 84800,
+      "fin_ms": 85080,
       "index": 224
     },
     {
       "mot": "ma",
-      "debut_ms": 84710,
-      "fin_ms": 85030,
+      "debut_ms": 85080,
+      "fin_ms": 85400,
       "index": 225
     },
     {
       "mot": "place",
-      "debut_ms": 85030,
-      "fin_ms": 85470,
+      "debut_ms": 85400,
+      "fin_ms": 85840,
       "index": 226
     },
     {
       "mot": "me",
-      "debut_ms": 85470,
-      "fin_ms": 85590,
+      "debut_ms": 85840,
+      "fin_ms": 86520,
       "index": 227
     },
     {
       "mot": "réduire",
-      "debut_ms": 85590,
-      "fin_ms": 86350,
+      "debut_ms": 86520,
+      "fin_ms": 86760,
       "index": 228
     },
     {
       "mot": "à",
-      "debut_ms": 86350,
-      "fin_ms": 87150,
+      "debut_ms": 86760,
+      "fin_ms": 87520,
       "index": 229
     },
     {
       "mot": "la",
-      "debut_ms": 87150,
-      "fin_ms": 87190,
+      "debut_ms": 87520,
+      "fin_ms": 87560,
       "index": 230
     },
     {
       "mot": "sienne",
-      "debut_ms": 87190,
-      "fin_ms": 87230,
+      "debut_ms": 87560,
+      "fin_ms": 87600,
       "index": 231
     },
     {
       "mot": "A",
-      "debut_ms": 87230,
-      "fin_ms": 87870,
+      "debut_ms": 87600,
+      "fin_ms": 88240,
       "index": 232
     },
     {
       "mot": "quoi",
-      "debut_ms": 87870,
-      "fin_ms": 88150,
+      "debut_ms": 88240,
+      "fin_ms": 88520,
       "index": 233
     },
     {
       "mot": "pense-t-il",
-      "debut_ms": 88150,
-      "fin_ms": 88910,
+      "debut_ms": 88520,
+      "fin_ms": 89280,
       "index": 234
     },
     {
       "mot": "Il",
-      "debut_ms": 88910,
-      "fin_ms": 89870,
+      "debut_ms": 89280,
+      "fin_ms": 90240,
       "index": 235
     },
     {
       "mot": "pète",
-      "debut_ms": 89870,
-      "fin_ms": 90350,
+      "debut_ms": 90240,
+      "fin_ms": 90720,
       "index": 236
     },
     {
       "mot": "pète",
-      "debut_ms": 90350,
-      "fin_ms": 91230,
+      "debut_ms": 90720,
+      "fin_ms": 91600,
       "index": 237
     },
     {
       "mot": "pète",
-      "debut_ms": 91230,
-      "fin_ms": 91990,
+      "debut_ms": 91600,
+      "fin_ms": 92600,
       "index": 238
     }
   ]

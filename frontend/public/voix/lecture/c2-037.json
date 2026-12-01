@@ -4,85 +4,85 @@
   "audio": {
     "opus": "c2-037.opus",
     "m4a": "c2-037.m4a",
-    "duree_ms": 5026
+    "duree_ms": 5586
   },
   "mots": [
     {
       "mot": "I",
-      "debut_ms": 150,
-      "fin_ms": 310,
+      "debut_ms": 0,
+      "fin_ms": 720,
       "index": 0
     },
     {
       "mot": "Trop",
-      "debut_ms": 310,
-      "fin_ms": 1430,
+      "debut_ms": 720,
+      "fin_ms": 1840,
       "index": 1
     },
     {
       "mot": "long",
-      "debut_ms": 1430,
-      "fin_ms": 1630,
+      "debut_ms": 1840,
+      "fin_ms": 2040,
       "index": 2
     },
     {
       "mot": "II",
-      "debut_ms": 1630,
-      "fin_ms": 2070,
+      "debut_ms": 2040,
+      "fin_ms": 2480,
       "index": 3
     },
     {
       "mot": "La",
-      "debut_ms": 2070,
-      "fin_ms": 2270,
+      "debut_ms": 2480,
+      "fin_ms": 2680,
       "index": 4
     },
     {
       "mot": "dix",
-      "debut_ms": 2270,
-      "fin_ms": 2590,
+      "debut_ms": 2680,
+      "fin_ms": 3000,
       "index": 5
     },
     {
       "mot": "millionième",
-      "debut_ms": 2590,
-      "fin_ms": 3030,
+      "debut_ms": 3000,
+      "fin_ms": 3440,
       "index": 6
     },
     {
       "mot": "partie",
-      "debut_ms": 3030,
-      "fin_ms": 3350,
+      "debut_ms": 3440,
+      "fin_ms": 3760,
       "index": 7
     },
     {
       "mot": "du",
-      "debut_ms": 3350,
-      "fin_ms": 3470,
+      "debut_ms": 3760,
+      "fin_ms": 3880,
       "index": 8
     },
     {
       "mot": "quart",
-      "debut_ms": 3470,
-      "fin_ms": 3830,
+      "debut_ms": 3880,
+      "fin_ms": 4240,
       "index": 9
     },
     {
       "mot": "du",
-      "debut_ms": 3830,
-      "fin_ms": 3870,
+      "debut_ms": 4240,
+      "fin_ms": 4280,
       "index": 10
     },
     {
       "mot": "méridien",
-      "debut_ms": 3870,
-      "fin_ms": 4350,
+      "debut_ms": 4280,
+      "fin_ms": 4760,
       "index": 11
     },
     {
       "mot": "terrestre",
-      "debut_ms": 4350,
-      "fin_ms": 4870,
+      "debut_ms": 4760,
+      "fin_ms": 5560,
       "index": 12
     }
   ]

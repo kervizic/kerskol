@@ -4,235 +4,235 @@
   "audio": {
     "opus": "c2-034.opus",
     "m4a": "c2-034.m4a",
-    "duree_ms": 8306
+    "duree_ms": 15466
   },
   "mots": [
     {
       "mot": "I",
-      "debut_ms": 150,
-      "fin_ms": 270,
+      "debut_ms": 0,
+      "fin_ms": 320,
       "index": 0
     },
     {
       "mot": "Du",
-      "debut_ms": 270,
-      "fin_ms": 350,
+      "debut_ms": 320,
+      "fin_ms": 1240,
       "index": 1
     },
     {
       "mot": "panache",
-      "debut_ms": 350,
-      "fin_ms": 1230,
+      "debut_ms": 1240,
+      "fin_ms": 2120,
       "index": 2
     },
     {
       "mot": "du",
-      "debut_ms": 1230,
-      "fin_ms": 1430,
+      "debut_ms": 2120,
+      "fin_ms": 2320,
       "index": 3
     },
     {
       "mot": "panache",
-      "debut_ms": 1430,
-      "fin_ms": 2590,
+      "debut_ms": 2320,
+      "fin_ms": 3480,
       "index": 4
     },
     {
       "mot": "oui",
-      "debut_ms": 2590,
-      "fin_ms": 2950,
+      "debut_ms": 3480,
+      "fin_ms": 3840,
       "index": 5
     },
     {
       "mot": "sans",
-      "debut_ms": 2950,
-      "fin_ms": 3230,
+      "debut_ms": 3840,
+      "fin_ms": 4160,
       "index": 6
     },
     {
       "mot": "doute",
-      "debut_ms": 3230,
-      "fin_ms": 3270,
+      "debut_ms": 4160,
+      "fin_ms": 5040,
       "index": 7
     },
     {
       "mot": "mais",
-      "debut_ms": 3270,
-      "fin_ms": 3310,
+      "debut_ms": 5040,
+      "fin_ms": 5560,
       "index": 8
     },
     {
       "mot": "mon",
-      "debut_ms": 3310,
-      "fin_ms": 3430,
+      "debut_ms": 5560,
+      "fin_ms": 5720,
       "index": 9
     },
     {
       "mot": "petit",
-      "debut_ms": 3430,
-      "fin_ms": 3470,
+      "debut_ms": 5720,
+      "fin_ms": 6120,
       "index": 10
     },
     {
       "mot": "ami",
-      "debut_ms": 3470,
-      "fin_ms": 3550,
+      "debut_ms": 6120,
+      "fin_ms": 6800,
       "index": 11
     },
     {
       "mot": "ce",
-      "debut_ms": 3550,
-      "fin_ms": 3590,
+      "debut_ms": 6800,
+      "fin_ms": 7120,
       "index": 12
     },
     {
       "mot": "n’est",
-      "debut_ms": 3590,
-      "fin_ms": 3630,
+      "debut_ms": 7120,
+      "fin_ms": 7400,
       "index": 13
     },
     {
       "mot": "pas",
-      "debut_ms": 3630,
-      "fin_ms": 3670,
+      "debut_ms": 7400,
+      "fin_ms": 7840,
       "index": 14
     },
     {
       "mot": "là",
-      "debut_ms": 3670,
-      "fin_ms": 3710,
+      "debut_ms": 7840,
+      "fin_ms": 8880,
       "index": 15
     },
     {
       "mot": "que",
-      "debut_ms": 3710,
-      "fin_ms": 3950,
+      "debut_ms": 8880,
+      "fin_ms": 9360,
       "index": 16
     },
     {
       "mot": "ça",
-      "debut_ms": 3950,
-      "fin_ms": 3990,
+      "debut_ms": 9360,
+      "fin_ms": 9640,
       "index": 17
     },
     {
       "mot": "se",
-      "debut_ms": 3990,
-      "fin_ms": 4150,
+      "debut_ms": 9640,
+      "fin_ms": 9680,
       "index": 18
     },
     {
       "mot": "met",
-      "debut_ms": 4150,
-      "fin_ms": 4630,
+      "debut_ms": 9680,
+      "fin_ms": 9720,
       "index": 19
     },
     {
       "mot": "II",
-      "debut_ms": 4630,
-      "fin_ms": 4870,
+      "debut_ms": 9720,
+      "fin_ms": 9920,
       "index": 20
     },
     {
       "mot": "Leste",
-      "debut_ms": 4870,
-      "fin_ms": 5110,
+      "debut_ms": 9920,
+      "fin_ms": 10240,
       "index": 21
     },
     {
       "mot": "allumeur",
-      "debut_ms": 5110,
-      "fin_ms": 5150,
+      "debut_ms": 10240,
+      "fin_ms": 10720,
       "index": 22
     },
     {
       "mot": "de",
-      "debut_ms": 5150,
-      "fin_ms": 5190,
+      "debut_ms": 10720,
+      "fin_ms": 10920,
       "index": 23
     },
     {
       "mot": "l’automne",
-      "debut_ms": 5190,
-      "fin_ms": 5350,
+      "debut_ms": 10920,
+      "fin_ms": 11680,
       "index": 24
     },
     {
       "mot": "il",
-      "debut_ms": 5350,
-      "fin_ms": 5550,
+      "debut_ms": 11680,
+      "fin_ms": 11800,
       "index": 25
     },
     {
       "mot": "passe",
-      "debut_ms": 5550,
-      "fin_ms": 5590,
+      "debut_ms": 11800,
+      "fin_ms": 12320,
       "index": 26
     },
     {
       "mot": "et",
-      "debut_ms": 5590,
-      "fin_ms": 5630,
+      "debut_ms": 12320,
+      "fin_ms": 12600,
       "index": 27
     },
     {
       "mot": "repasse",
-      "debut_ms": 5630,
-      "fin_ms": 5790,
+      "debut_ms": 12600,
+      "fin_ms": 13120,
       "index": 28
     },
     {
       "mot": "sous",
-      "debut_ms": 5790,
-      "fin_ms": 6110,
+      "debut_ms": 13120,
+      "fin_ms": 13640,
       "index": 29
     },
     {
       "mot": "les",
-      "debut_ms": 6110,
-      "fin_ms": 6150,
+      "debut_ms": 13640,
+      "fin_ms": 13800,
       "index": 30
     },
     {
       "mot": "feuilles",
-      "debut_ms": 6150,
-      "fin_ms": 6510,
+      "debut_ms": 13800,
+      "fin_ms": 13920,
       "index": 31
     },
     {
       "mot": "la",
-      "debut_ms": 6510,
-      "fin_ms": 6550,
+      "debut_ms": 13920,
+      "fin_ms": 13960,
       "index": 32
     },
     {
       "mot": "petite",
-      "debut_ms": 6550,
-      "fin_ms": 6990,
+      "debut_ms": 13960,
+      "fin_ms": 14240,
       "index": 33
     },
     {
       "mot": "torche",
-      "debut_ms": 6990,
-      "fin_ms": 7830,
+      "debut_ms": 14240,
+      "fin_ms": 14560,
       "index": 34
     },
     {
       "mot": "de",
-      "debut_ms": 7830,
-      "fin_ms": 7950,
+      "debut_ms": 14560,
+      "fin_ms": 14720,
       "index": 35
     },
     {
       "mot": "sa",
-      "debut_ms": 7950,
-      "fin_ms": 7990,
+      "debut_ms": 14720,
+      "fin_ms": 14880,
       "index": 36
     },
     {
       "mot": "queue",
-      "debut_ms": 7990,
-      "fin_ms": 8150,
+      "debut_ms": 14880,
+      "fin_ms": 15440,
       "index": 37
     }
   ]

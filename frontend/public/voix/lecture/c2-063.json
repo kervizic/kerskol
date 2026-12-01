@@ -4,1417 +4,1417 @@
   "audio": {
     "opus": "c2-063.opus",
     "m4a": "c2-063.m4a",
-    "duree_ms": 92986
+    "duree_ms": 93986
   },
   "mots": [
     {
       "mot": "Ils",
-      "debut_ms": 150,
-      "fin_ms": 390,
+      "debut_ms": 0,
+      "fin_ms": 1000,
       "index": 0
     },
     {
       "mot": "reviennent",
-      "debut_ms": 390,
-      "fin_ms": 750,
+      "debut_ms": 1000,
+      "fin_ms": 1440,
       "index": 1
     },
     {
       "mot": "des",
-      "debut_ms": 750,
-      "fin_ms": 990,
+      "debut_ms": 1440,
+      "fin_ms": 1840,
       "index": 2
     },
     {
       "mot": "chaumes",
-      "debut_ms": 990,
-      "fin_ms": 1430,
+      "debut_ms": 1840,
+      "fin_ms": 2400,
       "index": 3
     },
     {
       "mot": "où",
-      "debut_ms": 1430,
-      "fin_ms": 1710,
+      "debut_ms": 2400,
+      "fin_ms": 2640,
       "index": 4
     },
     {
       "mot": "depuis",
-      "debut_ms": 1710,
-      "fin_ms": 1910,
+      "debut_ms": 2640,
+      "fin_ms": 2880,
       "index": 5
     },
     {
       "mot": "ce",
-      "debut_ms": 1910,
-      "fin_ms": 2350,
+      "debut_ms": 2880,
+      "fin_ms": 3240,
       "index": 6
     },
     {
       "mot": "matin",
-      "debut_ms": 2350,
-      "fin_ms": 2590,
+      "debut_ms": 3240,
+      "fin_ms": 3680,
       "index": 7
     },
     {
       "mot": "ils",
-      "debut_ms": 2590,
-      "fin_ms": 2630,
+      "debut_ms": 3680,
+      "fin_ms": 4000,
       "index": 8
     },
     {
       "mot": "paissaient",
-      "debut_ms": 2630,
-      "fin_ms": 2990,
+      "debut_ms": 4000,
+      "fin_ms": 4480,
       "index": 9
     },
     {
       "mot": "le",
-      "debut_ms": 2990,
-      "fin_ms": 3110,
+      "debut_ms": 4480,
+      "fin_ms": 4760,
       "index": 10
     },
     {
       "mot": "nez",
-      "debut_ms": 3110,
-      "fin_ms": 3190,
+      "debut_ms": 4760,
+      "fin_ms": 5160,
       "index": 11
     },
     {
       "mot": "à",
-      "debut_ms": 3190,
-      "fin_ms": 3870,
+      "debut_ms": 5160,
+      "fin_ms": 5720,
       "index": 12
     },
     {
       "mot": "l'ombre",
-      "debut_ms": 3870,
-      "fin_ms": 4270,
+      "debut_ms": 5720,
+      "fin_ms": 5960,
       "index": 13
     },
     {
       "mot": "de",
-      "debut_ms": 4270,
-      "fin_ms": 4870,
+      "debut_ms": 5960,
+      "fin_ms": 6040,
       "index": 14
     },
     {
       "mot": "leur",
-      "debut_ms": 4870,
-      "fin_ms": 5110,
+      "debut_ms": 6040,
+      "fin_ms": 6480,
       "index": 15
     },
     {
       "mot": "corps",
-      "debut_ms": 5110,
-      "fin_ms": 6310,
+      "debut_ms": 6480,
+      "fin_ms": 7160,
       "index": 16
     },
     {
       "mot": "Selon",
-      "debut_ms": 6310,
-      "fin_ms": 6670,
+      "debut_ms": 7160,
+      "fin_ms": 7520,
       "index": 17
     },
     {
       "mot": "les",
-      "debut_ms": 6670,
-      "fin_ms": 6870,
+      "debut_ms": 7520,
+      "fin_ms": 7680,
       "index": 18
     },
     {
       "mot": "signes",
-      "debut_ms": 6870,
-      "fin_ms": 7270,
+      "debut_ms": 7680,
+      "fin_ms": 8080,
       "index": 19
     },
     {
       "mot": "d'un",
-      "debut_ms": 7270,
-      "fin_ms": 7430,
+      "debut_ms": 8080,
+      "fin_ms": 8320,
       "index": 20
     },
     {
       "mot": "berger",
-      "debut_ms": 7430,
-      "fin_ms": 7950,
+      "debut_ms": 8320,
+      "fin_ms": 8800,
       "index": 21
     },
     {
       "mot": "indolent",
-      "debut_ms": 7950,
-      "fin_ms": 8470,
+      "debut_ms": 8800,
+      "fin_ms": 9280,
       "index": 22
     },
     {
       "mot": "le",
-      "debut_ms": 8470,
-      "fin_ms": 8950,
+      "debut_ms": 9280,
+      "fin_ms": 9360,
       "index": 23
     },
     {
       "mot": "chien",
-      "debut_ms": 8950,
-      "fin_ms": 9270,
+      "debut_ms": 9360,
+      "fin_ms": 9680,
       "index": 24
     },
     {
       "mot": "nécessaire",
-      "debut_ms": 9270,
-      "fin_ms": 9950,
+      "debut_ms": 9680,
+      "fin_ms": 10840,
       "index": 25
     },
     {
       "mot": "attaque",
-      "debut_ms": 9950,
-      "fin_ms": 10350,
+      "debut_ms": 10840,
+      "fin_ms": 11160,
       "index": 26
     },
     {
       "mot": "la",
-      "debut_ms": 10350,
-      "fin_ms": 10510,
+      "debut_ms": 11160,
+      "fin_ms": 11360,
       "index": 27
     },
     {
       "mot": "bande",
-      "debut_ms": 10510,
-      "fin_ms": 11030,
+      "debut_ms": 11360,
+      "fin_ms": 11880,
       "index": 28
     },
     {
       "mot": "du",
-      "debut_ms": 11030,
-      "fin_ms": 11070,
+      "debut_ms": 11880,
+      "fin_ms": 11920,
       "index": 29
     },
     {
       "mot": "côté",
-      "debut_ms": 11070,
-      "fin_ms": 11310,
+      "debut_ms": 11920,
+      "fin_ms": 12080,
       "index": 30
     },
     {
       "mot": "qu'il",
-      "debut_ms": 11310,
-      "fin_ms": 11470,
+      "debut_ms": 12080,
+      "fin_ms": 12320,
       "index": 31
     },
     {
       "mot": "faut",
-      "debut_ms": 11470,
-      "fin_ms": 12630,
+      "debut_ms": 12320,
+      "fin_ms": 13440,
       "index": 32
     },
     {
       "mot": "Elle",
-      "debut_ms": 12630,
-      "fin_ms": 12790,
+      "debut_ms": 13440,
+      "fin_ms": 13640,
       "index": 33
     },
     {
       "mot": "tient",
-      "debut_ms": 12790,
-      "fin_ms": 13150,
+      "debut_ms": 13640,
+      "fin_ms": 14000,
       "index": 34
     },
     {
       "mot": "toute",
-      "debut_ms": 13150,
-      "fin_ms": 13710,
+      "debut_ms": 14000,
+      "fin_ms": 14560,
       "index": 35
     },
     {
       "mot": "la",
-      "debut_ms": 13710,
-      "fin_ms": 13870,
+      "debut_ms": 14560,
+      "fin_ms": 14760,
       "index": 36
     },
     {
       "mot": "route",
-      "debut_ms": 13870,
-      "fin_ms": 14390,
+      "debut_ms": 14760,
+      "fin_ms": 15200,
       "index": 37
     },
     {
       "mot": "ondule",
-      "debut_ms": 14390,
-      "fin_ms": 14830,
+      "debut_ms": 15200,
+      "fin_ms": 15680,
       "index": 38
     },
     {
       "mot": "d'un",
-      "debut_ms": 14830,
-      "fin_ms": 14990,
+      "debut_ms": 15680,
+      "fin_ms": 15840,
       "index": 39
     },
     {
       "mot": "fossé",
-      "debut_ms": 14990,
-      "fin_ms": 15590,
+      "debut_ms": 15840,
+      "fin_ms": 16440,
       "index": 40
     },
     {
       "mot": "à",
-      "debut_ms": 15590,
-      "fin_ms": 15950,
+      "debut_ms": 16440,
+      "fin_ms": 16840,
       "index": 41
     },
     {
       "mot": "l'autre",
-      "debut_ms": 15950,
-      "fin_ms": 16150,
+      "debut_ms": 16840,
+      "fin_ms": 17000,
       "index": 42
     },
     {
       "mot": "et",
-      "debut_ms": 16150,
-      "fin_ms": 16270,
+      "debut_ms": 17000,
+      "fin_ms": 17120,
       "index": 43
     },
     {
       "mot": "déborde",
-      "debut_ms": 16270,
-      "fin_ms": 16910,
+      "debut_ms": 17120,
+      "fin_ms": 17720,
       "index": 44
     },
     {
       "mot": "ou",
-      "debut_ms": 16910,
-      "fin_ms": 17110,
+      "debut_ms": 17720,
+      "fin_ms": 17960,
       "index": 45
     },
     {
       "mot": "tassée",
-      "debut_ms": 17110,
-      "fin_ms": 17950,
+      "debut_ms": 17960,
+      "fin_ms": 18800,
       "index": 46
     },
     {
       "mot": "unie",
-      "debut_ms": 17950,
-      "fin_ms": 18550,
+      "debut_ms": 18800,
+      "fin_ms": 19360,
       "index": 47
     },
     {
       "mot": "moelleuse",
-      "debut_ms": 18550,
-      "fin_ms": 19270,
+      "debut_ms": 19360,
+      "fin_ms": 20120,
       "index": 48
     },
     {
       "mot": "piétine",
-      "debut_ms": 19270,
-      "fin_ms": 19790,
+      "debut_ms": 20120,
+      "fin_ms": 20680,
       "index": 49
     },
     {
       "mot": "le",
-      "debut_ms": 19790,
-      "fin_ms": 20070,
+      "debut_ms": 20680,
+      "fin_ms": 20920,
       "index": 50
     },
     {
       "mot": "sol",
-      "debut_ms": 20070,
-      "fin_ms": 20510,
+      "debut_ms": 20920,
+      "fin_ms": 21360,
       "index": 51
     },
     {
       "mot": "à",
-      "debut_ms": 20510,
-      "fin_ms": 20990,
+      "debut_ms": 21360,
+      "fin_ms": 21840,
       "index": 52
     },
     {
       "mot": "petits",
-      "debut_ms": 20990,
-      "fin_ms": 21270,
+      "debut_ms": 21840,
+      "fin_ms": 22120,
       "index": 53
     },
     {
       "mot": "pas",
-      "debut_ms": 21270,
-      "fin_ms": 21470,
+      "debut_ms": 22120,
+      "fin_ms": 22320,
       "index": 54
     },
     {
       "mot": "de",
-      "debut_ms": 21470,
-      "fin_ms": 21510,
+      "debut_ms": 22320,
+      "fin_ms": 22360,
       "index": 55
     },
     {
       "mot": "vieilles",
-      "debut_ms": 21510,
-      "fin_ms": 21830,
+      "debut_ms": 22360,
+      "fin_ms": 22680,
       "index": 56
     },
     {
       "mot": "femmes",
-      "debut_ms": 21830,
-      "fin_ms": 22470,
+      "debut_ms": 22680,
+      "fin_ms": 23320,
       "index": 57
     },
     {
       "mot": "Quand",
-      "debut_ms": 22470,
-      "fin_ms": 23310,
+      "debut_ms": 23320,
+      "fin_ms": 24120,
       "index": 58
     },
     {
       "mot": "elle",
-      "debut_ms": 23310,
-      "fin_ms": 23430,
+      "debut_ms": 24120,
+      "fin_ms": 24280,
       "index": 59
     },
     {
       "mot": "se",
-      "debut_ms": 23430,
-      "fin_ms": 23750,
+      "debut_ms": 24280,
+      "fin_ms": 24600,
       "index": 60
     },
     {
       "mot": "met",
-      "debut_ms": 23750,
-      "fin_ms": 23910,
+      "debut_ms": 24600,
+      "fin_ms": 24760,
       "index": 61
     },
     {
       "mot": "à",
-      "debut_ms": 23910,
-      "fin_ms": 24430,
+      "debut_ms": 24760,
+      "fin_ms": 25280,
       "index": 62
     },
     {
       "mot": "courir",
-      "debut_ms": 24430,
-      "fin_ms": 24950,
+      "debut_ms": 25280,
+      "fin_ms": 25800,
       "index": 63
     },
     {
       "mot": "les",
-      "debut_ms": 24950,
-      "fin_ms": 24990,
+      "debut_ms": 25800,
+      "fin_ms": 25840,
       "index": 64
     },
     {
       "mot": "pattes",
-      "debut_ms": 24990,
-      "fin_ms": 25230,
+      "debut_ms": 25840,
+      "fin_ms": 26080,
       "index": 65
     },
     {
       "mot": "font",
-      "debut_ms": 25230,
-      "fin_ms": 25630,
+      "debut_ms": 26080,
+      "fin_ms": 26480,
       "index": 66
     },
     {
       "mot": "le",
-      "debut_ms": 25630,
-      "fin_ms": 25670,
+      "debut_ms": 26480,
+      "fin_ms": 26520,
       "index": 67
     },
     {
       "mot": "bruit",
-      "debut_ms": 25670,
-      "fin_ms": 25910,
+      "debut_ms": 26520,
+      "fin_ms": 26760,
       "index": 68
     },
     {
       "mot": "des",
-      "debut_ms": 25910,
-      "fin_ms": 26070,
+      "debut_ms": 26760,
+      "fin_ms": 26920,
       "index": 69
     },
     {
       "mot": "roseaux",
-      "debut_ms": 26070,
-      "fin_ms": 26790,
+      "debut_ms": 26920,
+      "fin_ms": 27640,
       "index": 70
     },
     {
       "mot": "et",
-      "debut_ms": 26790,
-      "fin_ms": 26910,
+      "debut_ms": 27640,
+      "fin_ms": 27760,
       "index": 71
     },
     {
       "mot": "criblent",
-      "debut_ms": 26910,
-      "fin_ms": 27310,
+      "debut_ms": 27760,
+      "fin_ms": 28120,
       "index": 72
     },
     {
       "mot": "la",
-      "debut_ms": 27310,
-      "fin_ms": 27470,
+      "debut_ms": 28120,
+      "fin_ms": 28320,
       "index": 73
     },
     {
       "mot": "poussière",
-      "debut_ms": 27470,
-      "fin_ms": 27990,
+      "debut_ms": 28320,
+      "fin_ms": 28840,
       "index": 74
     },
     {
       "mot": "du",
-      "debut_ms": 27990,
-      "fin_ms": 28030,
+      "debut_ms": 28840,
+      "fin_ms": 28880,
       "index": 75
     },
     {
       "mot": "chemin",
-      "debut_ms": 28030,
-      "fin_ms": 28750,
+      "debut_ms": 28880,
+      "fin_ms": 29600,
       "index": 76
     },
     {
       "mot": "de",
-      "debut_ms": 28750,
-      "fin_ms": 28870,
+      "debut_ms": 29600,
+      "fin_ms": 29720,
       "index": 77
     },
     {
       "mot": "nids",
-      "debut_ms": 28870,
-      "fin_ms": 29030,
+      "debut_ms": 29720,
+      "fin_ms": 29880,
       "index": 78
     },
     {
       "mot": "d'abeilles",
-      "debut_ms": 29030,
-      "fin_ms": 29990,
+      "debut_ms": 29880,
+      "fin_ms": 30840,
       "index": 79
     },
     {
       "mot": "Ce",
-      "debut_ms": 29990,
-      "fin_ms": 30270,
+      "debut_ms": 30840,
+      "fin_ms": 31120,
       "index": 80
     },
     {
       "mot": "mouton",
-      "debut_ms": 30270,
-      "fin_ms": 30630,
+      "debut_ms": 31120,
+      "fin_ms": 31480,
       "index": 81
     },
     {
       "mot": "frise",
-      "debut_ms": 30630,
-      "fin_ms": 31150,
+      "debut_ms": 31480,
+      "fin_ms": 32040,
       "index": 82
     },
     {
       "mot": "et",
-      "debut_ms": 31150,
-      "fin_ms": 31190,
+      "debut_ms": 32040,
+      "fin_ms": 32280,
       "index": 83
     },
     {
       "mot": "bien",
-      "debut_ms": 31190,
-      "fin_ms": 31430,
+      "debut_ms": 32280,
+      "fin_ms": 32440,
       "index": 84
     },
     {
       "mot": "garni",
-      "debut_ms": 31430,
-      "fin_ms": 31630,
+      "debut_ms": 32440,
+      "fin_ms": 33000,
       "index": 85
     },
     {
       "mot": "saute",
-      "debut_ms": 31630,
-      "fin_ms": 32470,
+      "debut_ms": 33000,
+      "fin_ms": 33320,
       "index": 86
     },
     {
       "mot": "comme",
-      "debut_ms": 32470,
-      "fin_ms": 33070,
+      "debut_ms": 33320,
+      "fin_ms": 33920,
       "index": 87
     },
     {
       "mot": "un",
-      "debut_ms": 33070,
-      "fin_ms": 33230,
+      "debut_ms": 33920,
+      "fin_ms": 34080,
       "index": 88
     },
     {
       "mot": "ballot",
-      "debut_ms": 33230,
-      "fin_ms": 33590,
+      "debut_ms": 34080,
+      "fin_ms": 34400,
       "index": 89
     },
     {
       "mot": "jeté",
-      "debut_ms": 33590,
-      "fin_ms": 33870,
+      "debut_ms": 34400,
+      "fin_ms": 34720,
       "index": 90
     },
     {
       "mot": "en",
-      "debut_ms": 33870,
-      "fin_ms": 34110,
+      "debut_ms": 34720,
+      "fin_ms": 34920,
       "index": 91
     },
     {
       "mot": "l'air",
-      "debut_ms": 34110,
-      "fin_ms": 34550,
+      "debut_ms": 34920,
+      "fin_ms": 35440,
       "index": 92
     },
     {
       "mot": "et",
-      "debut_ms": 34550,
-      "fin_ms": 34750,
+      "debut_ms": 35440,
+      "fin_ms": 35600,
       "index": 93
     },
     {
       "mot": "du",
-      "debut_ms": 34750,
-      "fin_ms": 34790,
+      "debut_ms": 35600,
+      "fin_ms": 35640,
       "index": 94
     },
     {
       "mot": "cornet",
-      "debut_ms": 34790,
-      "fin_ms": 34990,
+      "debut_ms": 35640,
+      "fin_ms": 35840,
       "index": 95
     },
     {
       "mot": "de",
-      "debut_ms": 34990,
-      "fin_ms": 35390,
+      "debut_ms": 35840,
+      "fin_ms": 36240,
       "index": 96
     },
     {
       "mot": "son",
-      "debut_ms": 35390,
-      "fin_ms": 35830,
+      "debut_ms": 36240,
+      "fin_ms": 36680,
       "index": 97
     },
     {
       "mot": "oreille",
-      "debut_ms": 35830,
-      "fin_ms": 36070,
+      "debut_ms": 36680,
+      "fin_ms": 36920,
       "index": 98
     },
     {
       "mot": "s'échappent",
-      "debut_ms": 36070,
-      "fin_ms": 36550,
+      "debut_ms": 36920,
+      "fin_ms": 37400,
       "index": 99
     },
     {
       "mot": "des",
-      "debut_ms": 36550,
-      "fin_ms": 36750,
+      "debut_ms": 37400,
+      "fin_ms": 37600,
       "index": 100
     },
     {
       "mot": "pastilles",
-      "debut_ms": 36750,
-      "fin_ms": 37430,
+      "debut_ms": 37600,
+      "fin_ms": 38280,
       "index": 101
     },
     {
       "mot": "Cet",
-      "debut_ms": 37430,
-      "fin_ms": 38350,
+      "debut_ms": 38280,
+      "fin_ms": 39200,
       "index": 102
     },
     {
       "mot": "autre",
-      "debut_ms": 38350,
-      "fin_ms": 38670,
+      "debut_ms": 39200,
+      "fin_ms": 39560,
       "index": 103
     },
     {
       "mot": "a",
-      "debut_ms": 38670,
-      "fin_ms": 38950,
+      "debut_ms": 39560,
+      "fin_ms": 39760,
       "index": 104
     },
     {
       "mot": "le",
-      "debut_ms": 38950,
-      "fin_ms": 39150,
+      "debut_ms": 39760,
+      "fin_ms": 40000,
       "index": 105
     },
     {
       "mot": "vertige",
-      "debut_ms": 39150,
-      "fin_ms": 39790,
+      "debut_ms": 40000,
+      "fin_ms": 40560,
       "index": 106
     },
     {
       "mot": "et",
-      "debut_ms": 39790,
-      "fin_ms": 39950,
+      "debut_ms": 40560,
+      "fin_ms": 40800,
       "index": 107
     },
     {
       "mot": "heurte",
-      "debut_ms": 39950,
-      "fin_ms": 40190,
+      "debut_ms": 40800,
+      "fin_ms": 41040,
       "index": 108
     },
     {
       "mot": "du",
-      "debut_ms": 40190,
-      "fin_ms": 40390,
+      "debut_ms": 41040,
+      "fin_ms": 41240,
       "index": 109
     },
     {
       "mot": "genou",
-      "debut_ms": 40390,
-      "fin_ms": 40870,
+      "debut_ms": 41240,
+      "fin_ms": 41720,
       "index": 110
     },
     {
       "mot": "sa",
-      "debut_ms": 40870,
-      "fin_ms": 41150,
+      "debut_ms": 41720,
+      "fin_ms": 42000,
       "index": 111
     },
     {
       "mot": "tête",
-      "debut_ms": 41150,
-      "fin_ms": 41350,
+      "debut_ms": 42000,
+      "fin_ms": 42200,
       "index": 112
     },
     {
       "mot": "mal",
-      "debut_ms": 41350,
-      "fin_ms": 41750,
+      "debut_ms": 42200,
+      "fin_ms": 42560,
       "index": 113
     },
     {
       "mot": "vissée",
-      "debut_ms": 41750,
-      "fin_ms": 42230,
+      "debut_ms": 42560,
+      "fin_ms": 43080,
       "index": 114
     },
     {
       "mot": "Ils",
-      "debut_ms": 42230,
-      "fin_ms": 43430,
+      "debut_ms": 43080,
+      "fin_ms": 44280,
       "index": 115
     },
     {
       "mot": "envahissent",
-      "debut_ms": 43430,
-      "fin_ms": 43950,
+      "debut_ms": 44280,
+      "fin_ms": 44800,
       "index": 116
     },
     {
       "mot": "le",
-      "debut_ms": 43950,
-      "fin_ms": 44030,
+      "debut_ms": 44800,
+      "fin_ms": 44920,
       "index": 117
     },
     {
       "mot": "village",
-      "debut_ms": 44030,
-      "fin_ms": 45070,
+      "debut_ms": 44920,
+      "fin_ms": 45920,
       "index": 118
     },
     {
       "mot": "On",
-      "debut_ms": 45070,
-      "fin_ms": 45270,
+      "debut_ms": 45920,
+      "fin_ms": 46120,
       "index": 119
     },
     {
       "mot": "dirait",
-      "debut_ms": 45270,
-      "fin_ms": 45590,
+      "debut_ms": 46120,
+      "fin_ms": 46440,
       "index": 120
     },
     {
       "mot": "que",
-      "debut_ms": 45590,
-      "fin_ms": 45630,
+      "debut_ms": 46440,
+      "fin_ms": 46480,
       "index": 121
     },
     {
       "mot": "c'est",
-      "debut_ms": 45630,
-      "fin_ms": 45910,
+      "debut_ms": 46480,
+      "fin_ms": 46760,
       "index": 122
     },
     {
       "mot": "aujourd'hui",
-      "debut_ms": 45910,
-      "fin_ms": 46670,
+      "debut_ms": 46760,
+      "fin_ms": 47160,
       "index": 123
     },
     {
       "mot": "leur",
-      "debut_ms": 46670,
-      "fin_ms": 46910,
+      "debut_ms": 47160,
+      "fin_ms": 47360,
       "index": 124
     },
     {
       "mot": "fête",
-      "debut_ms": 46910,
-      "fin_ms": 47070,
+      "debut_ms": 47360,
+      "fin_ms": 47880,
       "index": 125
     },
     {
       "mot": "et",
-      "debut_ms": 47070,
-      "fin_ms": 47150,
+      "debut_ms": 47880,
+      "fin_ms": 48000,
       "index": 126
     },
     {
       "mot": "qu'avec",
-      "debut_ms": 47150,
-      "fin_ms": 47510,
+      "debut_ms": 48000,
+      "fin_ms": 48360,
       "index": 127
     },
     {
       "mot": "pétulance",
-      "debut_ms": 47510,
-      "fin_ms": 48550,
+      "debut_ms": 48360,
+      "fin_ms": 49400,
       "index": 128
     },
     {
       "mot": "ils",
-      "debut_ms": 48550,
-      "fin_ms": 48870,
+      "debut_ms": 49400,
+      "fin_ms": 49720,
       "index": 129
     },
     {
       "mot": "bêlent",
-      "debut_ms": 48870,
-      "fin_ms": 49110,
+      "debut_ms": 49720,
+      "fin_ms": 49960,
       "index": 130
     },
     {
       "mot": "de",
-      "debut_ms": 49110,
-      "fin_ms": 49190,
+      "debut_ms": 49960,
+      "fin_ms": 50040,
       "index": 131
     },
     {
       "mot": "joie",
-      "debut_ms": 49190,
-      "fin_ms": 49550,
+      "debut_ms": 50040,
+      "fin_ms": 50400,
       "index": 132
     },
     {
       "mot": "par",
-      "debut_ms": 49550,
-      "fin_ms": 49590,
+      "debut_ms": 50400,
+      "fin_ms": 50440,
       "index": 133
     },
     {
       "mot": "les",
-      "debut_ms": 49590,
-      "fin_ms": 49630,
+      "debut_ms": 50440,
+      "fin_ms": 50480,
       "index": 134
     },
     {
       "mot": "rues",
-      "debut_ms": 49630,
-      "fin_ms": 49670,
+      "debut_ms": 50480,
+      "fin_ms": 50520,
       "index": 135
     },
     {
       "mot": "Mais",
-      "debut_ms": 49670,
-      "fin_ms": 50110,
+      "debut_ms": 50520,
+      "fin_ms": 50960,
       "index": 136
     },
     {
       "mot": "ils",
-      "debut_ms": 50110,
-      "fin_ms": 50190,
+      "debut_ms": 50960,
+      "fin_ms": 51040,
       "index": 137
     },
     {
       "mot": "ne",
-      "debut_ms": 50190,
-      "fin_ms": 51590,
+      "debut_ms": 51040,
+      "fin_ms": 52400,
       "index": 138
     },
     {
       "mot": "s'arrêtent",
-      "debut_ms": 51590,
-      "fin_ms": 51990,
+      "debut_ms": 52400,
+      "fin_ms": 52840,
       "index": 139
     },
     {
       "mot": "pas",
-      "debut_ms": 51990,
-      "fin_ms": 52310,
+      "debut_ms": 52840,
+      "fin_ms": 53120,
       "index": 140
     },
     {
       "mot": "au",
-      "debut_ms": 52310,
-      "fin_ms": 52390,
+      "debut_ms": 53120,
+      "fin_ms": 53240,
       "index": 141
     },
     {
       "mot": "village",
-      "debut_ms": 52390,
-      "fin_ms": 52750,
+      "debut_ms": 53240,
+      "fin_ms": 53640,
       "index": 142
     },
     {
       "mot": "et",
-      "debut_ms": 52750,
-      "fin_ms": 52790,
+      "debut_ms": 53640,
+      "fin_ms": 53680,
       "index": 143
     },
     {
       "mot": "je",
-      "debut_ms": 52790,
-      "fin_ms": 53150,
+      "debut_ms": 53680,
+      "fin_ms": 54000,
       "index": 144
     },
     {
       "mot": "les",
-      "debut_ms": 53150,
-      "fin_ms": 53270,
+      "debut_ms": 54000,
+      "fin_ms": 54160,
       "index": 145
     },
     {
       "mot": "vois",
-      "debut_ms": 53270,
-      "fin_ms": 53670,
+      "debut_ms": 54160,
+      "fin_ms": 54520,
       "index": 146
     },
     {
       "mot": "reparaître",
-      "debut_ms": 53670,
-      "fin_ms": 54350,
+      "debut_ms": 54520,
+      "fin_ms": 55200,
       "index": 147
     },
     {
       "mot": "là-bas",
-      "debut_ms": 54350,
-      "fin_ms": 54590,
+      "debut_ms": 55200,
+      "fin_ms": 55440,
       "index": 148
     },
     {
       "mot": "Ils",
-      "debut_ms": 54590,
-      "fin_ms": 55590,
+      "debut_ms": 55440,
+      "fin_ms": 56440,
       "index": 149
     },
     {
       "mot": "gagnent",
-      "debut_ms": 55590,
-      "fin_ms": 55990,
+      "debut_ms": 56440,
+      "fin_ms": 56800,
       "index": 150
     },
     {
       "mot": "l'horizon",
-      "debut_ms": 55990,
-      "fin_ms": 56590,
+      "debut_ms": 56800,
+      "fin_ms": 57440,
       "index": 151
     },
     {
       "mot": "Par",
-      "debut_ms": 56590,
-      "fin_ms": 57830,
+      "debut_ms": 57440,
+      "fin_ms": 58680,
       "index": 152
     },
     {
       "mot": "le",
-      "debut_ms": 57830,
-      "fin_ms": 58030,
+      "debut_ms": 58680,
+      "fin_ms": 58880,
       "index": 153
     },
     {
       "mot": "coteau",
-      "debut_ms": 58030,
-      "fin_ms": 58390,
+      "debut_ms": 58880,
+      "fin_ms": 59240,
       "index": 154
     },
     {
       "mot": "ils",
-      "debut_ms": 58390,
-      "fin_ms": 58830,
+      "debut_ms": 59240,
+      "fin_ms": 59640,
       "index": 155
     },
     {
       "mot": "montent",
-      "debut_ms": 58830,
-      "fin_ms": 59270,
+      "debut_ms": 59640,
+      "fin_ms": 60120,
       "index": 156
     },
     {
       "mot": "légers",
-      "debut_ms": 59270,
-      "fin_ms": 59990,
+      "debut_ms": 60120,
+      "fin_ms": 60840,
       "index": 157
     },
     {
       "mot": "vers",
-      "debut_ms": 59990,
-      "fin_ms": 60350,
+      "debut_ms": 60840,
+      "fin_ms": 61200,
       "index": 158
     },
     {
       "mot": "le",
-      "debut_ms": 60350,
-      "fin_ms": 60390,
+      "debut_ms": 61200,
+      "fin_ms": 61240,
       "index": 159
     },
     {
       "mot": "soleil",
-      "debut_ms": 60390,
-      "fin_ms": 60990,
+      "debut_ms": 61240,
+      "fin_ms": 61840,
       "index": 160
     },
     {
       "mot": "Ils",
-      "debut_ms": 60990,
-      "fin_ms": 62070,
+      "debut_ms": 61840,
+      "fin_ms": 62880,
       "index": 161
     },
     {
       "mot": "s'en",
-      "debut_ms": 62070,
-      "fin_ms": 62470,
+      "debut_ms": 62880,
+      "fin_ms": 63320,
       "index": 162
     },
     {
       "mot": "approchent",
-      "debut_ms": 62470,
-      "fin_ms": 62950,
+      "debut_ms": 63320,
+      "fin_ms": 63800,
       "index": 163
     },
     {
       "mot": "et",
-      "debut_ms": 62950,
-      "fin_ms": 62990,
+      "debut_ms": 63800,
+      "fin_ms": 63840,
       "index": 164
     },
     {
       "mot": "se",
-      "debut_ms": 62990,
-      "fin_ms": 63030,
+      "debut_ms": 63840,
+      "fin_ms": 64040,
       "index": 165
     },
     {
       "mot": "couchent",
-      "debut_ms": 63030,
-      "fin_ms": 63190,
+      "debut_ms": 64040,
+      "fin_ms": 64360,
       "index": 166
     },
     {
       "mot": "à",
-      "debut_ms": 63190,
-      "fin_ms": 63830,
+      "debut_ms": 64360,
+      "fin_ms": 64680,
       "index": 167
     },
     {
       "mot": "distance",
-      "debut_ms": 63830,
-      "fin_ms": 64310,
+      "debut_ms": 64680,
+      "fin_ms": 65160,
       "index": 168
     },
     {
       "mot": "Des",
-      "debut_ms": 64310,
-      "fin_ms": 64910,
+      "debut_ms": 65160,
+      "fin_ms": 65760,
       "index": 169
     },
     {
       "mot": "traînards",
-      "debut_ms": 64910,
-      "fin_ms": 65510,
+      "debut_ms": 65760,
+      "fin_ms": 66360,
       "index": 170
     },
     {
       "mot": "prennent",
-      "debut_ms": 65510,
-      "fin_ms": 66030,
+      "debut_ms": 66360,
+      "fin_ms": 66880,
       "index": 171
     },
     {
       "mot": "sur",
-      "debut_ms": 66030,
-      "fin_ms": 66310,
+      "debut_ms": 66880,
+      "fin_ms": 67160,
       "index": 172
     },
     {
       "mot": "le",
-      "debut_ms": 66310,
-      "fin_ms": 66350,
+      "debut_ms": 67160,
+      "fin_ms": 67240,
       "index": 173
     },
     {
       "mot": "ciel",
-      "debut_ms": 66350,
-      "fin_ms": 66950,
+      "debut_ms": 67240,
+      "fin_ms": 67760,
       "index": 174
     },
     {
       "mot": "une",
-      "debut_ms": 66950,
-      "fin_ms": 67230,
+      "debut_ms": 67760,
+      "fin_ms": 68080,
       "index": 175
     },
     {
       "mot": "dernière",
-      "debut_ms": 67230,
-      "fin_ms": 67790,
+      "debut_ms": 68080,
+      "fin_ms": 68600,
       "index": 176
     },
     {
       "mot": "forme",
-      "debut_ms": 67790,
-      "fin_ms": 68270,
+      "debut_ms": 68600,
+      "fin_ms": 69120,
       "index": 177
     },
     {
       "mot": "imprévue",
-      "debut_ms": 68270,
-      "fin_ms": 68870,
+      "debut_ms": 69120,
+      "fin_ms": 69720,
       "index": 178
     },
     {
       "mot": "et",
-      "debut_ms": 68870,
-      "fin_ms": 69190,
+      "debut_ms": 69720,
+      "fin_ms": 70040,
       "index": 179
     },
     {
       "mot": "rejoignent",
-      "debut_ms": 69190,
-      "fin_ms": 69950,
+      "debut_ms": 70040,
+      "fin_ms": 70560,
       "index": 180
     },
     {
       "mot": "la",
-      "debut_ms": 69950,
-      "fin_ms": 69990,
+      "debut_ms": 70560,
+      "fin_ms": 70800,
       "index": 181
     },
     {
       "mot": "troupe",
-      "debut_ms": 69990,
-      "fin_ms": 70230,
+      "debut_ms": 70800,
+      "fin_ms": 71080,
       "index": 182
     },
     {
       "mot": "pelotonnée",
-      "debut_ms": 70230,
-      "fin_ms": 70590,
+      "debut_ms": 71080,
+      "fin_ms": 71440,
       "index": 183
     },
     {
       "mot": "Un",
-      "debut_ms": 70590,
-      "fin_ms": 70950,
+      "debut_ms": 71440,
+      "fin_ms": 71800,
       "index": 184
     },
     {
       "mot": "flocon",
-      "debut_ms": 70950,
-      "fin_ms": 71910,
+      "debut_ms": 71800,
+      "fin_ms": 72760,
       "index": 185
     },
     {
       "mot": "se",
-      "debut_ms": 71910,
-      "fin_ms": 72350,
+      "debut_ms": 72760,
+      "fin_ms": 73360,
       "index": 186
     },
     {
       "mot": "détache",
-      "debut_ms": 72350,
-      "fin_ms": 72910,
+      "debut_ms": 73360,
+      "fin_ms": 73760,
       "index": 187
     },
     {
       "mot": "encore",
-      "debut_ms": 72910,
-      "fin_ms": 73470,
+      "debut_ms": 73760,
+      "fin_ms": 74320,
       "index": 188
     },
     {
       "mot": "et",
-      "debut_ms": 73470,
-      "fin_ms": 73630,
+      "debut_ms": 74320,
+      "fin_ms": 74480,
       "index": 189
     },
     {
       "mot": "plane",
-      "debut_ms": 73630,
-      "fin_ms": 74350,
+      "debut_ms": 74480,
+      "fin_ms": 75160,
       "index": 190
     },
     {
       "mot": "mousse",
-      "debut_ms": 74350,
-      "fin_ms": 74750,
+      "debut_ms": 75160,
+      "fin_ms": 75640,
       "index": 191
     },
     {
       "mot": "blanche",
-      "debut_ms": 74750,
-      "fin_ms": 75390,
+      "debut_ms": 75640,
+      "fin_ms": 76240,
       "index": 192
     },
     {
       "mot": "puis",
-      "debut_ms": 75390,
-      "fin_ms": 75430,
+      "debut_ms": 76240,
+      "fin_ms": 76280,
       "index": 193
     },
     {
       "mot": "fumée",
-      "debut_ms": 75430,
-      "fin_ms": 76230,
+      "debut_ms": 76280,
+      "fin_ms": 77080,
       "index": 194
     },
     {
       "mot": "vapeur",
-      "debut_ms": 76230,
-      "fin_ms": 76630,
+      "debut_ms": 77080,
+      "fin_ms": 77480,
       "index": 195
     },
     {
       "mot": "puis",
-      "debut_ms": 76630,
-      "fin_ms": 76670,
+      "debut_ms": 77480,
+      "fin_ms": 77520,
       "index": 196
     },
     {
       "mot": "rien",
-      "debut_ms": 76670,
-      "fin_ms": 77110,
+      "debut_ms": 77520,
+      "fin_ms": 77960,
       "index": 197
     },
     {
       "mot": "Il",
-      "debut_ms": 77110,
-      "fin_ms": 77630,
+      "debut_ms": 77960,
+      "fin_ms": 78400,
       "index": 198
     },
     {
       "mot": "ne",
-      "debut_ms": 77630,
-      "fin_ms": 77870,
+      "debut_ms": 78400,
+      "fin_ms": 78720,
       "index": 199
     },
     {
       "mot": "reste",
-      "debut_ms": 77870,
-      "fin_ms": 79270,
+      "debut_ms": 78720,
+      "fin_ms": 80120,
       "index": 200
     },
     {
       "mot": "plus",
-      "debut_ms": 79270,
-      "fin_ms": 79470,
+      "debut_ms": 80120,
+      "fin_ms": 80320,
       "index": 201
     },
     {
       "mot": "qu'une",
-      "debut_ms": 79470,
-      "fin_ms": 79750,
+      "debut_ms": 80320,
+      "fin_ms": 80600,
       "index": 202
     },
     {
       "mot": "patte",
-      "debut_ms": 79750,
-      "fin_ms": 80030,
+      "debut_ms": 80600,
+      "fin_ms": 80960,
       "index": 203
     },
     {
       "mot": "dehors",
-      "debut_ms": 80030,
-      "fin_ms": 80590,
+      "debut_ms": 80960,
+      "fin_ms": 81440,
       "index": 204
     },
     {
       "mot": "Elle",
-      "debut_ms": 80590,
-      "fin_ms": 81350,
+      "debut_ms": 81440,
+      "fin_ms": 82200,
       "index": 205
     },
     {
       "mot": "s'allonge",
-      "debut_ms": 81350,
-      "fin_ms": 82350,
+      "debut_ms": 82200,
+      "fin_ms": 83200,
       "index": 206
     },
     {
       "mot": "elle",
-      "debut_ms": 82350,
-      "fin_ms": 82470,
+      "debut_ms": 83200,
+      "fin_ms": 83320,
       "index": 207
     },
     {
       "mot": "s'effile",
-      "debut_ms": 82470,
-      "fin_ms": 83030,
+      "debut_ms": 83320,
+      "fin_ms": 83880,
       "index": 208
     },
     {
       "mot": "comme",
-      "debut_ms": 83030,
-      "fin_ms": 83350,
+      "debut_ms": 83880,
+      "fin_ms": 84200,
       "index": 209
     },
     {
       "mot": "une",
-      "debut_ms": 83350,
-      "fin_ms": 83390,
+      "debut_ms": 84200,
+      "fin_ms": 84240,
       "index": 210
     },
     {
       "mot": "quenouille",
-      "debut_ms": 83390,
-      "fin_ms": 83950,
+      "debut_ms": 84240,
+      "fin_ms": 84800,
       "index": 211
     },
     {
       "mot": "à",
-      "debut_ms": 83950,
-      "fin_ms": 84750,
+      "debut_ms": 84800,
+      "fin_ms": 85560,
       "index": 212
     },
     {
       "mot": "l'infini",
-      "debut_ms": 84750,
-      "fin_ms": 85270,
+      "debut_ms": 85560,
+      "fin_ms": 85600,
       "index": 213
     },
     {
       "mot": "Les",
-      "debut_ms": 85270,
-      "fin_ms": 85470,
+      "debut_ms": 85600,
+      "fin_ms": 86320,
       "index": 214
     },
     {
       "mot": "moutons",
-      "debut_ms": 85470,
-      "fin_ms": 85630,
+      "debut_ms": 86320,
+      "fin_ms": 86480,
       "index": 215
     },
     {
       "mot": "frileux",
-      "debut_ms": 85630,
-      "fin_ms": 86190,
+      "debut_ms": 86480,
+      "fin_ms": 87040,
       "index": 216
     },
     {
       "mot": "s'endorment",
-      "debut_ms": 86190,
-      "fin_ms": 86870,
+      "debut_ms": 87040,
+      "fin_ms": 87720,
       "index": 217
     },
     {
       "mot": "autour",
-      "debut_ms": 86870,
-      "fin_ms": 87270,
+      "debut_ms": 87720,
+      "fin_ms": 87920,
       "index": 218
     },
     {
       "mot": "du",
-      "debut_ms": 87270,
-      "fin_ms": 87310,
+      "debut_ms": 87920,
+      "fin_ms": 88160,
       "index": 219
     },
     {
       "mot": "soleil",
-      "debut_ms": 87310,
-      "fin_ms": 87830,
+      "debut_ms": 88160,
+      "fin_ms": 88680,
       "index": 220
     },
     {
       "mot": "las",
-      "debut_ms": 87830,
-      "fin_ms": 88270,
+      "debut_ms": 88680,
+      "fin_ms": 89120,
       "index": 221
     },
     {
       "mot": "qui",
-      "debut_ms": 88270,
-      "fin_ms": 88390,
+      "debut_ms": 89120,
+      "fin_ms": 89240,
       "index": 222
     },
     {
       "mot": "défait",
-      "debut_ms": 88390,
-      "fin_ms": 88670,
+      "debut_ms": 89240,
+      "fin_ms": 89520,
       "index": 223
     },
     {
       "mot": "sa",
-      "debut_ms": 88670,
-      "fin_ms": 88950,
+      "debut_ms": 89520,
+      "fin_ms": 89800,
       "index": 224
     },
     {
       "mot": "couronne",
-      "debut_ms": 88950,
-      "fin_ms": 89390,
+      "debut_ms": 89800,
+      "fin_ms": 90240,
       "index": 225
     },
     {
       "mot": "et",
-      "debut_ms": 89390,
-      "fin_ms": 89510,
+      "debut_ms": 90240,
+      "fin_ms": 90360,
       "index": 226
     },
     {
       "mot": "pique",
-      "debut_ms": 89510,
-      "fin_ms": 90150,
+      "debut_ms": 90360,
+      "fin_ms": 91000,
       "index": 227
     },
     {
       "mot": "jusqu'à",
-      "debut_ms": 90150,
-      "fin_ms": 90670,
+      "debut_ms": 91000,
+      "fin_ms": 91520,
       "index": 228
     },
     {
       "mot": "demain",
-      "debut_ms": 90670,
-      "fin_ms": 91110,
+      "debut_ms": 91520,
+      "fin_ms": 91960,
       "index": 229
     },
     {
       "mot": "ses",
-      "debut_ms": 91110,
-      "fin_ms": 91750,
+      "debut_ms": 91960,
+      "fin_ms": 92600,
       "index": 230
     },
     {
       "mot": "rayons",
-      "debut_ms": 91750,
-      "fin_ms": 92190,
+      "debut_ms": 92600,
+      "fin_ms": 92800,
       "index": 231
     },
     {
       "mot": "dans",
-      "debut_ms": 92190,
-      "fin_ms": 92230,
+      "debut_ms": 92800,
+      "fin_ms": 93040,
       "index": 232
     },
     {
       "mot": "leur",
-      "debut_ms": 92230,
-      "fin_ms": 92510,
+      "debut_ms": 93040,
+      "fin_ms": 93360,
       "index": 233
     },
     {
       "mot": "laine",
-      "debut_ms": 92510,
-      "fin_ms": 92830,
+      "debut_ms": 93360,
+      "fin_ms": 93960,
       "index": 234
     }
   ]

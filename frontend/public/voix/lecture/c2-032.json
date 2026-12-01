@@ -4,211 +4,211 @@
   "audio": {
     "opus": "c2-032.opus",
     "m4a": "c2-032.m4a",
-    "duree_ms": 5786
+    "duree_ms": 15106
   },
   "mots": [
     {
       "mot": "I",
-      "debut_ms": 150,
-      "fin_ms": 430,
+      "debut_ms": 0,
+      "fin_ms": 1600,
       "index": 0
     },
     {
       "mot": "Chacune",
-      "debut_ms": 430,
-      "fin_ms": 470,
+      "debut_ms": 1600,
+      "fin_ms": 2120,
       "index": 1
     },
     {
       "mot": "d’elles",
-      "debut_ms": 470,
-      "fin_ms": 510,
+      "debut_ms": 2120,
+      "fin_ms": 2520,
       "index": 2
     },
     {
       "mot": "ressemble",
-      "debut_ms": 510,
-      "fin_ms": 830,
+      "debut_ms": 2520,
+      "fin_ms": 3040,
       "index": 3
     },
     {
       "mot": "au",
-      "debut_ms": 830,
-      "fin_ms": 870,
+      "debut_ms": 3040,
+      "fin_ms": 3160,
       "index": 4
     },
     {
       "mot": "chiffre",
-      "debut_ms": 870,
-      "fin_ms": 910,
+      "debut_ms": 3160,
+      "fin_ms": 3640,
       "index": 5
     },
     {
       "mot": "3",
-      "debut_ms": 910,
-      "fin_ms": 950,
+      "debut_ms": 3640,
+      "fin_ms": 4000,
       "index": 6
     },
     {
       "mot": "Et",
-      "debut_ms": 950,
-      "fin_ms": 990,
+      "debut_ms": 4000,
+      "fin_ms": 4880,
       "index": 7
     },
     {
       "mot": "il",
-      "debut_ms": 990,
-      "fin_ms": 1030,
+      "debut_ms": 4880,
+      "fin_ms": 5200,
       "index": 8
     },
     {
       "mot": "y",
-      "debut_ms": 1030,
-      "fin_ms": 1070,
+      "debut_ms": 5200,
+      "fin_ms": 5800,
       "index": 9
     },
     {
       "mot": "en",
-      "debut_ms": 1070,
-      "fin_ms": 1110,
+      "debut_ms": 5800,
+      "fin_ms": 5840,
       "index": 10
     },
     {
       "mot": "a",
-      "debut_ms": 1110,
-      "fin_ms": 1150,
+      "debut_ms": 5840,
+      "fin_ms": 6600,
       "index": 11
     },
     {
       "mot": "il",
-      "debut_ms": 1150,
-      "fin_ms": 1190,
+      "debut_ms": 6600,
+      "fin_ms": 7000,
       "index": 12
     },
     {
       "mot": "y",
-      "debut_ms": 1190,
-      "fin_ms": 1230,
+      "debut_ms": 7000,
+      "fin_ms": 7240,
       "index": 13
     },
     {
       "mot": "en",
-      "debut_ms": 1230,
-      "fin_ms": 1270,
+      "debut_ms": 7240,
+      "fin_ms": 7280,
       "index": 14
     },
     {
       "mot": "a",
-      "debut_ms": 1270,
-      "fin_ms": 1310,
+      "debut_ms": 7280,
+      "fin_ms": 7320,
       "index": 15
     },
     {
       "mot": "Il",
-      "debut_ms": 1310,
-      "fin_ms": 1350,
+      "debut_ms": 7320,
+      "fin_ms": 8080,
       "index": 16
     },
     {
       "mot": "y",
-      "debut_ms": 1350,
-      "fin_ms": 1390,
+      "debut_ms": 8080,
+      "fin_ms": 8480,
       "index": 17
     },
     {
       "mot": "en",
-      "debut_ms": 1390,
-      "fin_ms": 1430,
+      "debut_ms": 8480,
+      "fin_ms": 8560,
       "index": 18
     },
     {
       "mot": "a",
-      "debut_ms": 1430,
-      "fin_ms": 1470,
+      "debut_ms": 8560,
+      "fin_ms": 8600,
       "index": 19
     },
     {
       "mot": "3",
-      "debut_ms": 1470,
-      "fin_ms": 1510,
+      "debut_ms": 8600,
+      "fin_ms": 9280,
       "index": 20
     },
     {
       "mot": "3",
-      "debut_ms": 1510,
-      "fin_ms": 1670,
+      "debut_ms": 9280,
+      "fin_ms": 9640,
       "index": 21
     },
     {
       "mot": "3",
-      "debut_ms": 1670,
-      "fin_ms": 1790,
+      "debut_ms": 9640,
+      "fin_ms": 9960,
       "index": 22
     },
     {
       "mot": "3",
-      "debut_ms": 1790,
-      "fin_ms": 2070,
+      "debut_ms": 9960,
+      "fin_ms": 10400,
       "index": 23
     },
     {
       "mot": "3",
-      "debut_ms": 2070,
-      "fin_ms": 2310,
+      "debut_ms": 10400,
+      "fin_ms": 10920,
       "index": 24
     },
     {
       "mot": "3",
-      "debut_ms": 2310,
-      "fin_ms": 2590,
+      "debut_ms": 10920,
+      "fin_ms": 11200,
       "index": 25
     },
     {
       "mot": "3",
-      "debut_ms": 2590,
-      "fin_ms": 2670,
+      "debut_ms": 11200,
+      "fin_ms": 11440,
       "index": 26
     },
     {
       "mot": "3",
-      "debut_ms": 2670,
-      "fin_ms": 3150,
+      "debut_ms": 11440,
+      "fin_ms": 11720,
       "index": 27
     },
     {
       "mot": "3",
-      "debut_ms": 3150,
-      "fin_ms": 3470,
+      "debut_ms": 11720,
+      "fin_ms": 12320,
       "index": 28
     },
     {
       "mot": "3",
-      "debut_ms": 3470,
-      "fin_ms": 3510,
+      "debut_ms": 12320,
+      "fin_ms": 12600,
       "index": 29
     },
     {
       "mot": "3",
-      "debut_ms": 3510,
-      "fin_ms": 3590,
+      "debut_ms": 12600,
+      "fin_ms": 12640,
       "index": 30
     },
     {
       "mot": "3",
-      "debut_ms": 3590,
-      "fin_ms": 4590,
+      "debut_ms": 12640,
+      "fin_ms": 13720,
       "index": 31
     },
     {
       "mot": "jusqu’à",
-      "debut_ms": 4590,
-      "fin_ms": 5230,
+      "debut_ms": 13720,
+      "fin_ms": 14360,
       "index": 32
     },
     {
       "mot": "l’infini",
-      "debut_ms": 5230,
-      "fin_ms": 5630,
+      "debut_ms": 14360,
+      "fin_ms": 15080,
       "index": 33
     }
   ]
