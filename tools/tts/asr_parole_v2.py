@@ -31,14 +31,21 @@ def normaliser(t: str) -> list[str]:
     t = re.sub(r"(?<=\d)\s*[x×]\s*(?=\d)", " fois ", t)
     t = re.sub(r"(?<=\d)\s*/\s*(?=\d)", " divisé par ", t)
     t = t.replace("÷", " divisé par ").replace("=", " égale ").replace("+", " plus ")
-    t = re.sub(r"(?<=\d)\s*[−-]\s*(?=\d)", " moins ", t)
+    t = re.sub(r"(?<=\d)\s*[−–—-]\s*(?=\d)", " moins ", t)
+    t = re.sub(r"(\d+),(\d\d) ?€", r"\1 euros \2", t)          # 26,50 € -> 26 euros 50
+    t = re.sub(r"(\d) ?h ?(\d\d)\b", r"\1 heures \2", t)        # 8h30
+    abr = {"km": "kilomètres", "cm": "centimètres", "mm": "millimètres", "m": "mètres",
+           "kg": "kilos", "g": "grammes", "h": "heures", "min": "minutes",
+           "cl": "centilitres", "dl": "décilitres", "l": "litres"}
+    t = re.sub(r"(\d) ?(km|cm|mm|kg|min|m|g|h|cl|dl|l)\b", lambda x: f"{x.group(1)} {abr[x.group(2).lower()]}", t)
     t = t.replace("€", " euros ").replace("%", " pour cent ")
     t = re.sub(r"(\d) (\d{3})\b", r"\1\2", t)
     m = toks(t)
-    # variantes d'ecriture sans incidence a l'oreille
+    # variantes d'ecriture sans incidence a l'oreille (pluriel muet compris)
     eq = {"égal": "égale", "égales": "égale", "égaux": "égale", "divisée": "divisé",
-          "divisés": "divisé", "kilogrammes": "kilos", "kilogramme": "kilo"}
-    return [eq.get(x, x) for x in m]
+          "divisés": "divisé", "part": "par", "kilogrammes": "kilos", "kilogramme": "kilo"}
+    m = [eq.get(x, x) for x in m]
+    return [x[:-1] if len(x) > 3 and x.endswith("s") and x not in ("plus", "moins", "fois") else x for x in m]
 
 
 def wer(r: list[str], h: list[str]) -> float:
