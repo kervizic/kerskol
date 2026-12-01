@@ -864,11 +864,6 @@
       "ms": 1120,
       "cat": "nombre"
     },
-    "e5f3e588480b8bc2": {
-      "text": "deux cent un",
-      "ms": 1440,
-      "cat": "nombre"
-    },
     "9135fd0be0ba3622": {
       "text": "deux cent deux",
       "ms": 1280,
@@ -1292,11 +1287,6 @@
     "7cda539b9ff3f0a5": {
       "text": "trois cents",
       "ms": 1200,
-      "cat": "nombre"
-    },
-    "403ba2b095c10087": {
-      "text": "trois cent un",
-      "ms": 1600,
       "cat": "nombre"
     },
     "22058cda9f139ce3": {
@@ -1724,11 +1714,6 @@
       "ms": 1200,
       "cat": "nombre"
     },
-    "83c2f694de2d3bf3": {
-      "text": "quatre cent un",
-      "ms": 1440,
-      "cat": "nombre"
-    },
     "fc56bdfb7573df63": {
       "text": "quatre cent deux",
       "ms": 1280,
@@ -2152,11 +2137,6 @@
     "558909d8d7b94e51": {
       "text": "cinq cents",
       "ms": 1200,
-      "cat": "nombre"
-    },
-    "61cf37c610f2f259": {
-      "text": "cinq cent un",
-      "ms": 1680,
       "cat": "nombre"
     },
     "e0f334974b30d1e4": {
@@ -2584,11 +2564,6 @@
       "ms": 1200,
       "cat": "nombre"
     },
-    "190aa83a4975c49b": {
-      "text": "six cent un",
-      "ms": 1440,
-      "cat": "nombre"
-    },
     "bfe08c23060ad045": {
       "text": "six cent deux",
       "ms": 1440,
@@ -3012,11 +2987,6 @@
     "bba5e5ec27274197": {
       "text": "sept cents",
       "ms": 1360,
-      "cat": "nombre"
-    },
-    "9f08b566820f29fe": {
-      "text": "sept cent un",
-      "ms": 1520,
       "cat": "nombre"
     },
     "76f5db64c70291b5": {
@@ -3444,11 +3414,6 @@
       "ms": 800,
       "cat": "nombre"
     },
-    "1d9e3bfe70df88c3": {
-      "text": "huit cent un",
-      "ms": 1200,
-      "cat": "nombre"
-    },
     "caa0d4b3f5c53520": {
       "text": "huit cent deux",
       "ms": 960,
@@ -3872,11 +3837,6 @@
     "9e48eedde74c4980": {
       "text": "neuf cents",
       "ms": 1440,
-      "cat": "nombre"
-    },
-    "e2f2d3961070ee5c": {
-      "text": "neuf cent un",
-      "ms": 1360,
       "cat": "nombre"
     },
     "24c53e5a8fb9032a": {
@@ -26024,11 +25984,6 @@
       "ms": 6880,
       "cat": "enonce"
     },
-    "c6870a18c8d38abd": {
-      "text": "3 fois 5 = 2 fois 5 plus une fois 5 : 10 + 5 = 15.",
-      "ms": 6560,
-      "cat": "enonce"
-    },
     "0790ecbaf51a3dca": {
       "text": "3 groupes de 2, c'est 3 × 2 = 6.",
       "ms": 3600,
@@ -29114,11 +29069,6 @@
       "ms": 4160,
       "cat": "enonce"
     },
-    "7ef8b10eb8dba4ba": {
-      "text": "7 fois 7 = 5 fois 7 plus 2 fois 7 : 35 + 14 = 49.",
-      "ms": 6880,
-      "cat": "enonce"
-    },
     "9543742137fea6a9": {
       "text": "7 fois plus que 2 : 2 × 7 = 14.",
       "ms": 3680,
@@ -29382,11 +29332,6 @@
     "778caf232713e0b9": {
       "text": "8 et 5 font 13 : on écrit 5 bonbons verts.",
       "ms": 5200,
-      "cat": "enonce"
-    },
-    "f047bf25c21b224d": {
-      "text": "8 fois 5 = 2 fois, 4 fois 5 : 4 × 5 = 20, puis 20 + 20 = 40.",
-      "ms": 9040,
       "cat": "enonce"
     },
     "a4e43cbc4785634f": {
@@ -36265,6 +36210,64 @@
       "spoken": "unites : 9 plusse 9 = 18, je pose 8, je retiens 1 ; dizaines : 5 plusse 6, plusse 1 retenue, = 12, je pose 2, je retiens 1 ; centaines : 2 plusse 4, plusse 1 retenue, = 7, je pose 7. Total : 728.",
       "ms": 18640,
       "cat": "enonce"
+    },
+    "59bbccd67c442820": {
+      "text": "3 fois 5 = 2 fois 5 plus une fois 5 : 10 + 5 = 15.",
+      "spoken": "3 fois 5 = 2 fois 5 plus une fois 5 : 10 plusse 5 = 15.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "90d3e707563a364b": {
+      "text": "7 fois 7 = 5 fois 7 plus 2 fois 7 : 35 + 14 = 49.",
+      "spoken": "7 fois 7 = 5 fois 7 plus 2 fois 7 : 35 plusse 14 = 49.",
+      "ms": 6960,
+      "cat": "enonce"
+    },
+    "2c1ecf9e02cef3bf": {
+      "text": "8 fois 5 = 2 fois, 4 fois 5 : 4 × 5 = 20, puis 20 + 20 = 40.",
+      "spoken": "8 fois 5 = 2 fois, 4 fois 5 : 4 × 5 = 20, puis 20 plusse 20 = 40.",
+      "ms": 7200,
+      "cat": "enonce"
+    },
+    "61b41a9a54e64d60": {
+      "text": "deux cent-un",
+      "ms": 1040,
+      "cat": "nombre"
+    },
+    "32622c5c9f733a58": {
+      "text": "trois cent-un",
+      "ms": 1120,
+      "cat": "nombre"
+    },
+    "677018bd7d677e05": {
+      "text": "quatre cent-un",
+      "ms": 1200,
+      "cat": "nombre"
+    },
+    "d6db2f335adea1b2": {
+      "text": "cinq cent-un",
+      "ms": 1120,
+      "cat": "nombre"
+    },
+    "a983925ce20f16c4": {
+      "text": "six cent-un",
+      "ms": 960,
+      "cat": "nombre"
+    },
+    "2c066e37c9dacea2": {
+      "text": "sept cent-un",
+      "ms": 1280,
+      "cat": "nombre"
+    },
+    "c3612aa84bcad2b3": {
+      "text": "huit cent-un",
+      "ms": 1200,
+      "cat": "nombre"
+    },
+    "0d1ea17451d4ae3e": {
+      "text": "neuf cent-un",
+      "ms": 1040,
+      "cat": "nombre"
     }
   },
   "keys": {
@@ -36471,7 +36474,7 @@
     "num:198": "c060331affecb804",
     "num:199": "5b7f9653230346ca",
     "num:200": "21f1d708b06bae62",
-    "num:201": "e5f3e588480b8bc2",
+    "num:201": "61b41a9a54e64d60",
     "num:202": "9135fd0be0ba3622",
     "num:203": "58a250af7059333d",
     "num:204": "615cdbc3f6a51e23",
@@ -36571,7 +36574,7 @@
     "num:298": "ef227427d10c6c40",
     "num:299": "0c25617ede52c5c9",
     "num:300": "7cda539b9ff3f0a5",
-    "num:301": "403ba2b095c10087",
+    "num:301": "32622c5c9f733a58",
     "num:302": "22058cda9f139ce3",
     "num:303": "1dc1cc8dbd261b7b",
     "num:304": "be90595e6c7ca5c4",
@@ -36671,7 +36674,7 @@
     "num:398": "b091ec6ff833d87d",
     "num:399": "1156addf77a3834a",
     "num:400": "78c8bed3bbbfcd3d",
-    "num:401": "83c2f694de2d3bf3",
+    "num:401": "677018bd7d677e05",
     "num:402": "fc56bdfb7573df63",
     "num:403": "8a998a576d1bda0e",
     "num:404": "a8da753bce17bc58",
@@ -36771,7 +36774,7 @@
     "num:498": "c059eb8c72948ba8",
     "num:499": "18d959709522d560",
     "num:500": "558909d8d7b94e51",
-    "num:501": "61cf37c610f2f259",
+    "num:501": "d6db2f335adea1b2",
     "num:502": "e0f334974b30d1e4",
     "num:503": "df0406163590a051",
     "num:504": "a300f096554197d8",
@@ -36871,7 +36874,7 @@
     "num:598": "dfbbfbde10c86be4",
     "num:599": "795b7a2ee2a4a0f0",
     "num:600": "05d8d616b1b0327d",
-    "num:601": "190aa83a4975c49b",
+    "num:601": "a983925ce20f16c4",
     "num:602": "bfe08c23060ad045",
     "num:603": "39ef3468691788e7",
     "num:604": "da430e0e1442160f",
@@ -36971,7 +36974,7 @@
     "num:698": "ddac73392321fea4",
     "num:699": "cea793280a4b84ec",
     "num:700": "bba5e5ec27274197",
-    "num:701": "9f08b566820f29fe",
+    "num:701": "2c066e37c9dacea2",
     "num:702": "76f5db64c70291b5",
     "num:703": "af6193b392463313",
     "num:704": "6312396cc0c29f6c",
@@ -37071,7 +37074,7 @@
     "num:798": "7713ef0989b06afc",
     "num:799": "5d3458b30cd9ba36",
     "num:800": "698170f1499504d8",
-    "num:801": "1d9e3bfe70df88c3",
+    "num:801": "c3612aa84bcad2b3",
     "num:802": "caa0d4b3f5c53520",
     "num:803": "e9f0dc2460108a2e",
     "num:804": "807b57ae0fc02b1c",
@@ -37171,7 +37174,7 @@
     "num:898": "e92540687b66e9d2",
     "num:899": "8c70069943fd3732",
     "num:900": "9e48eedde74c4980",
-    "num:901": "e2f2d3961070ee5c",
+    "num:901": "0d1ea17451d4ae3e",
     "num:902": "24c53e5a8fb9032a",
     "num:903": "8b48a08540a7afd3",
     "num:904": "af0ce8b5d20b3683",
@@ -41592,7 +41595,7 @@
     "txt:ce6adc74c3311ca1": "66dee3505f5f9036",
     "txt:3b9b4c0930468e95": "0655ae04b8218790",
     "txt:47b7748788573501": "06b36b05b20149a3",
-    "txt:c6870a18c8d38abd": "c6870a18c8d38abd",
+    "txt:c6870a18c8d38abd": "59bbccd67c442820",
     "txt:b178ce89a9212874": "10833ab21b21fb01",
     "txt:b9656f73d4320f08": "58786d9a171a3c18",
     "txt:779b1e02f5970458": "f051f0a7d94f3684",
@@ -42317,7 +42320,7 @@
     "txt:9e0b26f100de1ad6": "f00d2d7b69a4bdcb",
     "txt:bc88d2570537bc3f": "b2584e484992321a",
     "txt:6be4b4a3508f92d7": "b062d8cd18394940",
-    "txt:7ef8b10eb8dba4ba": "7ef8b10eb8dba4ba",
+    "txt:7ef8b10eb8dba4ba": "90d3e707563a364b",
     "txt:253c998f066f561a": "698187096296a6df",
     "txt:9543742137fea6a9": "9543742137fea6a9",
     "txt:2e6ee93a852e8920": "2e6ee93a852e8920",
@@ -42405,7 +42408,7 @@
     "txt:7952c3f7250efc72": "56bd80638c64ed1a",
     "txt:de9081f737a0c692": "1ac4bb60a37aba25",
     "txt:e129cfb456a2f615": "e0234c351ca4987b",
-    "txt:f047bf25c21b224d": "f047bf25c21b224d",
+    "txt:f047bf25c21b224d": "2c1ecf9e02cef3bf",
     "txt:fe21880210b8154d": "90f23a445f9f40dc",
     "txt:ce7c4a003f373985": "38231ae4d4fed724",
     "txt:f7deff64ac5b4772": "f6f53c698d9147ac",
