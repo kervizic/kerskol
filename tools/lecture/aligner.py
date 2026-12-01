@@ -48,6 +48,10 @@ EXT_SOURCE = ("wav", "ogg", "opus", "m4a", "mp3", "flac")
 DUREE_MIN_MS = 40
 DUREE_MAX_MS = 4000
 TOLERANCE_CHEVAUCHEMENT_MS = 20
+# Couverture de l'AUDIO : le 1er mot doit commencer, et le dernier finir, a moins
+# de MARGE_BORD_MS des bords du clip source (silence de fin entre phrases 220 ms).
+# Sinon l'alignement a « rate » une partie de la voix -> texte REJETE.
+MARGE_BORD_MS = 2000
 
 
 def sh(cmd):
@@ -76,14 +80,15 @@ def ecrire_mots(mots, chemin):
         f.write("\n".join(mots) + "\n")
 
 
-def run_aeneas(wav, mots_txt, sortie_json):
-    # Detection automatique de la tete (annonce « ... LibriVox / titre ») et de
-    # la queue (outro) non couvertes par notre texte : aeneas les ignore. Evite
-    # d'avoir a renseigner des offsets manuels par texte.
-    conf = (
-        "task_language=fra|is_text_type=plain|os_task_file_format=json"
-        "|is_audio_file_detect_head_max=12.000|is_audio_file_detect_tail_max=18.000"
-    )
+def run_aeneas(wav, mots_txt, sortie_json, tete_queue=False):
+    # Voix C1_s33 (generee phrase par phrase) : l'audio est EXACTEMENT notre texte,
+    # sans annonce ni outro -> AUCUNE detection de tete/queue. Cette detection
+    # (jusqu'a 18 s de « queue ») prenait la fin de la lecture pour une outro et
+    # l'alignement s'arretait avant la fin (audio servi tronque, 1/12/2026).
+    # tete_queue=True seulement pour un enregistrement LibriVox non rogne.
+    conf = "task_language=fra|is_text_type=plain|os_task_file_format=json"
+    if tete_queue:
+        conf += "|is_audio_file_detect_head_max=12.000|is_audio_file_detect_tail_max=18.000"
     sh([sys.executable, "-m", "aeneas.tools.execute_task", wav, mots_txt, conf, sortie_json])
 
 
@@ -127,8 +132,15 @@ def normaliser(m):
     return re.sub(r"^['’]+|['’]+$", "", m.lower())
 
 
-def controle_qualite(timings, mots):
+def controle_qualite(timings, mots, duree_source_ms=None):
     problemes = []
+    if duree_source_ms and timings:
+        if timings[0]["debut_ms"] > MARGE_BORD_MS:
+            problemes.append(f"debut non couvert: 1er mot a {timings[0]['debut_ms']} ms")
+        if timings[-1]["fin_ms"] < duree_source_ms - MARGE_BORD_MS:
+            problemes.append(
+                f"fin non couverte: dernier mot a {timings[-1]['fin_ms']} ms / audio {duree_source_ms} ms"
+            )
     if len(timings) != len(mots):
         problemes.append(f"couverture: {len(timings)} timings / {len(mots)} mots")
     n = min(len(timings), len(mots))
@@ -192,7 +204,7 @@ def maj_manifest(out_dir, tid, ajouter=True):
     json.dump(man, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
-def traiter(extrait, sources_dir, out_dir):
+def traiter(extrait, sources_dir, out_dir, tete_queue=False):
     tid = extrait["id"]
     mots = mots_du_corps(extrait["corps"])
     src = trouver_source(sources_dir, tid)
@@ -206,9 +218,9 @@ def traiter(extrait, sources_dir, out_dir):
         aj = os.path.join(tmp, "align.json")
         vers_wav(src, wav)
         ecrire_mots(mots, mots_txt)
-        run_aeneas(wav, mots_txt, aj)
+        run_aeneas(wav, mots_txt, aj, tete_queue)
         timings = lisser(parse_aeneas(aj, mots))
-        problemes = controle_qualite(timings, mots)
+        problemes = controle_qualite(timings, mots, None if tete_queue else duree_ms(wav))
         if problemes:
             print(f"[{tid}] REJETE ({len(problemes)} pb) :")
             for p in problemes[:12]:
@@ -252,6 +264,8 @@ def main():
     ap.add_argument("--all", action="store_true", help="traiter tous les extraits")
     ap.add_argument("--sources", default=DEFAUT_SOURCES)
     ap.add_argument("--out", default=DEFAUT_OUT)
+    ap.add_argument("--tete-queue", action="store_true",
+                    help="enregistrement LibriVox non rogne : detecter annonce/outro")
     args = ap.parse_args()
 
     extraits = charger_extraits()
@@ -265,7 +279,7 @@ def main():
 
     ok = 0
     for e in extraits:
-        if traiter(e, args.sources, args.out):
+        if traiter(e, args.sources, args.out, args.tete_queue):
             ok += 1
     print(f"\nTermine : {ok}/{len(extraits)} texte(s) alignes.")
 

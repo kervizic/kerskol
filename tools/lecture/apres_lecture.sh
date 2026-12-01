@@ -5,6 +5,7 @@
 #   bash tools/lecture/apres_lecture.sh              # avancement + relance + deploie le pret
 #   bash tools/lecture/apres_lecture.sh --statut     # avancement seulement (rien n'est modifie)
 #   bash tools/lecture/apres_lecture.sh --min 5      # ne deploie que si >= 5 textes prets
+#   bash tools/lecture/apres_lecture.sh --realigner  # realigne AUSSI les textes deja servis
 # Journal : ~/Library/Logs/kerskol_apres_lecture.log
 #
 # Etapes :
@@ -30,10 +31,12 @@ exec > >(tee -a "$LOG") 2>&1
 
 STATUT_SEUL=0
 MIN=1
+REALIGNER=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --statut) STATUT_SEUL=1 ;;
     --min) MIN="$2"; shift ;;
+    --realigner) REALIGNER=1 ;;
     *) echo "option inconnue : $1"; exit 2 ;;
   esac
   shift
@@ -63,7 +66,7 @@ win "Get-ChildItem C:\\kerskol-tts\\lecture_src -Filter *.wav | %{ \$_.BaseName 
 win "Get-ChildItem C:\\kerskol-tts\\lecture_etat -Filter *.json -ErrorAction SilentlyContinue | %{ \$_.BaseName + ' ' + (Get-Content \$_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).ok }" \
   | tr -d '\r' | awk '$2 == "False" { print $1 }' > "$TMP/ko.txt"
 win "(Get-ChildItem C:\\kerskol-tts\\lecture_phr -Recurse -Filter *.json -ErrorAction SilentlyContinue | Measure-Object).Count" | tr -d '\r' > "$TMP/nphr.txt"
-python3 - "$TMP" <<'EOF' > "$TMP/etat.txt"
+python3 - "$TMP" "$REALIGNER" <<'EOF' > "$TMP/etat.txt"
 import json, sys
 tmp = sys.argv[1]
 ext = json.load(open("tools/lecture/extraits.json", encoding="utf-8"))
@@ -83,6 +86,8 @@ for c in ("CE2", "CE1", "CM1"):
     print(f"AV {c} : servis {sum(i in servis for i in ids)}/{len(ids)}, prets {sum(i in prets for i in ids)}, "
           f"KO {sum(i in ko for i in ids)}, restants {sum(i in restants for i in ids)}")
 print(f"AV phrases traitees (validees ou KO) : {nphr}")
+if sys.argv[2] == "1":
+    prets = [i for i in tous if i in asm]
 print("PRETS " + " ".join(prets))
 print("RESTANTS " + " ".join(restants))
 print("KO " + " ".join(sorted(ko)))
@@ -140,12 +145,14 @@ scp -q "${VPS_OPTS[@]}" "$LEC/manifest.json" "$VPS:~/$W/out/"
 scp -q "${VPS_OPTS[@]}" "$TMP"/src/*.wav "$VPS:~/$W/sources/"
 vps "docker image inspect kerskol-aligner >/dev/null 2>&1 || (cd /opt/kerskol && nice -n 10 docker build -q -t kerskol-aligner tools/lecture)" || { log "ERREUR : image kerskol-aligner"; exit 1; }
 ALIGNES=""
+REJETES=""
 for id in $PRETS; do
   if vps "docker run --rm -v ~/$W:/work -w /work/tools --cpus 2 kerskol-aligner nice -n 10 python3 aligner.py --id $id --sources /work/sources --out /work/out" > "$TMP/al_$id.txt" 2>&1 \
      && grep -q "^\[$id\] OK" "$TMP/al_$id.txt"; then
     ALIGNES="$ALIGNES $id"; log "aligne : $(grep "^\[$id\] OK" "$TMP/al_$id.txt")"
   else
-    log "REJETE a l'alignement : $id ($(grep -m1 "\[$id\]" "$TMP/al_$id.txt"))"
+    REJETES="$REJETES $id"
+    log "REJETE a l'alignement : $id ($(grep -A2 -m1 "\[$id\]" "$TMP/al_$id.txt" | tr '\n' ' '))"
   fi
 done
 [ -n "$ALIGNES" ] || { log "aucun texte aligne : rien a deployer"; exit 1; }
@@ -155,12 +162,24 @@ for id in $ALIGNES; do
   scp -q "${VPS_OPTS[@]}" "$VPS:~/$W/out/$id.opus" "$VPS:~/$W/out/$id.m4a" "$VPS:~/$W/out/$id.json" "$LEC/" || exit 1
 done
 scp -q "${VPS_OPTS[@]}" "$VPS:~/$W/out/manifest.json" "$LEC/manifest.json" || exit 1
+if [ -n "$REJETES" ]; then
+  # un texte deja servi mais rejete au realignement n'est PLUS servi (jamais de
+  # lecture partielle ou desynchronisee)
+  python3 - "$LEC/manifest.json" $REJETES <<'EOF'
+import json, sys
+p, rej = sys.argv[1], set(sys.argv[2:])
+m = json.load(open(p, encoding="utf-8"))
+m["textes"] = [t for t in m["textes"] if t not in rej]
+json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+EOF
+  log "retires du manifeste (rejetes) :$REJETES"
+fi
 N=$(echo $ALIGNES | wc -w | tr -d ' ')
 TOTAL=$(python3 -c "import json;print(len(json.load(open('$LEC/manifest.json'))['textes']))")
 FILES=("$LEC/manifest.json")
 for id in $ALIGNES; do FILES+=("$LEC/$id.opus" "$LEC/$id.m4a" "$LEC/$id.json"); done
 git add "${FILES[@]}"
-git commit -q -m "feat(lecture): voix C1_s33 pour $N texte(s) de la Bibliotheque ($TOTAL/60)
+git commit -q -m "feat(lecture): voix C1_s33 alignee pour $N texte(s) de la Bibliotheque ($TOTAL/60)
 
 Textes :$ALIGNES
 Chaque phrase validee par ASR whisper small (WER + langue fr), alignement aeneas.
