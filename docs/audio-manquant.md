@@ -107,8 +107,8 @@ Vérifier l'avancement : `nvidia-smi` sur manu-win (GPU chargé) ou compter les
 
 ## Voix des textes de la Bibliothèque (lecture rythmée, 01/12)
 
-État au 01/12 03:15 : **47/60 textes avec voix** (CE2 39/39, CE1 8/8, CM1 0/13 en
-génération sur manu-win). Chaque phrase est générée en C1_s33 (graine 1234, puis
+État au 01/12 04:40 : **60/60 textes avec voix** (CE2 39/39, CE1 8/8, CM1 13/13),
+427 morceaux de phrases contrôlés, 8 régénérés avec une autre graine, 0 refusé. Chaque phrase est générée en C1_s33 (graine 1234, puis
 4321, 2025, 77, 9999, 31337 si refusée) et contrôlée par Whisper small CPU (WER
 <= 0,25 ou écart phonétique <= 12 %, langue fr) ; un texte n'est assemblé, aligné
 et servi que si **toutes** ses phrases passent (jamais de lecture partielle).
