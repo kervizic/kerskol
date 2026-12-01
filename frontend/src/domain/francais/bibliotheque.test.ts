@@ -81,6 +81,18 @@ describe("bibliotheque : textes du domaine public", () => {
     }
   });
 
+  it("aucun balisage markdown brut affiché (« * » ou « __ ») dans les textes", () => {
+    // Le rendu n'interprète pas le markdown : un « *mot* » ou « **Nom.** » s'afficherait
+    // tel quel à l'enfant (bug c2-057 / c2-061, 1er décembre 2026).
+    const MARKDOWN = /\*|__/;
+    for (const t of BIBLIOTHEQUE) {
+      const affiches = [t.titre, ...t.corps, ...t.glossaire.flatMap((g) => [g.mot, g.sens])];
+      for (const s of affiches) {
+        expect(MARKDOWN.test(s), `${t.id} : markdown brut « ${s} »`).toBe(false);
+      }
+    }
+  });
+
   it("extrait raccourci : raccourci est un booléen quand il est présent", () => {
     for (const t of BIBLIOTHEQUE) {
       if (t.raccourci !== undefined) {

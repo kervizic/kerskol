@@ -146,10 +146,10 @@ export const BIBLIOTHEQUE: BiblioTexte[] = [
     librivoxUrl: "",
     theme: "animaux, voyage",
     corps: [
-      "*Dans un compartiment de 1re classe, Kiki-la-Doucette, Toby-Chien, Elle et Lui ont pris place. Le train roule vers les lointaines montagnes, vers l’été libre. Toby-Chien, en laisse, lève vers la vitre un nez affairé.*",
-      "**Toby-Chien.** — Comme cette voiture va vite ! Ce n’est pas le même cocher que d’habitude. Je n’ai pas vu les chevaux, mais ils sentent bien mauvais et fument noir. Arrivera-t-on bientôt, ô Toi qui rêves silencieuse et ne me regardes pas ?",
-      "**Elle.** — Chut !…",
-      "**Toby-Chien.** — Je n’ai presque rien dit. Arriverons-nous bientôt ?",
+      "Dans un compartiment de 1re classe, Kiki-la-Doucette, Toby-Chien, Elle et Lui ont pris place. Le train roule vers les lointaines montagnes, vers l’été libre. Toby-Chien, en laisse, lève vers la vitre un nez affairé.",
+      "Toby-Chien. — Comme cette voiture va vite ! Ce n’est pas le même cocher que d’habitude. Je n’ai pas vu les chevaux, mais ils sentent bien mauvais et fument noir. Arrivera-t-on bientôt, ô Toi qui rêves silencieuse et ne me regardes pas ?",
+      "Elle. — Chut !…",
+      "Toby-Chien. — Je n’ai presque rien dit. Arriverons-nous bientôt ?",
     ],
     glossaire: [
       { mot: "un cocher", sens: "la personne qui conduit une voiture tirée par des chevaux (le chien croit que le train en est une)." },
@@ -849,7 +849,7 @@ export const BIBLIOTHEQUE: BiblioTexte[] = [
     theme: "nature, animaux",
     corps: [
       "Il n'est pas beau, mon cheval. Il a trop de noeuds et de salières; il a les côtes plates, une queue de rat et des incisives d'Anglaise. Mais il m'attendrit. Je n'en reviens pas qu'il reste à mon service et se laisse, sans révolte, tourner et retourner.",
-      "Chaque fois que je l'attelle, je m'attends à ce qu'il me dise: *non*, d'un signe brusque, et détale.",
+      "Chaque fois que je l'attelle, je m'attends à ce qu'il me dise: non, d'un signe brusque, et détale.",
       "Point. Il baisse et lève sa grosse tête comme pour remettre un chapeau d'aplomb, recule avec docilité entre les brancards.",
       "Aussi je ne lui ménage ni l'avoine ni le maïs. Je le brosse jusqu'à ce que le poil brille comme une cerise. Je peigne sa crinière, je tresse sa queue maigre. Je le flatte de la main et de la voix. J'éponge ses yeux, je cire ses pieds.",
       "Est-ce que ça le touche?",
