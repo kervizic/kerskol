@@ -1,0 +1,455 @@
+{
+  "id": "c2-020",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-020.opus",
+    "m4a": "c2-020.m4a",
+    "duree_ms": 29806
+  },
+  "mots": [
+    {
+      "mot": "J'ai",
+      "debut_ms": 0,
+      "fin_ms": 600,
+      "index": 0
+    },
+    {
+      "mot": "voulu",
+      "debut_ms": 600,
+      "fin_ms": 960,
+      "index": 1
+    },
+    {
+      "mot": "ce",
+      "debut_ms": 960,
+      "fin_ms": 1320,
+      "index": 2
+    },
+    {
+      "mot": "matin",
+      "debut_ms": 1320,
+      "fin_ms": 1840,
+      "index": 3
+    },
+    {
+      "mot": "te",
+      "debut_ms": 1840,
+      "fin_ms": 2160,
+      "index": 4
+    },
+    {
+      "mot": "rapporter",
+      "debut_ms": 2160,
+      "fin_ms": 2560,
+      "index": 5
+    },
+    {
+      "mot": "des",
+      "debut_ms": 2560,
+      "fin_ms": 2680,
+      "index": 6
+    },
+    {
+      "mot": "roses",
+      "debut_ms": 2680,
+      "fin_ms": 3200,
+      "index": 7
+    },
+    {
+      "mot": "Mais",
+      "debut_ms": 3200,
+      "fin_ms": 3560,
+      "index": 8
+    },
+    {
+      "mot": "j'en",
+      "debut_ms": 3560,
+      "fin_ms": 3840,
+      "index": 9
+    },
+    {
+      "mot": "avais",
+      "debut_ms": 3840,
+      "fin_ms": 4000,
+      "index": 10
+    },
+    {
+      "mot": "tant",
+      "debut_ms": 4000,
+      "fin_ms": 4360,
+      "index": 11
+    },
+    {
+      "mot": "pris",
+      "debut_ms": 4360,
+      "fin_ms": 4640,
+      "index": 12
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 4640,
+      "fin_ms": 5080,
+      "index": 13
+    },
+    {
+      "mot": "mes",
+      "debut_ms": 5080,
+      "fin_ms": 5200,
+      "index": 14
+    },
+    {
+      "mot": "ceintures",
+      "debut_ms": 5200,
+      "fin_ms": 5480,
+      "index": 15
+    },
+    {
+      "mot": "closes",
+      "debut_ms": 5480,
+      "fin_ms": 5920,
+      "index": 16
+    },
+    {
+      "mot": "Que",
+      "debut_ms": 5920,
+      "fin_ms": 6240,
+      "index": 17
+    },
+    {
+      "mot": "les",
+      "debut_ms": 6240,
+      "fin_ms": 6480,
+      "index": 18
+    },
+    {
+      "mot": "nœuds",
+      "debut_ms": 6480,
+      "fin_ms": 6600,
+      "index": 19
+    },
+    {
+      "mot": "trop",
+      "debut_ms": 6600,
+      "fin_ms": 7480,
+      "index": 20
+    },
+    {
+      "mot": "serrés",
+      "debut_ms": 7480,
+      "fin_ms": 7680,
+      "index": 21
+    },
+    {
+      "mot": "n'ont",
+      "debut_ms": 7680,
+      "fin_ms": 7840,
+      "index": 22
+    },
+    {
+      "mot": "pu",
+      "debut_ms": 7840,
+      "fin_ms": 7880,
+      "index": 23
+    },
+    {
+      "mot": "les",
+      "debut_ms": 7880,
+      "fin_ms": 7920,
+      "index": 24
+    },
+    {
+      "mot": "contenir",
+      "debut_ms": 7920,
+      "fin_ms": 9240,
+      "index": 25
+    },
+    {
+      "mot": "Les",
+      "debut_ms": 9240,
+      "fin_ms": 9880,
+      "index": 26
+    },
+    {
+      "mot": "nœuds",
+      "debut_ms": 9880,
+      "fin_ms": 10120,
+      "index": 27
+    },
+    {
+      "mot": "ont",
+      "debut_ms": 10120,
+      "fin_ms": 10320,
+      "index": 28
+    },
+    {
+      "mot": "éclaté",
+      "debut_ms": 10320,
+      "fin_ms": 10560,
+      "index": 29
+    },
+    {
+      "mot": "Les",
+      "debut_ms": 10560,
+      "fin_ms": 10880,
+      "index": 30
+    },
+    {
+      "mot": "roses",
+      "debut_ms": 10880,
+      "fin_ms": 12360,
+      "index": 31
+    },
+    {
+      "mot": "envolées",
+      "debut_ms": 12360,
+      "fin_ms": 12840,
+      "index": 32
+    },
+    {
+      "mot": "Dans",
+      "debut_ms": 12840,
+      "fin_ms": 13080,
+      "index": 33
+    },
+    {
+      "mot": "le",
+      "debut_ms": 13080,
+      "fin_ms": 13160,
+      "index": 34
+    },
+    {
+      "mot": "vent",
+      "debut_ms": 13160,
+      "fin_ms": 13400,
+      "index": 35
+    },
+    {
+      "mot": "à",
+      "debut_ms": 13400,
+      "fin_ms": 14040,
+      "index": 36
+    },
+    {
+      "mot": "la",
+      "debut_ms": 14040,
+      "fin_ms": 14400,
+      "index": 37
+    },
+    {
+      "mot": "mer",
+      "debut_ms": 14400,
+      "fin_ms": 15240,
+      "index": 38
+    },
+    {
+      "mot": "s'en",
+      "debut_ms": 15240,
+      "fin_ms": 15600,
+      "index": 39
+    },
+    {
+      "mot": "sont",
+      "debut_ms": 15600,
+      "fin_ms": 15720,
+      "index": 40
+    },
+    {
+      "mot": "toutes",
+      "debut_ms": 15720,
+      "fin_ms": 15920,
+      "index": 41
+    },
+    {
+      "mot": "allées",
+      "debut_ms": 15920,
+      "fin_ms": 16240,
+      "index": 42
+    },
+    {
+      "mot": "Elles",
+      "debut_ms": 16240,
+      "fin_ms": 16920,
+      "index": 43
+    },
+    {
+      "mot": "ont",
+      "debut_ms": 16920,
+      "fin_ms": 17160,
+      "index": 44
+    },
+    {
+      "mot": "suivi",
+      "debut_ms": 17160,
+      "fin_ms": 17680,
+      "index": 45
+    },
+    {
+      "mot": "l'eau",
+      "debut_ms": 17680,
+      "fin_ms": 17920,
+      "index": 46
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 17920,
+      "fin_ms": 18240,
+      "index": 47
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 18240,
+      "fin_ms": 18280,
+      "index": 48
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 18280,
+      "fin_ms": 18640,
+      "index": 49
+    },
+    {
+      "mot": "revenir",
+      "debut_ms": 18640,
+      "fin_ms": 19200,
+      "index": 50
+    },
+    {
+      "mot": "La",
+      "debut_ms": 19200,
+      "fin_ms": 19240,
+      "index": 51
+    },
+    {
+      "mot": "vague",
+      "debut_ms": 19240,
+      "fin_ms": 20120,
+      "index": 52
+    },
+    {
+      "mot": "en",
+      "debut_ms": 20120,
+      "fin_ms": 20440,
+      "index": 53
+    },
+    {
+      "mot": "a",
+      "debut_ms": 20440,
+      "fin_ms": 20720,
+      "index": 54
+    },
+    {
+      "mot": "paru",
+      "debut_ms": 20720,
+      "fin_ms": 21280,
+      "index": 55
+    },
+    {
+      "mot": "rouge",
+      "debut_ms": 21280,
+      "fin_ms": 21760,
+      "index": 56
+    },
+    {
+      "mot": "et",
+      "debut_ms": 21760,
+      "fin_ms": 21800,
+      "index": 57
+    },
+    {
+      "mot": "comme",
+      "debut_ms": 21800,
+      "fin_ms": 22120,
+      "index": 58
+    },
+    {
+      "mot": "enflammée",
+      "debut_ms": 22120,
+      "fin_ms": 23320,
+      "index": 59
+    },
+    {
+      "mot": "Ce",
+      "debut_ms": 23320,
+      "fin_ms": 24040,
+      "index": 60
+    },
+    {
+      "mot": "soir",
+      "debut_ms": 24040,
+      "fin_ms": 24240,
+      "index": 61
+    },
+    {
+      "mot": "ma",
+      "debut_ms": 24240,
+      "fin_ms": 24320,
+      "index": 62
+    },
+    {
+      "mot": "robe",
+      "debut_ms": 24320,
+      "fin_ms": 24640,
+      "index": 63
+    },
+    {
+      "mot": "encore",
+      "debut_ms": 24640,
+      "fin_ms": 25200,
+      "index": 64
+    },
+    {
+      "mot": "en",
+      "debut_ms": 25200,
+      "fin_ms": 25240,
+      "index": 65
+    },
+    {
+      "mot": "est",
+      "debut_ms": 25240,
+      "fin_ms": 25280,
+      "index": 66
+    },
+    {
+      "mot": "toute",
+      "debut_ms": 25280,
+      "fin_ms": 25520,
+      "index": 67
+    },
+    {
+      "mot": "embaumée",
+      "debut_ms": 25520,
+      "fin_ms": 27120,
+      "index": 68
+    },
+    {
+      "mot": "Respires-en",
+      "debut_ms": 27120,
+      "fin_ms": 27800,
+      "index": 69
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 27800,
+      "fin_ms": 28080,
+      "index": 70
+    },
+    {
+      "mot": "moi",
+      "debut_ms": 28080,
+      "fin_ms": 28600,
+      "index": 71
+    },
+    {
+      "mot": "l'odorant",
+      "debut_ms": 28600,
+      "fin_ms": 28800,
+      "index": 72
+    },
+    {
+      "mot": "souvenir",
+      "debut_ms": 28800,
+      "fin_ms": 29800,
+      "index": 73
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "id": "c2-016",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-016.opus",
+    "m4a": "c2-016.m4a",
+    "duree_ms": 38306
+  },
+  "mots": [
+    {
+      "mot": "Le",
+      "debut_ms": 0,
+      "fin_ms": 1120,
+      "index": 0
+    },
+    {
+      "mot": "ciel",
+      "debut_ms": 1120,
+      "fin_ms": 1440,
+      "index": 1
+    },
+    {
+      "mot": "est",
+      "debut_ms": 1440,
+      "fin_ms": 1520,
+      "index": 2
+    },
+    {
+      "mot": "noir",
+      "debut_ms": 1520,
+      "fin_ms": 2400,
+      "index": 3
+    },
+    {
+      "mot": "la",
+      "debut_ms": 2400,
+      "fin_ms": 2640,
+      "index": 4
+    },
+    {
+      "mot": "terre",
+      "debut_ms": 2640,
+      "fin_ms": 3040,
+      "index": 5
+    },
+    {
+      "mot": "est",
+      "debut_ms": 3040,
+      "fin_ms": 3240,
+      "index": 6
+    },
+    {
+      "mot": "blanche",
+      "debut_ms": 3240,
+      "fin_ms": 3760,
+      "index": 7
+    },
+    {
+      "mot": "Cloches",
+      "debut_ms": 3760,
+      "fin_ms": 5120,
+      "index": 8
+    },
+    {
+      "mot": "carillonnez",
+      "debut_ms": 5120,
+      "fin_ms": 5760,
+      "index": 9
+    },
+    {
+      "mot": "gaîment",
+      "debut_ms": 5760,
+      "fin_ms": 7280,
+      "index": 10
+    },
+    {
+      "mot": "Jésus",
+      "debut_ms": 7280,
+      "fin_ms": 8000,
+      "index": 11
+    },
+    {
+      "mot": "est",
+      "debut_ms": 8000,
+      "fin_ms": 8680,
+      "index": 12
+    },
+    {
+      "mot": "né",
+      "debut_ms": 8680,
+      "fin_ms": 8920,
+      "index": 13
+    },
+    {
+      "mot": "la",
+      "debut_ms": 8920,
+      "fin_ms": 9120,
+      "index": 14
+    },
+    {
+      "mot": "Vierge",
+      "debut_ms": 9120,
+      "fin_ms": 9520,
+      "index": 15
+    },
+    {
+      "mot": "penche",
+      "debut_ms": 9520,
+      "fin_ms": 10000,
+      "index": 16
+    },
+    {
+      "mot": "Sur",
+      "debut_ms": 10000,
+      "fin_ms": 10360,
+      "index": 17
+    },
+    {
+      "mot": "lui",
+      "debut_ms": 10360,
+      "fin_ms": 10480,
+      "index": 18
+    },
+    {
+      "mot": "son",
+      "debut_ms": 10480,
+      "fin_ms": 10680,
+      "index": 19
+    },
+    {
+      "mot": "visage",
+      "debut_ms": 10680,
+      "fin_ms": 11240,
+      "index": 20
+    },
+    {
+      "mot": "charmant",
+      "debut_ms": 11240,
+      "fin_ms": 11800,
+      "index": 21
+    },
+    {
+      "mot": "Pas",
+      "debut_ms": 11800,
+      "fin_ms": 13080,
+      "index": 22
+    },
+    {
+      "mot": "de",
+      "debut_ms": 13080,
+      "fin_ms": 13280,
+      "index": 23
+    },
+    {
+      "mot": "courtines",
+      "debut_ms": 13280,
+      "fin_ms": 13520,
+      "index": 24
+    },
+    {
+      "mot": "festonnées",
+      "debut_ms": 13520,
+      "fin_ms": 14200,
+      "index": 25
+    },
+    {
+      "mot": "Pour",
+      "debut_ms": 14200,
+      "fin_ms": 14520,
+      "index": 26
+    },
+    {
+      "mot": "préserver",
+      "debut_ms": 14520,
+      "fin_ms": 14920,
+      "index": 27
+    },
+    {
+      "mot": "l'enfant",
+      "debut_ms": 14920,
+      "fin_ms": 15240,
+      "index": 28
+    },
+    {
+      "mot": "du",
+      "debut_ms": 15240,
+      "fin_ms": 15360,
+      "index": 29
+    },
+    {
+      "mot": "froid",
+      "debut_ms": 15360,
+      "fin_ms": 15840,
+      "index": 30
+    },
+    {
+      "mot": "Rien",
+      "debut_ms": 15840,
+      "fin_ms": 16120,
+      "index": 31
+    },
+    {
+      "mot": "que",
+      "debut_ms": 16120,
+      "fin_ms": 16560,
+      "index": 32
+    },
+    {
+      "mot": "les",
+      "debut_ms": 16560,
+      "fin_ms": 16680,
+      "index": 33
+    },
+    {
+      "mot": "toiles",
+      "debut_ms": 16680,
+      "fin_ms": 17000,
+      "index": 34
+    },
+    {
+      "mot": "d'araignées",
+      "debut_ms": 17000,
+      "fin_ms": 17520,
+      "index": 35
+    },
+    {
+      "mot": "Qui",
+      "debut_ms": 17520,
+      "fin_ms": 17800,
+      "index": 36
+    },
+    {
+      "mot": "pendent",
+      "debut_ms": 17800,
+      "fin_ms": 18240,
+      "index": 37
+    },
+    {
+      "mot": "des",
+      "debut_ms": 18240,
+      "fin_ms": 18320,
+      "index": 38
+    },
+    {
+      "mot": "poutres",
+      "debut_ms": 18320,
+      "fin_ms": 18840,
+      "index": 39
+    },
+    {
+      "mot": "du",
+      "debut_ms": 18840,
+      "fin_ms": 18880,
+      "index": 40
+    },
+    {
+      "mot": "toit",
+      "debut_ms": 18880,
+      "fin_ms": 20560,
+      "index": 41
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 20560,
+      "fin_ms": 20760,
+      "index": 42
+    },
+    {
+      "mot": "tremble",
+      "debut_ms": 20760,
+      "fin_ms": 21160,
+      "index": 43
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 21160,
+      "fin_ms": 21480,
+      "index": 44
+    },
+    {
+      "mot": "la",
+      "debut_ms": 21480,
+      "fin_ms": 21520,
+      "index": 45
+    },
+    {
+      "mot": "paille",
+      "debut_ms": 21520,
+      "fin_ms": 21720,
+      "index": 46
+    },
+    {
+      "mot": "fraîche",
+      "debut_ms": 21720,
+      "fin_ms": 22280,
+      "index": 47
+    },
+    {
+      "mot": "Ce",
+      "debut_ms": 22280,
+      "fin_ms": 22480,
+      "index": 48
+    },
+    {
+      "mot": "cher",
+      "debut_ms": 22480,
+      "fin_ms": 22920,
+      "index": 49
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 22920,
+      "fin_ms": 23320,
+      "index": 50
+    },
+    {
+      "mot": "enfant",
+      "debut_ms": 23320,
+      "fin_ms": 23680,
+      "index": 51
+    },
+    {
+      "mot": "Jésus",
+      "debut_ms": 23680,
+      "fin_ms": 24120,
+      "index": 52
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 24120,
+      "fin_ms": 24160,
+      "index": 53
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 24160,
+      "fin_ms": 24720,
+      "index": 54
+    },
+    {
+      "mot": "l'échauffer",
+      "debut_ms": 24720,
+      "fin_ms": 25400,
+      "index": 55
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 25400,
+      "fin_ms": 25560,
+      "index": 56
+    },
+    {
+      "mot": "sa",
+      "debut_ms": 25560,
+      "fin_ms": 25760,
+      "index": 57
+    },
+    {
+      "mot": "crèche",
+      "debut_ms": 25760,
+      "fin_ms": 26200,
+      "index": 58
+    },
+    {
+      "mot": "L'âne",
+      "debut_ms": 26200,
+      "fin_ms": 26680,
+      "index": 59
+    },
+    {
+      "mot": "et",
+      "debut_ms": 26680,
+      "fin_ms": 26800,
+      "index": 60
+    },
+    {
+      "mot": "le",
+      "debut_ms": 26800,
+      "fin_ms": 26840,
+      "index": 61
+    },
+    {
+      "mot": "bœuf",
+      "debut_ms": 26840,
+      "fin_ms": 27000,
+      "index": 62
+    },
+    {
+      "mot": "soufflent",
+      "debut_ms": 27000,
+      "fin_ms": 27560,
+      "index": 63
+    },
+    {
+      "mot": "dessus",
+      "debut_ms": 27560,
+      "fin_ms": 28720,
+      "index": 64
+    },
+    {
+      "mot": "La",
+      "debut_ms": 28720,
+      "fin_ms": 28880,
+      "index": 65
+    },
+    {
+      "mot": "neige",
+      "debut_ms": 28880,
+      "fin_ms": 29200,
+      "index": 66
+    },
+    {
+      "mot": "au",
+      "debut_ms": 29200,
+      "fin_ms": 29320,
+      "index": 67
+    },
+    {
+      "mot": "chaume",
+      "debut_ms": 29320,
+      "fin_ms": 29640,
+      "index": 68
+    },
+    {
+      "mot": "coud",
+      "debut_ms": 29640,
+      "fin_ms": 29840,
+      "index": 69
+    },
+    {
+      "mot": "ses",
+      "debut_ms": 29840,
+      "fin_ms": 30040,
+      "index": 70
+    },
+    {
+      "mot": "franges",
+      "debut_ms": 30040,
+      "fin_ms": 30560,
+      "index": 71
+    },
+    {
+      "mot": "Mais",
+      "debut_ms": 30560,
+      "fin_ms": 31040,
+      "index": 72
+    },
+    {
+      "mot": "sur",
+      "debut_ms": 31040,
+      "fin_ms": 31360,
+      "index": 73
+    },
+    {
+      "mot": "le",
+      "debut_ms": 31360,
+      "fin_ms": 31400,
+      "index": 74
+    },
+    {
+      "mot": "toit",
+      "debut_ms": 31400,
+      "fin_ms": 31680,
+      "index": 75
+    },
+    {
+      "mot": "s'ouvre",
+      "debut_ms": 31680,
+      "fin_ms": 32120,
+      "index": 76
+    },
+    {
+      "mot": "le",
+      "debut_ms": 32120,
+      "fin_ms": 32200,
+      "index": 77
+    },
+    {
+      "mot": "ciel",
+      "debut_ms": 32200,
+      "fin_ms": 32680,
+      "index": 78
+    },
+    {
+      "mot": "Et",
+      "debut_ms": 32680,
+      "fin_ms": 32920,
+      "index": 79
+    },
+    {
+      "mot": "tout",
+      "debut_ms": 32920,
+      "fin_ms": 33400,
+      "index": 80
+    },
+    {
+      "mot": "en",
+      "debut_ms": 33400,
+      "fin_ms": 33600,
+      "index": 81
+    },
+    {
+      "mot": "blanc",
+      "debut_ms": 33600,
+      "fin_ms": 33840,
+      "index": 82
+    },
+    {
+      "mot": "le",
+      "debut_ms": 33840,
+      "fin_ms": 34080,
+      "index": 83
+    },
+    {
+      "mot": "chœur",
+      "debut_ms": 34080,
+      "fin_ms": 34400,
+      "index": 84
+    },
+    {
+      "mot": "des",
+      "debut_ms": 34400,
+      "fin_ms": 34840,
+      "index": 85
+    },
+    {
+      "mot": "anges",
+      "debut_ms": 34840,
+      "fin_ms": 35240,
+      "index": 86
+    },
+    {
+      "mot": "Chante",
+      "debut_ms": 35240,
+      "fin_ms": 35680,
+      "index": 87
+    },
+    {
+      "mot": "aux",
+      "debut_ms": 35680,
+      "fin_ms": 35800,
+      "index": 88
+    },
+    {
+      "mot": "bergers",
+      "debut_ms": 35800,
+      "fin_ms": 36600,
+      "index": 89
+    },
+    {
+      "mot": "Noël",
+      "debut_ms": 36600,
+      "fin_ms": 37160,
+      "index": 90
+    },
+    {
+      "mot": "Noël",
+      "debut_ms": 37160,
+      "fin_ms": 38280,
+      "index": 91
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "c2-018",
+  "outil": "aeneas (forced alignment, espeak-ng, CPU)",
+  "audio": {
+    "opus": "c2-018.opus",
+    "m4a": "c2-018.m4a",
+    "duree_ms": 19606
+  },
+  "mots": [
+    {
+      "mot": "Un",
+      "debut_ms": 0,
+      "fin_ms": 40,
+      "index": 0
+    },
+    {
+      "mot": "pauvre",
+      "debut_ms": 40,
+      "fin_ms": 960,
+      "index": 1
+    },
+    {
+      "mot": "petit",
+      "debut_ms": 960,
+      "fin_ms": 1360,
+      "index": 2
+    },
+    {
+      "mot": "grillon",
+      "debut_ms": 1360,
+      "fin_ms": 1640,
+      "index": 3
+    },
+    {
+      "mot": "Caché",
+      "debut_ms": 1640,
+      "fin_ms": 2000,
+      "index": 4
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 2000,
+      "fin_ms": 2080,
+      "index": 5
+    },
+    {
+      "mot": "l'herbe",
+      "debut_ms": 2080,
+      "fin_ms": 2520,
+      "index": 6
+    },
+    {
+      "mot": "fleurie",
+      "debut_ms": 2520,
+      "fin_ms": 3440,
+      "index": 7
+    },
+    {
+      "mot": "Regardait",
+      "debut_ms": 3440,
+      "fin_ms": 4080,
+      "index": 8
+    },
+    {
+      "mot": "un",
+      "debut_ms": 4080,
+      "fin_ms": 4160,
+      "index": 9
+    },
+    {
+      "mot": "papillon",
+      "debut_ms": 4160,
+      "fin_ms": 4520,
+      "index": 10
+    },
+    {
+      "mot": "Voltigeant",
+      "debut_ms": 4520,
+      "fin_ms": 5120,
+      "index": 11
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 5120,
+      "fin_ms": 5360,
+      "index": 12
+    },
+    {
+      "mot": "la",
+      "debut_ms": 5360,
+      "fin_ms": 5400,
+      "index": 13
+    },
+    {
+      "mot": "prairie",
+      "debut_ms": 5400,
+      "fin_ms": 6480,
+      "index": 14
+    },
+    {
+      "mot": "Oh",
+      "debut_ms": 6480,
+      "fin_ms": 7320,
+      "index": 15
+    },
+    {
+      "mot": "oh",
+      "debut_ms": 7320,
+      "fin_ms": 7880,
+      "index": 16
+    },
+    {
+      "mot": "dit",
+      "debut_ms": 7880,
+      "fin_ms": 8360,
+      "index": 17
+    },
+    {
+      "mot": "le",
+      "debut_ms": 8360,
+      "fin_ms": 8760,
+      "index": 18
+    },
+    {
+      "mot": "grillon",
+      "debut_ms": 8760,
+      "fin_ms": 9200,
+      "index": 19
+    },
+    {
+      "mot": "je",
+      "debut_ms": 9200,
+      "fin_ms": 9560,
+      "index": 20
+    },
+    {
+      "mot": "ne",
+      "debut_ms": 9560,
+      "fin_ms": 9800,
+      "index": 21
+    },
+    {
+      "mot": "suis",
+      "debut_ms": 9800,
+      "fin_ms": 10040,
+      "index": 22
+    },
+    {
+      "mot": "plus",
+      "debut_ms": 10040,
+      "fin_ms": 10280,
+      "index": 23
+    },
+    {
+      "mot": "fâché",
+      "debut_ms": 10280,
+      "fin_ms": 11400,
+      "index": 24
+    },
+    {
+      "mot": "Il",
+      "debut_ms": 11400,
+      "fin_ms": 11680,
+      "index": 25
+    },
+    {
+      "mot": "en",
+      "debut_ms": 11680,
+      "fin_ms": 11800,
+      "index": 26
+    },
+    {
+      "mot": "coûte",
+      "debut_ms": 11800,
+      "fin_ms": 11840,
+      "index": 27
+    },
+    {
+      "mot": "trop",
+      "debut_ms": 11840,
+      "fin_ms": 12120,
+      "index": 28
+    },
+    {
+      "mot": "cher",
+      "debut_ms": 12120,
+      "fin_ms": 12480,
+      "index": 29
+    },
+    {
+      "mot": "pour",
+      "debut_ms": 12480,
+      "fin_ms": 12880,
+      "index": 30
+    },
+    {
+      "mot": "briller",
+      "debut_ms": 12880,
+      "fin_ms": 13080,
+      "index": 31
+    },
+    {
+      "mot": "dans",
+      "debut_ms": 13080,
+      "fin_ms": 13320,
+      "index": 32
+    },
+    {
+      "mot": "le",
+      "debut_ms": 13320,
+      "fin_ms": 13360,
+      "index": 33
+    },
+    {
+      "mot": "monde",
+      "debut_ms": 13360,
+      "fin_ms": 14320,
+      "index": 34
+    },
+    {
+      "mot": "Combien",
+      "debut_ms": 14320,
+      "fin_ms": 14880,
+      "index": 35
+    },
+    {
+      "mot": "je",
+      "debut_ms": 14880,
+      "fin_ms": 15040,
+      "index": 36
+    },
+    {
+      "mot": "vais",
+      "debut_ms": 15040,
+      "fin_ms": 15080,
+      "index": 37
+    },
+    {
+      "mot": "aimer",
+      "debut_ms": 15080,
+      "fin_ms": 15400,
+      "index": 38
+    },
+    {
+      "mot": "ma",
+      "debut_ms": 15400,
+      "fin_ms": 15640,
+      "index": 39
+    },
+    {
+      "mot": "retraite",
+      "debut_ms": 15640,
+      "fin_ms": 15960,
+      "index": 40
+    },
+    {
+      "mot": "profonde",
+      "debut_ms": 15960,
+      "fin_ms": 16560,
+      "index": 41
+    },
+    {
+      "mot": "Pour",
+      "debut_ms": 16560,
+      "fin_ms": 17600,
+      "index": 42
+    },
+    {
+      "mot": "vivre",
+      "debut_ms": 17600,
+      "fin_ms": 18120,
+      "index": 43
+    },
+    {
+      "mot": "heureux",
+      "debut_ms": 18120,
+      "fin_ms": 18520,
+      "index": 44
+    },
+    {
+      "mot": "vivons",
+      "debut_ms": 18520,
+      "fin_ms": 18840,
+      "index": 45
+    },
+    {
+      "mot": "caché",
+      "debut_ms": 18840,
+      "fin_ms": 19600,
+      "index": 46
+    }
+  ]
+}
