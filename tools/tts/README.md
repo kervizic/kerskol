@@ -62,3 +62,24 @@ ou dossier `migrations/` à côté des scripts (les 3 fichiers `0032/0033/0035`)
 MP3 mono 24 kHz 64 kb/s, normalisé EBU R128 (−18 LUFS, −1,5 dBTP). Choisi car lu
 nativement partout **y compris Safari iOS** (contrairement à Opus/OGG), léger,
 sans conteneur, trivial à mettre en cache côté PWA.
+
+## Parole V2 des corrections de maths (PILOTE du 01/12, pas en prod)
+
+Retour d'écoute de Manu (kit SIGNES, 01/12) : « = » lu « agoile » ou sauté,
+« > » et « × » sautés, « ÷ » mal lu, « unités » lu « unite », phrases
+télégraphiques incompréhensibles pour un enfant de 8 ans.
+
+- `parle_maths.py` : texte AFFICHÉ → texte PARLÉ V2. Accents remis (les gabarits
+  du front écrivent « unites », « Resultat », « moitie »…), un gabarit réécrit en
+  phrases simples par style de générateur (tables, opérations posées, conversions,
+  fractions, monnaie…), tous les signes en lettres (= égale, × fois, − moins,
+  ÷ divisé par, + plusse, < est plus petit que, > est plus grand que, a/b en
+  fraction d'école), unités abrégées en toutes lettres, UNE étape par ligne.
+- `gen_kerskol.generer_texte` : un texte multi-lignes est synthétisé ligne par
+  ligne puis collé avec `PAUSE_ETAPE` (0,55 s) de silence. Un texte d'une ligne
+  (toute la prod actuelle) est généré exactement comme avant.
+- Activation UNIQUEMENT par `KERSKOL_PAROLE_V2=<fichier de clés>` (ex.
+  `data/cles_pilote_signes_v2.txt`, 46 clés). Sans cette variable, catalogue,
+  clip_id et manifest sont strictement ceux de la prod (testé).
+- `asr_parole_v2.py` (PC Windows, CPU) : WER, signes entendus, clip complet.
+- Tests : `python3 -m unittest test_parle_maths test_respelling`.

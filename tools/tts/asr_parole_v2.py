@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Controle ASR du pilote parole V2 (corrections de maths, 01/12). PC Windows, CPU.
+
+Pour chaque cle du fichier de cles : transcrit le clip (whisper small, CPU int8,
+langue fr) et verifie, par rapport au texte PRONONCE (manifest clips[].spoken) :
+  - mots : WER (toks : chiffres -> lettres, ponctuation ignoree) ;
+  - signes dits en lettres ENTENDUS : chaque « egale / fois / moins / divise /
+    plus / plus grand / plus petit » attendu est present au moins autant de fois ;
+  - clip COMPLET : les 3 derniers mots attendus sont a la fin de la transcription.
+OK = WER <= 0,15 ET signes OK ET complet. Ecrit <out>/asr_parole_v2.json.
+
+Usage : python asr_parole_v2.py --out C:\\kerskol-tts\\sortie_signes_v2 --keys-file cles.txt
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+from toks import toks
+
+SIGNES = ["égale", "fois", "moins", "divisé", "plus", "grand", "petit", "proche"]
+
+
+def normaliser(t: str) -> list[str]:
+    """Texte (attendu ou entendu) -> mots comparables."""
+    t = t.replace("plusse", "plus")
+    # ce que whisper ecrit parfois en symboles
+    t = re.sub(r"(?<=\d)\s*[x×]\s*(?=\d)", " fois ", t)
+    t = re.sub(r"(?<=\d)\s*/\s*(?=\d)", " divisé par ", t)
+    t = t.replace("÷", " divisé par ").replace("=", " égale ").replace("+", " plus ")
+    t = re.sub(r"(?<=\d)\s*[−-]\s*(?=\d)", " moins ", t)
+    t = t.replace("€", " euros ").replace("%", " pour cent ")
+    t = re.sub(r"(\d) (\d{3})\b", r"\1\2", t)
+    m = toks(t)
+    # variantes d'ecriture sans incidence a l'oreille
+    eq = {"égal": "égale", "égales": "égale", "égaux": "égale", "divisée": "divisé",
+          "divisés": "divisé", "kilogrammes": "kilos", "kilogramme": "kilo"}
+    return [eq.get(x, x) for x in m]
+
+
+def wer(r: list[str], h: list[str]) -> float:
+    n, m = len(r), len(h)
+    if n == 0:
+        return 0.0 if m == 0 else 1.0
+    d = list(range(m + 1))
+    for i in range(1, n + 1):
+        prev, d[0] = d[0], i
+        for j in range(1, m + 1):
+            tmp = d[j]
+            d[j] = min(d[j] + 1, d[j - 1] + 1, prev + (r[i - 1] != h[j - 1]))
+            prev = tmp
+    return d[m] / n
+
+
+def verdict(attendu: str, entendu: str) -> dict:
+    a, h = normaliser(attendu), normaliser(entendu)
+    w = wer(a, h)
+    manque = {s: a.count(s) - h.count(s) for s in SIGNES if a.count(s) > h.count(s)}
+    fin = a[-3:]
+    complet = len(h) >= len(fin) and h[-len(fin):] == fin if fin else True
+    return {"wer": round(w, 3), "signes_manquants": manque, "complet": complet,
+            "ok": w <= 0.15 and not manque and complet}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--keys-file", required=True)
+    a = ap.parse_args()
+    out = Path(a.out)
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    keys = [l.strip() for l in Path(a.keys_file).read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.lstrip().startswith("#")]
+    from faster_whisper import WhisperModel
+    import os
+    # cublas absent sur manu-win : CPU int8. Modele local (KERSKOL_ASR_DIR).
+    model = WhisperModel("small", device="cpu", compute_type="int8",
+                         download_root=os.environ.get("KERSKOL_ASR_DIR"))
+    res = {}
+    for k in keys:
+        cid = man["keys"].get(k)
+        if not cid or cid not in man["clips"]:
+            res[k] = {"absent": True, "ok": False}
+            continue
+        c = man["clips"][cid]
+        attendu = c.get("spoken") or c["text"]
+        segs, info = model.transcribe(str(out / man["voice"] / f"{cid}.wav"), language="fr",
+                                      beam_size=5, temperature=0.0,
+                                      condition_on_previous_text=False)
+        entendu = " ".join(s.text for s in segs).strip()
+        v = verdict(attendu, entendu)
+        v.update({"cid": cid, "attendu": attendu, "entendu": entendu})
+        res[k] = v
+        print(f"[{'OK ' if v['ok'] else 'KO '}] {k} wer={v['wer']} manque={v['signes_manquants']} "
+              f"complet={v['complet']} | {entendu}", flush=True)
+    (out / "asr_parole_v2.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"FIN ASR : {sum(1 for v in res.values() if v.get('ok'))}/{len(res)} OK", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -21,8 +21,9 @@ import json
 from pathlib import Path
 
 from dictees import charger_dictees
-from nettoyage import clip_id, nettoyer
+from nettoyage import clip_id, nettoyer, nettoyer_parle
 from nombres_fr import nombre_en_lettres, nombres_atomiques
+from parle_maths import cles_parole_v2, parler_v2
 from respelling import respeller
 
 _DATA = Path(__file__).resolve().parent / "data" / "phrases.json"
@@ -103,6 +104,14 @@ def construire(pilot: bool = False) -> list[dict]:
     for c in clips:
         c["spoken"] = respeller(c["key"], c["cat"], c["text"])
 
+    # PILOTE parole V2 (corrections de maths, 01/12) : uniquement les cles du
+    # fichier KERSKOL_PAROLE_V2. Sans cette variable : aucun changement.
+    v2 = cles_parole_v2()
+    if v2:
+        for c in clips:
+            if c["key"] in v2:
+                c["spoken"] = parler_v2(c["key"], c["cat"], c["text"])
+
     return clips
 
 
@@ -111,7 +120,7 @@ def comptes(clips: list[dict]) -> dict:
     ids = set()
     for c in clips:
         par_cat[c["cat"]] = par_cat.get(c["cat"], 0) + 1
-        ids.add(clip_id(nettoyer(c.get("spoken") or c["text"])))
+        ids.add(clip_id(nettoyer_parle(c.get("spoken") or c["text"])))
     return {"total_cles": len(clips), "par_categorie": par_cat,
             "clips_physiques_uniques": len(ids)}
 

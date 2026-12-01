@@ -47,10 +47,11 @@ sys.path.insert(0, r"C:\Audiobooks")
 sys.path.insert(0, r"C:\Audiobooks\pipeline")
 
 from catalogue import construire                     # noqa: E402
-from nettoyage import VOICE_VERSION, clip_id, nettoyer  # noqa: E402
+from nettoyage import VOICE_VERSION, clip_id, nettoyer, nettoyer_parle  # noqa: E402
 from respelling import CLIPS_FIGES                    # noqa: E402
 
 SEUIL_COURT = 15          # caracteres : en-deca, duree peu fiable
+PAUSE_ETAPE = 0.55        # s de silence entre deux etapes (parole V2 multi-lignes)
 SEEDS = [1234, 4321, 2025, 777, 9999]
 BITRATE = "64k"
 
@@ -106,6 +107,30 @@ def _bornes_suspect(n_signes: int, att: float, cat: str = "") -> tuple[float, fl
     if n_signes < SEUIL_COURT or cat in ("nombre", "operateur"):
         return (0.25, 6.0)
     return (0.5 * att, 1.7 * att)
+
+
+def generer_texte(engine, texte: str, seed: int):
+    """Synthese d'un texte prononce. Une seule ligne : un bloc (prod, inchange).
+    Plusieurs lignes (parole V2 : une etape de calcul par ligne) : chaque ligne
+    est synthetisee a part avec la meme graine, puis collee avec PAUSE_ETAPE de
+    silence (vraie pause entre les etapes, demandee par Manu le 01/12). MUET /
+    EMBALLE si UNE ligne l'est. Renvoie le tuple de VoixEngine.generer_bloc."""
+    lignes = texte.split("\n")
+    if len(lignes) == 1:
+        return engine.generer_bloc(texte, seed=seed)
+    import numpy as np
+    morceaux, cap_tot, crete, muet, emballe, sr = [], 0, -200.0, False, False, None
+    for i, l in enumerate(lignes):
+        w, sr, cap, d, pk, m, e = engine.generer_bloc(l, seed=seed)
+        if i:
+            morceaux.append(np.zeros(int(sr * PAUSE_ETAPE), dtype=np.asarray(w).dtype))
+        morceaux.append(np.asarray(w))
+        cap_tot += cap
+        crete = max(crete, pk)
+        muet = muet or m
+        emballe = emballe or e
+    w = np.concatenate(morceaux)
+    return w, sr, cap_tot, len(w) / sr, crete, muet, emballe
 
 
 def _encoder_mp3(wav: Path, mp3: Path, core) -> None:
@@ -166,7 +191,7 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         key, cat = c["key"], c["cat"]
         if key in CLIPS_FIGES:  # fichier choisi a l'ecoute : jamais regenere (deploy_lot PINNED_DIR)
             continue
-        texte = nettoyer(c.get("spoken") or c["text"])
+        texte = nettoyer_parle(c.get("spoken") or c["text"])
         cid = clip_id(texte, voice)
         manifest["keys"][key] = cid
         mp3 = vdir / f"{cid}.mp3"
@@ -176,7 +201,7 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         if not force and mp3.exists() and mp3.stat().st_size > 400 and cid in manifest["clips"]:
             continue
 
-        att = len(texte) / core.SIG_PER_SEC
+        att = len(texte) / core.SIG_PER_SEC + PAUSE_ETAPE * texte.count("\n")
         lo, hi = _bornes_suspect(len(texte), att, cat)
 
         if wait_gpu:
@@ -185,7 +210,7 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         meilleur = None
         for sd in (seeds or SEEDS):
             t = time.time()
-            w, sr, cap, d, pk, muet, emballe = engine.generer_bloc(texte, seed=sd)
+            w, sr, cap, d, pk, muet, emballe = generer_texte(engine, texte, sd)
             gen_total += time.time() - t; n_gen += 1
             suspect = not (lo <= d <= hi)
             # --sans-regen-suspect : la duree attendue (caracteres/20,3) sous-estime
