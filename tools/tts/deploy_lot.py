@@ -64,7 +64,7 @@ WIN_OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=12"]
 KEY = os.path.expanduser("~/.ssh/dict_project")
 VPS_OPTS = ["-i", KEY, "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
             "-o", "ConnectTimeout=10"]
-VPS_HOSTS = ["ubuntu@100.118.107.122", "ubuntu@51.38.178.151"]
+VPS_HOSTS = ["ubuntu@100.118.107.122"]  # Tailscale uniquement (jamais l'IP publique)
 AUDIO_DIR = f"/opt/kerskol/audio/{VOICE}"
 GEN_LIST = REPO / "tools/tts/data/voix-a-generer.json"
 

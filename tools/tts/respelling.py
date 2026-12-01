@@ -66,6 +66,10 @@ ECRITURE_NORMALE_VOTEE = {124, 221, 324, 522, 924}
 ECRITURE_NORMALE_ASR = {125, 127, 128, 129, 222, 223, 224, 225, 226, 227, 228, 229, 322, 323, 325, 326, 328, 329, 422, 423, 424, 425, 426, 427, 428, 523, 524, 525, 527, 528, 623, 624, 627, 628, 629, 723, 724, 725, 726, 727, 728, 729, 822, 823, 824, 825, 826, 827, 828, 829, 922, 923, 925, 926, 927, 928, 929}
 ECRITURE_NORMALE = ECRITURE_NORMALE_VOTEE | ECRITURE_NORMALE_ASR
 
+# « X cent un » (201..901) : meme ecriture que num:101 choisi a l'oreille (« cent-un »).
+# Par cle uniquement (jamais « mille cent un » ni la prose).
+CENT_UN = {200 + 100 * i + 1 for i in range(8)}  # 201, 301, ..., 901
+
 EXCLAM = {
     "consigne:ecoute-bien", "consigne:a-toi-de-jouer",
     "consigne:reflechis-bien", "consigne:prends-ton-temps",
@@ -98,6 +102,8 @@ def respeller(key: str, cat: str, text: str) -> str:
     if cat == "nombre":
         if key.startswith("num:") and key[4:].isdigit() and int(key[4:]) in ECRITURE_NORMALE:
             return text
+        if key.startswith("num:") and key[4:].isdigit() and int(key[4:]) in CENT_UN:
+            return re.sub(r"\bcent un\b", "cent-un", text)
         return _nombre(text)
     if key in EXCLAM:
         s = text.rstrip()
@@ -130,6 +136,9 @@ if __name__ == "__main__":
         ("consigne:ecoute-bien", "consigne", "Écoute bien.", "Écoute bien :"),
         ("num:101", "nombre", "cent un", "cent-un"),
         ("num:131", "nombre", "cent trente et un", "cent trente-et-un"),
+        ("num:201", "nombre", "deux cent un", "deux cent-un"),
+        ("num:901", "nombre", "neuf cent un", "neuf cent-un"),
+        ("num:1101", "nombre", "mille cent un", "mille cent un"),
         ("consigne:a-toi-de-jouer", "consigne", "À toi de jouer.", "À toi de jouer !"),
         ("consigne:c-est-parti", "consigne", "C'est parti !", "C'est parti !"),
         ("msg:mille-invariable", "message", "Jamais de s à mille. Mille ne change jamais.",
