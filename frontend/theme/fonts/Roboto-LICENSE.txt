@@ -1,0 +1,6 @@
+Roboto-Medium-latin.woff2
+Roboto (graisse 500, sous-ensemble latin), Copyright 2011 The Roboto Project Authors.
+Police distribuee sous licence SIL Open Font License 1.1 (texte complet de la
+licence : OFL.txt dans ce dossier). Source : Google Fonts (fonts.google.com/specimen/Roboto).
+Usage dans Kerskol : uniquement le libelle du bouton « Se connecter avec Google »
+(charte de marque Google), auto-heberge (CSP stricte, aucun appel a Google Fonts).

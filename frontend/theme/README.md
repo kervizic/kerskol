@@ -145,6 +145,7 @@ licence ni marque tierce.
 ## Police
 
 Andika 7.000 (SIL Global), WOFF2 Regular + Bold, licence OFL 1.1 (`fonts/OFL.txt`).
+Roboto Medium (sous-ensemble latin, 17 Ko) : uniquement pour le bouton Google (charte de marque), licence OFL 1.1 (`fonts/Roboto-LICENSE.txt`).
 Chargee avec `font-display: swap` et une pile de repli `system-ui, sans-serif`.
 Source officielle : <https://software.sil.org/andika/>.
 
