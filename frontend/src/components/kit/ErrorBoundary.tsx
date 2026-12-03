@@ -4,7 +4,11 @@
 //
 // `resetKey` : quand il change (ex. le chemin de l'ecran), l'erreur est oubliee
 // et l'ecran se re-rend normalement.
-import { Component, type ErrorInfo, type ReactNode } from "react";
+// Refonte phase 3 (etude des bibliotheques) : s'appuie sur react-error-boundary
+// (resetKeys, fallbackRender) au lieu d'une classe maison. Meme API
+// pour l'application : <ErrorBoundary resetKey onHome onError>.
+import type { ErrorInfo, ReactNode } from "react";
+import { ErrorBoundary as ReactErrorBoundary, type FallbackProps } from "react-error-boundary";
 import { RotateCcw, House } from "lucide-react";
 import { Mascotte } from "../Mascotte";
 import { KkButton } from "./Button";
@@ -18,43 +22,32 @@ export interface ErrorBoundaryProps {
   onError?: (error: Error, info: ErrorInfo) => void;
 }
 
-interface State {
-  error: Error | null;
-  resetKey: unknown;
-}
-
-export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
-  state: State = { error: null, resetKey: this.props.resetKey };
-
-  static getDerivedStateFromError(error: Error): Partial<State> {
-    return { error };
-  }
-
-  static getDerivedStateFromProps(props: ErrorBoundaryProps, state: State): Partial<State> | null {
-    if (props.resetKey !== state.resetKey) return { error: null, resetKey: props.resetKey };
-    return null;
-  }
-
-  componentDidCatch(error: Error, info: ErrorInfo): void {
-    this.props.onError?.(error, info);
-    if (import.meta.env.DEV) {
-      // Developpement seulement : trace lisible dans la console.
-      console.error("[ErrorBoundary]", error, info.componentStack);
-    }
-  }
-
-  private retry = () => this.setState({ error: null });
-
-  private home = () => {
-    this.setState({ error: null });
-    if (this.props.onHome) this.props.onHome();
-    else window.location.assign("/");
-  };
-
-  render() {
-    if (!this.state.error) return this.props.children;
-    return <ErrorScreen onRetry={this.retry} onHome={this.home} />;
-  }
+export function ErrorBoundary({ children, resetKey, onHome, onError }: ErrorBoundaryProps) {
+  return (
+    <ReactErrorBoundary
+      fallbackRender={({ resetErrorBoundary }: FallbackProps) => (
+        <ErrorScreen
+          onRetry={resetErrorBoundary}
+          onHome={() => {
+            resetErrorBoundary();
+            if (onHome) onHome();
+            else window.location.assign("/");
+          }}
+        />
+      )}
+      resetKeys={[resetKey]}
+      onError={(error, info) => {
+        const err = error instanceof Error ? error : new Error(String(error));
+        onError?.(err, info as ErrorInfo);
+        if (import.meta.env.DEV) {
+          // Developpement seulement : trace lisible dans la console.
+          console.error("[ErrorBoundary]", err, info.componentStack);
+        }
+      }}
+    >
+      {children}
+    </ReactErrorBoundary>
+  );
 }
 
 export function ErrorScreen({ onRetry, onHome }: { onRetry: () => void; onHome: () => void }) {
