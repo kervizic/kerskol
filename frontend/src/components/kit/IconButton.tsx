@@ -47,7 +47,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
         onClick={onClick}
         className={cn(
           FOCUS_RING,
-          "rounded-full text-[color:var(--kk-text)] [&_svg]:h-[calc(var(--spacing)*4.5)] [&_svg]:w-[calc(var(--spacing)*4.5)]",
+          "shrink-0 rounded-full text-[color:var(--kk-text)] [&_svg]:h-[calc(var(--spacing)*4.5)] [&_svg]:w-[calc(var(--spacing)*4.5)]",
           // Etat enfonce lisible (bascule active) : fond accent doux + contour accent.
           pressed && "bg-[color:var(--kk-accent-soft)] shadow-[0_0_0_2px_var(--kk-accent)]",
           // Avec libelle : carre sur telephone, pastille icone + texte ensuite.

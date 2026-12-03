@@ -125,7 +125,7 @@ function ControlSection({
         className="kk-row"
         aria-expanded={expanded}
         onClick={onToggle}
-        style={{ width: "100%", background: "none", border: "none", cursor: "pointer", justifyContent: "space-between", padding: 0 }}
+        style={{ width: "100%", minHeight: 44, alignItems: "center", background: "none", border: "none", cursor: "pointer", justifyContent: "space-between", padding: 0, font: "inherit", color: "inherit" }}
       >
         <span style={{ fontWeight: 700 }}>{control.label}</span>
         {expanded ? <ChevronDown size={20} aria-hidden="true" /> : <ChevronRight size={20} aria-hidden="true" />}

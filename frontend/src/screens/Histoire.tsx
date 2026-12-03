@@ -149,7 +149,7 @@ export function Histoire({ profil, onExit }: { profil: Profil; onExit: () => voi
     // Cartes deja placees HORS celles de ce chapitre (evite les doublons en rejeu).
     const base = cartesPlacees.filter((c) => !chapitre.frise.some((fc) => fc.cle === c.cle));
     return (
-      <div className="kk-page kk-parcours-page">
+      <main className="kk-page kk-parcours-page">
         <Parcours
           chapitre={chapitre}
           frisePlacees={base}
@@ -158,7 +158,7 @@ export function Histoire({ profil, onExit }: { profil: Profil; onExit: () => voi
           onTermine={() => void terminer()}
           onQuitter={() => void terminer()}
         />
-      </div>
+      </main>
     );
   }
 

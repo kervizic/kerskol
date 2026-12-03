@@ -95,7 +95,7 @@ export function GeographieParcours({ profil, onExit }: { profil: Profil; onExit:
 
   if (chapitre) {
     return (
-      <div className="kk-page kk-parcours-page">
+      <main className="kk-page kk-parcours-page">
         <Parcours
           chapitre={chapitre}
           frisePlacees={[]}
@@ -104,7 +104,7 @@ export function GeographieParcours({ profil, onExit }: { profil: Profil; onExit:
           onTermine={() => void terminer()}
           onQuitter={() => void terminer()}
         />
-      </div>
+      </main>
     );
   }
 
