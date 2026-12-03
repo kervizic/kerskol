@@ -11,6 +11,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { JSX } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, RotateCw, X } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Mascotte } from "./Mascotte";
 import {
   MoteurBriques,
   NOM_JEU,
@@ -99,6 +102,8 @@ export function JeuBriques({
   palierDepart = 0,
 }: JeuBriquesProps): JSX.Element {
   const conteneurRef = useRef<HTMLDivElement>(null);
+  // Plateau : conteneur de l'ecran de fin (Dialog ancre sur le plateau).
+  const [plateauEl, setPlateauEl] = useState<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const moteurRef = useRef<MoteurBriques | null>(null);
   const rafRef = useRef<number>(0);
@@ -409,6 +414,9 @@ export function JeuBriques({
     touchAction: "none",
     userSelect: "none",
     WebkitUserSelect: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
   };
 
   const m = moteurRef.current;
@@ -445,9 +453,12 @@ export function JeuBriques({
             onClick={quitter}
             aria-label="Quitter le jeu"
             style={{
-              minWidth: 44,
-              minHeight: 44,
-              borderRadius: 12,
+              minWidth: 48,
+              minHeight: 48,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 999,
               border: `1px solid ${COULEUR.bordure}`,
               background: COULEUR.surface,
               color: COULEUR.texte2,
@@ -455,13 +466,13 @@ export function JeuBriques({
               cursor: "pointer",
             }}
           >
-            ✕
+            <X size={22} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Plateau */}
-      <div style={{ position: "relative", display: "flex", justifyContent: "center" }}>
+      <div ref={setPlateauEl} style={{ position: "relative", display: "flex", justifyContent: "center", overflow: "hidden", borderRadius: 12 }}>
         <canvas
           ref={canvasRef}
           onPointerDown={onPointerDown}
@@ -482,6 +493,7 @@ export function JeuBriques({
             resultat={ihm.resultat}
             onRejouer={onRejouer ?? demarrer}
             onQuitter={onQuitter}
+            container={plateauEl}
           />
         )}
       </div>
@@ -497,7 +509,7 @@ export function JeuBriques({
           onPointerLeave={arreterRepetition}
           onPointerCancel={arreterRepetition}
         >
-          ←
+          <ArrowLeft size={30} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -505,7 +517,7 @@ export function JeuBriques({
           style={styleBoutonCmd}
           onPointerDown={() => action("tourner")}
         >
-          ↻
+          <RotateCw size={28} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -516,7 +528,7 @@ export function JeuBriques({
           onPointerLeave={arreterRepetition}
           onPointerCancel={arreterRepetition}
         >
-          ⬇
+          <ArrowDown size={30} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -527,10 +539,10 @@ export function JeuBriques({
           onPointerLeave={arreterRepetition}
           onPointerCancel={arreterRepetition}
         >
-          →
+          <ArrowRight size={30} aria-hidden="true" />
         </button>
       </div>
-      <p style={{ margin: 0, fontSize: 12, color: COULEUR.texte2, textAlign: "center" }}>
+      <p style={{ margin: 0, fontSize: 15, color: COULEUR.texte2, textAlign: "center" }}>
         Astuce : glisse à gauche/droite, touche le plateau pour tourner.
       </p>
     </div>
@@ -542,8 +554,8 @@ export function JeuBriques({
 function Info({ label, valeur }: { label: string; valeur: string }): JSX.Element {
   return (
     <div style={{ textAlign: "center", lineHeight: 1.1 }}>
-      <div style={{ fontSize: 11, color: COULEUR.texte2 }}>{label}</div>
-      <div style={{ fontSize: 18, fontWeight: 700 }}>{valeur}</div>
+      <div style={{ fontSize: 13, color: COULEUR.texte2 }}>{label}</div>
+      <div style={{ fontSize: 20, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{valeur}</div>
     </div>
   );
 }
@@ -553,7 +565,7 @@ function ApercuSuivante({ forme, couleur }: { forme: number[][]; couleur: string
   const cell = 10;
   return (
     <div style={{ textAlign: "center" }}>
-      <div style={{ fontSize: 11, color: COULEUR.texte2 }}>Suivante</div>
+      <div style={{ fontSize: 13, color: COULEUR.texte2 }}>Suivante</div>
       <div
         aria-label="Prochaine piece"
         style={{
@@ -581,76 +593,58 @@ function ApercuSuivante({ forme, couleur }: { forme: number[][]; couleur: string
   );
 }
 
-function EcranFin({
+// Ecran de fin de partie : Dialog @fluid (Radix) ancre sur le plateau.
+// Accessibilite : focus piege dans la fenetre (premier bouton « Rejouer »),
+// fond inerte pour les lecteurs d'ecran, focus rendu a la fermeture. Meme
+// comportement qu'avant : seules « Rejouer » et « Terminer » ferment l'ecran
+// (Echap et un toucher hors de la fenetre ne font rien).
+export function EcranFin({
   resultat,
   onRejouer,
   onQuitter,
+  container,
 }: {
   resultat: ResultatPartie;
   onRejouer: () => void;
   onQuitter: () => void;
+  container?: HTMLElement | null;
 }): JSX.Element {
   return (
-    <div
-      role="dialog"
-      aria-label="Fin de la partie"
-      style={{
-        position: "absolute",
-        inset: 0,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 14,
-        padding: 20,
-        textAlign: "center",
-        background: "rgba(255,255,255,0.92)",
-        borderRadius: 12,
-      }}
-    >
-      <div style={{ fontSize: 40 }}>🎉</div>
-      <h2 style={{ margin: 0, color: COULEUR.succesTexte, fontSize: 24 }}>Bravo !</h2>
-      <p style={{ margin: 0, fontSize: 18 }}>
-        Tu as fait <strong>{resultat.lignes}</strong>{" "}
-        {resultat.lignes > 1 ? "lignes" : "ligne"} !
-      </p>
-      <p style={{ margin: 0, fontSize: 14, color: COULEUR.texte2 }}>Score : {resultat.score}</p>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-        <button
-          type="button"
-          onClick={onRejouer}
-          style={{
-            minHeight: TAILLE_BOUTON,
-            padding: "0 22px",
-            fontSize: 18,
-            fontWeight: 700,
-            borderRadius: 14,
-            border: "none",
-            background: COULEUR.accent,
-            color: COULEUR.surAccent,
-            cursor: "pointer",
-          }}
-        >
-          Rejouer
-        </button>
-        <button
-          type="button"
-          onClick={onQuitter}
-          style={{
-            minHeight: TAILLE_BOUTON,
-            padding: "0 22px",
-            fontSize: 18,
-            borderRadius: 14,
-            border: `1px solid ${COULEUR.bordure}`,
-            background: COULEUR.surface,
-            color: COULEUR.texte,
-            cursor: "pointer",
-          }}
-        >
-          Terminer
-        </button>
-      </div>
-    </div>
+    <Dialog open>
+      <DialogContent
+        container={container}
+        showCloseButton={false}
+        onEscapeKeyDown={(e) => e.preventDefault()}
+        onInteractOutside={(e) => e.preventDefault()}
+        className="flex max-w-[min(360px,calc(100%-2rem))] flex-col items-center gap-3 text-center"
+      >
+        <Mascotte expression="bravo" taille={96} decorative />
+        <DialogTitle style={{ margin: 0, color: COULEUR.succesTexte, fontSize: 26, fontWeight: 700 }}>Bravo !</DialogTitle>
+        <DialogDescription style={{ margin: 0, fontSize: 19, color: COULEUR.texte }}>
+          Tu as fait <strong>{resultat.lignes}</strong>{" "}
+          {resultat.lignes > 1 ? "lignes" : "ligne"} !
+        </DialogDescription>
+        <p style={{ margin: 0, fontSize: 16, color: COULEUR.texte2 }}>Score : {resultat.score}</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", marginTop: 4 }}>
+          <button
+            type="button"
+            onClick={onRejouer}
+            className="kk-btn kk-btn--accent"
+            style={{ minHeight: TAILLE_BOUTON }}
+          >
+            Rejouer
+          </button>
+          <button
+            type="button"
+            onClick={onQuitter}
+            className="kk-btn"
+            style={{ minHeight: TAILLE_BOUTON }}
+          >
+            Terminer
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

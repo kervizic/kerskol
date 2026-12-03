@@ -3,8 +3,8 @@
 // commandes tactiles, apercu de la piece suivante, bouton quitter) doit etre la
 // et le bouton ✕ doit appeler onQuitter.
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { JeuBriques } from "./JeuBriques";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { EcranFin, JeuBriques } from "./JeuBriques";
 import { NOM_JEU } from "../domain/jeux/briques/moteur";
 
 describe("JeuBriques (rendu)", () => {
@@ -57,5 +57,32 @@ describe("JeuBriques (rendu)", () => {
     const { unmount } = render(<JeuBriques onFini={() => {}} onQuitter={() => {}} onAbandon={onAbandon} />);
     unmount();
     expect(onAbandon).not.toHaveBeenCalled();
+  });
+});
+
+describe("EcranFin (Dialog accessible)", () => {
+  const RES = { score: 120, lignes: 3 } as unknown as Parameters<typeof EcranFin>[0]["resultat"];
+
+  it("fenetre de dialogue nommee, focus sur « Rejouer », Echap ne ferme pas", async () => {
+    const onRejouer = vi.fn();
+    const onQuitter = vi.fn();
+    render(<EcranFin resultat={RES} onRejouer={onRejouer} onQuitter={onQuitter} />);
+    const dlg = await screen.findByRole("dialog", { name: /Bravo/i });
+    expect(dlg).toHaveTextContent("Tu as fait 3 lignes !");
+    expect(dlg).toHaveTextContent("Score : 120");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Rejouer" })).toHaveFocus());
+    fireEvent.keyDown(dlg, { key: "Escape" });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(onQuitter).not.toHaveBeenCalled();
+  });
+
+  it("« Rejouer » et « Terminer » appellent leurs actions", async () => {
+    const onRejouer = vi.fn();
+    const onQuitter = vi.fn();
+    render(<EcranFin resultat={RES} onRejouer={onRejouer} onQuitter={onQuitter} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Rejouer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Terminer" }));
+    expect(onRejouer).toHaveBeenCalledTimes(1);
+    expect(onQuitter).toHaveBeenCalledTimes(1);
   });
 });
