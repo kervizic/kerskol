@@ -9,6 +9,9 @@ import {
 import { AvatarEditor } from "../components/AvatarEditor";
 import { UNIVERS_LIST } from "../domain/univers";
 import { Feedback } from "../components/ui";
+import { Mascotte } from "../components/Mascotte";
+import { KkButton, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
+import { Check, Lock } from "lucide-react";
 import { createProfil } from "../lib/api";
 import { clearDraft, loadDraft, saveDraft } from "../lib/session";
 import { CLASSES, CLASSE_DISPONIBLE, classeDisponible, type Classe, type Matiere, type Profil, type UniversId } from "../lib/types";
@@ -111,11 +114,18 @@ export function CreateProfile({
 
   if (step === "parent") {
     return (
-      <div className="kk-page">
-        <div className="kk-container">
-          <h1>Nouveau profil</h1>
-          <p className="kk-lead">Côté parent : les réglages de suivi.</p>
-          <div className="kk-card kk-stack" style={{ marginTop: 20 }}>
+      <Page zone="parent" width="reading">
+        <ScreenHeader
+          onBack={onCancel ? cancel : undefined}
+          backLabel="Annuler la création du profil"
+          title="Nouveau profil"
+          subtitle="Côté parent : les réglages de suivi. Ensuite, ton enfant choisira son personnage."
+        />
+        <ol className="kk-profil-etapes" aria-label="Étapes">
+          <li aria-current="step">1. Réglages du parent</li>
+          <li>2. Personnage de l’enfant</li>
+        </ol>
+          <Panel>
             <label className="kk-field">
               <span>Surnom de l’enfant</span>
               <input
@@ -131,9 +141,9 @@ export function CreateProfile({
 
             <div className="kk-field">
               <span>Matières</span>
-              <div className="kk-chips">
+              <div className="kk-chips kk-profil-matieres">
                 <button className="kk-chip" aria-pressed="true" disabled>
-                  Calcul
+                  <Lock aria-hidden="true" /> Calcul
                 </button>
                 {matieres
                   .filter((m) => m.code !== MATIERE_ACTIVE)
@@ -149,6 +159,7 @@ export function CreateProfile({
                         disabled={!dispo}
                         onClick={dispo ? () => toggleMatiere(m.code) : undefined}
                       >
+                        {actif && <Check aria-hidden="true" />}
                         {m.libelle.replace(/^.*- /, "")}
                         {!dispo && <small>bientôt</small>}
                       </button>
@@ -165,7 +176,7 @@ export function CreateProfile({
                 ))}
               </select>
               {messageClasse(classe) && (
-                <p className="kk-muted" style={{ fontSize: "0.85rem", marginTop: 6 }}>
+                <p className="kk-muted kk-parent-hint">
                   {messageClasse(classe)}
                 </p>
               )}
@@ -173,17 +184,13 @@ export function CreateProfile({
 
             <div className="kk-field">
               <span>Temps d’écran</span>
-              <p className="kk-muted" style={{ fontSize: "0.85rem", marginBottom: 8 }}>
+              <p className="kk-muted kk-parent-hint" style={{ marginBottom: 8 }}>
                 Par défaut, aucune limite. Tu peux en fixer une (modifiable à tout
                 moment dans l’espace parent).
               </p>
-              <label className="kk-switch-row">
-                <input type="checkbox" checked={jourOn} onChange={(e) => setJourOn(e.target.checked)} />
-                <span>Limiter le temps par jour</span>
-              </label>
+              <SwitchRow label="Limiter le temps par jour" checked={jourOn} onToggle={() => setJourOn((v) => !v)} />
               {jourOn && (
                 <input
-                  className="kk-input"
                   type="number"
                   min={1}
                   inputMode="numeric"
@@ -191,16 +198,12 @@ export function CreateProfile({
                   onChange={(e) => setJour(e.target.value)}
                   aria-label="Minutes par jour"
                   placeholder="minutes par jour"
-                  style={{ marginTop: 8 }}
+                  className="kk-input kk-parent-minutes"
                 />
               )}
-              <label className="kk-switch-row" style={{ marginTop: 12 }}>
-                <input type="checkbox" checked={semaineOn} onChange={(e) => setSemaineOn(e.target.checked)} />
-                <span>Limiter le temps par semaine</span>
-              </label>
+              <SwitchRow label="Limiter le temps par semaine" checked={semaineOn} onToggle={() => setSemaineOn((v) => !v)} />
               {semaineOn && (
                 <input
-                  className="kk-input"
                   type="number"
                   min={1}
                   inputMode="numeric"
@@ -208,62 +211,56 @@ export function CreateProfile({
                   onChange={(e) => setSemaine(e.target.value)}
                   aria-label="Minutes par semaine"
                   placeholder="minutes par semaine"
-                  style={{ marginTop: 8 }}
+                  className="kk-input kk-parent-minutes"
                 />
               )}
             </div>
 
             <div className="kk-row">
-              <button
-                className="kk-btn kk-btn--accent"
-                disabled={!surnomOk}
-                onClick={() => setStep("handover")}
-              >
+              <KkButton variant="accent" disabled={!surnomOk} onClick={() => setStep("handover")}>
                 Continuer
-              </button>
+              </KkButton>
               {onCancel && (
-                <button className="kk-btn kk-btn--ghost" onClick={cancel}>
+                <KkButton variant="quiet" onClick={cancel}>
                   Annuler
-                </button>
+                </KkButton>
               )}
             </div>
-          </div>
-        </div>
-      </div>
+            {!surnomOk && <p className="kk-muted kk-parent-hint">Indique un surnom pour continuer.</p>}
+          </Panel>
+      </Page>
     );
   }
 
   if (step === "handover") {
     return (
-      <div className="kk-page kk-center">
-        <div className="kk-container" style={{ textAlign: "center", maxWidth: 520 }}>
-          <div className="kk-card kk-stack">
-            <div style={{ fontSize: "3rem" }} aria-hidden="true">🤝</div>
-            <h1>Tends la tablette à ton enfant</h1>
-            <p className="kk-lead" style={{ margin: "0 auto" }}>
-              À toi de jouer ! Choisis ton personnage et ton univers.
-            </p>
-            <button
-              className="kk-btn kk-btn--accent kk-btn--big kk-btn--block"
-              onClick={() => setStep("child")}
-            >
-              C’est moi !
-            </button>
-            <button className="kk-btn kk-btn--ghost" onClick={() => setStep("parent")}>
-              Revenir aux réglages
-            </button>
-          </div>
+      <main className="kk-page kk-center">
+        <div className="kk-seance-end">
+          <Mascotte expression="coucou" taille={144} className="kk-mascotte--centre kk-seance-end__mascotte" decorative />
+          <h1 className="kk-seance-end__title">Tends la tablette à ton enfant</h1>
+          <p className="kk-seance-end__lead">
+            À toi de jouer ! Choisis ton personnage et ton univers.
+          </p>
+          <KkButton variant="accent" size="big" block onClick={() => setStep("child")}>
+            C’est moi !
+          </KkButton>
+          <KkButton variant="quiet" onClick={() => setStep("parent")}>
+            Revenir aux réglages
+          </KkButton>
         </div>
-      </div>
+      </main>
     );
   }
 
   // step === "child"
   return (
-    <div className="kk-page">
-      <div className="kk-container">
-        <h1>Choisis ton personnage</h1>
-        <div className="kk-card kk-stack">
+    <Page width="page">
+      <ScreenHeader
+        leading={<Mascotte expression="joie" taille={88} decorative />}
+        title="Choisis ton personnage"
+        subtitle="Ton avatar, ta couleur et ton univers. Tu pourras les changer plus tard."
+      />
+        <Panel>
           <div className="kk-field">
             <span>Ton avatar</span>
             <AvatarEditor
@@ -285,14 +282,8 @@ export function CreateProfile({
                   onClick={() => setCouleur(c)}
                   aria-label={`Couleur ${c}`}
                   aria-pressed={couleur === c}
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: "50%",
-                    background: c,
-                    border: couleur === c ? "3px solid var(--kk-text)" : "3px solid transparent",
-                    cursor: "pointer",
-                  }}
+                  className="kk-couleur"
+                  style={{ background: c }}
                 />
               ))}
             </div>
@@ -300,18 +291,17 @@ export function CreateProfile({
 
           <div className="kk-field">
             <span>Ton univers</span>
-            <div className="kk-tiles">
+            <div className="kk-univers-choix">
               {UNIVERS_LIST.map((u) => (
                 <button
                   key={u.id}
-                  className="kk-tile"
+                  className="kk-univers-tile"
                   aria-pressed={univers === u.id}
-                  style={{ borderColor: univers === u.id ? "var(--kk-accent)" : "transparent" }}
                   onClick={() => setUnivers(u.id)}
                 >
                   <u.Vignette size={72} />
-                  <span className="kk-tile__name" style={{ fontSize: "1rem" }}>{u.label}</span>
-                  <span className="kk-muted" style={{ fontSize: "0.8rem", display: "inline-flex", gap: 4, alignItems: "center" }}>
+                  <span className="kk-univers-tile__nom">{u.label}</span>
+                  <span className="kk-univers-tile__monnaie">
                     <u.MonnaieIcon size={16} /> {u.monnaie}
                   </span>
                 </button>
@@ -321,15 +311,10 @@ export function CreateProfile({
 
           {error && <Feedback kind="error">{error}</Feedback>}
 
-          <button
-            className="kk-btn kk-btn--accent kk-btn--big kk-btn--block"
-            disabled={saving}
-            onClick={() => void finish()}
-          >
-            {saving ? "..." : "C’est parti !"}
-          </button>
-        </div>
-      </div>
-    </div>
+          <KkButton variant="accent" size="big" block disabled={saving} loading={saving} onClick={() => void finish()}>
+            C’est parti !
+          </KkButton>
+        </Panel>
+    </Page>
   );
 }
