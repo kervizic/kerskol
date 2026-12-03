@@ -1115,3 +1115,50 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-parcours__etapes li[data-etat="fait"] { color: var(--kk-text); }
 .kk-parcours__etapes li[data-etat="fait"] { background: var(--kk-success-bg); color: var(--kk-success-text); border-color: transparent; }
 .kk-parcours__etapes li[data-etat="en-cours"] { color: var(--kk-text); font-weight: 700; border-color: var(--kk-accent); background: var(--kk-accent-soft); }
+
+/* --------------------- Espace parent (refonte phase 3) ------------------- */
+.kk-parent { gap: var(--kk-space-5); }
+.kk-parent-actions { display: flex; flex-wrap: wrap; gap: var(--kk-space-2); }
+.kk-parent-tabs { overflow-x: auto; padding-bottom: 2px; }
+.kk-parent-tabs [role="tab"] { min-height: var(--kk-target-parent); padding-inline: 16px; font-size: var(--fs-body); }
+.kk-parent-enfant { display: flex; flex-direction: column; gap: var(--kk-space-4); }
+.kk-parent-enfant[hidden] { display: none; }
+.kk-parent-enfant__head { display: flex; align-items: center; gap: var(--kk-space-3); }
+.kk-parent-enfant__nom { margin: 0; font-size: var(--fs-display); line-height: var(--lh-display); color: var(--kk-text); }
+.kk-parent-enfant__classe {
+  padding: 2px 10px; border-radius: 999px; font-size: var(--fs-caption); font-weight: 700;
+  background: var(--kk-surface); border: 1px solid var(--kk-border); color: var(--kk-text-2);
+}
+/* Ordinateur : reglages a gauche, compte et activites a droite (fini la
+   colonne unique de 6 000 px). */
+.kk-parent-enfant__grid { display: grid; gap: var(--kk-space-4); align-items: start; }
+@media (min-width: 1024px) {
+  .kk-parent-enfant__grid { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); }
+  .kk-parent-enfant__aside { position: sticky; top: var(--kk-space-4); }
+}
+.kk-parent-editor, .kk-parent-enfant__aside { display: flex; flex-direction: column; gap: var(--kk-space-4); min-width: 0; }
+.kk-parent-h3 { margin: 0 0 6px; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--kk-text); }
+.kk-parent-group { display: flex; flex-direction: column; gap: var(--kk-space-1); }
+.kk-parent-field { margin-bottom: 0; }
+.kk-parent-hint { font-size: var(--fs-caption); margin-top: 6px; }
+.kk-parent-minutes { max-width: 200px; margin: 0 0 var(--kk-space-2) calc(var(--spacing) * 5 + 34px); }
+.kk-parent-etat { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kk-parent-etat svg { width: 1.1em; height: 1.1em; flex: none; color: var(--kk-success-text); }
+.kk-parent-savebar {
+  z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--kk-space-3); flex-wrap: wrap;
+  margin: 0 calc(-1 * clamp(16px, 3vw, 24px)) calc(-1 * clamp(16px, 3vw, 24px));
+  padding: var(--kk-space-3) clamp(16px, 3vw, 24px) calc(var(--kk-space-3) + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--kk-surface) 94%, transparent);
+  border-top: 1px solid var(--kk-border); border-radius: 0 0 var(--kk-radius) var(--kk-radius);
+  backdrop-filter: blur(6px);
+}
+.kk-parent-savebar__etat { color: var(--kk-text-2); font-size: var(--fs-caption); }
+.kk-parent-savebar[data-dirty] { position: sticky; bottom: 0; box-shadow: 0 -8px 20px -12px rgb(41 37 36 / 0.25); }
+.kk-parent-savebar[data-dirty] .kk-parent-savebar__etat { color: var(--kk-text); font-weight: 700; }
+.kk-parent-foyer-titre { margin: var(--kk-space-4) 0 0; font-size: var(--fs-title); line-height: var(--lh-title); color: var(--kk-text); }
+.kk-parent-foyer { display: grid; gap: var(--kk-space-4); align-items: start; }
+@media (min-width: 1024px) { .kk-parent-foyer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kk-parent-card { margin: 0; }
+.kk-parent-danger { border-color: color-mix(in srgb, var(--kk-danger-text) 35%, var(--kk-border)); }
+.kk-toast { font-family: var(--kk-font) !important; }

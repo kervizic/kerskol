@@ -21,12 +21,16 @@ function Interrupteur({
   onToggle,
   gros,
   disabled,
+  compact,
 }: {
   actif: boolean;
   libelle: string;
   onToggle: () => void;
   gros?: boolean;
   disabled?: boolean;
+  /** Espace parent : sous-matiere discrete (bordure fine, pas d'aplat orange)
+   *  pour eviter le « mur orange » de 13 lignes (audit phase 1). */
+  compact?: boolean;
 }) {
   return (
     <button
@@ -44,11 +48,14 @@ function Interrupteur({
         gap: 12,
         width: "100%",
         padding: gros ? "14px 18px" : "10px 14px",
-        marginTop: 8,
+        marginTop: compact ? 0 : 8,
+        minHeight: compact ? 44 : undefined,
         borderRadius: 14,
-        border: "2px solid",
-        borderColor: actif ? "var(--kk-accent)" : "var(--kk-border, #ccc)",
-        background: actif ? "var(--kk-accent-soft, rgba(0,0,0,0.04))" : "transparent",
+        border: compact ? "1px solid" : "2px solid",
+        borderColor: compact ? "var(--kk-border, #ccc)" : actif ? "var(--kk-accent)" : "var(--kk-border, #ccc)",
+        background: compact ? "var(--kk-bg)" : actif ? "var(--kk-accent-soft, rgba(0,0,0,0.04))" : "transparent",
+        color: "var(--kk-text)",
+        fontFamily: "inherit",
         fontSize: gros ? "1.1rem" : "1rem",
         fontWeight: gros ? 700 : 500,
         cursor: disabled ? "default" : "pointer",
@@ -62,15 +69,15 @@ function Interrupteur({
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          width: 34,
-          height: 34,
+          width: compact ? 26 : 34,
+          height: compact ? 26 : 34,
           borderRadius: "50%",
           background: actif ? "var(--kk-accent)" : "var(--kk-border, #ddd)",
           color: actif ? "#fff" : "var(--kk-muted, #888)",
           flex: "0 0 auto",
         }}
       >
-        {actif ? <Check size={20} /> : <X size={20} />}
+        {actif ? <Check size={compact ? 16 : 20} /> : <X size={compact ? 16 : 20} />}
       </span>
     </button>
   );
@@ -81,11 +88,14 @@ export function MatieresEditor({
   domainesActifs,
   classe,
   onChange,
+  compact = false,
 }: {
   matieresActives: string[];
   domainesActifs: string[];
   classe: Classe;
   onChange: (matieres: string[], domaines: string[]) => void;
+  /** Presentation dense de l'espace parent (sous-matieres en grille). */
+  compact?: boolean;
 }) {
   const [mat, setMat] = useState<string[]>(matieresActives);
   const [dom, setDom] = useState<string[]>(domainesActifs);
@@ -137,9 +147,16 @@ export function MatieresEditor({
               onToggle={() => toggleMatiere(m.code)}
             />
             {matActif && (
-              <div style={{ paddingLeft: 16 }}>
+              <div
+                style={
+                  compact
+                    ? { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(220px, 100%), 1fr))", gap: 8, marginTop: 8, paddingLeft: 12 }
+                    : { paddingLeft: 16 }
+                }
+              >
                 {sousMatieresVisibles(m, classe).map((s) => (
                   <Interrupteur
+                    compact={compact}
                     key={s.domaine}
                     actif={dom.includes(s.domaine)}
                     libelle={s.libelle}

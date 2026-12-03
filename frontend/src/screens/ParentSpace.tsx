@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { BookOpen, CircleCheck, Hourglass, Plus, Save } from "lucide-react";
+import { Toaster, toast } from "sonner";
+import { KkButton, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
+import { Tabs, TabsItem } from "@/components/ui/tabs";
 import { AvatarView } from "../domain/avatars";
 import { Feedback, Spinner } from "../components/ui";
 import {
@@ -71,11 +74,11 @@ function DefiSummary({ profilId }: { profilId: string }) {
   }
   return (
     <div>
-      <h3 style={{ margin: "0 0 6px" }}>Défi chrono</h3>
+      <h3 className="kk-parent-h3">Défi chrono</h3>
       <ul className="kk-list" style={{ margin: 0 }}>
         {resume.map((r) => (
           <li key={r.theme} style={{ padding: "6px 0", border: "none" }}>
-            <strong>{defiThemeLabel(r.theme)}</strong> — record {r.record} ·{" "}
+            <strong>{defiThemeLabel(r.theme)}</strong> : record {r.record} ·{" "}
             {r.nb} défi{r.nb > 1 ? "s" : ""} joué{r.nb > 1 ? "s" : ""}
           </li>
         ))}
@@ -112,7 +115,7 @@ function EcritureSummary({ profilId }: { profilId: string }) {
   if (prods === null || prods.length === 0) return null;
   return (
     <div>
-      <h3 style={{ margin: "0 0 6px" }}>Phrases écrites</h3>
+      <h3 className="kk-parent-h3">Phrases écrites</h3>
       <ul className="kk-list" style={{ margin: 0 }}>
         {prods.map((p, i) => (
           <li key={i} style={{ padding: "6px 0", border: "none" }}>
@@ -147,7 +150,7 @@ function JeuxSummary({ profilId }: { profilId: string }) {
   const reussies = parties.filter((p) => p.reussi && !p.abandon).length;
   return (
     <div>
-      <h3 style={{ margin: "0 0 6px" }}>Maison des jeux — Relie les fruits</h3>
+      <h3 className="kk-parent-h3">Maison des jeux · Relie les fruits</h3>
       <p className="kk-muted" style={{ margin: 0 }}>
         Niveau actuel : grille {def.w}×{def.h} ({def.nPaires} paires) · {reussies} grille
         {reussies > 1 ? "s" : ""} réussie{reussies > 1 ? "s" : ""}.
@@ -183,7 +186,7 @@ function BriquesSummary({ profilId }: { profilId: string }) {
   const recentes = dernieresParties(parties, 5);
   return (
     <div>
-      <h3 style={{ margin: "0 0 6px" }}>Maison des jeux — Les briques</h3>
+      <h3 className="kk-parent-h3">Maison des jeux · Les briques</h3>
       <p className="kk-muted" style={{ margin: 0 }}>
         Meilleur score : {record} · {jouees} partie{jouees > 1 ? "s" : ""} jouée{jouees > 1 ? "s" : ""}.
       </p>
@@ -291,94 +294,100 @@ function ProfilEditor({
       await updateProfil(profil.id, patch);
       onSaved({ ...profil, ...patch });
       setState("ok");
+      toast.success(`Réglages de ${profil.surnom} enregistrés. Le changement est journalisé.`);
     } catch (e) {
       console.error("updateProfil a echoue", e);
       setState("err");
+      toast.error("Échec de l’enregistrement. Réessaie.");
     }
   }
 
   return (
-    <div className="kk-stack">
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <AvatarView avatar={profil.avatar} size={48} />
-        <h2 style={{ margin: 0 }}>{profil.surnom}</h2>
-      </div>
-
-      <div className="kk-field">
-        <span>Matières et sous-matières</span>
-        <p className="kk-muted" style={{ fontSize: "0.85rem", margin: "0 0 4px" }}>
-          Active ou désactive ce que {profil.surnom} travaille. Au moins une sous-matière doit rester active.
-        </p>
-        <MatieresEditor matieresActives={mat} domainesActifs={dom} classe={classe} onChange={changeMatieres} />
+    <div className="kk-parent-editor">
+      <Panel
+        title="Matières et sous-matières"
+        description={`Active ou désactive ce que ${profil.surnom} travaille. Au moins une sous-matière doit rester active. Enregistré tout de suite.`}
+      >
+        <MatieresEditor matieresActives={mat} domainesActifs={dom} classe={classe} onChange={changeMatieres} compact />
         {matErr && (
           <p className="kk-muted" role="alert">Échec de l’enregistrement des matières. Réessaie.</p>
         )}
-        <label className="kk-switch-row" style={{ marginTop: 14 }}>
-          <input
-            type="checkbox"
-            checked={autorise}
-            onChange={(e) => void changeAutorisation(e.target.checked)}
+        <SwitchRow
+          label={`Laisser ${profil.surnom} choisir ses matières`}
+          checked={autorise}
+          onToggle={() => void changeAutorisation(!autorise)}
+          description={
+            autorise
+              ? `${profil.surnom} peut régler ses matières depuis son écran. Vos réglages partagent le même profil.`
+              : `La section « Mes matières » est masquée chez ${profil.surnom} : seuls vos réglages comptent.`
+          }
+        />
+      </Panel>
+
+      <Panel title="Classe, temps d’écran et voix" description="Ces réglages s’enregistrent avec le bouton « Enregistrer ».">
+        <label className="kk-field kk-parent-field">
+          <span>Classe</span>
+          <select className="kk-select" value={classe} onChange={(e) => setClasse(e.target.value as Classe)}>
+            {CLASSES.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+          {messageClasse(classe) && (
+            <p className="kk-muted kk-parent-hint">{messageClasse(classe)}</p>
+          )}
+        </label>
+
+        <div className="kk-parent-group">
+          <h3 className="kk-parent-h3">Temps d’écran</h3>
+          <SwitchRow label="Limiter le temps par jour" checked={jourOn} onToggle={() => setJourOn((v) => !v)} />
+          {jourOn && (
+            <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={jour}
+              onChange={(e) => setJour(e.target.value)} aria-label="Minutes par jour"
+              placeholder="minutes par jour" />
+          )}
+          <SwitchRow label="Limiter le temps par semaine" checked={semaineOn} onToggle={() => setSemaineOn((v) => !v)} />
+          {semaineOn && (
+            <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={semaine}
+              onChange={(e) => setSemaine(e.target.value)} aria-label="Minutes par semaine"
+              placeholder="minutes par semaine" />
+          )}
+        </div>
+
+        <div className="kk-parent-group">
+          <h3 className="kk-parent-h3">Voix</h3>
+          <SwitchRow
+            label="Lire les consignes et dictées à voix haute"
+            checked={lectureAuto}
+            onToggle={() => setLectureAuto((v) => !v)}
+            description="Le bouton haut-parleur reste disponible même si la lecture automatique est désactivée."
           />
-          <span>Laisser {profil.surnom} choisir ses matières</span>
-        </label>
-        <p className="kk-muted" style={{ fontSize: "0.85rem", marginTop: 6 }}>
-          {autorise
-            ? `${profil.surnom} peut régler ses matières depuis son écran. Vos réglages partagent le même profil.`
-            : `La section « Mes matières » est masquée chez ${profil.surnom} : seuls vos réglages comptent.`}
-        </p>
-      </div>
+        </div>
 
-      <label className="kk-field">
-        <span>Classe</span>
-        <select className="kk-select" value={classe} onChange={(e) => setClasse(e.target.value as Classe)}>
-          {CLASSES.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
-        {messageClasse(classe) && (
-          <p className="kk-muted" style={{ fontSize: "0.85rem", marginTop: 6 }}>{messageClasse(classe)}</p>
-        )}
-      </label>
+        {state === "err" && <Feedback kind="error">Échec de l’enregistrement. Réessaie.</Feedback>}
 
-      <div className="kk-field">
-        <span>Temps d’écran</span>
-        <label className="kk-switch-row">
-          <input type="checkbox" checked={jourOn} onChange={(e) => setJourOn(e.target.checked)} />
-          <span>Limiter le temps par jour</span>
-        </label>
-        {jourOn && (
-          <input className="kk-input" type="number" min={1} inputMode="numeric" value={jour}
-            onChange={(e) => setJour(e.target.value)} aria-label="Minutes par jour"
-            placeholder="minutes par jour" style={{ marginTop: 8 }} />
-        )}
-        <label className="kk-switch-row" style={{ marginTop: 12 }}>
-          <input type="checkbox" checked={semaineOn} onChange={(e) => setSemaineOn(e.target.checked)} />
-          <span>Limiter le temps par semaine</span>
-        </label>
-        {semaineOn && (
-          <input className="kk-input" type="number" min={1} inputMode="numeric" value={semaine}
-            onChange={(e) => setSemaine(e.target.value)} aria-label="Minutes par semaine"
-            placeholder="minutes par semaine" style={{ marginTop: 8 }} />
-        )}
-      </div>
-
-      <div className="kk-field">
-        <span>Voix</span>
-        <label className="kk-switch-row">
-          <input type="checkbox" checked={lectureAuto} onChange={(e) => setLectureAuto(e.target.checked)} />
-          <span>Lire les consignes et dictées à voix haute</span>
-        </label>
-        <p className="kk-muted" style={{ fontSize: "0.85rem", marginTop: 6 }}>
-          Le bouton haut-parleur reste disponible même si la lecture automatique est désactivée.
-        </p>
-      </div>
-
-      {state === "ok" && <Feedback kind="success">Réglages enregistrés. Le changement est journalisé.</Feedback>}
-      {state === "err" && <Feedback kind="error">Échec de l’enregistrement. Réessaie.</Feedback>}
-
-      <button className="kk-btn kk-btn--accent" disabled={!dirty || state === "saving"} onClick={() => void save()}>
-        {state === "saving" ? "..." : "Enregistrer"}
-      </button>
+        {/* Barre collante : « Enregistrer » reste visible tant qu'il y a des
+            changements, au lieu d'etre perdu au milieu de la page. */}
+        <div className="kk-parent-savebar" data-dirty={dirty || undefined}>
+          <span className="kk-parent-savebar__etat" aria-live="polite">
+            {state === "saving"
+              ? "Enregistrement…"
+              : dirty
+                ? "Modifications non enregistrées"
+                : state === "ok"
+                  ? "Réglages enregistrés"
+                  : "Aucune modification"}
+          </span>
+          <KkButton
+            variant="accent"
+            icon={Save}
+            disabled={!dirty || state === "saving"}
+            loading={state === "saving"}
+            onClick={() => void save()}
+          >
+            Enregistrer
+          </KkButton>
+        </div>
+      </Panel>
     </div>
   );
 }
@@ -448,24 +457,25 @@ function LinkAccount({
   }
 
   return (
-    <div className="kk-field" style={{ marginTop: 4 }}>
-      <span>Compte Google de l’enfant</span>
+    <div className="kk-stack kk-parent-link">
       {relie ? (
         <div className="kk-row" style={{ alignItems: "center", gap: 12 }}>
-          <span className="kk-muted">✅ Compte relié : l’enfant se connecte avec son propre compte.</span>
-          <button className="kk-btn kk-btn--ghost" disabled={busy} onClick={() => void delier()}>
-            {busy ? "..." : "Délier"}
-          </button>
+          <span className="kk-muted kk-parent-etat">
+            <CircleCheck aria-hidden="true" /> Compte relié : l’enfant se connecte avec son propre compte.
+          </span>
+          <KkButton variant="quiet" disabled={busy} loading={busy} onClick={() => void delier()}>
+            Délier
+          </KkButton>
         </div>
       ) : lien ? (
         <div className="kk-row" style={{ alignItems: "center", gap: 12 }}>
-          <span className="kk-muted">
-            ⏳ En attente : <strong>{lien.email}</strong> · expire le{" "}
+          <span className="kk-muted kk-parent-etat">
+            <Hourglass aria-hidden="true" /> En attente : <strong>{lien.email}</strong> · expire le{" "}
             {new Date(lien.expire_le).toLocaleDateString("fr-FR")}
           </span>
-          <button className="kk-btn kk-btn--ghost" disabled={busy} onClick={() => void annuler()}>
-            {busy ? "..." : "Annuler"}
-          </button>
+          <KkButton variant="quiet" disabled={busy} loading={busy} onClick={() => void annuler()}>
+            Annuler
+          </KkButton>
         </div>
       ) : (
         <div className="kk-row" style={{ gap: 8, flexWrap: "wrap" }}>
@@ -480,9 +490,9 @@ function LinkAccount({
             aria-label={`Adresse Google pour ${profil.surnom}`}
             style={{ flex: 1, minWidth: 200 }}
           />
-          <button className="kk-btn kk-btn--accent" disabled={busy || !email.trim()} onClick={() => void relier()}>
-            {busy ? "..." : "Relier un compte Google"}
-          </button>
+          <KkButton variant="accent" disabled={busy || !email.trim()} loading={busy} onClick={() => void relier()}>
+            Relier un compte Google
+          </KkButton>
         </div>
       )}
       {code && (
@@ -595,8 +605,8 @@ function MaitresseManager({ foyerId }: { foyerId: string }) {
   }
 
   return (
-    <div className="kk-card kk-stack" style={{ marginTop: 24 }}>
-      <h2>Les mots de la maîtresse</h2>
+    <div className="kk-card kk-stack kk-parent-card">
+      <h2 className="kk-panel-title">Les mots de la maîtresse</h2>
       <p className="kk-muted" style={{ margin: 0 }}>
         Ajoute les listes de mots à apprendre et les textes de dictée donnés par la
         maîtresse. Ils deviennent des exercices pour l'enfant quand la liste est
@@ -625,8 +635,8 @@ function MaitresseManager({ foyerId }: { foyerId: string }) {
                     <input type="checkbox" checked={l.active} onChange={() => void toggle(l)} />
                     <span>{l.active ? "Active" : "Inactive"}</span>
                   </label>
-                  <button className="kk-btn kk-btn--ghost" onClick={() => startEdit(l)}>Modifier</button>
-                  <button className="kk-btn kk-btn--ghost" onClick={() => void remove(l)}>Supprimer</button>
+                  <KkButton variant="quiet" onClick={() => startEdit(l)}>Modifier</KkButton>
+                  <KkButton variant="quiet" onClick={() => void remove(l)}>Supprimer</KkButton>
                 </div>
               </div>
               {/* Apercu : mots et debut du texte. */}
@@ -642,7 +652,7 @@ function MaitresseManager({ foyerId }: { foyerId: string }) {
       )}
 
       {edition === null ? (
-        <button className="kk-btn kk-btn--accent" onClick={startNew}>+ Ajouter une liste</button>
+        <KkButton variant="accent" icon={Plus} className="self-start" onClick={startNew}>Ajouter une liste</KkButton>
       ) : (
         <div className="kk-stack" style={{ borderTop: "1px solid var(--kk-border, #ddd)", paddingTop: 12 }}>
           <h3 style={{ margin: 0 }}>{edition === "new" ? "Nouvelle liste" : "Modifier la liste"}</h3>
@@ -675,10 +685,10 @@ function MaitresseManager({ foyerId }: { foyerId: string }) {
 
           {err && <Feedback kind="error">{err}</Feedback>}
           <div className="kk-row" style={{ gap: 8 }}>
-            <button className="kk-btn kk-btn--accent" disabled={busy} onClick={() => void save()}>
-              {busy ? "..." : "Enregistrer"}
-            </button>
-            <button className="kk-btn kk-btn--ghost" disabled={busy} onClick={cancel}>Annuler</button>
+            <KkButton variant="accent" disabled={busy} loading={busy} onClick={() => void save()}>
+              Enregistrer
+            </KkButton>
+            <KkButton variant="quiet" disabled={busy} onClick={cancel}>Annuler</KkButton>
           </div>
           <p className="kk-muted" style={{ fontSize: "0.8rem", margin: 0 }}>
             La liste est créée inactive : vérifie l'aperçu, puis active-la pour qu'elle apparaisse dans les exercices.
@@ -712,8 +722,8 @@ function MaitresseDicteeParent({ profils }: { profils: Profil[] }) {
   }
 
   return (
-    <div className="kk-card kk-stack" style={{ marginTop: 24 }}>
-      <h2>Dictée avec papa ou maman</h2>
+    <div className="kk-card kk-stack kk-parent-card">
+      <h2 className="kk-panel-title">Dictée avec papa ou maman</h2>
       <p className="kk-muted" style={{ margin: 0 }}>
         Lis les mots d'une liste active à voix haute : l'enfant les écrit sur l'écran, ou
         sur son cahier (tu coches juste / à revoir). À la fin, la correction est automatique
@@ -729,11 +739,11 @@ function MaitresseDicteeParent({ profils }: { profils: Profil[] }) {
         </label>
       )}
 
-      <button className="kk-btn kk-btn--accent" disabled={!profil} onClick={() => setEnCours(true)}>
+      <KkButton variant="accent" className="self-start" disabled={!profil} onClick={() => setEnCours(true)}>
         Lancer une dictée
-      </button>
+      </KkButton>
 
-      <h3 style={{ margin: "8px 0 0" }}>Historique des dictées</h3>
+      <h3 className="kk-parent-h3">Historique des dictées</h3>
       {hist === null ? (
         <Spinner />
       ) : hist.length === 0 ? (
@@ -782,6 +792,7 @@ export function ParentSpace({
   onFoyerDeleted: () => void;
 }) {
   const [journal, setJournal] = useState<JournalReglage[] | null>(null);
+  const [onglet, setOnglet] = useState(0);
   const [liens, setLiens] = useState<LienEnAttente[]>([]);
   const [confirming, setConfirming] = useState(false);
   const [reauthNeeded, setReauthNeeded] = useState(false);
@@ -861,44 +872,84 @@ export function ParentSpace({
   const profilName = (id: string | null) =>
     id ? profils.find((p) => p.id === id)?.surnom ?? "profil" : "foyer";
 
+  const actif = profils[Math.min(onglet, Math.max(0, profils.length - 1))];
+
   return (
-    <div className="kk-page">
-      <div className="kk-container">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-          <h1>Espace parent</h1>
-          <button className="kk-link" onClick={onExit} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><ArrowLeft size={18} aria-hidden="true" /> Qui joue ?</button>
-        </div>
-
-        {profils.map((p) => (
-          <div key={p.id} className="kk-card kk-stack" style={{ marginBottom: 16 }}>
-            <ProfilEditor profil={p} onSaved={onProfilChange} />
-            <LinkAccount
-              profil={p}
-              lien={liens.find((l) => l.profil_id === p.id)}
-              onProfilChange={onProfilChange}
-              onReload={reloadLiens}
-            />
-            <DefiSummary profilId={p.id} />
-            <JeuxSummary profilId={p.id} />
-            <BriquesSummary profilId={p.id} />
-            <EcritureSummary profilId={p.id} />
+    <Page zone="parent" width="wide" className="kk-parent">
+      <Toaster position="top-center" richColors closeButton toastOptions={{ className: "kk-toast" }} />
+      <ScreenHeader
+        onBack={onExit}
+        backLabel="Retour à « Qui joue ? »"
+        title="Espace parent"
+        subtitle="Réglages de chaque enfant, suivi de ses activités et réglages du foyer."
+        actions={
+          <div className="kk-parent-actions">
+            <KkButton variant="secondary" icon={BookOpen} onClick={onBiblio}>
+              Bibliothèque
+            </KkButton>
+            <KkButton variant="accent" icon={Plus} onClick={onAddChild}>
+              Ajouter un enfant
+            </KkButton>
           </div>
-        ))}
+        }
+      />
 
-        <button className="kk-btn kk-btn--block" onClick={onBiblio} style={{ marginBottom: 16 }}>
-          <BookOpen size={18} aria-hidden="true" /> Bibliothèque
-        </button>
+      {profils.length > 1 && (
+        <div className="kk-parent-tabs">
+          <Tabs selectedIndex={onglet} onSelect={setOnglet} idPrefix="kk-enfant" aria-label="Enfants">
+            {profils.map((p, i) => (
+              <TabsItem key={p.id} index={i} label={p.surnom} />
+            ))}
+          </Tabs>
+        </div>
+      )}
 
-        <button className="kk-btn kk-btn--accent kk-btn--block" onClick={onAddChild}>
-          + Ajouter un enfant
-        </button>
+      {/* Tous les enfants restent montes (seul l'actif est visible) : passer
+          d'un onglet a l'autre ne perd pas un reglage en cours de saisie. */}
+      {profils.map((p, i) => (
+        <section
+          key={p.id}
+          id={`kk-enfant-panel-${i}`}
+          role={profils.length > 1 ? "tabpanel" : undefined}
+          aria-labelledby={profils.length > 1 ? `kk-enfant-tab-${i}` : undefined}
+          aria-label={profils.length > 1 ? undefined : p.surnom}
+          hidden={p !== actif}
+          className="kk-parent-enfant"
+        >
+          <div className="kk-parent-enfant__head">
+            <AvatarView avatar={p.avatar} size={56} />
+            <h2 className="kk-parent-enfant__nom">{p.surnom}</h2>
+            <span className="kk-parent-enfant__classe">{p.classe}</span>
+          </div>
+          <div className="kk-parent-enfant__grid">
+            <ProfilEditor profil={p} onSaved={onProfilChange} />
+            <div className="kk-parent-enfant__aside">
+              <Panel title="Compte Google de l’enfant">
+                <LinkAccount
+                  profil={p}
+                  lien={liens.find((l) => l.profil_id === p.id)}
+                  onProfilChange={onProfilChange}
+                  onReload={reloadLiens}
+                />
+              </Panel>
+              <Panel title="Activités" description="Lecture seule : pour accompagner, rien n’est jugé ici.">
+                <DefiSummary profilId={p.id} />
+                <JeuxSummary profilId={p.id} />
+                <BriquesSummary profilId={p.id} />
+                <EcritureSummary profilId={p.id} />
+              </Panel>
+            </div>
+          </div>
+        </section>
+      ))}
 
+      <h2 className="kk-parent-foyer-titre">Le foyer</h2>
+      <div className="kk-parent-foyer">
         <MaitresseManager foyerId={foyerId} />
 
         {FEATURE_DICTEE_PARENT && profils.length > 0 && <MaitresseDicteeParent profils={profils} />}
 
-        <div className="kk-card kk-stack" style={{ marginTop: 24 }}>
-          <h2>Journal des réglages</h2>
+        <Panel title="Journal des réglages">
           {journal === null ? (
             <Spinner />
           ) : journal.length === 0 ? (
@@ -907,7 +958,7 @@ export function ParentSpace({
             <ul className="kk-list">
               {journal.map((j) => (
                 <li key={j.id}>
-                  <strong>{journalLabel(j.cle)}</strong> — {profilName(j.profil_id)}
+                  <strong>{journalLabel(j.cle)}</strong> · {profilName(j.profil_id)}
                   <br />
                   <span className="kk-muted">
                     {fmt(j.ancienne)} → {fmt(j.nouvelle)} · {new Date(j.cree_le).toLocaleString("fr-FR")}
@@ -916,10 +967,9 @@ export function ParentSpace({
               ))}
             </ul>
           )}
-        </div>
+        </Panel>
 
-        <div className="kk-card kk-stack" style={{ marginTop: 24 }}>
-          <h2>Zone sensible</h2>
+        <Panel title="Zone sensible" className="kk-parent-danger">
           <p className="kk-muted">
             La suppression du foyer efface définitivement tous les profils, leur
             progression et leur monnaie. Action irréversible.
@@ -950,24 +1000,25 @@ export function ParentSpace({
                 />
               </label>
               <div className="kk-row">
-                <button
-                  className="kk-btn kk-btn--danger"
+                <KkButton
+                  variant="danger"
                   disabled={deleting || motSuppr !== SUPPR_WORD}
+                  loading={deleting}
                   onClick={() => (reauthNeeded ? void reauthThenDelete() : void runDelete())}
                 >
-                  {deleting ? "Suppression..." : reauthNeeded ? "Se reconnecter et supprimer" : "Confirmer la suppression"}
-                </button>
-                <button
-                  className="kk-btn kk-btn--ghost"
+                  {deleting ? "Suppression…" : reauthNeeded ? "Se reconnecter et supprimer" : "Confirmer la suppression"}
+                </KkButton>
+                <KkButton
+                  variant="quiet"
                   onClick={() => { setConfirming(false); setReauthNeeded(false); setMotSuppr(""); }}
                 >
                   Annuler
-                </button>
+                </KkButton>
               </div>
             </div>
           )}
-        </div>
+        </Panel>
       </div>
-    </div>
+    </Page>
   );
 }
