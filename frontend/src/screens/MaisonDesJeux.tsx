@@ -11,11 +11,12 @@
 // l'espace parent. Apres une partie : retour ici (pas d'enchainement auto).
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Home, PartyPopper } from "lucide-react";
+import { Home, PartyPopper } from "lucide-react";
+import { BackButton, CardGrid, KkButton, Page, ScreenHeader } from "@/components/kit";
 import { Spinner, Feedback } from "../components/ui";
 import { Mascotte } from "../components/Mascotte";
 import { RelieLesFruits, type ResultatGrille } from "../components/RelieLesFruits";
-import { JeuBriques } from "../components/JeuBriques";
+import { JeuBriques, COULEURS_PIECES } from "../components/JeuBriques";
 import type { ResultatPartie } from "../domain/jeux/briques/moteur";
 import { universDef } from "../domain/univers";
 import { JEUX, grillesDuPalier, type JeuDef } from "../domain/jeux/registre";
@@ -300,14 +301,11 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   if (mode === "jeu" && grille) {
     return (
       <div className="kk-page">
-        <div className="kk-village__top">
-          <button className="kk-icon-btn" onClick={() => void abandonner()} aria-label="Quitter la partie" title="Quitter">
-            <ArrowLeft size={26} aria-hidden="true" />
-          </button>
+        <header className="kk-jeux-top">
+          <BackButton onClick={() => void abandonner()} label="Quitter la partie" />
           {compteur}
-          <span style={{ flex: 1 }} />
-        </div>
-        <main className="kk-container" style={{ maxWidth: 480 }}>
+        </header>
+        <main className="kk-container kk-jeux-plateau" style={{ maxWidth: 520 }}>
           <RelieLesFruits grille={grille} profil={profil} onTermine={(r) => void onTermine(r)} />
         </main>
       </div>
@@ -317,14 +315,11 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   if (mode === "briques") {
     return (
       <div className="kk-page">
-        <div className="kk-village__top">
-          <button className="kk-icon-btn" onClick={quitterBriques} aria-label="Quitter la partie" title="Quitter">
-            <ArrowLeft size={26} aria-hidden="true" />
-          </button>
+        <header className="kk-jeux-top">
+          <BackButton onClick={quitterBriques} label="Quitter la partie" />
           {compteur}
-          <span style={{ flex: 1 }} />
-        </div>
-        <main className="kk-container" style={{ maxWidth: 560 }}>
+        </header>
+        <main className="kk-container kk-jeux-plateau" style={{ maxWidth: 600 }}>
           <JeuBriques
             key={briquesRun}
             palierDepart={briquesDepart}
@@ -341,11 +336,11 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   if (mode === "fin" && fin) {
     const def = palierDef(fin.nouveauPalier);
     return (
-      <div className="kk-page kk-center">
-        <div className="kk-container" style={{ maxWidth: 440, textAlign: "center" }}>
-          <Mascotte expression="bravo" taille={128} className="kk-mascotte--centre" decorative />
-          <h1>Bravo&nbsp;!</h1>
-          <p className="kk-lead">Tu as relié tous les fruits.</p>
+      <main className="kk-page kk-center">
+        <div className="kk-seance-end">
+          <Mascotte expression="bravo" taille={144} className="kk-mascotte--centre kk-seance-end__mascotte" decorative />
+          <h1 className="kk-seance-end__title">Bravo&nbsp;!</h1>
+          <p className="kk-seance-end__lead">Tu as relié tous les fruits.</p>
           {fin.montee && (
             <Feedback kind="success">
               <PartyPopper size={18} aria-hidden="true" /> Tu passes à une grille plus grande&nbsp;!
@@ -354,15 +349,15 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
           {fin.descente && (
             <Feedback kind="info">On continue avec une grille plus petite, à ton rythme.</Feedback>
           )}
-          <p className="kk-muted">{compteur} {u.monnaie} en poche.</p>
-          <button className="kk-btn kk-btn--accent kk-btn--big kk-btn--block" onClick={retourAccueil}>
-            <Home size={20} aria-hidden="true" /> Retour à la Maison des jeux
-          </button>
-          <p className="kk-muted" style={{ fontSize: "0.85rem" }}>
+          <p className="kk-muted kk-jeux-fin__solde">{compteur} {u.monnaie} en poche.</p>
+          <KkButton variant="accent" size="big" block icon={Home} onClick={retourAccueil}>
+            Retour à la Maison des jeux
+          </KkButton>
+          <p className="kk-muted kk-jeux-fin__next">
             Prochaine grille&nbsp;: {def.w}×{def.h}.
           </p>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -370,68 +365,84 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   const soldeInsuffisant = message === MESSAGE_SOLDE;
   const chargement = monnaie == null || parties == null || partiesB == null;
   return (
-    <div className="kk-page">
-      <div className="kk-village__top">
-        <button className="kk-icon-btn" onClick={onExit} aria-label="Retour au village" title="Retour au village">
-          <ArrowLeft size={26} aria-hidden="true" />
-        </button>
-        {compteur}
-        <span style={{ flex: 1 }} />
-      </div>
-
-      <main className="kk-village__main">
-        <div className="kk-mascotte-ligne">
-          <Mascotte expression="ballon" taille={88} />
-          <h1>La Maison des jeux</h1>
+    <Page width="page" className="kk-jeux-page">
+      <ScreenHeader
+        onBack={onExit}
+        backLabel="Retour au village"
+        leading={<Mascotte expression="ballon" taille={88} />}
+        title="La Maison des jeux"
+        subtitle={`Choisis un jeu. Tes ${u.monnaie} se gagnent en faisant des exercices.`}
+        actions={compteur}
+      />
+      {chargement ? (
+        <div className="kk-jeux-chargement">
+          <Spinner />
         </div>
-        {chargement ? (
-          <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
-            <Spinner />
-          </div>
-        ) : (
-          <>
-            {message && (
-              <Feedback kind="info">
-                <span className="kk-mascotte-ligne">
-                  {soldeInsuffisant && <Mascotte expression="encourage" taille={56} decorative />}
-                  <span>{message}</span>
-                </span>
-              </Feedback>
-            )}
-            <div className="kk-jeux">
-              {JEUX.map((jeu) => (
-                <div key={jeu.id} className="kk-card kk-jeu">
-                  <div className="kk-jeu__entete">
-                    <span className="kk-jeu__emoji" aria-hidden="true">{jeu.emoji}</span>
-                    <div>
-                      <h2 style={{ margin: 0 }}>{jeu.titre}</h2>
-                      <p className="kk-muted" style={{ margin: "2px 0 0" }}>{jeu.description}</p>
-                    </div>
+      ) : (
+        <>
+          {message && (
+            <Feedback kind="info">
+              <span className="kk-mascotte-ligne">
+                {soldeInsuffisant && <Mascotte expression="encourage" taille={56} decorative />}
+                <span>{message}</span>
+              </span>
+            </Feedback>
+          )}
+          <CardGrid min="20rem">
+            {JEUX.map((jeu) => (
+              <article key={jeu.id} className="kk-jeu" aria-labelledby={`jeu-${jeu.id}`}>
+                <div className="kk-jeu__entete">
+                  <VignetteJeu jeu={jeu} />
+                  <div className="min-w-0">
+                    <h2 id={`jeu-${jeu.id}`} className="kk-jeu__titre">{jeu.titre}</h2>
+                    <p className="kk-jeu__desc">{jeu.description}</p>
                   </div>
-                  {jeu.type === "grille" ? (
-                    <p className="kk-muted" style={{ margin: 0, fontSize: "0.9rem" }}>
-                      Grille du moment&nbsp;: {palierDef(progression.palier).w}×{palierDef(progression.palier).h}
-                    </p>
-                  ) : (
-                    <p className="kk-muted" style={{ margin: 0, fontSize: "0.9rem" }}>
-                      {partiesJouees(partiesB ?? []) > 0
-                        ? `Partie de 3 min · meilleur score : ${meilleurScore(partiesB ?? [])}`
-                        : "Partie de 3 minutes. Fais des lignes !"}
-                    </p>
-                  )}
-                  <button
-                    className="kk-btn kk-btn--accent kk-btn--big kk-btn--block"
-                    onClick={() => void jouer(jeu)}
-                    disabled={occupe}
-                  >
-                    Jouer — {PRIX_PARTIE} {u.monnaie}
-                  </button>
                 </div>
-              ))}
-            </div>
-          </>
-        )}
-      </main>
-    </div>
+                <p className="kk-jeu__info">
+                  {jeu.type === "grille"
+                    ? <>Grille du moment&nbsp;: {palierDef(progression.palier).w}×{palierDef(progression.palier).h}</>
+                    : partiesJouees(partiesB ?? []) > 0
+                      ? `Partie de 3 min · meilleur score : ${meilleurScore(partiesB ?? [])}`
+                      : "Partie de 3 minutes. Fais des lignes !"}
+                </p>
+                <KkButton
+                  variant="accent"
+                  size="big"
+                  block
+                  className="gap-3"
+                  onClick={() => void jouer(jeu)}
+                  disabled={occupe}
+                >
+                  Jouer <span className="kk-jeu__prix">{PRIX_PARTIE} {u.monnaie}</span>
+                </KkButton>
+              </article>
+            ))}
+          </CardGrid>
+        </>
+      )}
+    </Page>
+  );
+}
+
+// Vignette d'un jeu : fraise Fluent (meme famille que les autres emoji de
+// l'appli) pour « Relie les fruits », petites briques dessinees avec les
+// couleurs du jeu pour « Les briques » (plus d'emoji systeme different selon
+// l'appareil).
+function VignetteJeu({ jeu }: { jeu: JeuDef }) {
+  if (jeu.type === "grille") {
+    return <img className="kk-jeu__vignette" src="/img/emoji/fraise.svg" alt="" width={56} height={56} />;
+  }
+  const c = COULEURS_PIECES;
+  const cells: Array<[number, number, string]> = [
+    [0, 2, c[0]], [1, 2, c[0]], [2, 2, c[1]], [3, 2, c[1]],
+    [1, 1, c[2]], [2, 1, c[2]], [2, 0, c[2]],
+    [0, 1, c[3] ?? c[0]],
+  ];
+  return (
+    <svg className="kk-jeu__vignette" viewBox="0 0 48 36" width={56} height={42} aria-hidden="true">
+      {cells.map(([x, y, col], i) => (
+        <rect key={i} x={x * 12 + 1} y={y * 12 + 1} width={10} height={10} rx={2.5} fill={col} />
+      ))}
+    </svg>
   );
 }

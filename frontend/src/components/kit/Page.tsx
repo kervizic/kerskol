@@ -61,7 +61,8 @@ export interface ScreenHeaderProps {
   /** Affiche le bouton retour a gauche du titre. */
   onBack?: () => void;
   backLabel?: string;
-  /** Element visuel avant le titre (emoji, avatar, mascotte). */
+  /** Element visuel avant le titre (emoji, avatar, mascotte). Il garde sa
+   *  propre semantique : passer `decorative` / alt="" s'il n'apporte rien. */
   leading?: ReactNode;
   /** Actions a droite (IconToolbar, compteur de graines...). Passent sous le
    *  titre quand la place manque, jamais en debordement horizontal. */
@@ -75,9 +76,7 @@ export function ScreenHeader({ title, subtitle, onBack, backLabel, leading, acti
     <header className={cn("flex flex-wrap items-center gap-x-[var(--kk-space-3)] gap-y-[var(--kk-space-2)]", className)}>
       {onBack && <BackButton onClick={onBack} label={backLabel} />}
       {leading && (
-        <span className="flex shrink-0 items-center" aria-hidden="true">
-          {leading}
-        </span>
+        <span className="flex shrink-0 items-center">{leading}</span>
       )}
       <div className="min-w-0 flex-1 basis-[12rem]">
         <h1 className="kk-screen-title">{title}</h1>

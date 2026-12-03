@@ -47,7 +47,7 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
 
     await screen.findByText("Les briques");
     // La carte « Les briques » est la 2e ; son bouton Jouer est le 2e.
-    const boutons = screen.getAllByRole("button", { name: /Jouer —/i });
+    const boutons = screen.getAllByRole("button", { name: /^Jouer/i });
     expect(boutons).toHaveLength(2);
     fireEvent.click(boutons[1]);
 
@@ -66,7 +66,7 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
 
     await screen.findByText("Les briques");
-    const boutons = screen.getAllByRole("button", { name: /Jouer —/i });
+    const boutons = screen.getAllByRole("button", { name: /^Jouer/i });
     fireEvent.click(boutons[1]);
 
     expect(await screen.findByText(/Il te faut 10 bonbons/i)).toBeInTheDocument();
@@ -80,9 +80,9 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     api.jouerPartieJeu.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce({ monnaie: 40 });
     render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
     await screen.findByText("Les briques");
-    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Jouer/i })[1]);
     expect(await screen.findByText(/pas pu démarrer/i)).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Jouer/i })[1]);
     await waitFor(() => expect(api.jouerPartieJeu).toHaveBeenCalledTimes(2));
     const [c1, c2] = api.jouerPartieJeu.mock.calls.map((c) => c[2]);
     expect(c1).toBeTruthy();
@@ -94,10 +94,10 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     api.jouerPartieJeu.mockResolvedValue({ monnaie: 40 });
     render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
     await screen.findByText("Les briques");
-    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Jouer/i })[1]);
     fireEvent.click(await screen.findByRole("button", { name: /Quitter le jeu/i }));
     await screen.findByText("Les briques");
-    fireEvent.click((await screen.findAllByRole("button", { name: /Jouer —/i }))[1]);
+    fireEvent.click((await screen.findAllByRole("button", { name: /^Jouer/i }))[1]);
     await waitFor(() => expect(api.jouerPartieJeu).toHaveBeenCalledTimes(2));
     const [c1, c2] = api.jouerPartieJeu.mock.calls.map((c) => c[2]);
     expect(c2).not.toBe(c1);
@@ -108,7 +108,7 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     api.jouerPartieJeu.mockResolvedValue({ monnaie: 40 });
     render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
     await screen.findByText("Les briques");
-    fireEvent.click(screen.getAllByRole("button", { name: /Jouer —/i })[1]);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Jouer/i })[1]);
     fireEvent.click(await screen.findByRole("button", { name: /Quitter le jeu/i }));
     await waitFor(() =>
       expect(api.terminerPartieJeu).toHaveBeenCalledWith(

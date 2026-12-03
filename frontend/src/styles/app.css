@@ -883,11 +883,31 @@ button.kk-don__picto-row { cursor: pointer; }
    du jeu sont definies inline (teintes douces, voir domain/jeux/registre). */
 .kk-feedback--info { background: var(--kk-surface); color: var(--kk-text); border: 1px solid var(--kk-border); }
 
-.kk-jeux { display: flex; flex-direction: column; gap: 14px; }
-.kk-jeu { display: flex; flex-direction: column; gap: 12px; }
-.kk-jeu__entete { display: flex; gap: 12px; align-items: center; }
-.kk-jeu__emoji { font-size: 2.4rem; line-height: 1;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.kk-jeux-top {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--kk-space-3);
+  padding: var(--kk-space-3) var(--kk-gutter);
+}
+.kk-jeux-plateau { padding-top: 0; }
+.kk-jeux-chargement { padding: var(--kk-space-5); display: flex; justify-content: center; }
+/* Carte d'un jeu : surface + bordure (une seule elevation), contenu en
+   colonne, bouton « Jouer » toujours en bas meme si les textes different. */
+.kk-jeu {
+  display: flex; flex-direction: column; gap: var(--kk-space-3);
+  background: var(--kk-surface); border: 1px solid var(--kk-border); border-radius: var(--kk-radius);
+  padding: clamp(16px, 2.5vw, 24px);
+}
+.kk-jeu__entete { display: flex; gap: var(--kk-space-4); align-items: center; }
+.kk-jeu__vignette { flex: none; width: 56px; height: auto; }
+.kk-jeu__titre { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); color: var(--kk-text); }
+.kk-jeu__desc { margin: 2px 0 0; color: var(--kk-text-2); font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: pretty; }
+.kk-jeu__info { margin: 0 0 auto; color: var(--kk-text-2); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.kk-jeu__prix {
+  display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--kk-on-accent) 20%, transparent);
+  font-size: 0.8em; font-weight: 700;
+}
+.kk-jeux-fin__solde { display: inline-flex; align-items: center; gap: var(--kk-space-2); }
+.kk-jeux-fin__next { font-size: var(--fs-caption); }
 
 /* ----------------------------- Relie les fruits ------------------------- */
 .kk-relie { display: flex; flex-direction: column; }
