@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 // Version applicative injectee au build par deploy.sh (-e APP_VERSION).
 // En local (dev / build sans variable) : valeur de repli lisible.
@@ -17,7 +18,7 @@ function appVersionHtmlPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), appVersionHtmlPlugin()],
+  plugins: [react(), tailwindcss(), appVersionHtmlPlugin()],
   build: {
     // Noms empreintes (hash de contenu) sous /assets/ -> cache long immuable
     // cote nginx. index.html reste non cache.

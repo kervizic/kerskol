@@ -1,0 +1,63 @@
+/*
+ * Kerskol - point d'entree Tailwind CSS v4 (refonte UI, phase 2).
+ * ------------------------------------------------------------------
+ * COHABITATION avec le CSS maison :
+ *   - theme/tokens.css reste la SOURCE UNIQUE des valeurs (--kk-*, clair/sombre,
+ *     police Andika). Ce fichier ne fait que les EXPOSER a Tailwind.
+ *   - PAS de preflight (reset Tailwind) : il casserait app.css (boutons, titres,
+ *     listes). On importe seulement les couches theme + utilities.
+ *   - app.css n'est pas dans une couche (@layer) : a specificite egale, il
+ *     l'emporte sur les utilitaires. Voulu pendant la transition : aucun
+ *     changement de rendu tant qu'un ecran n'est pas migre.
+ *
+ * `@theme inline` : les utilitaires pointent sur var(--kk-*) (pas sur une copie
+ * des valeurs), donc le mode sombre, les univers (data-theme) et l'accent par
+ * enfant (style="--kk-accent: ...") s'appliquent sans rien dupliquer.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Sources scannees : uniquement le code de l'app (pas public/, pas les tests). */
+@source not "../**/*.test.tsx";
+@source not "../**/*.test.ts";
+
+/*
+ * Variante `dark:` alignee sur theme/tokens.css :
+ *   sombre si data-theme="dark", ou si le systeme est en sombre ET que
+ *   l'utilisateur n'a pas force le clair (data-theme="light").
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  /* Couleurs Kerskol : bg-kk-surface, text-kk-text-2, border-kk-border... */
+  --color-kk-bg: var(--kk-bg);
+  --color-kk-surface: var(--kk-surface);
+  --color-kk-border: var(--kk-border);
+  --color-kk-text: var(--kk-text);
+  --color-kk-text-2: var(--kk-text-2);
+  --color-kk-accent: var(--kk-accent);
+  --color-kk-on-accent: var(--kk-on-accent);
+  --color-kk-accent-text: var(--kk-accent-text);
+  --color-kk-success-bg: var(--kk-success-bg);
+  --color-kk-success-text: var(--kk-success-text);
+  --color-kk-danger-bg: var(--kk-danger-bg);
+  --color-kk-danger-text: var(--kk-danger-text);
+
+  /* Police : Andika par defaut pour font-sans. */
+  --font-sans: var(--kk-font);
+  --font-kk: var(--kk-font);
+
+  /* Rayons : rounded-kk (14px), rounded-kk-sm (8px). */
+  --radius-kk: var(--kk-radius);
+  --radius-kk-sm: var(--kk-radius-sm);
+}

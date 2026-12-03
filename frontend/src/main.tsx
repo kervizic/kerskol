@@ -7,6 +7,7 @@ import { App } from "./App";
 // (Le mecanisme de mise a jour app-version.js est charge par index.html via
 //  <script src="/theme/app-version.js">, servi depuis public/theme.)
 import "../theme/tokens.css";
+import "./styles/tailwind.css";
 import "./styles/app.css";
 
 createRoot(document.getElementById("root")!).render(

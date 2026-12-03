@@ -20,6 +20,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "6.5.0",
     "@testing-library/react": "16.3.3",
@@ -30,6 +31,7 @@
     "@vitejs/plugin-react": "4.3.1",
     "jsdom": "25.0.1",
     "playwright": "1.47.2",
+    "tailwindcss": "4.3.5",
     "typescript": "5.5.4",
     "vite": "5.4.6",
     "vitest": "2.1.1"
