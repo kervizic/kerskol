@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { KkButton } from "@/components/kit";
+import { Mascotte } from "../components/Mascotte";
 import { Feedback } from "../components/ui";
 import { refuserLienEnfant, validerLienEnfant } from "../lib/api";
 import { confirmationTexte, nextLinkStep, type Confirmation } from "../lib/linkFlow";
@@ -158,7 +160,7 @@ export function LinkCode({
             {confirm.kind === "fusion" && confirm.profils.length > 1 ? (
               <div className="kk-stack" style={{ textAlign: "left" }}>
                 {confirm.profils.map((p) => (
-                  <label key={p.id} className="kk-row" style={{ gap: 8, alignItems: "center" }}>
+                  <label key={p.id} className="kk-row" style={{ gap: 12, alignItems: "center", minHeight: 44, cursor: "pointer" }}>
                     <input
                       type="radio"
                       name="source-fusion"
@@ -166,6 +168,7 @@ export function LinkCode({
                       checked={source === p.id}
                       onChange={() => setSource(p.id)}
                       disabled={busy}
+                      style={{ width: 22, height: 22, accentColor: "var(--kk-accent)" }}
                     />
                     <span>{p.surnom}</span>
                   </label>
@@ -175,16 +178,12 @@ export function LinkCode({
 
             {message ? <Feedback kind="error">{message}</Feedback> : null}
 
-            <button
-              className="kk-btn kk-btn--accent kk-btn--block"
-              onClick={() => void confirmer()}
-              disabled={busy || (choix && !source)}
-            >
+            <KkButton variant="accent" block loading={busy} onClick={() => void confirmer()} disabled={busy || (choix && !source)}>
               {confirm.kind === "fusion" ? "Confirmer et regrouper" : "Oui, relier"}
-            </button>
-            <button className="kk-btn kk-btn--block" onClick={annulerConfirmation} disabled={busy}>
+            </KkButton>
+            <KkButton variant="secondary" block onClick={annulerConfirmation} disabled={busy}>
               Annuler
-            </button>
+            </KkButton>
           </div>
         </main>
       </div>
@@ -195,6 +194,7 @@ export function LinkCode({
     <div className="kk-page kk-center">
       <main className="kk-container" style={{ maxWidth: 440, textAlign: "center" }}>
         <div className="kk-card kk-stack">
+          <Mascotte expression="coucou" taille={112} className="kk-mascotte--centre" decorative />
           <h1>Relier ce compte</h1>
           <p className="kk-lead" style={{ margin: "0 auto" }}>
             Un parent souhaite relier ce compte à un profil Kerskol. Entre le code
@@ -223,19 +223,15 @@ export function LinkCode({
                   margin: "0 auto",
                 }}
               />
-              <button
-                className="kk-btn kk-btn--accent kk-btn--block"
-                onClick={() => void valider()}
-                disabled={busy || code.length !== 3}
-              >
+              <KkButton variant="accent" block loading={busy} onClick={() => void valider()} disabled={busy || code.length !== 3}>
                 Valider
-              </button>
+              </KkButton>
             </>
           ) : null}
 
-          <button className="kk-btn kk-btn--block" onClick={() => void refuser()} disabled={busy}>
+          <KkButton variant="quiet" block onClick={() => void refuser()} disabled={busy}>
             Ce n'est pas moi
-          </button>
+          </KkButton>
         </div>
       </main>
     </div>
