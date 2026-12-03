@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { MotionConfig } from "motion/react";
+import { FluidProvider } from "@/lib/fluid-provider";
 import { App } from "./App";
 
 // Tokens du theme (police Andika auto-hebergee incluse) : importe via Vite ->
@@ -13,11 +13,12 @@ import "./styles/app.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {/* Animations motion : respecte le reglage systeme « reduire les animations »
-        (transformations et mises en page coupees, fondus conserves). */}
-    <MotionConfig reducedMotion="user">
+    {/* Systeme @fluid : MotionConfig reducedMotion="user" (le reglage systeme
+        « reduire les animations » coupe transformations et mises en page,
+        les fondus restent), forme, taille et icones des composants. */}
+    <FluidProvider>
       <App />
-    </MotionConfig>
+    </FluidProvider>
   </StrictMode>
 );
 

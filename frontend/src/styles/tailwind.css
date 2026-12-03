@@ -60,6 +60,56 @@
   /* Rayons : rounded-kk (14px), rounded-kk-sm (8px). */
   --radius-kk: var(--kk-radius);
   --radius-kk-sm: var(--kk-radius-sm);
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-title: var(--fs-title);
+  --text-title--line-height: var(--lh-title);
+  --text-subtitle: var(--fs-subtitle);
+  --text-subtitle--line-height: var(--lh-subtitle);
+  --text-body: var(--fs-body);
+  --text-body--line-height: var(--lh-body);
+  --text-caption: var(--fs-caption);
+  --text-caption--line-height: var(--lh-caption);
+  --text-micro: var(--fs-micro);
+  --text-micro--line-height: var(--lh-micro);
+  --lh-micro-compact: var(--lh-micro-compact);
+  --fs-micro-compact: var(--fs-micro-compact);
+  --lh-micro: var(--lh-micro);
+  --fs-micro: var(--fs-micro);
+  --lh-caption-compact: var(--lh-caption-compact);
+  --fs-caption-compact: var(--fs-caption-compact);
+  --lh-caption: var(--lh-caption);
+  --fs-caption: var(--fs-caption);
+  --lh-body-compact: var(--lh-body-compact);
+  --fs-body-compact: var(--fs-body-compact);
+  --lh-body: var(--lh-body);
+  --fs-body: var(--fs-body);
+  --lh-subtitle-compact: var(--lh-subtitle-compact);
+  --fs-subtitle-compact: var(--fs-subtitle-compact);
+  --lh-subtitle: var(--lh-subtitle);
+  --fs-subtitle: var(--fs-subtitle);
+  --lh-title-compact: var(--lh-title-compact);
+  --fs-title-compact: var(--fs-title-compact);
+  --lh-title: var(--lh-title);
+  --fs-title: var(--fs-title);
+  --lh-display-compact: var(--lh-display-compact);
+  --fs-display-compact: var(--fs-display-compact);
+  --lh-display: var(--lh-display);
+  --fs-display: var(--fs-display);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-selected: var(--selected);
+  --color-destructive-light: var(--destructive-light);
+  --z-tooltip: var(--z-tooltip);
+  --z-popover: var(--z-popover);
+  --z-modal: var(--z-modal);
+  --z-overlay: var(--z-overlay);
+  --z-sticky: var(--z-sticky);
+  --color-tint-hover: var(--tint-hover);
+  --color-tint: var(--tint);
+  --focus-ring: var(--focus-ring);
+  --color-fluid-accent: var(--fluid-accent);
+  --overlay: var(--overlay);
 }
 
 /*
@@ -130,4 +180,147 @@
   --radius-md: calc(var(--kk-radius) - 2px);
   --radius-lg: var(--kk-radius);
   --radius-xl: calc(var(--kk-radius) + 4px);
+}
+/*
+ ---break---
+ */
+:root {
+  --fs-display: 28px;
+  --lh-display: 34px;
+  --fs-display-compact: 24px;
+  --lh-display-compact: 30px;
+  --fs-title: 16px;
+  --lh-title: 22px;
+  --fs-title-compact: 15px;
+  --lh-title-compact: 20px;
+  --fs-subtitle: 14px;
+  --lh-subtitle: 20px;
+  --fs-subtitle-compact: 13px;
+  --lh-subtitle-compact: 18px;
+  --fs-body: 13px;
+  --lh-body: 20px;
+  --fs-body-compact: 12px;
+  --lh-body-compact: 18px;
+  --fs-caption: 12px;
+  --lh-caption: 16px;
+  --fs-caption-compact: 11px;
+  --lh-caption-compact: 14px;
+  --fs-micro: 11px;
+  --lh-micro: 14px;
+  --fs-micro-compact: 10px;
+  --lh-micro-compact: 12px;
+  --hover: rgb(0 0 0 / 0.04);
+  --active: rgb(0 0 0 / 0.07);
+  --selected: #D4D4D4;
+  --destructive-light: #FEF2F2;
+  --overlay: 0 0 0;
+  --fluid-accent: #6B97FF;
+  --focus-ring: var(--fluid-accent);
+  --tint: rgb(0 0 0 / 0.08);
+  --tint-hover: rgb(0 0 0 / 0.065);
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+}
+  html.transitioning *, html.transitioning *::before, html.transitioning *::after {
+    transition: border-radius 180ms ease-in-out, background-color 180ms ease-in-out, color 180ms ease-in-out, border-color 180ms ease-in-out, fill 180ms ease-in-out, stroke 180ms ease-in-out !important;
+}
+/*
+ ---break---
+ */
+.dark {
+  --hover: rgb(255 255 255 / 0.06);
+  --active: rgb(255 255 255 / 0.1);
+  --selected: #525252;
+  --destructive-light: #450A0A;
+  --overlay: 255 255 255;
+  --tint: rgb(255 255 255 / 0.25);
+  --tint-hover: rgb(255 255 255 / 0.2);
+}
+/*
+ ---break---
+ */
+@layer base {
+  ::selection {
+    background-color: color-mix(in oklab, var(--fluid-accent, #6B97FF) 25%, transparent);
+  }
+  .dark ::selection {
+    background-color: color-mix(in oklab, var(--fluid-accent, #6B97FF) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 1px solid var(--focus-ring, #6B97FF);
+    outline-offset: 2px;
+    border-radius: var(--shape-input-radius, 8px);
+  }
+  a:focus-visible {
+    border-radius: 2px;
+  }
+}
+/*
+ * ===================== Adaptations Kerskol de @fluid =====================
+ * Les blocs ci-dessus marques ---break--- sont ecrits par le CLI shadcn
+ * (registre @fluid) : ne pas les retoucher a la main (une reinstallation les
+ * reecrirait). Les corrections Kerskol vivent ICI, apres eux.
+ */
+
+/* 1. Accent fluid = accent Kerskol (orange, ou couleur de l'enfant sur son ecran)
+      au lieu du bleu #6B97FF ; « selected » et « destructive-light » branches
+      sur la palette chaude (stone) et les bandeaux pastel Kerskol. */
+:root,
+[style*="--kk-accent:"] {
+  /* Redeclare sur les conteneurs a accent d'enfant (sinon fige a la racine). */
+  --fluid-accent: var(--kk-accent);
+  --focus-ring: var(--kk-accent);
+}
+:root {
+  /* Racine seulement : ne doit pas ecraser la valeur sombre heritee. */
+  --selected: #D6D3D1;
+  --destructive-light: var(--kk-danger-bg);
+}
+
+/* 2. Mode sombre : fluid l'attend sur une classe .dark, Kerskol le pose via
+      data-theme / prefers-color-scheme (voir theme/tokens.css). Memes valeurs. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hover: rgb(255 255 255 / 0.06);
+    --active: rgb(255 255 255 / 0.1);
+    --selected: #57534E;
+    --overlay: 255 255 255;
+    --tint: rgb(255 255 255 / 0.25);
+    --tint-hover: rgb(255 255 255 / 0.2);
+  }
+}
+:root[data-theme="dark"] {
+  --hover: rgb(255 255 255 / 0.06);
+  --active: rgb(255 255 255 / 0.1);
+  --selected: #57534E;
+  --overlay: 255 255 255;
+  --tint: rgb(255 255 255 / 0.25);
+  --tint-hover: rgb(255 255 255 / 0.2);
+}
+
+@layer base {
+  /* Selection de texte en sombre (equivalent de « .dark ::selection »). */
+  :root[data-theme="dark"] ::selection {
+    background-color: color-mix(in oklab, var(--fluid-accent) 40%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) ::selection {
+      background-color: color-mix(in oklab, var(--fluid-accent) 40%, transparent);
+    }
+  }
+
+  /* 3. Anneau de focus de repli : 2 px (au lieu de 1 px) pour des enfants au
+        clavier, et SANS modifier l'arrondi de l'element (la regle fluid forcait
+        border-radius au focus sur tout element non style). Les composants
+        Kerskol et @fluid gardent leurs propres styles de focus. */
+  :focus-visible {
+    outline-width: 2px;
+    border-radius: revert-layer;
+  }
+  a:focus-visible {
+    border-radius: revert-layer;
+  }
 }

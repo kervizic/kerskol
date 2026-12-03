@@ -14,3 +14,13 @@ describe("cn", () => {
     expect(cn("kk-card", "rounded-kk", "text-kk-text-2")).toBe("kk-card rounded-kk text-kk-text-2");
   });
 });
+
+describe("cn - roles typographiques @fluid", () => {
+  it("ne confond pas un role de taille avec une couleur de texte", () => {
+    expect(cn("text-body", "text-muted-foreground")).toBe("text-body text-muted-foreground");
+  });
+
+  it("deux roles de taille : le dernier gagne", () => {
+    expect(cn("text-body", "text-caption")).toBe("text-caption");
+  });
+});
