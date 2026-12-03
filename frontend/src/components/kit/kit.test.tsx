@@ -199,3 +199,23 @@ describe("composants partages ui.tsx", () => {
     }
   });
 });
+
+describe("FilterChips", () => {
+  it("une seule valeur active (aria-pressed), clic = onChange", async () => {
+    const { FilterChips } = await import("./FilterChips");
+    const onChange = vi.fn();
+    render(
+      <FilterChips
+        label="Filtrer"
+        options={[{ id: "a", label: "Tous" }, { id: "b", label: "Animaux" }]}
+        value="a"
+        onChange={onChange}
+      />,
+    );
+    expect(screen.getByRole("group", { name: "Filtrer" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Tous" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Animaux" })).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(screen.getByRole("button", { name: "Animaux" }));
+    expect(onChange).toHaveBeenCalledWith("b");
+  });
+});

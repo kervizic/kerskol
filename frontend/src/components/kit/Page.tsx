@@ -76,7 +76,7 @@ export function ScreenHeader({ title, subtitle, onBack, backLabel, leading, acti
     <header className={cn("flex flex-wrap items-center gap-x-[var(--kk-space-3)] gap-y-[var(--kk-space-2)]", className)}>
       {onBack && <BackButton onClick={onBack} label={backLabel} />}
       {leading && (
-        <span className="flex shrink-0 items-center">{leading}</span>
+        <span className="kk-screen-leading flex shrink-0 items-center">{leading}</span>
       )}
       <div className="min-w-0 flex-1 basis-[12rem]">
         <h1 className="kk-screen-title">{title}</h1>

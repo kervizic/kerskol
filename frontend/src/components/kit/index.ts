@@ -7,4 +7,5 @@ export { Page, ScreenHeader, BackButton, SplitLayout, CardGrid, type PageProps, 
 export { Panel, ChoiceCard, type PanelProps, type ChoiceCardProps } from "./Panel";
 export { ChoiceCheckbox, SwitchRow, TextField, type ChoiceCheckboxProps, type SwitchRowProps, type TextFieldProps } from "./Form";
 export { ErrorBoundary, ErrorScreen, type ErrorBoundaryProps } from "./ErrorBoundary";
+export { FilterChips, type FilterChipsProps } from "./FilterChips";
 export { Card, CardGroup, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";

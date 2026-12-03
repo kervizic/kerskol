@@ -6,13 +6,25 @@
 // Pas d'audio pour l'instant : un emplacement « Écouter » est prévu (bouton
 // DÉSACTIVÉ et MASQUÉ) pour la future voix de Manu et les enregistrements
 // LibriVox (champ librivoxUrl). Il reste dans le DOM mais n'est pas affiché.
+//
+// Refonte phase 3 : grille de couvertures, filtres par thème, repère « déjà
+// lu » (mémorisé sur l'appareil seulement), bouton retour unique du kit.
 
-import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check } from "lucide-react";
 import { BIBLIOTHEQUE, BIBLIO_AUTEURS, type BiblioTexte } from "../domain/francais/bibliotheque";
 import { CLASSE_DISPONIBLE, type Profil } from "../lib/types";
 import { LecteurRythme } from "../components/LecteurRythme";
 import { Mascotte } from "../components/Mascotte";
+import { BackButton, CardGrid, FilterChips, Page, ScreenHeader } from "@/components/kit";
+import {
+  FILTRES_BIBLIO,
+  couvertureTexte,
+  filtrerTextes,
+  lireTextesLus,
+  marquerTexteLu,
+  type FiltreBiblio,
+} from "../components/biblio/biblio";
 
 interface Props {
   onExit: () => void;
@@ -34,47 +46,70 @@ function Lecture({
   classe: string;
 }) {
   return (
-    <div className="kk-page">
-      <div className="kk-container kk-biblio">
-        <button className="kk-link kk-biblio__back" onClick={onBack}>
-          <ArrowLeft size={18} aria-hidden="true" /> Tous les textes
-        </button>
-
-        <header className="kk-biblio__head">
-          <h1 className="kk-biblio__titre">{texte.titre}</h1>
-          <p className="kk-biblio__credit kk-muted">
-            {texte.auteur}
-            {texte.oeuvre ? <> — <em>{texte.oeuvre}</em></> : null}
-          </p>
-          {texte.raccourci ? (
-            <p className="kk-biblio__raccourci kk-muted">
-              Extrait raccourci de <em>{texte.oeuvre}</em>, {texte.auteur}.
-            </p>
-          ) : null}
-          <p className="kk-biblio__dp kk-muted">Domaine public</p>
-        </header>
-
-        {/* Lecture rythmee : controles + texte interactif si audio+timings, sinon
-            rendu statique (le composant decide selon le manifeste). */}
-        <LecteurRythme texte={texte} profilId={profilId} classe={classe} />
-
-        {texte.glossaire.length > 0 && (
-          <details className="kk-biblio__gloss">
-            <summary className="kk-btn">Mots difficiles</summary>
-            <ul className="kk-biblio__gloss-list">
-              {texte.glossaire.map((g, i) => (
-                <li key={i}><strong>{g.mot}</strong> : {g.sens}</li>
-              ))}
-            </ul>
-          </details>
-        )}
-
-        <p className="kk-biblio__source kk-muted">
-          Texte du domaine public.{" "}
-          <a href={texte.url} target="_blank" rel="noopener noreferrer">Source</a>
-        </p>
+    <Page width="reading" className="kk-biblio">
+      <div className="kk-biblio__nav">
+        <BackButton onClick={onBack} label="Tous les textes" />
+        <span className="kk-biblio__nav-label" aria-hidden="true">Tous les textes</span>
       </div>
-    </div>
+
+      <header className="kk-biblio__head">
+        <h1 className="kk-biblio__titre">{texte.titre}</h1>
+        <p className="kk-biblio__credit kk-muted">
+          {texte.auteur}
+          {texte.oeuvre ? <> · <em>{texte.oeuvre}</em></> : null}
+        </p>
+        {texte.raccourci ? (
+          <p className="kk-biblio__raccourci kk-muted">
+            Extrait raccourci de <em>{texte.oeuvre}</em>, {texte.auteur}.
+          </p>
+        ) : null}
+        <p className="kk-biblio__dp">Domaine public</p>
+      </header>
+
+      {/* Lecture rythmee : controles + texte interactif si audio+timings, sinon
+          rendu statique (le composant decide selon le manifeste). */}
+      <LecteurRythme texte={texte} profilId={profilId} classe={classe} />
+
+      {texte.glossaire.length > 0 && (
+        <details className="kk-biblio__gloss">
+          <summary className="kk-btn">Mots difficiles</summary>
+          <ul className="kk-biblio__gloss-list">
+            {texte.glossaire.map((g, i) => (
+              <li key={i}><strong>{g.mot}</strong> : {g.sens}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <p className="kk-biblio__source kk-muted">
+        Texte du domaine public.{" "}
+        <a href={texte.url} target="_blank" rel="noopener noreferrer">Source</a>
+      </p>
+    </Page>
+  );
+}
+
+// Ordre d'affichage : par auteur (comme avant), puis ordre du catalogue.
+const TEXTES_ORDONNES: BiblioTexte[] = BIBLIO_AUTEURS.flatMap((a) => BIBLIOTHEQUE.filter((t) => t.auteur === a));
+
+function Couverture({ texte, lu, onOpen }: { texte: BiblioTexte; lu: boolean; onOpen: () => void }) {
+  const { emoji, teinte } = couvertureTexte(texte);
+  return (
+    <button type="button" className="kk-biblio-carte" onClick={onOpen} style={{ ["--kk-cover" as string]: teinte }}>
+      <span className="kk-biblio-carte__cover" aria-hidden="true">
+        <img src={`/img/emoji/${emoji}.svg`} alt="" width={64} height={64} loading="lazy" />
+        {lu && (
+          <span className="kk-biblio-carte__lu">
+            <Check aria-hidden="true" /> Déjà lu
+          </span>
+        )}
+      </span>
+      <span className="kk-biblio-carte__texte">
+        <span className="kk-biblio-carte__titre">{texte.titre}</span>
+        <span className="kk-biblio-carte__auteur">{texte.auteur}</span>
+        {lu && <span className="sr-only">, déjà lu</span>}
+      </span>
+    </button>
   );
 }
 
@@ -82,6 +117,15 @@ export function Bibliotheque({ onExit, profil }: Props) {
   const [ouvert, setOuvert] = useState<BiblioTexte | null>(null);
   const profilId = profil?.id ?? "invite";
   const classe = profil?.classe ?? CLASSE_DISPONIBLE;
+  const [lus, setLus] = useState<Set<string>>(() => lireTextesLus(profilId));
+  const [filtre, setFiltre] = useState<FiltreBiblio>("tous");
+  const visibles = useMemo(() => filtrerTextes(TEXTES_ORDONNES, filtre, lus), [filtre, lus]);
+
+  const ouvrir = (t: BiblioTexte) => {
+    setLus(marquerTexteLu(profilId, t.id));
+    setOuvert(t);
+    window.scrollTo?.({ top: 0 });
+  };
 
   if (ouvert) {
     return (
@@ -95,41 +139,31 @@ export function Bibliotheque({ onExit, profil }: Props) {
   }
 
   return (
-    <div className="kk-page">
-      <div className="kk-container kk-biblio">
-        <button className="kk-link kk-biblio__back" onClick={onExit}>
-          <ArrowLeft size={18} aria-hidden="true" /> Retour
-        </button>
-        <div className="kk-mascotte-ligne">
-          <Mascotte expression="lecture" taille={88} />
-          <h1 className="kk-biblio__titre">Bibliothèque</h1>
+    <Page width="wide" className="kk-biblio-liste">
+      <ScreenHeader
+        onBack={onExit}
+        leading={<Mascotte expression="lecture" taille={88} />}
+        title="Bibliothèque"
+        subtitle="Des histoires, des fables et des poésies à lire tranquillement. Tous ces textes sont dans le domaine public."
+      />
+      <FilterChips label="Filtrer les textes" options={FILTRES_BIBLIO} value={filtre} onChange={setFiltre} />
+      <p className="kk-biblio-compte" aria-live="polite">
+        {visibles.length} texte{visibles.length > 1 ? "s" : ""}
+        {lus.size > 0 ? ` · ${lus.size} déjà lu${lus.size > 1 ? "s" : ""}` : ""}
+      </p>
+      {visibles.length === 0 ? (
+        <div className="kk-biblio-vide">
+          <Mascotte expression="bravo" taille={112} decorative />
+          <p>Tu as déjà lu tous les textes. Bravo&nbsp;! Tu peux les relire quand tu veux.</p>
         </div>
-        <p className="kk-muted">
-          Des histoires, des fables et des poésies à lire tranquillement. Tous ces
-          textes sont dans le domaine public.
-        </p>
-
-        {BIBLIO_AUTEURS.map((auteur) => {
-          const textes = BIBLIOTHEQUE.filter((t) => t.auteur === auteur);
-          if (textes.length === 0) return null;
-          return (
-            <section key={auteur} className="kk-biblio__auteur">
-              <h2 className="kk-biblio__auteur-nom">{auteur}</h2>
-              <ul className="kk-biblio__liste">
-                {textes.map((t) => (
-                  <li key={t.id}>
-                    <button className="kk-btn kk-btn--block kk-biblio__item" onClick={() => setOuvert(t)}>
-                      <span className="kk-biblio__item-titre">{t.titre}</span>
-                      {t.oeuvre ? <span className="kk-biblio__item-oeuvre kk-muted">{t.oeuvre}</span> : null}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-    </div>
+      ) : (
+        <CardGrid min="10.5rem">
+          {visibles.map((t) => (
+            <Couverture key={t.id} texte={t} lu={lus.has(t.id)} onOpen={() => ouvrir(t)} />
+          ))}
+        </CardGrid>
+      )}
+    </Page>
   );
 }
 
