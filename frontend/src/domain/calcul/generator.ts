@@ -1301,48 +1301,16 @@ function buildExercise(
 }
 
 // =========================================================================
-// Nombres en toutes lettres (0..10000), orthographe francaise usuelle.
+// Nombres en toutes lettres (0..10000) : UNE seule implementation front,
+// enLettresFr (domain/diagnostic/lettres.ts, miroir de la fonction SQL).
+// Graphie historique des ENONCES conservee a l'identique (ils sont lus par la
+// voix) : « et » relie par des traits d'union (vingt-et-un, soixante-et-onze)
+// et « zero » sans accent. Equivalence verifiee sur 0..10000
+// (lettres-unique.test.ts).
 // =========================================================================
-const MOTS_U = [
-  "zero", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
-  "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept",
-  "dix-huit", "dix-neuf",
-];
-const MOTS_D = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante"];
-
-function sousCent(n: number): string {
-  if (n < 20) return MOTS_U[n];
-  if (n < 70) {
-    const d = Math.floor(n / 10);
-    const u = n % 10;
-    if (u === 0) return MOTS_D[d];
-    if (u === 1) return `${MOTS_D[d]}-et-un`;
-    return `${MOTS_D[d]}-${MOTS_U[u]}`;
-  }
-  if (n < 80) {
-    if (n === 71) return "soixante-et-onze";
-    return `soixante-${MOTS_U[n - 60]}`;
-  }
-  const u = n - 80;
-  if (u === 0) return "quatre-vingts";
-  return `quatre-vingt-${MOTS_U[u]}`;
-}
-
-function sousMille(n: number): string {
-  if (n < 100) return sousCent(n);
-  const c = Math.floor(n / 100);
-  const r = n % 100;
-  const cent = c === 1 ? "cent" : `${MOTS_U[c]} cent${r === 0 ? "s" : ""}`;
-  return r === 0 ? cent : `${cent} ${sousCent(r)}`;
-}
-
 export function enLettres(n: number): string {
-  if (n === 10000) return "dix mille";
-  if (n < 1000) return sousMille(n);
-  const m = Math.floor(n / 1000);
-  const r = n % 1000;
-  const mille = m === 1 ? "mille" : `${sousMille(m)} mille`;
-  return r === 0 ? mille : `${mille} ${sousMille(r)}`;
+  if (n === 0) return "zero";
+  return enLettresFr(n, "trad").replace(/ et /g, "-et-");
 }
 
 // =========================================================================
