@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ErrorBoundary } from "./components/kit/ErrorBoundary";
 import { Loading, Feedback } from "./components/ui";
 import { PublicHome } from "./screens/PublicHome";
 import { CreateProfile } from "./screens/CreateProfile";
@@ -199,7 +200,7 @@ export function App() {
   }
 
   const banner = isDemo() ? (
-    <div className="kk-demo-banner">Mode demo local — donnees fictives</div>
+    <div className="kk-demo-banner">Mode démo local : données fictives</div>
   ) : null;
 
   function content() {
@@ -433,7 +434,11 @@ export function App() {
   return (
     <>
       {banner}
-      {content()}
+      {/* Une erreur de rendu affiche un ecran de secours (plus d'ecran blanc) ;
+          changer d'ecran (path) efface l'erreur. */}
+      <ErrorBoundary resetKey={path} onHome={() => navigate("/")}>
+        {content()}
+      </ErrorBoundary>
     </>
   );
 }

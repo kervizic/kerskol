@@ -65,6 +65,60 @@
   --kk-radius: 14px;
   --kk-radius-sm: 8px;
   --kk-font: "Andika", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---------------- Fondations (refonte UI, phase 3) ----------------
+     Ajouts uniquement : aucune valeur existante modifiee. */
+
+  /* Alias de tokens deja utilises dans le code mais jamais definis
+     (le navigateur prenait la valeur de repli, souvent peu contrastee). */
+  --kk-fg: var(--kk-text);
+  --kk-muted: var(--kk-text-2);
+  --kk-danger: var(--kk-danger-text);
+  --kk-accent-soft: color-mix(in srgb, var(--kk-accent) 14%, var(--kk-bg));
+  --kk-support-bg: #FFF8E1;   /* fond de support (regle graduee...) */
+
+  /* Controle a l'etat « eteint » (rail d'interrupteur, case vide) :
+     >= 3:1 sur --kk-bg et --kk-surface, en clair comme en sombre. */
+  --kk-control-off: #78716C;
+
+  /* Cibles tactiles : 48 px cote enfant, 44 px minimum cote parent. */
+  --kk-target: 48px;
+  --kk-target-parent: 44px;
+
+  /* Espacements (px fixes, multiples de 4). */
+  --kk-space-1: 4px;
+  --kk-space-2: 8px;
+  --kk-space-3: 12px;
+  --kk-space-4: 16px;
+  --kk-space-5: 24px;
+  --kk-space-6: 32px;
+  --kk-space-7: 48px;
+  --kk-space-8: 64px;
+
+  /* Mise en page adaptable : telephone < 640 px, tablette 640-1023 px,
+     ordinateur >= 1024 px (iPad portrait = tablette, paysage = ordinateur). */
+  --kk-width-reading: 640px;   /* colonne de lecture / exercice */
+  --kk-width-page: 960px;      /* page standard */
+  --kk-width-wide: 1200px;     /* espace parent, grilles larges */
+  --kk-gutter: clamp(16px, 4vw, 32px);
+
+  /* Echelle typographique : 6 roles (taille / interligne), lisible pour un
+     enfant de 7-10 ans en Andika. La zone parent (data-kk-zone="parent")
+     passe a l'echelle compacte. Consommee par les composants @fluid
+     (--fs-* / --lh-*, voir src/styles/kerskol-theme.css). */
+  --kk-fs-display: 34px;  --kk-lh-display: 40px;
+  --kk-fs-title: 24px;    --kk-lh-title: 30px;
+  --kk-fs-subtitle: 20px; --kk-lh-subtitle: 28px;
+  --kk-fs-body: 18px;     --kk-lh-body: 26px;
+  --kk-fs-caption: 15px;  --kk-lh-caption: 22px;
+  --kk-fs-micro: 13px;    --kk-lh-micro: 16px;
+
+  --kk-fs-display-compact: 28px;  --kk-lh-display-compact: 34px;
+  --kk-fs-title-compact: 20px;    --kk-lh-title-compact: 26px;
+  --kk-fs-subtitle-compact: 17px; --kk-lh-subtitle-compact: 24px;
+  --kk-fs-body-compact: 16px;     --kk-lh-body-compact: 24px;
+  --kk-fs-caption-compact: 14px;  --kk-lh-caption-compact: 20px;
+  --kk-fs-micro-compact: 12px;    --kk-lh-micro-compact: 16px;
 }
 
 /* ------------------------------ Mode sombre ----------------------------- */
@@ -86,6 +140,8 @@
     --kk-success-text: #A7E8C4;
     --kk-danger-bg: #3F2826;
     --kk-danger-text: #F7BDB4;
+
+    --kk-support-bg: #3A3220;
   }
 }
 
@@ -106,4 +162,6 @@
   --kk-success-text: #A7E8C4;
   --kk-danger-bg: #3F2826;
   --kk-danger-text: #F7BDB4;
+
+  --kk-support-bg: #3A3220;
 }

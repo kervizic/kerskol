@@ -2,6 +2,11 @@
 // Applique via data-theme sur <html> (tokens.css gere data-theme="light|dark").
 // Persistance localStorage (try/catch). Un script inline-file (theme-init.js)
 // pose data-theme AVANT le rendu pour eviter tout flash.
+//
+// Classe .dark : les composants @fluid / shadcn lisent le sombre sur
+// <html class="dark">. Elle est tenue synchronisee avec le mode EFFECTIF
+// (explicite, ou preference systeme en mode auto) : syncDarkClass() a chaque
+// changement de mode, watchSystemScheme() pour suivre l'OS en mode auto.
 
 export type ThemeMode = "auto" | "light" | "dark";
 const KEY = "kerskol_theme";
@@ -24,6 +29,7 @@ export function applyMode(m: ThemeMode): void {
   } catch {
     /* ignore */
   }
+  syncDarkClass(m);
 }
 
 export function setMode(m: ThemeMode): void {
@@ -64,4 +70,31 @@ export function effectiveDark(mode: ThemeMode = getMode()): boolean {
 export function subscribeMode(fn: () => void): () => void {
   listeners.add(fn);
   return () => listeners.delete(fn);
+}
+
+// Pose / retire la classe .dark sur <html> selon le sombre effectif.
+export function syncDarkClass(mode: ThemeMode = getMode()): void {
+  try {
+    document.documentElement.classList.toggle("dark", effectiveDark(mode));
+  } catch {
+    /* ignore */
+  }
+}
+
+// Suit la preference systeme : en mode auto, un passage clair <-> sombre de
+// l'OS resynchronise .dark et previent les abonnes (accent d'enfant recalcule).
+// Retourne la fonction de desabonnement.
+export function watchSystemScheme(): () => void {
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      if (getMode() !== "auto") return;
+      syncDarkClass("auto");
+      listeners.forEach((f) => f());
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  } catch {
+    return () => {};
+  }
 }

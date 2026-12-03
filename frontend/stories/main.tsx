@@ -5,6 +5,7 @@
 import { createRoot } from "react-dom/client";
 import "../theme/tokens.css";
 import "../src/styles/tailwind.css";
+import "../src/styles/kerskol-theme.css";
 import "../src/styles/app.css";
 import { STORIES } from "./stories";
 

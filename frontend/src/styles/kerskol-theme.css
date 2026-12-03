@@ -1,0 +1,120 @@
+/*
+ * Kerskol - reglages du systeme @fluid / shadcn (refonte UI).
+ * ------------------------------------------------------------------
+ * Charge APRES tailwind.css (dont les blocs ---break--- appartiennent au CLI
+ * shadcn et seront reecrits a chaque installation de composant) et AVANT
+ * app.css. Ici vivent toutes les decisions Kerskol :
+ *   1. accent fluid = accent Kerskol (ou couleur de l'enfant sur son ecran) ;
+ *   2. surfaces et gris en pierre chaude (stone), clair et sombre ;
+ *   3. echelle typographique et densite (cibles 48 px enfant / 44 px parent) ;
+ *   4. remise a zero minimale pour les controles stylés en Tailwind (pas de
+ *      preflight global : il casserait app.css) ;
+ *   5. anneau de focus de repli.
+ * Le sombre est pilote par la classe .dark sur <html>, tenue a jour par
+ * theme/theme-init.js et src/theme/mode.ts (choix manuel ou systeme).
+ */
+
+/* ---------------------------------------------------------------- 1. Accent */
+:root,
+[style*="--kk-accent:"] {
+  /* Redeclare sur les conteneurs portant un accent d'enfant (style inline),
+     sinon la valeur resterait celle calculee a la racine. */
+  --fluid-accent: var(--kk-accent);
+  --focus-ring: var(--kk-accent);
+  --kk-accent-soft: color-mix(in srgb, var(--kk-accent) 14%, var(--kk-bg));
+}
+
+/* ------------------------------------------- 2. Surfaces, gris, color-scheme */
+:root {
+  /* light-dark() (utilise par les composants @fluid) et les controles natifs
+     suivent ce schema. */
+  color-scheme: light;
+  --selected: #D6D3D1;                    /* stone-300 */
+  --destructive-light: var(--kk-danger-bg);
+  --surface-1: #FAFAF9;                   /* stone-50 */
+  --surface-2: #FCFCFB;
+  --shadow-color: rgb(41 37 36 / 0.07);   /* ombre teintee pierre */
+}
+:root.dark {
+  color-scheme: dark;
+  --selected: #57534E;                    /* stone-600 */
+  --surface-1: #1C1917;                   /* = --kk-bg sombre */
+  --surface-2: #211D1B;
+  --surface-3: #292524;                   /* = --kk-surface sombre */
+  --surface-4: #2F2A27;
+  --surface-5: #35302C;
+  --surface-6: #3B3532;
+  --surface-7: #423C38;
+  --surface-8: #48423E;
+}
+
+/* -------------------------------------------- 3. Typographie et densite */
+/*
+ * Les composants @fluid lisent leurs tailles de texte dans --fs-* / --lh-*
+ * et leurs hauteurs dans les utilitaires Tailwind (h-9 = 9 x --spacing).
+ * Zone ENFANT (par defaut) : texte 18 px, controles 48 px.
+ * Zone PARENT (data-kk-zone="parent") : texte 16 px, controles 44 px.
+ * --spacing est redeclare dans chaque zone (sinon fige a la racine).
+ */
+:root {
+  --fs-display: var(--kk-fs-display);   --lh-display: var(--kk-lh-display);
+  --fs-title: var(--kk-fs-title);       --lh-title: var(--kk-lh-title);
+  --fs-subtitle: var(--kk-fs-subtitle); --lh-subtitle: var(--kk-lh-subtitle);
+  --fs-body: var(--kk-fs-body);         --lh-body: var(--kk-lh-body);
+  --fs-caption: var(--kk-fs-caption);   --lh-caption: var(--kk-lh-caption);
+  --fs-micro: var(--kk-fs-micro);       --lh-micro: var(--kk-lh-micro);
+
+  --fs-display-compact: var(--kk-fs-display-compact);   --lh-display-compact: var(--kk-lh-display-compact);
+  --fs-title-compact: var(--kk-fs-title-compact);       --lh-title-compact: var(--kk-lh-title-compact);
+  --fs-subtitle-compact: var(--kk-fs-subtitle-compact); --lh-subtitle-compact: var(--kk-lh-subtitle-compact);
+  --fs-body-compact: var(--kk-fs-body-compact);         --lh-body-compact: var(--kk-lh-body-compact);
+  --fs-caption-compact: var(--kk-fs-caption-compact);   --lh-caption-compact: var(--kk-lh-caption-compact);
+  --fs-micro-compact: var(--kk-fs-micro-compact);       --lh-micro-compact: var(--kk-lh-micro-compact);
+
+  --spacing: calc(var(--kk-target) / 9);
+}
+[data-kk-zone="parent"] {
+  --fs-display: var(--kk-fs-display-compact);   --lh-display: var(--kk-lh-display-compact);
+  --fs-title: var(--kk-fs-title-compact);       --lh-title: var(--kk-lh-title-compact);
+  --fs-subtitle: var(--kk-fs-subtitle-compact); --lh-subtitle: var(--kk-lh-subtitle-compact);
+  --fs-body: var(--kk-fs-body-compact);         --lh-body: var(--kk-lh-body-compact);
+  --fs-caption: var(--kk-fs-caption-compact);   --lh-caption: var(--kk-lh-caption-compact);
+  --fs-micro: var(--kk-fs-micro-compact);       --lh-micro: var(--kk-lh-micro-compact);
+
+  --spacing: calc(var(--kk-target-parent) / 9);
+}
+
+@layer base {
+  /* ------------------------------ 4. Remise a zero ciblee des controles
+   * Controles stylés en Tailwind (composants @fluid, kit Kerskol) : classe
+   * presente mais aucune classe kk-*. Les controles historiques (.kk-btn...)
+   * et les controles nus ne sont pas touches.
+   * Police heritee pour TOUS les controles : corrige l'Arial des boutons sans
+   * font-family (interrupteurs de l'espace parent). */
+  button,
+  input,
+  select,
+  textarea,
+  optgroup {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  :where(button, input, select, textarea)[class]:not([class^="kk-"], [class*=" kk-"]) {
+    color: inherit;
+    background-color: transparent;
+    border: 0 solid;
+    border-radius: 0;
+    padding: 0;
+    appearance: none;
+  }
+  /* --------------------------------- 5. Anneau de focus de repli (2 px)
+   * La regle @fluid (1 px) forcait aussi un arrondi au focus sur tout element
+   * non style : on garde l'arrondi d'origine. */
+  :focus-visible {
+    outline-width: 2px;
+    border-radius: revert-layer;
+  }
+  a:focus-visible {
+    border-radius: revert-layer;
+  }
+}

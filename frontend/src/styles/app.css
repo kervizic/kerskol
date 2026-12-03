@@ -1,6 +1,11 @@
 /* Styles de l'application Kerskol. S'appuie sur les tokens --kk-* (theme). */
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Remise a zero en couche « base » (declaree dans tailwind.css) : elle passe
+   devant les styles du navigateur mais DERRIERE les utilitaires Tailwind
+   (p-4, mx-auto...) ; hors couche, elle les annulait tous. */
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+}
 html, body, #root { height: 100%; }
 body {
   font-family: var(--kk-font);
@@ -217,6 +222,14 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 /* ------------------------------ Seance --------------------------------- */
 .kk-seance { min-height: 100vh; display: flex; flex-direction: column; background: var(--kk-bg); color: var(--kk-text); }
 .kk-seance__top { display: flex; align-items: center; gap: 12px; padding: clamp(10px, 2.5vw, 16px); }
+/* Telephone etroit : 6 elements ne tiennent pas sur 390 px (debordement de
+   403 px, audit phase 1). La barre passe sur 2 lignes : avatar, graines et
+   boutons-icones en haut, barre de progression sur toute la largeur dessous. */
+@media (max-width: 479px) {
+  .kk-seance__top { flex-wrap: wrap; gap: 8px; row-gap: 10px; }
+  .kk-seance__top > .kk-money { margin-right: auto; }
+  .kk-seance__top > .kk-progress { order: 10; flex: 1 0 100%; }
+}
 .kk-progress { flex: 1; height: 14px; border-radius: 999px; background: var(--kk-border); overflow: hidden; }
 .kk-progress__fill { height: 100%; background: var(--kk-accent); border-radius: 999px; transition: width 0.3s ease; }
 .kk-seance__main { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px clamp(14px, 4vw, 28px); display: flex; flex-direction: column; gap: 16px; }
@@ -371,8 +384,10 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 /* ------------------------------ Divers --------------------------------- */
 .kk-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .kk-stack > * + * { margin-top: 14px; }
-.kk-legal { margin-top: 20px; font-size: 0.85rem; color: var(--kk-text-2); text-align: center; }
-.kk-legal a { color: var(--kk-text-2); margin: 0 6px; }
+.kk-legal { margin-top: 20px; font-size: 0.85rem; color: var(--kk-text-2); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; }
+/* Chaque lien reste sur une ligne (plus de coupure au milieu d'un mot) et
+   offre une cible tactile de 44 px de haut. */
+.kk-legal a { color: var(--kk-text-2); padding: 0 8px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
 .kk-spinner { width: 42px; height: 42px; border: 4px solid var(--kk-border); border-top-color: var(--kk-accent); border-radius: 50%; animation: kk-spin 0.8s linear infinite; }
 @keyframes kk-spin { to { transform: rotate(360deg); } }
 
@@ -386,7 +401,23 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 @media (prefers-reduced-motion: reduce) {
   .kk-geo [style*="kk-fold"], .kk-geo *[style*="kk-fold"] { animation: none !important; }
 }
-.kk-google-g { width: 22px; height: 22px; background: #fff; border-radius: 3px; padding: 1px; }
+/* Bouton Google (charte Google Identity, bouton standard). */
+.kk-google-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 48px; padding: 0 16px 0 12px;
+  background: #FFFFFF; color: #1F1F1F; border: 1px solid #747775; border-radius: 999px;
+  font-family: Roboto, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 1rem; font-weight: 500; letter-spacing: 0.25px; cursor: pointer;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+.kk-google-btn:hover { background: #F7F8F8; box-shadow: 0 1px 2px rgb(60 64 67 / 0.3), 0 1px 3px 1px rgb(60 64 67 / 0.15); }
+.kk-google-btn:active { background: #EEEFEF; }
+.kk-google-btn:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
+.kk-google-btn__logo { flex: none; }
+.kk-google-btn__label { white-space: nowrap; }
+:root.dark .kk-google-btn { background: #131314; color: #E3E3E3; border-color: #8E918F; }
+:root.dark .kk-google-btn:hover { background: #1E1F20; }
+:root.dark .kk-google-btn:active { background: #2A2B2C; }
 .kk-demo-banner { background: var(--kk-accent); color: var(--kk-on-accent); text-align: center; font-weight: 700; padding: 6px; font-size: 0.85rem; }
 .kk-toolbar { position: fixed; top: 12px; right: 12px; z-index: 5; display: flex; align-items: center; gap: 10px; }
 .kk-list { list-style: none; }
@@ -828,3 +859,59 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-mascotte-ligne { display: flex; align-items: center; gap: 10px; }
 .kk-mascotte-ligne > :not(.kk-mascotte) { flex: 1; min-width: 0; }
 .kk-mascotte--centre { display: block; margin: 0 auto; width: fit-content; }
+
+/* ------------------------------------------------------------------------ */
+/* Kit d'interface (src/components/kit) - refonte phase 3 « fondations »      */
+/* ------------------------------------------------------------------------ */
+.kk-screen-title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.kk-screen-subtitle {
+  margin-top: 4px;
+  color: var(--kk-text-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.kk-panel-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+.kk-panel-desc {
+  margin-top: 2px;
+  color: var(--kk-text-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  text-wrap: pretty;
+}
+.kk-error-screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: var(--kk-gutter);
+  text-align: center;
+}
+.kk-error-screen__text {
+  color: var(--kk-text-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.kk-error-screen__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 8px;
+}

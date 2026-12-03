@@ -1,7 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { FluidProvider } from "@/lib/fluid-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { ErrorBoundary } from "@/components/kit/ErrorBoundary";
 import { App } from "./App";
+import { syncDarkClass, watchSystemScheme } from "./theme/mode";
 
 // Tokens du theme (police Andika auto-hebergee incluse) : importe via Vite ->
 // empreinte de contenu, cache long propre. Puis styles de l'app.
@@ -9,7 +12,13 @@ import { App } from "./App";
 //  <script src="/theme/app-version.js">, servi depuis public/theme.)
 import "../theme/tokens.css";
 import "./styles/tailwind.css";
+import "./styles/kerskol-theme.css";
 import "./styles/app.css";
+
+// Classe .dark (composants @fluid) : deja posee par theme-init.js, puis suivie
+// en direct quand l'OS change de mode (mode auto).
+syncDarkClass();
+watchSystemScheme();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,7 +26,13 @@ createRoot(document.getElementById("root")!).render(
         « reduire les animations » coupe transformations et mises en page,
         les fondus restent), forme, taille et icones des composants. */}
     <FluidProvider>
-      <App />
+      {/* Infobulles : un fournisseur unique (enchainement sans delai entre
+          boutons voisins). Filet d'erreur racine en dernier recours. */}
+      <TooltipProvider>
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
+      </TooltipProvider>
     </FluidProvider>
   </StrictMode>
 );
