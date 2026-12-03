@@ -477,7 +477,7 @@ export function correctionRanger(list: number[]): string {
       p++;
     }
     if (p > 0) parts.push(`${M} et ${autres[0]} commencent par ${String(M).slice(0, p)}.`);
-    parts.push(`Au rang des ${nomRang(L - 1 - p)}, ${M} a le plus grand chiffre : ${cm[p]}.`);
+    parts.push(`Au rang des ${nomRang(L - 1 - p)}, c'est ${M} qui a le plus grand chiffre, le ${cm[p]}.`);
   }
   parts.push(`Donc le plus grand est ${M}.`);
   return parts.join(" ");
@@ -600,7 +600,7 @@ const horloge12 = (h: number) => ((((h - 1) % 12) + 12) % 12) + 1;
 export function correctionLireHeure(h: number, m: number): string {
   if (m === 0)
     return `La petite aiguille montre les heures : elle est sur le ${h}. La grande aiguille est sur le 12 : c'est l'heure pile. Donc il est ${h} h.`;
-  return `La petite aiguille montre les heures : elle a passé le ${h}, mais pas encore le ${horloge12(h + 1)}. La grande aiguille montre les minutes : ${qte(m, "minute")}. Donc il est ${fmtHeure(h, m)}.`;
+  return `La petite aiguille montre les heures : elle a passé le ${h}, mais pas encore le ${horloge12(h + 1)}. La grande aiguille montre les minutes : elle indique ${qte(m, "minute")}. Donc il est ${fmtHeure(h, m)}.`;
 }
 
 /** 24 h <-> 12 h (apres-midi). */

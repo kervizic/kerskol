@@ -290,8 +290,8 @@
   {
     "style": "Le plus grand d'une liste",
     "cas": [
-      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 7212 a le plus grand chiffre : 7. Donc le plus grand est 7212.",
-      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 7322 et 7301 commencent par 73. Au rang des dizaines, 7322 a le plus grand chiffre : 2. Donc le plus grand est 7322.",
+      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 7212 qui a le plus grand chiffre, le 7. Donc le plus grand est 7212.",
+      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 7322 et 7301 commencent par 73. Au rang des dizaines, c'est 7322 qui a le plus grand chiffre, le 2. Donc le plus grand est 7322.",
       "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. 1000 est le seul nombre à 4 chiffres. Donc le plus grand est 1000."
     ]
   },
@@ -362,9 +362,9 @@
   {
     "style": "Lire l'heure",
     "cas": [
-      "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : 30 minutes. Donc il est 7 h 30.",
+      "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 7 h 30.",
       "La petite aiguille montre les heures : elle est sur le 12. La grande aiguille est sur le 12 : c'est l'heure pile. Donc il est 12 h.",
-      "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : 1 minute. Donc il est 12 h 01."
+      "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : elle indique 1 minute. Donc il est 12 h 01."
     ]
   },
   {

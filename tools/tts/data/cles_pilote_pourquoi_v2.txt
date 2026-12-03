@@ -75,7 +75,7 @@ txt:292214c278a06b6b
 # Comparer deux nombres / deux prix
 txt:949d600bb2d518d5
 # Le plus grand d'une liste
-txt:e91dd36d4f26f54e
+txt:7e63ad26413efc35
 # Centaine juste en dessous (encadrer)
 txt:7b9f5e37b419bb3a
 # Nombre juste avant / après
@@ -97,7 +97,7 @@ txt:223ccb8f5ed7b056
 # Choisir l'unité
 txt:3477af9dbf7bc6f3
 # Lire l'heure
-txt:5bc418d7f04d29f5
+txt:c1b1d69196fa24ae
 # Heure de l'après-midi (24 h / 12 h)
 txt:2a336af154c1fcee
 # Durée entre deux heures

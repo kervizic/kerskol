@@ -2634,13 +2634,13 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : 30 minutes. Donc il est 7 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 7 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : 30 minutes. Donc il est 9 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 9 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2652,7 +2652,7 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : 30 minutes. Donc il est 8 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 8 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2664,7 +2664,7 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 6, mais pas encore le 7. La grande aiguille montre les minutes : 30 minutes. Donc il est 6 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 6, mais pas encore le 7. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 6 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2676,13 +2676,13 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 1, mais pas encore le 2. La grande aiguille montre les minutes : 30 minutes. Donc il est 1 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 1, mais pas encore le 2. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 1 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 3, mais pas encore le 4. La grande aiguille montre les minutes : 30 minutes. Donc il est 3 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 3, mais pas encore le 4. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 3 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2694,19 +2694,19 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : 30 minutes. Donc il est 12 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 12 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 5, mais pas encore le 6. La grande aiguille montre les minutes : 30 minutes. Donc il est 5 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 5, mais pas encore le 6. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 5 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 2, mais pas encore le 3. La grande aiguille montre les minutes : 45 minutes. Donc il est 2 h 45.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 2, mais pas encore le 3. La grande aiguille montre les minutes : elle indique 45 minutes. Donc il est 2 h 45.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2718,13 +2718,13 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 30 minutes. Donc il est 11 h 30.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 30 minutes. Donc il est 11 h 30.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 6, mais pas encore le 7. La grande aiguille montre les minutes : 15 minutes. Donc il est 6 h 15.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 6, mais pas encore le 7. La grande aiguille montre les minutes : elle indique 15 minutes. Donc il est 6 h 15.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2736,31 +2736,31 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : 15 minutes. Donc il est 7 h 15.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : elle indique 15 minutes. Donc il est 7 h 15.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : 15 minutes. Donc il est 8 h 15.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : elle indique 15 minutes. Donc il est 8 h 15.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 10, mais pas encore le 11. La grande aiguille montre les minutes : 45 minutes. Donc il est 10 h 45.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 10, mais pas encore le 11. La grande aiguille montre les minutes : elle indique 45 minutes. Donc il est 10 h 45.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 10, mais pas encore le 11. La grande aiguille montre les minutes : 15 minutes. Donc il est 10 h 15.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 10, mais pas encore le 11. La grande aiguille montre les minutes : elle indique 15 minutes. Donc il est 10 h 15.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 45 minutes. Donc il est 11 h 45.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 45 minutes. Donc il est 11 h 45.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2772,97 +2772,97 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : 35 minutes. Donc il est 12 h 35.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : elle indique 35 minutes. Donc il est 12 h 35.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 25 minutes. Donc il est 11 h 25.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 25 minutes. Donc il est 11 h 25.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : 25 minutes. Donc il est 9 h 25.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : elle indique 25 minutes. Donc il est 9 h 25.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 55 minutes. Donc il est 11 h 55.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 55 minutes. Donc il est 11 h 55.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 4, mais pas encore le 5. La grande aiguille montre les minutes : 45 minutes. Donc il est 4 h 45.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 4, mais pas encore le 5. La grande aiguille montre les minutes : elle indique 45 minutes. Donc il est 4 h 45.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 2, mais pas encore le 3. La grande aiguille montre les minutes : 25 minutes. Donc il est 2 h 25.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 2, mais pas encore le 3. La grande aiguille montre les minutes : elle indique 25 minutes. Donc il est 2 h 25.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 4, mais pas encore le 5. La grande aiguille montre les minutes : 20 minutes. Donc il est 4 h 20.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 4, mais pas encore le 5. La grande aiguille montre les minutes : elle indique 20 minutes. Donc il est 4 h 20.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 10 minutes. Donc il est 11 h 10.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 10 minutes. Donc il est 11 h 10.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : 25 minutes. Donc il est 8 h 25.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : elle indique 25 minutes. Donc il est 8 h 25.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : 50 minutes. Donc il est 12 h 50.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : elle indique 50 minutes. Donc il est 12 h 50.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 15 minutes. Donc il est 11 h 15.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 15 minutes. Donc il est 11 h 15.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 5, mais pas encore le 6. La grande aiguille montre les minutes : 40 minutes. Donc il est 5 h 40.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 5, mais pas encore le 6. La grande aiguille montre les minutes : elle indique 40 minutes. Donc il est 5 h 40.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : 37 minutes. Donc il est 9 h 37.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : elle indique 37 minutes. Donc il est 9 h 37.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : 42 minutes. Donc il est 9 h 42.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 9, mais pas encore le 10. La grande aiguille montre les minutes : elle indique 42 minutes. Donc il est 9 h 42.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : 37 minutes. Donc il est 8 h 37.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : elle indique 37 minutes. Donc il est 8 h 37.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 6, mais pas encore le 7. La grande aiguille montre les minutes : 16 minutes. Donc il est 6 h 16.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 6, mais pas encore le 7. La grande aiguille montre les minutes : elle indique 16 minutes. Donc il est 6 h 16.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2874,13 +2874,13 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 5, mais pas encore le 6. La grande aiguille montre les minutes : 9 minutes. Donc il est 5 h 09.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 5, mais pas encore le 6. La grande aiguille montre les minutes : elle indique 9 minutes. Donc il est 5 h 09.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 32 minutes. Donc il est 11 h 32.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 32 minutes. Donc il est 11 h 32.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2892,25 +2892,25 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 2, mais pas encore le 3. La grande aiguille montre les minutes : 34 minutes. Donc il est 2 h 34.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 2, mais pas encore le 3. La grande aiguille montre les minutes : elle indique 34 minutes. Donc il est 2 h 34.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : 5 minutes. Donc il est 11 h 05.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 11, mais pas encore le 12. La grande aiguille montre les minutes : elle indique 5 minutes. Donc il est 11 h 05.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : 28 minutes. Donc il est 8 h 28.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : elle indique 28 minutes. Donc il est 8 h 28.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : 21 minutes. Donc il est 12 h 21.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : elle indique 21 minutes. Donc il est 12 h 21.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -2928,7 +2928,7 @@
     "kind": "correction"
   },
   {
-    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : 7 minutes. Donc il est 8 h 07.",
+    "texte": "La petite aiguille montre les heures : elle a passé le 8, mais pas encore le 9. La grande aiguille montre les minutes : elle indique 7 minutes. Donc il est 8 h 07.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
@@ -3834,97 +3834,97 @@
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 7212 a le plus grand chiffre : 7. Donc le plus grand est 7212.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 7212 qui a le plus grand chiffre, le 7. Donc le plus grand est 7212.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 7322 et 7301 commencent par 73. Au rang des dizaines, 7322 a le plus grand chiffre : 2. Donc le plus grand est 7322.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 7322 et 7301 commencent par 73. Au rang des dizaines, c'est 7322 qui a le plus grand chiffre, le 2. Donc le plus grand est 7322.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 6978 et 6636 commencent par 6. Au rang des centaines, 6978 a le plus grand chiffre : 9. Donc le plus grand est 6978.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 6978 et 6636 commencent par 6. Au rang des centaines, c'est 6978 qui a le plus grand chiffre, le 9. Donc le plus grand est 6978.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 5461 a le plus grand chiffre : 5. Donc le plus grand est 5461.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 5461 qui a le plus grand chiffre, le 5. Donc le plus grand est 5461.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 5711 a le plus grand chiffre : 5. Donc le plus grand est 5711.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 5711 qui a le plus grand chiffre, le 5. Donc le plus grand est 5711.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 4489 et 4081 commencent par 4. Au rang des centaines, 4489 a le plus grand chiffre : 4. Donc le plus grand est 4489.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 4489 et 4081 commencent par 4. Au rang des centaines, c'est 4489 qui a le plus grand chiffre, le 4. Donc le plus grand est 4489.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 9119 a le plus grand chiffre : 9. Donc le plus grand est 9119.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 9119 qui a le plus grand chiffre, le 9. Donc le plus grand est 9119.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 8670 a le plus grand chiffre : 8. Donc le plus grand est 8670.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 8670 qui a le plus grand chiffre, le 8. Donc le plus grand est 8670.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 6174 a le plus grand chiffre : 6. Donc le plus grand est 6174.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 6174 qui a le plus grand chiffre, le 6. Donc le plus grand est 6174.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 8985 a le plus grand chiffre : 8. Donc le plus grand est 8985.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 8985 qui a le plus grand chiffre, le 8. Donc le plus grand est 8985.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 8743 a le plus grand chiffre : 8. Donc le plus grand est 8743.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 8743 qui a le plus grand chiffre, le 8. Donc le plus grand est 8743.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 6867 a le plus grand chiffre : 6. Donc le plus grand est 6867.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 6867 qui a le plus grand chiffre, le 6. Donc le plus grand est 6867.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 9619 a le plus grand chiffre : 9. Donc le plus grand est 9619.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 9619 qui a le plus grand chiffre, le 9. Donc le plus grand est 9619.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 7372 a le plus grand chiffre : 7. Donc le plus grand est 7372.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 7372 qui a le plus grand chiffre, le 7. Donc le plus grand est 7372.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 7966 a le plus grand chiffre : 7. Donc le plus grand est 7966.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 7966 qui a le plus grand chiffre, le 7. Donc le plus grand est 7966.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
   },
   {
-    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 6958 a le plus grand chiffre : 6. Donc le plus grand est 6958.",
+    "texte": "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, c'est 6958 qui a le plus grand chiffre, le 6. Donc le plus grand est 6958.",
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
