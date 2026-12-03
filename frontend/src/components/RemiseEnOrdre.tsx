@@ -20,6 +20,9 @@
 //   - « Valider » reste GRISE tant que toutes les cases ne sont pas remplies ;
 //   - double-toucher (< 300 ms) ignore ;
 //   - cibles tactiles >= 48 dp, espacement >= 8 dp (voir app.css kk-ord__*).
+//   - refonte phase 3 : le contenu d'une carte « vole » de la reserve a sa case
+//     (et retour) avec un ressort @fluid (layoutId motion). Le glisser-deposer
+//     natif est inchange ; « reduire les animations » coupe le mouvement.
 //
 // Le SERVEUR reste SEUL JUGE : `onSoumettre(reponse)` renvoie le verdict. `attendu`
 // ne sert qu'au feedback local (quelles cartes rester en vert / reviennent) et a
@@ -27,6 +30,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, RotateCcw, Star } from "lucide-react";
+import { LayoutGroup, motion } from "motion/react";
+import { spring } from "@/lib/springs";
 import { SpeakerButton } from "./SpeakerButton";
 import { pictoImageSrc, pictoPourEtiquette } from "../domain/pictos";
 
@@ -326,10 +331,10 @@ export default function RemiseEnOrdre({
             {i + 1}
           </span>
           {lab ? (
-            <span className="kk-ord__contenu">
+            <motion.span layoutId={`kk-ord-${lab}`} transition={spring.moderate} className="kk-ord__contenu">
               <Picto label={lab} />
               <span className="kk-ord__texte">{lab}</span>
-            </span>
+            </motion.span>
           ) : (
             <span className="kk-ord__placeholder" aria-hidden="true" />
           )}
@@ -340,6 +345,7 @@ export default function RemiseEnOrdre({
   };
 
   return (
+    <LayoutGroup>
     <div className={`kk-stack kk-ord kk-ord--${variante}`} data-demo={demo ? "1" : undefined}>
       <div className="kk-ord__consigne">
         <p className="kk-lead" style={{ textAlign: "center", margin: 0 }}>
@@ -384,8 +390,10 @@ export default function RemiseEnOrdre({
                 }}
                 onClick={() => antiDoubleTap(`carte-${lab}`) && placerCarte(lab)}
               >
-                <Picto label={lab} />
-                <span className="kk-ord__texte">{lab}</span>
+                <motion.span layoutId={`kk-ord-${lab}`} transition={spring.moderate} className="kk-ord__carte-contenu">
+                  <Picto label={lab} />
+                  <span className="kk-ord__texte">{lab}</span>
+                </motion.span>
               </button>
             ))}
             {reserve.length === 0 && !complet && <span className="kk-ord__reserve-vide" />}
@@ -449,5 +457,6 @@ export default function RemiseEnOrdre({
         </div>
       )}
     </div>
+    </LayoutGroup>
   );
 }
