@@ -3,10 +3,14 @@
 // capture (stories/capture.mjs) les injecte dans une page Playwright via
 // addScriptTag / addStyleTag (file://, aucun http requis).
 import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  // Alias @/ -> src/ (convention shadcn/ui, voir components.json).
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   // En build « lib », Vite ne definit pas process.env : React (qui lit
   // process.env.NODE_ENV) planterait dans le navigateur. On force la version de
   // production et on neutralise process.env.

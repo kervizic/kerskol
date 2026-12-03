@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -19,6 +20,8 @@ function appVersionHtmlPlugin() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), appVersionHtmlPlugin()],
+  // Alias @/ -> src/ (convention shadcn/ui, voir components.json).
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   build: {
     // Noms empreintes (hash de contenu) sous /assets/ -> cache long immuable
     // cote nginx. index.html reste non cache.

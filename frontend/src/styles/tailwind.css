@@ -61,3 +61,73 @@
   --radius-kk: var(--kk-radius);
   --radius-kk-sm: var(--kk-radius-sm);
 }
+
+/*
+ * Tokens semantiques shadcn/ui, BRANCHES sur --kk-* (aucune palette parallele).
+ * Correspondance :
+ *   background/foreground  -> kk-bg / kk-text
+ *   card                   -> kk-surface (comme .kk-card)
+ *   popover                -> kk-bg
+ *   primary                -> kk-accent / kk-on-accent (suit l'accent de l'enfant)
+ *   secondary, accent      -> kk-surface / kk-text (fonds discrets, survols)
+ *   muted                  -> kk-surface / kk-text-2
+ *   destructive            -> kk-danger-text
+ *   border, input          -> kk-border ; ring (focus) -> kk-accent
+ *
+ * Deux niveaux :
+ *  1. Utilitaires (bg-primary, text-muted-foreground...) : @theme inline pointe
+ *     DIRECTEMENT sur var(--kk-*), resolu sur l'element -> l'accent par enfant
+ *     (style="--kk-accent: ..." pose sur un conteneur d'ecran) s'applique.
+ *  2. Variables brutes (--primary...) pour le code qui ecrit var(--primary) :
+ *     redeclarees aussi sur les conteneurs qui portent un accent d'enfant, sinon
+ *     elles garderaient la valeur calculee a la racine.
+ */
+:root,
+[style*="--kk-accent:"] {
+  --background: var(--kk-bg);
+  --foreground: var(--kk-text);
+  --card: var(--kk-surface);
+  --card-foreground: var(--kk-text);
+  --popover: var(--kk-bg);
+  --popover-foreground: var(--kk-text);
+  --primary: var(--kk-accent);
+  --primary-foreground: var(--kk-on-accent);
+  --secondary: var(--kk-surface);
+  --secondary-foreground: var(--kk-text);
+  --muted: var(--kk-surface);
+  --muted-foreground: var(--kk-text-2);
+  --accent: var(--kk-surface);
+  --accent-foreground: var(--kk-text);
+  --destructive: var(--kk-danger-text);
+  --border: var(--kk-border);
+  --input: var(--kk-border);
+  --ring: var(--kk-accent);
+  --radius: var(--kk-radius);
+}
+
+@theme inline {
+  --color-background: var(--kk-bg);
+  --color-foreground: var(--kk-text);
+  --color-card: var(--kk-surface);
+  --color-card-foreground: var(--kk-text);
+  --color-popover: var(--kk-bg);
+  --color-popover-foreground: var(--kk-text);
+  --color-primary: var(--kk-accent);
+  --color-primary-foreground: var(--kk-on-accent);
+  --color-secondary: var(--kk-surface);
+  --color-secondary-foreground: var(--kk-text);
+  --color-muted: var(--kk-surface);
+  --color-muted-foreground: var(--kk-text-2);
+  --color-accent: var(--kk-surface);
+  --color-accent-foreground: var(--kk-text);
+  --color-destructive: var(--kk-danger-text);
+  --color-border: var(--kk-border);
+  --color-input: var(--kk-border);
+  --color-ring: var(--kk-accent);
+
+  /* Echelle de rayons shadcn derivee de --kk-radius (14px). */
+  --radius-sm: calc(var(--kk-radius) - 4px);
+  --radius-md: calc(var(--kk-radius) - 2px);
+  --radius-lg: var(--kk-radius);
+  --radius-xl: calc(var(--kk-radius) + 4px);
+}
