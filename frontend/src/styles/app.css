@@ -220,27 +220,63 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 .kk-plot--vide { opacity: 0.75; border-style: dashed; }
 
 /* ------------------------------ Seance --------------------------------- */
-.kk-seance { min-height: 100vh; display: flex; flex-direction: column; background: var(--kk-bg); color: var(--kk-text); }
-.kk-seance__top { display: flex; align-items: center; gap: 12px; padding: clamp(10px, 2.5vw, 16px); }
-/* Telephone etroit : 6 elements ne tiennent pas sur 390 px (debordement de
-   403 px, audit phase 1). La barre passe sur 2 lignes : avatar, graines et
-   boutons-icones en haut, barre de progression sur toute la largeur dessous. */
-@media (max-width: 479px) {
-  .kk-seance__top { flex-wrap: wrap; gap: 8px; row-gap: 10px; }
-  .kk-seance__top > .kk-money { margin-right: auto; }
-  .kk-seance__top > .kk-progress { order: 10; flex: 1 0 100%; }
+.kk-seance { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--kk-bg); color: var(--kk-text); }
+/* Barre de seance (refonte phase 3) : [avatar] [progression n/N] [graines]
+   [outils]. Les outils (pave/clavier, Relire, Lecture auto, theme) sont des
+   boutons-icones du kit (48 px, infobulle) ; « Relire » et « Lecture auto »
+   affichent leur libelle a partir de 768 px. */
+.kk-seance__top {
+  display: flex; align-items: center; gap: var(--kk-space-3);
+  padding: var(--kk-space-3) var(--kk-gutter);
+  border-bottom: 1px solid color-mix(in srgb, var(--kk-border) 60%, transparent);
 }
-.kk-progress { flex: 1; height: 14px; border-radius: 999px; background: var(--kk-border); overflow: hidden; }
-.kk-progress__fill { height: 100%; background: var(--kk-accent); border-radius: 999px; transition: width 0.3s ease; }
-.kk-seance__main { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px clamp(14px, 4vw, 28px); display: flex; flex-direction: column; gap: 16px; }
-.kk-enonce { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 700; text-align: center; letter-spacing: 0.01em; color: var(--kk-text); margin: 8px 0; }
+.kk-seance__quit { padding: 3px; }
+.kk-seance__quit:focus-visible { outline: 2px solid var(--kk-accent); outline-offset: 2px; }
+.kk-seance__progress { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--kk-space-2); }
+.kk-seance__count {
+  font-size: var(--fs-caption); line-height: 1; font-weight: 700; color: var(--kk-text-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.kk-seance__tools { flex-wrap: nowrap; gap: var(--kk-space-2); }
+/* Telephone etroit : 6 elements ne tiennent pas sur 390 px (debordement de
+   403 px, audit phase 1). La barre passe sur 2 lignes (decision de Manu) :
+   avatar, graines et outils en haut, progression sur toute la largeur dessous. */
+@media (max-width: 479px) {
+  .kk-seance__top { flex-wrap: wrap; gap: 6px; row-gap: var(--kk-space-3); padding-inline: 12px; }
+  .kk-seance__top > .kk-money { margin-right: auto; padding-inline: 10px; }
+  .kk-seance__top > .kk-seance__progress { order: 10; flex: 1 0 100%; }
+  .kk-seance__tools { gap: 6px; }
+}
+.kk-progress { flex: 1; height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--kk-border) 80%, var(--kk-bg)); overflow: hidden; }
+.kk-progress__fill { height: 100%; background: var(--kk-accent); border-radius: 999px; transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .kk-progress__fill { transition: none; } }
+/* Zone d'exercice : colonne de lecture, plus d'air en haut sur les grands
+   ecrans (l'exercice ne reste plus colle a la barre avec un grand vide dessous). */
+.kk-seance__main {
+  flex: 1; width: 100%; max-width: 680px; margin: 0 auto;
+  padding: clamp(8px, 4vh, 72px) var(--kk-gutter) var(--kk-space-7);
+  display: flex; flex-direction: column; gap: var(--kk-space-5);
+}
+/* Tablette tenue droite (iPad) : l'exercice et son pave se placent au centre
+   de la hauteur au lieu de laisser la moitie basse vide. */
+@media (min-width: 640px) and (min-height: 900px) {
+  .kk-seance__main { justify-content: safe center; padding-bottom: 12vh; }
+}
+.kk-enonce { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 700; text-align: center; letter-spacing: 0.01em; color: var(--kk-text); margin: 8px 0; text-wrap: balance; }
+.kk-seance__hint {
+  display: flex; align-items: center; justify-content: center; gap: var(--kk-space-2);
+  color: var(--kk-text-2); text-align: center; font-size: var(--fs-body); line-height: var(--lh-body);
+}
+.kk-seance__hint svg { width: 1.1em; height: 1.1em; flex: none; }
+.kk-seance__validate { display: flex; justify-content: center; }
 .kk-answer { display: flex; gap: 12px; justify-content: center; align-items: center; }
 .kk-answer__box {
   min-width: 96px; min-height: 72px; padding: 8px 18px; font-size: 2.4rem; font-weight: 700;
   text-align: center; border: 3px solid var(--kk-border); border-radius: var(--kk-radius);
   background: var(--kk-surface); color: var(--kk-text); display: inline-flex; align-items: center; justify-content: center;
+  font-variant-numeric: tabular-nums;
 }
-.kk-answer__box--active { border-color: var(--kk-accent); }
+.kk-answer__box--active { border-color: var(--kk-accent); box-shadow: 0 0 0 4px var(--kk-accent-soft); }
 .kk-answer__box { font-family: inherit; cursor: pointer; }
 /* Curseur clignotant : saisie clavier active sans clic (mode "keyboard"). */
 .kk-answer__box--caret::after {
@@ -259,20 +295,66 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 @media (prefers-reduced-motion: reduce) {
   .kk-answer__box--caret::after { animation: none; }
 }
-.kk-answer__label { font-size: 0.9rem; color: var(--kk-text-2); display: block; text-align: center; }
-.kk-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 360px; margin: 0 auto; width: 100%; }
-.kk-pad button {
-  font-family: inherit; font-size: 1.8rem; font-weight: 700; min-height: 64px;
+.kk-answer__label { font-size: var(--fs-caption); color: var(--kk-text-2); display: block; text-align: center; }
+/* Pave numerique UNIQUE (components/NumericPad) : touches qui grandissent avec
+   l'ecran (64 px telephone, jusqu'a 88 px sur iPad), appui « enfonce » court
+   (ressort rapide @fluid ~80 ms), sans mouvement si l'enfant l'a demande. */
+.kk-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.2vh, 14px); max-width: 440px; margin: 0 auto; width: 100%; }
+.kk-pad > .kk-pad__key, .kk-pad > button {
+  font-family: inherit; font-size: clamp(1.8rem, 3.4vh, 2.4rem); font-weight: 700;
+  min-height: clamp(64px, 7.5vh, 88px);
   border: 1px solid var(--kk-border); background: var(--kk-surface); color: var(--kk-text);
   border-radius: var(--kk-radius); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--kk-border) 90%, var(--kk-text) 10%);
+  transition: transform 80ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 80ms ease, background-color 80ms ease;
+  touch-action: manipulation; font-variant-numeric: tabular-nums;
 }
-.kk-pad button:active { transform: translateY(1px); }
-.kk-pad button:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
-.kk-banner { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--kk-radius); }
-.kk-banner--ok { background: var(--kk-success-bg); color: var(--kk-success-text); border: 1px solid var(--kk-success-text); }
-.kk-banner--ko { background: var(--kk-danger-bg); color: var(--kk-danger-text); border: 1px solid var(--kk-danger-text); }
-.kk-banner__title { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+.kk-pad__key svg { width: 1em; height: 1em; }
+@media (hover: hover) { .kk-pad > .kk-pad__key:hover:not(:disabled) { background: color-mix(in srgb, var(--kk-surface) 88%, var(--kk-text) 6%); } }
+.kk-pad > .kk-pad__key:active:not(:disabled), .kk-pad > button:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+.kk-pad > .kk-pad__key:focus-visible, .kk-pad button:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
+.kk-pad__key--muted { color: var(--kk-text-2); }
+.kk-pad > .kk-pad__key--validate { background: var(--kk-accent); color: var(--kk-on-accent); border-color: transparent; box-shadow: 0 2px 0 color-mix(in srgb, var(--kk-accent) 70%, #000 30%); }
+@media (hover: hover) { .kk-pad > .kk-pad__key--validate:hover:not(:disabled) { background: color-mix(in srgb, var(--kk-accent) 92%, #fff 8%); } }
+/* Desactive lisible (pas d'orange pale sous texte blanc, audit phase 1). */
+.kk-pad > .kk-pad__key--validate:disabled { background: var(--kk-border); color: var(--kk-text-2); box-shadow: none; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .kk-pad > .kk-pad__key { transition: none; } .kk-pad > .kk-pad__key:active { transform: none; } }
+/* Bandeaux de correction (toutes les activites) : bloc franc, texte a la
+   taille de lecture de l'enfant, titre bien detache. */
+.kk-banner { display: flex; flex-direction: column; gap: var(--kk-space-3); padding: clamp(16px, 2.5vw, 24px); border-radius: var(--kk-radius); font-size: var(--fs-body); line-height: var(--lh-body); }
+.kk-banner--ok { background: var(--kk-success-bg); color: var(--kk-success-text); border: 2px solid color-mix(in srgb, var(--kk-success-text) 55%, transparent); }
+.kk-banner--ko { background: var(--kk-danger-bg); color: var(--kk-danger-text); border: 2px solid color-mix(in srgb, var(--kk-danger-text) 55%, transparent); }
+.kk-banner__title { font-weight: 700; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); display: flex; align-items: center; gap: 8px; text-wrap: balance; }
+.kk-banner__text { margin: 0; text-wrap: pretty; }
 .kk-banner__gain { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+/* Apparition du bandeau de seance : glisse de 8 px + fondu (ressort moyen). */
+.kk-banner--seance { animation: kk-banner-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes kk-banner-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .kk-banner--seance { animation: kk-fade-in 160ms ease both; } }
+@keyframes kk-fade-in { from { opacity: 0; } }
+/* « Tu es sure de toi ? » */
+.kk-sure__question { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: 700; color: var(--kk-text); }
+.kk-sure__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kk-space-3); }
+/* Fin de seance, pause, rien a reviser : un seul bloc centre, mascotte en
+   grand, chiffres en liste lisible (pas de cartes imbriquees). */
+.kk-seance-end {
+  width: 100%; max-width: 520px; margin: 0 auto; padding: var(--kk-space-6) var(--kk-gutter);
+  display: flex; flex-direction: column; align-items: center; gap: var(--kk-space-4); text-align: center;
+}
+.kk-seance-end__title { font-size: var(--fs-display); line-height: var(--lh-display); text-wrap: balance; }
+.kk-seance-end__lead { color: var(--kk-text-2); font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); max-width: 40ch; text-wrap: pretty; }
+.kk-seance-end__stats {
+  list-style: none; width: 100%; display: flex; flex-direction: column; gap: var(--kk-space-2);
+  padding: var(--kk-space-4); border-radius: var(--kk-radius); background: var(--kk-surface); border: 1px solid var(--kk-border);
+  text-align: left; margin: var(--kk-space-2) 0;
+}
+.kk-seance-end__stats li { display: flex; align-items: center; gap: var(--kk-space-3); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--kk-text); }
+.kk-seance-end__stats li > svg, .kk-seance-end__stats li > img { flex: none; width: 22px; height: 22px; color: var(--kk-accent-text, var(--kk-accent)); }
+.kk-seance-end__stats strong { font-size: 1.15em; }
+.kk-seance-end__mascotte { animation: kk-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes kk-pop { from { opacity: 0; transform: scale(0.85) translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .kk-seance-end__mascotte { animation: kk-fade-in 160ms ease both; } }
 .kk-eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .kk-eq__box {
   min-width: 64px; min-height: 56px; padding: 4px 14px; font-size: clamp(1.8rem, 7vw, 2.6rem);
@@ -462,7 +544,8 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
    champ actif) + pave numerique compact. Meme look que les steppers. */
 .kk-heure__block--input { cursor: pointer; }
 .kk-heure__block--active { border-color: var(--kk-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--kk-accent) 25%, transparent); }
-.kk-pad--mini { max-width: 300px; margin-top: 4px; }
+.kk-pad--mini { max-width: 320px; margin-top: 4px; }
+.kk-pad--mini > .kk-pad__key { min-height: 60px; font-size: 1.7rem; }
 
 /* Saisie LIBRE d'une fraction : numerateur au-dessus, barre, denominateur en
    dessous, puis pave numerique. */

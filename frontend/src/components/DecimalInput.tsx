@@ -5,8 +5,8 @@
 // chiffres pour la partie entiere, 2 decimales, une seule virgule. Le serveur
 // (verif_calcul, op 'val') reste SEUL JUGE ; ce composant ne fait que saisir.
 import { useCallback, useEffect, useState } from "react";
-import { Delete } from "lucide-react";
 import { decimalToCentiemes } from "../domain/calcul/decimaux";
+import { NumericPad } from "./NumericPad";
 
 export default function DecimalInput({ onCode }: { onCode: (code: number) => void }) {
   const [txt, setTxt] = useState("");
@@ -49,18 +49,16 @@ export default function DecimalInput({ onCode }: { onCode: (code: number) => voi
       <div
         className="kk-answer__box kk-answer__box--active"
         aria-label={`nombre : ${txt || "a completer"}`}
-        style={{ minWidth: 120, textAlign: "center" }}
+        style={{ minWidth: 120 }}
       >
         {txt || "?"}
       </div>
-      <div className="kk-pad kk-pad--mini">
-        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-          <button type="button" key={d} onClick={() => onDigit(d)} aria-label={d}>{d}</button>
-        ))}
-        <button type="button" onClick={onComma} aria-label="virgule">,</button>
-        <button type="button" onClick={() => onDigit("0")} aria-label="0">0</button>
-        <button type="button" onClick={onDelete} aria-label="Effacer"><Delete size={26} aria-hidden="true" /></button>
-      </div>
+      <NumericPad
+        size="mini"
+        onDigit={onDigit}
+        onDelete={onDelete}
+        extraKey={{ label: ",", ariaLabel: "virgule", onPress: onComma }}
+      />
     </div>
   );
 }

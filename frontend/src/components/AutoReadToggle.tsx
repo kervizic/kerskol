@@ -1,8 +1,11 @@
 // Bascule enfant « lecture automatique » depuis l'ecran d'exercice, a cote du
-// bouton haut-parleur. Grande zone tactile (kk-icon-btn) + libelle accessible.
-// Volume2 = auto activee, VolumeX = auto coupee.
+// bouton haut-parleur. Refonte phase 3 : icone DIFFERENTE du haut-parleur
+// « Relire » (ondes sonores quand la lecture auto est active, haut-parleur
+// barre quand elle est coupee), etat enfonce visible (aria-pressed) et libelle
+// « Lecture auto » visible sur tablette.
 
-import { Volume2, VolumeX } from "lucide-react";
+import { AudioLines, AudioLinesOff } from "lucide-react";
+import { IconButton } from "./kit/IconButton";
 
 interface AutoReadToggleProps {
   active: boolean;
@@ -14,15 +17,12 @@ export function AutoReadToggle({ active, disponible, onToggle }: AutoReadToggleP
   if (!disponible) return null;
   const label = active ? "Couper la lecture automatique" : "Activer la lecture automatique";
   return (
-    <button
-      type="button"
-      className="kk-icon-btn kk-voix-toggle"
-      aria-pressed={active}
-      aria-label={label}
-      title={label}
+    <IconButton
+      icon={active ? AudioLines : AudioLinesOff}
+      label={label}
+      text="Lecture auto"
+      pressed={active}
       onClick={onToggle}
-    >
-      {active ? <Volume2 size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
-    </button>
+    />
   );
 }

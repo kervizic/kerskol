@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Delete, Grid3x3, Info, Keyboard, Lightbulb, RotateCcw } from "lucide-react";
+import { Check, Clock, Grid3x3, Info, Keyboard, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
+import { IconButton, IconToolbar, KkButton } from "@/components/kit";
+import { Tooltip } from "@/components/ui/tooltip";
+import { NumericPad } from "../components/NumericPad";
 import { Spinner } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { SpeakerButton } from "../components/SpeakerButton";
@@ -857,19 +860,6 @@ function useDigitKeyboard(onDigit: (d: string) => void, onDelete: () => void) {
   }, [onDigit, onDelete]);
 }
 
-function MiniKeypad({ onDigit, onDelete }: { onDigit: (d: string) => void; onDelete: () => void }) {
-  return (
-    <div className="kk-pad kk-pad--mini">
-      {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-        <button type="button" key={d} onClick={() => onDigit(d)} aria-label={d}>{d}</button>
-      ))}
-      <span aria-hidden="true" />
-      <button type="button" onClick={() => onDigit("0")} aria-label="0">0</button>
-      <button type="button" onClick={onDelete} aria-label="Effacer"><Delete size={26} aria-hidden="true" /></button>
-    </div>
-  );
-}
-
 // Saisie LIBRE d'une fraction (niveau >= 2 de MA.FRAC.SIMPLES, type « nommer ») :
 // deux cases (numerateur au-dessus, denominateur en dessous) separees par une
 // barre. La valeur envoyee est le CODE num*100+den (identique au QCM). Tant que
@@ -919,7 +909,7 @@ function FractionInput({ onCode }: { onCode: (code: number) => void }) {
           {denStr || "?"}
         </button>
       </div>
-      <MiniKeypad onDigit={onDigit} onDelete={onDelete} />
+      <NumericPad size="mini" onDigit={onDigit} onDelete={onDelete} />
     </div>
   );
 }
@@ -1987,19 +1977,16 @@ export function Session({
   // ------------------------------- Rendu ---------------------------------
   if (empty) {
     return (
-      <div className="kk-page kk-center">
-        <div className="kk-container" style={{ textAlign: "center", maxWidth: 480 }}>
-          <div className="kk-card kk-stack">
-            <h1>Rien a reviser pour l'instant</h1>
-            <p className="kk-lead" style={{ margin: "0 auto" }}>
-              Reviens un peu plus tard, tes prochains exercices se preparent.
-            </p>
-            <button className="kk-btn kk-btn--accent kk-btn--block" onClick={onExit}>
-              Retour au village
-            </button>
-          </div>
+      <main className="kk-page kk-center">
+        <div className="kk-seance-end">
+          <Mascotte expression="reflechit" taille={120} className="kk-mascotte--centre" />
+          <h1 className="kk-seance-end__title">Rien à réviser pour l'instant</h1>
+          <p className="kk-seance-end__lead">Reviens un peu plus tard, tes prochains exercices se préparent.</p>
+          <KkButton variant="accent" size="big" block onClick={onExit}>
+            Retour au village
+          </KkButton>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -2017,28 +2004,26 @@ export function Session({
 
   if (limite) {
     return (
-      <div className="kk-page kk-center">
-        <div className="kk-container" style={{ textAlign: "center", maxWidth: 480 }}>
-          <div className="kk-card kk-stack">
-            <Mascotte expression="fatiguee" taille={128} className="kk-mascotte--centre" />
-            <h1>Pause !</h1>
-            <p className="kk-lead" style={{ margin: "0 auto" }}>
-              {limite} Tu as deja bien travaille aujourd'hui.
-            </p>
-            <button className="kk-btn kk-btn--accent kk-btn--block" onClick={onExit}>
-              Retour au village
-            </button>
-          </div>
+      <main className="kk-page kk-center">
+        <div className="kk-seance-end">
+          <Mascotte expression="fatiguee" taille={144} className="kk-mascotte--centre" />
+          <h1 className="kk-seance-end__title">Pause !</h1>
+          <p className="kk-seance-end__lead">
+            {limite} Tu as déjà bien travaillé aujourd'hui.
+          </p>
+          <KkButton variant="accent" size="big" block onClick={onExit}>
+            Retour au village
+          </KkButton>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (!engine || !ex) {
     return (
-      <div className="kk-page kk-center">
+      <main className="kk-page kk-center" aria-busy="true">
         <Spinner />
-      </div>
+      </main>
     );
   }
 
@@ -2049,42 +2034,55 @@ export function Session({
 
   return (
     <div className="kk-seance">
-      <div className="kk-seance__top">
-        <button className="kk-avatar-corner" onClick={onExit} aria-label="Quitter la seance" title="Retour au village">
-          <AvatarView avatar={profil.avatar} size={40} />
-        </button>
-        <div className="kk-progress" role="progressbar" aria-valuenow={prog.done} aria-valuemax={prog.total}>
-          <div className="kk-progress__fill" style={{ width: `${(prog.done / Math.max(1, prog.total)) * 100}%` }} />
+      <header className="kk-seance__top">
+        <Tooltip content="Retour au village" side="bottom">
+          <button className="kk-avatar-corner kk-seance__quit" onClick={onExit} aria-label="Quitter la seance">
+            <AvatarView avatar={profil.avatar} size={40} />
+          </button>
+        </Tooltip>
+        <div className="kk-seance__progress">
+          <div
+            className="kk-progress"
+            role="progressbar"
+            aria-label="Avancement de la seance"
+            aria-valuenow={prog.done}
+            aria-valuemin={0}
+            aria-valuemax={prog.total}
+          >
+            <div className="kk-progress__fill" style={{ width: `${(prog.done / Math.max(1, prog.total)) * 100}%` }} />
+          </div>
+          <span className="kk-seance__count" aria-hidden="true">
+            {prog.done}/{prog.total}
+          </span>
         </div>
         <span className="kk-money">
           <u.MonnaieIcon size={20} />
           {monnaie}
         </span>
-        <button
-          className="kk-icon-btn"
-          aria-label={inputMode === "pad" ? "Basculer en saisie clavier" : "Reafficher le pave numerique"}
-          title={inputMode === "pad" ? "Basculer en saisie clavier" : "Reafficher le pave numerique"}
-          onClick={handleToggleInputMode}
-        >
-          {inputMode === "pad" ? <Keyboard size={22} aria-hidden="true" /> : <Grid3x3 size={22} aria-hidden="true" />}
-        </button>
-        {ex && ex.saisie !== "dictee" && ex.prompt && (
-          <>
-            <SpeakerButton
-              disponible={voix.disponible}
-              jouable={voix.enonceJouable(ex.prompt)}
-              label="Relire la consigne"
-              onClick={() => voix.direEnonce(ex.prompt)}
-            />
-            <AutoReadToggle
-              disponible={voix.disponible}
-              active={voix.lectureAutoActive}
-              onToggle={voix.basculerLectureAuto}
-            />
-          </>
-        )}
-        <ThemeToggle />
-      </div>
+        <IconToolbar label="Outils de la seance" className="kk-seance__tools">
+          <IconButton
+            icon={inputMode === "pad" ? Keyboard : Grid3x3}
+            label={inputMode === "pad" ? "Basculer en saisie clavier" : "Reafficher le pave numerique"}
+            onClick={handleToggleInputMode}
+          />
+          {ex && ex.saisie !== "dictee" && ex.prompt && (
+            <>
+              <SpeakerButton
+                disponible={voix.disponible}
+                jouable={voix.enonceJouable(ex.prompt)}
+                label="Relire la consigne"
+                onClick={() => voix.direEnonce(ex.prompt)}
+              />
+              <AutoReadToggle
+                disponible={voix.disponible}
+                active={voix.lectureAutoActive}
+                onToggle={voix.basculerLectureAuto}
+              />
+            </>
+          )}
+          <ThemeToggle />
+        </IconToolbar>
+      </header>
 
       <main className="kk-seance__main">
         {ex.saisie === "dictee" ? (
@@ -2263,9 +2261,9 @@ export function Session({
         {(phase === "answering" || phase === "sure") && ex.barres && !indice && (
           <div className="kk-stack" style={{ textAlign: "center" }}>
             {!showSchema ? (
-              <button type="button" className="kk-btn" onClick={() => setShowSchema(true)}>
-                <Info size={16} aria-hidden="true" /> Je veux un schema
-              </button>
+              <KkButton type="button" variant="secondary" icon={Info} className="self-center" onClick={() => setShowSchema(true)}>
+                Je veux un schéma
+              </KkButton>
             ) : (
               <BarModelView model={ex.barres} reveal={false} />
             )}
@@ -2273,8 +2271,8 @@ export function Session({
         )}
 
         {hint && phase === "answering" && (
-          <p className="kk-muted" style={{ textAlign: "center" }}>
-            <Info size={16} aria-hidden="true" /> Prends ton temps, tu peux t'aider de ta methode.
+          <p className="kk-seance__hint">
+            <Info aria-hidden="true" /> Prends ton temps, tu peux t'aider de ta méthode.
           </p>
         )}
 
@@ -2282,14 +2280,16 @@ export function Session({
             Aucune utilisation n'est enregistree. */}
         {indice && (phase === "answering" || phase === "sure") && (
           <div className="kk-stack kk-indice" style={{ textAlign: "center" }}>
-            <button
+            <KkButton
               type="button"
-              className="kk-btn"
+              variant="secondary"
+              icon={Lightbulb}
+              className="self-center"
               aria-expanded={showIndice}
               onClick={() => setShowIndice((v) => !v)}
             >
-              <Lightbulb size={16} aria-hidden="true" /> Indice
-            </button>
+              Indice
+            </KkButton>
             {showIndice && (
               <>
                 <div className="kk-mascotte-ligne" style={{ textAlign: "left" }}>
@@ -2313,7 +2313,7 @@ export function Session({
                 {ex.fields === 2 ? (
                   <>
                     <div>
-                      <span className="kk-answer__label">resultat</span>
+                      <span className="kk-answer__label">résultat</span>
                       <button
                         className={`kk-answer__box${active === 1 ? " kk-answer__box--active" : ""}${
                           active === 1 && inputMode === "keyboard" ? " kk-answer__box--caret" : ""
@@ -2360,44 +2360,26 @@ export function Session({
 
             {phase === "sure" ? (
               <div className="kk-sure kk-stack">
-                <p className="kk-lead" style={{ margin: "0 auto" }}>Tu es sure de toi ?</p>
-                <div className="kk-row" style={{ justifyContent: "center" }}>
-                  <button className="kk-btn" onClick={() => setPhase("answering")}>Je verifie</button>
-                  <button className="kk-btn kk-btn--accent" onClick={doValidate}>Oui, je valide</button>
+                <p className="kk-sure__question">Tu es sûre de toi ?</p>
+                <div className="kk-sure__actions">
+                  <KkButton variant="secondary" onClick={() => setPhase("answering")}>Je vérifie</KkButton>
+                  <KkButton variant="accent" onClick={doValidate}>Oui, je valide</KkButton>
                 </div>
               </div>
             ) : ex.saisie === "compare" || ex.saisie === "qcm" || ex.saisie === "monnaie" || ex.saisie === "heure" || ex.saisie === "fraction" || ex.saisie === "fraction_num" || ex.saisie === "decimal" || ex.saisie === "lettres" || ex.saisie === "qcm_texte" ? (
-              <div className="kk-row" style={{ justifyContent: "center" }}>
-                <button
-                  className="kk-btn kk-btn--accent kk-btn--big"
-                  disabled={!canValidate}
-                  onClick={onValiderClick}
-                >
+              <div className="kk-seance__validate">
+                <KkButton variant="accent" size="big" disabled={!canValidate} onClick={onValiderClick}>
                   Valider
-                </button>
+                </KkButton>
               </div>
             ) : inputMode === "pad" ? (
-              <div className="kk-pad">
-                {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-                  <button key={d} onClick={() => typeDigit(d)} aria-label={d}>{d}</button>
-                ))}
-                <button onClick={backspace} aria-label="Effacer"><Delete size={26} aria-hidden="true" /></button>
-                <button onClick={() => typeDigit("0")} aria-label="0">0</button>
-                <button
-                  onClick={onValiderClick}
-                  disabled={!canValidate}
-                  aria-label="Valider"
-                  style={{ background: "var(--kk-accent)", color: "var(--kk-on-accent)", borderColor: "transparent" }}
-                >
-                  <Check size={26} aria-hidden="true" />
-                </button>
-              </div>
+              <NumericPad onDigit={typeDigit} onDelete={backspace} onValidate={onValiderClick} canValidate={canValidate} />
             ) : null}
           </>
         ) : phase === "correct" ? (
-          <div className="kk-banner kk-banner--ok">
+          <div className="kk-banner kk-banner--ok kk-banner--seance" role="status">
             <div className="kk-mascotte-ligne">
-              <Mascotte expression={expressionBonneReponse(prog.done)} taille={72} decorative />
+              <Mascotte expression={expressionBonneReponse(prog.done)} taille={88} decorative />
               <div className="kk-stack" style={{ gap: 4 }}>
                 <span className="kk-banner__title"><Check size={22} aria-hidden="true" /> Bravo, c'est juste !</span>
                 {lastGain > 0 && (
@@ -2405,29 +2387,32 @@ export function Session({
                 )}
               </div>
             </div>
-            <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => advance(true, false)}>Continuer</button>
+            <KkButton variant="accent" block onClick={() => advance(true, false)}>Continuer</KkButton>
           </div>
         ) : (
-          <div className="kk-banner kk-banner--ko">
+          <div className="kk-banner kk-banner--ko kk-banner--seance" role="status">
             <div className="kk-mascotte-ligne">
-              <Mascotte expression={expressionErreur()} taille={64} decorative />
-              <span className="kk-banner__title">Ce n'est pas ca, voici comment trouver</span>
+              <Mascotte expression={expressionErreur()} taille={80} decorative />
+              {/* Seul l'accent de « ça » change a l'ecran ; la voix lit la meme
+                  phrase (constante inchangee dans l'effet de lecture). */}
+              <span className="kk-banner__title">Ce n'est pas ça, voici comment trouver</span>
             </div>
             {ex.barres && <BarModelView model={ex.barres} reveal={true} />}
             {(ex.saisie === "lettres" || ex.saisie === "qcm_texte") && diag ? (
               <LettresCorrection diag={diag} />
             ) : (
-              <p style={{ margin: 0 }}>{ex.correction}</p>
+              <p className="kk-banner__text">{ex.correction}</p>
             )}
-            <button
-              className="kk-btn kk-btn--accent kk-btn--block"
+            <KkButton
+              variant="accent"
+              block
               onClick={() => {
                 void envoyer(false, true);
                 advance(false, true);
               }}
             >
               J'ai compris
-            </button>
+            </KkButton>
           </div>
         )}
         </>
@@ -2458,37 +2443,46 @@ function EndScreen({
   const atteinte = limite != null && min >= limite;
 
   return (
-    <div className="kk-page kk-center">
-      <div className="kk-container" style={{ textAlign: "center", maxWidth: 520 }}>
-        <div className="kk-card kk-stack">
-          <Mascotte
-            expression={expressionFinSeance(stats.answered, atteinte)}
-            taille={128}
-            className="kk-mascotte--centre"
-          />
-          <h1>Belle seance, {profil.surnom} !</h1>
-          <p className="kk-lead" style={{ margin: "0 auto" }}>
-            {stats.correct} bonnes reponses sur {stats.answered}. Ton village grandit :
-            de nouvelles pierres sont posees.
+    <main className="kk-page kk-center">
+      <div className="kk-seance-end">
+        <Mascotte
+          expression={expressionFinSeance(stats.answered, atteinte)}
+          taille={160}
+          className="kk-mascotte--centre kk-seance-end__mascotte"
+        />
+        <h1 className="kk-seance-end__title">Belle séance, {profil.surnom} !</h1>
+        <p className="kk-seance-end__lead">Ton village grandit : de nouvelles pierres sont posées.</p>
+        <ul className="kk-seance-end__stats">
+          <li>
+            <Sparkles aria-hidden="true" />
+            <span>
+              <strong>{stats.correct}</strong> bonnes réponses sur {stats.answered}
+            </span>
+          </li>
+          <li>
+            <u.MonnaieIcon size={22} />
+            <span>
+              <strong>+{monnaieGained}</strong> {u.monnaie}
+            </span>
+          </li>
+          <li>
+            <Clock aria-hidden="true" />
+            <span>
+              Temps joué aujourd'hui : <strong>{min} min</strong>
+              {restant != null && !atteinte ? ` (il te reste ${restant} min)` : ""}
+            </span>
+          </li>
+        </ul>
+        {atteinte && (
+          <p className="kk-seance-end__lead">
+            Tu as atteint ton temps du jour. Tu peux t'arrêter et revenir demain,
+            ou continuer un peu si tu veux.
           </p>
-          <span className="kk-money" style={{ margin: "0 auto" }}>
-            <u.MonnaieIcon size={22} /> +{monnaieGained} {u.monnaie}
-          </span>
-          <p className="kk-muted">
-            Temps joue aujourd'hui : {min} min
-            {restant != null && !atteinte ? ` (il te reste ${restant} min)` : ""}.
-          </p>
-          {atteinte && (
-            <p className="kk-lead" style={{ margin: "0 auto" }}>
-              Tu as atteint ton temps du jour. Tu peux t'arreter et revenir demain,
-              ou continuer un peu si tu veux.
-            </p>
-          )}
-          <button className="kk-btn kk-btn--accent kk-btn--big kk-btn--block" onClick={onExit}>
-            Retour au village
-          </button>
-        </div>
+        )}
+        <KkButton variant="accent" size="big" block onClick={onExit}>
+          Retour au village
+        </KkButton>
       </div>
-    </div>
+    </main>
   );
 }
