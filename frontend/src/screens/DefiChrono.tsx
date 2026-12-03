@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Delete, Pause, Play, Timer, X } from "lucide-react";
+import { Check, Pause, Play, Timer, X } from "lucide-react";
+import { IconButton, IconToolbar, KkButton } from "@/components/kit";
+import { Tooltip } from "@/components/ui/tooltip";
+import { NumericPad } from "../components/NumericPad";
+import { Mascotte } from "../components/Mascotte";
 import { Spinner } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { AvatarView } from "../domain/avatars";
@@ -253,56 +257,50 @@ export function DefiChrono({
   // ------------------------------- Rendus --------------------------------
   if (stage === "loading") {
     return (
-      <div className="kk-page kk-center">
+      <main className="kk-page kk-center" aria-busy="true">
         <Spinner />
-      </div>
+      </main>
     );
   }
 
   if (stage === "choose") {
     return (
-      <div className="kk-page kk-center">
-        <div className="kk-container" style={{ maxWidth: 520 }}>
-          <div className="kk-card kk-stack">
-            <div className="kk-row" style={{ alignItems: "center" }}>
-              <Timer size={28} aria-hidden="true" />
-              <h1 style={{ margin: 0 }}>Défi chrono</h1>
-            </div>
-            {themes.length === 0 ? (
-              <>
-                <p className="kk-lead">
-                  Continue tes séances, le défi arrive bientôt&nbsp;! Tu pourras
-                  jouer dès que tu maîtrises bien une famille de calculs.
-                </p>
-                <button className="kk-btn kk-btn--accent kk-btn--block" onClick={onExit}>
-                  Retour à mon village
-                </button>
-              </>
-            ) : (
-              <>
-                <p className="kk-lead" style={{ margin: 0 }}>
-                  {DEFI_DUREE_S} secondes, un maximum de bonnes réponses. Choisis
-                  ton défi&nbsp;:
-                </p>
-                <div className="kk-stack">
-                  {themes.map((t) => (
-                    <button
-                      key={t.theme.id}
-                      className="kk-btn kk-btn--accent kk-btn--big kk-btn--block"
-                      onClick={() => startTheme(t)}
-                    >
-                      {t.theme.label}
-                    </button>
-                  ))}
-                </div>
-                <button className="kk-btn kk-btn--block" onClick={onExit}>
-                  Plus tard
-                </button>
-              </>
-            )}
-          </div>
+      <main className="kk-page kk-center">
+        <div className="kk-seance-end kk-defi-choose">
+          <Mascotte expression={themes.length === 0 ? "encourage" : "ballon"} taille={128} className="kk-mascotte--centre" />
+          <h1 className="kk-seance-end__title kk-defi-choose__title">
+            <Timer aria-hidden="true" /> Défi chrono
+          </h1>
+          {themes.length === 0 ? (
+            <>
+              <p className="kk-seance-end__lead">
+                Continue tes séances, le défi arrive bientôt&nbsp;! Tu pourras
+                jouer dès que tu maîtrises bien une famille de calculs.
+              </p>
+              <KkButton variant="accent" size="big" block onClick={onExit}>
+                Retour à mon village
+              </KkButton>
+            </>
+          ) : (
+            <>
+              <p className="kk-seance-end__lead">
+                {DEFI_DUREE_S} secondes, un maximum de bonnes réponses. Choisis
+                ton défi&nbsp;:
+              </p>
+              <div className="kk-defi-choose__list">
+                {themes.map((t) => (
+                  <KkButton key={t.theme.id} variant="accent" size="big" block onClick={() => startTheme(t)}>
+                    {t.theme.label}
+                  </KkButton>
+                ))}
+              </div>
+              <KkButton variant="secondary" block onClick={onExit}>
+                Plus tard
+              </KkButton>
+            </>
+          )}
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -311,40 +309,42 @@ export function DefiChrono({
     const record = result?.record ?? score;
     const nouveau = result?.nouveau_record ?? false;
     return (
-      <div className="kk-page kk-center">
-        <div className="kk-container" style={{ maxWidth: 520, textAlign: "center" }}>
-          <div className="kk-card kk-stack">
-            <div style={{ fontSize: "3rem" }} aria-hidden="true">{nouveau ? "🏆" : "🎉"}</div>
-            {limite ? (
-              <h1>Pause&nbsp;! Reviens un peu plus tard.</h1>
-            ) : nouveau ? (
-              <h1>Nouveau record&nbsp;!</h1>
-            ) : (
-              <h1>Bravo, {score} bonne{score > 1 ? "s" : ""} réponse{score > 1 ? "s" : ""}&nbsp;!</h1>
+      <main className="kk-page kk-center">
+        <div className="kk-seance-end">
+          <Mascotte
+            expression={limite ? "fatiguee" : nouveau ? "bravo" : "joie"}
+            taille={144}
+            className="kk-mascotte--centre kk-seance-end__mascotte"
+          />
+          {limite ? (
+            <h1 className="kk-seance-end__title">Pause&nbsp;! Reviens un peu plus tard.</h1>
+          ) : nouveau ? (
+            <h1 className="kk-seance-end__title">Nouveau record&nbsp;!</h1>
+          ) : (
+            <h1 className="kk-seance-end__title">Bravo, {score} bonne{score > 1 ? "s" : ""} réponse{score > 1 ? "s" : ""}&nbsp;!</h1>
+          )}
+          <p className="kk-seance-end__lead">
+            {nouveau
+              ? `Tu as battu ton record avec ${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} !`
+              : `Ton record sur ce défi : ${record}.`}
+          </p>
+          {result && result.credit > 0 && (
+            <span className="kk-money">
+              <u.MonnaieIcon size={22} /> +{result.credit} {u.monnaie}
+            </span>
+          )}
+          <div className="kk-defi-choose__list">
+            {current && !limite && (
+              <KkButton variant="accent" size="big" block onClick={() => startTheme(current)}>
+                Rejouer
+              </KkButton>
             )}
-            <p className="kk-lead" style={{ margin: "0 auto" }}>
-              {nouveau
-                ? `Tu as battu ton record avec ${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} !`
-                : `Ton record sur ce défi : ${record}.`}
-            </p>
-            {result && result.credit > 0 && (
-              <span className="kk-money" style={{ margin: "0 auto" }}>
-                <u.MonnaieIcon size={22} /> +{result.credit} {u.monnaie}
-              </span>
-            )}
-            <div className="kk-row" style={{ justifyContent: "center" }}>
-              {current && !limite && (
-                <button className="kk-btn kk-btn--accent" onClick={() => startTheme(current)}>
-                  Rejouer
-                </button>
-              )}
-              <button className="kk-btn kk-btn--block" onClick={onExit}>
-                Retour à mon village
-              </button>
-            </div>
+            <KkButton variant="secondary" block onClick={onExit}>
+              Retour à mon village
+            </KkButton>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -364,37 +364,42 @@ export function DefiChrono({
 
   return (
     <div className="kk-seance">
-      <div className="kk-seance__top">
-        <button className="kk-avatar-corner" onClick={onExit} aria-label="Quitter le défi" title="Quitter le défi">
-          <AvatarView avatar={profil.avatar} size={40} />
-        </button>
-        <div
-          className="kk-defi-timer"
-          role="timer"
-          aria-label={`Temps restant : ${secondes} secondes`}
-        >
-          <div className="kk-defi-timer__fill" style={{ width: `${pct}%`, transition: reduced ? "none" : "width 0.1s linear" }} />
+      <header className="kk-seance__top">
+        <Tooltip content="Quitter le défi" side="bottom">
+          <button className="kk-avatar-corner kk-seance__quit" onClick={onExit} aria-label="Quitter le défi">
+            <AvatarView avatar={profil.avatar} size={40} />
+          </button>
+        </Tooltip>
+        <div className="kk-seance__progress">
+          <div
+            className="kk-defi-timer"
+            role="timer"
+            aria-label={`Temps restant : ${secondes} secondes`}
+          >
+            <div className="kk-defi-timer__fill" style={{ width: `${pct}%`, transition: reduced ? "none" : "width 0.1s linear" }} />
+          </div>
         </div>
         <span className="kk-money" aria-label={`${goodCount} bonnes réponses`}>
           <Check size={18} aria-hidden="true" /> {goodCount}
         </span>
-        <button className="kk-icon-btn" onClick={pauseToggle} aria-label={paused ? "Reprendre" : "Pause"} title={paused ? "Reprendre" : "Pause"}>
-          {paused ? <Play size={22} aria-hidden="true" /> : <Pause size={22} aria-hidden="true" />}
-        </button>
-        <ThemeToggle />
-      </div>
+        <IconToolbar label="Outils du défi" className="kk-seance__tools">
+          <IconButton icon={paused ? Play : Pause} label={paused ? "Reprendre" : "Pause"} pressed={paused} onClick={pauseToggle} />
+          <ThemeToggle />
+        </IconToolbar>
+      </header>
 
       <main className="kk-seance__main">
         {paused ? (
-          <div className="kk-card kk-stack" style={{ textAlign: "center", maxWidth: 420, margin: "0 auto" }}>
-            <h2 style={{ margin: 0 }}>Pause</h2>
-            <p className="kk-muted">Tu peux reprendre quand tu veux, rien n'est perdu.</p>
-            <button className="kk-btn kk-btn--accent kk-btn--block" onClick={pauseToggle}>
-              <Play size={18} aria-hidden="true" /> Reprendre
-            </button>
-            <button className="kk-btn kk-btn--block" onClick={() => void finish()}>
-              <X size={18} aria-hidden="true" /> Arrêter le défi
-            </button>
+          <div className="kk-seance-end kk-defi-pause">
+            <Mascotte expression="fatiguee" taille={112} className="kk-mascotte--centre" decorative />
+            <h2 className="kk-seance-end__title">Pause</h2>
+            <p className="kk-seance-end__lead">Tu peux reprendre quand tu veux, rien n'est perdu.</p>
+            <KkButton variant="accent" size="big" block icon={Play} onClick={pauseToggle}>
+              Reprendre
+            </KkButton>
+            <KkButton variant="secondary" block icon={X} onClick={() => void finish()}>
+              Arrêter le défi
+            </KkButton>
           </div>
         ) : !ex ? (
           <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
@@ -405,7 +410,7 @@ export function DefiChrono({
             <PromptView prompt={ex.prompt} val={val} />
 
             {flash ? (
-              <div className={`kk-banner ${flash.correct ? "kk-banner--ok" : "kk-banner--ko"}`} aria-live="polite">
+              <div className={`kk-banner kk-banner--seance ${flash.correct ? "kk-banner--ok" : "kk-banner--ko"}`} aria-live="polite">
                 <span className="kk-banner__title">
                   {flash.correct ? (
                     <><Check size={22} aria-hidden="true" /> Bravo&nbsp;!</>
@@ -436,21 +441,12 @@ export function DefiChrono({
               </div>
             ) : (
               <>
-                <div className="kk-pad">
-                  {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-                    <button key={d} onClick={() => setVal((v) => (v.length >= 6 ? v : v + d))} aria-label={d}>{d}</button>
-                  ))}
-                  <button onClick={() => setVal((v) => v.slice(0, -1))} aria-label="Effacer"><Delete size={26} aria-hidden="true" /></button>
-                  <button onClick={() => setVal((v) => (v.length >= 6 ? v : v + "0"))} aria-label="0">0</button>
-                  <button
-                    onClick={submitClavier}
-                    disabled={!canValidate}
-                    aria-label="Valider"
-                    style={{ background: "var(--kk-accent)", color: "var(--kk-on-accent)", borderColor: "transparent" }}
-                  >
-                    <Check size={26} aria-hidden="true" />
-                  </button>
-                </div>
+                <NumericPad
+                  onDigit={(d) => setVal((v) => (v.length >= 6 ? v : v + d))}
+                  onDelete={() => setVal((v) => v.slice(0, -1))}
+                  onValidate={submitClavier}
+                  canValidate={canValidate}
+                />
               </>
             )}
           </>
