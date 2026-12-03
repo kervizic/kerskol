@@ -83,3 +83,28 @@ télégraphiques incompréhensibles pour un enfant de 8 ans.
   clip_id et manifest sont strictement ceux de la prod (testé).
 - `asr_parole_v2.py` (PC Windows, CPU) : WER, signes entendus, clip complet.
 - Tests : `python3 -m unittest test_parle_maths test_respelling`.
+
+### Corrections « pourquoi » (03/12, branche `voix-parole-v2-pilote`, pas en prod)
+
+Demande de Manu : chaque correction dit d'abord POURQUOI (l'idée, avec les mots
+de l'école), puis une étape par phrase, puis « Donc … ». Ex. « 55 × 10, c'est
+55 dizaines. 55 dizaines, ça s'écrit 550. On écrit un zéro à la place des
+unités. » (jamais « on ajoute un zéro »).
+
+- Les textes AFFICHÉS sont réécrits dans le front (source unique :
+  `frontend/src/domain/calcul/corrections.ts`, testé sur toutes les valeurs des
+  générateurs). Le texte PARLÉ suit le texte affiché : les anciens gabarits de
+  `parle_maths.py` sont supprimés, seule la passe générique reste (signes en
+  lettres, une phrase par ligne).
+- `data/voix-corrections-v2.json` : les ~1 500 textes affichés qui ont changé
+  (sans voix tant que les sons ne sont pas régénérés). Écrit par le front :
+  `VOIX_WRITE_V2=1 npx vitest run src/lib/voix/couverture.test.ts
+  src/domain/calcul/corrections.test.ts` (écrit aussi
+  `data/exemples-corrections-v2.json`, 3 valeurs par style). Ajouté au catalogue
+  UNIQUEMENT si `KERSKOL_PAROLE_V2` est défini.
+- `styles_corrections_v2.py --ecrire` : classe ces textes par style et écrit
+  `data/cles_corrections_v2.txt` (toutes les clés, génération complète) et
+  `data/cles_pilote_pourquoi_v2.txt` (une correction réelle par style, écoute
+  pilote). `--tableau` : exemple affiché / dit par style.
+- Le garde-fou de couverture voix du front tolère ces textes (et eux seuls)
+  tant qu'ils sont dans la liste : la vider après génération + déploiement.

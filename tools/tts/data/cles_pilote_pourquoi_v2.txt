@@ -1,0 +1,142 @@
+# PILOTE corrections « pourquoi » (03/12) : une correction reelle par style.
+# KERSKOL_PAROLE_V2=<ce fichier>. Regenerer : python3 styles_corrections_v2.py --ecrire
+# Énoncé corrigé (accent seulement)
+txt:6b7e5aa256d15181
+# Table de 2 (double)
+txt:6e925717953b8685
+# Table de 3 (2 fois et encore 1 fois)
+txt:5e907da3b5ab516b
+# Table de 4 (double du double)
+txt:0e7a7d55f55eb5b2
+# Table de 5 (moitié de 10 fois)
+txt:9e6b685cda6e6a9d
+# Tables de 6 et 8 (double de 3 fois / 4 fois)
+txt:8d70ad87ce7a65d1
+# Table de 7 (5 fois et 2 fois)
+txt:caaf6e7511c10c4a
+# Table de 9 (10 fois moins 1 fois)
+txt:5c7109d5b19f9232
+# Combien de fois t dans p
+txt:0d1e84999808d7e3
+# Commutativité
+txt:1bd7fd085196a5af
+# Tables × dizaines (70 × 8, 7 × 80)
+txt:9b81b4703ae976f8
+# × 10
+txt:a067064ed88ea6f8
+# × 100
+txt:cafb15a3fc7dee60
+# × 20 et × 50
+txt:05d87acc8eded89a
+# Double
+txt:7aed6e510d208cbd
+# Moitié
+txt:56b7c1bc57ec1b6f
+# Doubles et presque doubles
+txt:816a24c66b88d29b
+# Addition simple (partir du plus grand)
+txt:1768845582750800
+# Passage par 10
+txt:3e344fd109c6b364
+# Terme manquant (addition à trou)
+txt:a860e64ee240d281
+# Ajouter / enlever des dizaines entières
+txt:99e5c2c9c1acd56c
+# + 9, + 19, − 9
+txt:a3dbce9feb6c8cdb
+# Ordre de grandeur (approximation)
+txt:636c85ecc5fce9da
+# Complément à 10
+txt:7044addac3a9cac9
+# Complément à 100 / 1000 (dizaines ou centaines entières)
+txt:f140a4ec2973b537
+# Complément à 100 / 1000 (par la dizaine suivante)
+txt:60498f63412f54f5
+# Complément à la dizaine / centaine / millier au-dessus
+txt:63452a6323845a7b
+# Division exacte
+txt:6aa800bfb3d2e0a9
+# Division avec reste
+txt:038aa538b82b99d9
+# Addition posée
+txt:94cf9eecae5eccda
+# Soustraction posée
+txt:69ddcb9fdf3e4913
+# Multiplication posée
+txt:927ae4c8a52a99d1
+# Écrire un nombre dicté en lettres
+txt:71db63a0e941d277
+# Décomposer par rang
+txt:73042765df76cac5
+# Valeur d'un chiffre
+txt:4eaf8c8020505dd4
+# Nombre de dizaines / centaines entières
+txt:292214c278a06b6b
+# Comparer deux nombres / deux prix
+txt:949d600bb2d518d5
+# Le plus grand d'une liste
+txt:e91dd36d4f26f54e
+# Centaine juste en dessous (encadrer)
+txt:7b9f5e37b419bb3a
+# Nombre juste avant / après
+txt:4f955f7acb82eecf
+# Suite de 10 en 10, de 100 en 100
+txt:7a8c3cbc6894eac5
+# Droite graduée
+txt:34a757193a1dce05
+# Comparer deux mesures (conversion puis comparaison)
+txt:cd9994196f784e33
+# Problème de mesures (convertir puis calculer)
+txt:81a314a472023ebd
+# Heures en minutes
+txt:f00af9cc85a8aba1
+# Conversion (grande unité vers petite)
+txt:6a5030f51a8c046f
+# Conversion (petite unité vers grande)
+txt:223ccb8f5ed7b056
+# Choisir l'unité
+txt:3477af9dbf7bc6f3
+# Lire l'heure
+txt:5bc418d7f04d29f5
+# Heure de l'après-midi (24 h / 12 h)
+txt:2a336af154c1fcee
+# Durée entre deux heures
+txt:6a2c8add58318176
+# Heure d'arrivée sur l'horloge
+txt:8a9a8f530269f146
+# Lire une règle, une balance, un verre
+txt:da4287ebda746701
+# Fraction : nommer
+txt:db107a43c319d2f7
+# Fraction : colorier
+txt:8de9bfb160c1eb82
+# Fraction : comparer à 1
+txt:566fe7c6d5a8af0f
+# Fraction d'une quantité
+txt:a6f842e92c7cc08a
+# Problème : réunir / ajouter
+txt:ff052dd695e7bc3b
+# Problème : retirer
+txt:47ce256711fea2f1
+# Problème : de plus / de moins
+txt:86c1e620c364cd40
+# Problème : combien au début (avant = fin − reçu)
+txt:1bb3536ffb93aff2
+# Problème : combien au début (au début = reste + donné)
+txt:32a02dfbdac65175
+# Problème : groupes (multiplication)
+txt:fa37c180ea514ea7
+# Problème : partage en parts égales
+txt:d62f62220aa04a71
+# Problème : paquets (combien de fois)
+txt:a29b865bc73aba7c
+# Monnaie : composer une somme
+txt:0b9f61490fba9eb1
+# Monnaie : rendre
+txt:4a493956011f4f85
+# Deux étapes (groupes puis ajout / retrait)
+txt:b421fecfd158f5df
+# Deux étapes (réunir puis enlever / partager)
+txt:e5ce92b2b0367780
+# Deux étapes avec argent (prix total, reste)
+txt:86a14f78c45a9743

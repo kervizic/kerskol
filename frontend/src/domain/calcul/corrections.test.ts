@@ -1,0 +1,373 @@
+// Corrections « pourquoi » (03/12) : chaque gabarit est verifie sur TOUTES les
+// valeurs que les generateurs peuvent produire (ou un large echantillon) :
+// - chaque egalite ecrite « a op b (op c) = d » est recalculee ;
+// - la conclusion « Donc ... » donne le bon resultat ;
+// - pas d'accord faux (« 1 dizaines », « 0 unités »), pas de « on ajoute un zero »,
+//   pas de mot sans accent de la liste noire, au plus un « = » par etape ;
+// - exemples exacts (dont la formulation × 10 / × 100 validee par Manu).
+// Ecrit aussi les EXEMPLES par style pour la voix (VOIX_WRITE_V2=1) :
+// tools/tts/data/exemples-corrections-v2.json (lu par test_parle_maths.py).
+import { describe, it, expect } from "vitest";
+import { writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import * as C from "./corrections";
+import { enLettres } from "./generator";
+import { makeRng, intBetween } from "./rng";
+
+const fmtEspace = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const euro = (c: number) => (c % 100 === 0 ? `${fmtEspace(c / 100)} €` : `${fmtEspace(Math.floor(c / 100))} € ${String(c % 100).padStart(2, "0")}`);
+
+// --- verifications communes ------------------------------------------------
+const NB = String.raw`\d{1,3}(?: \d{3})*`;
+const RE_EGALITE = new RegExp(String.raw`(?<![\d/,])(${NB}(?: [+−×÷] ${NB})+) = (${NB})(?![\d/])`, "g");
+const num = (s: string) => Number(s.replace(/ /g, ""));
+function evalExpr(e: string): number {
+  const t = e.split(/ ([+−×÷]) /);
+  let v = num(t[0]);
+  for (let i = 1; i < t.length; i += 2) {
+    const b = num(t[i + 1]);
+    v = t[i] === "+" ? v + b : t[i] === "−" ? v - b : t[i] === "×" ? v * b : v / b;
+  }
+  return v;
+}
+const LISTE_NOIRE = /\b(unites|Unites|[Rr]esultat|moitie|entieres?|fleche|s'ecrit|apres|epaisseur|piece|partage en deux|complete a)\b|\b(aller|poser|est|complète) a\b|\ba (la dizaine|gauche|poser)\b/;
+const ACCORD_FAUX = /(?<![\d ])[01] (dizaines|centaines|milliers|unités|parts|graduations|chiffres|minutes|paquets|semaines|jours)\b/;
+
+function verifier(t: string, resultat?: number | string): void {
+  expect(t, t).not.toMatch(/undefined|NaN|Infinity|\[object/);
+  expect(t, t).not.toMatch(/ajout\w* (un|deux|des|trois) zéros?/i);
+  expect(t, t).not.toMatch(LISTE_NOIRE);
+  expect(t, t).not.toMatch(ACCORD_FAUX);
+  // chaque egalite ecrite est juste (« + 1 de retenue » compte comme + 1)
+  const calc = t.replace(/ de retenue/g, "");
+  for (const m of calc.matchAll(RE_EGALITE)) {
+    const suite = /^, et il reste (\d+)/.exec(calc.slice((m.index ?? 0) + m[0].length));
+    const div = /^(\d+) ÷ (\d+)$/.exec(m[1]);
+    if (suite && div) {
+      // division avec reste : dividende = diviseur × quotient + reste, reste < diviseur
+      const [n, d, q, r] = [num(div[1]), num(div[2]), num(m[2]), num(suite[1])];
+      expect(d * q + r, `${m[0]}${suite[0]} dans : ${t}`).toBe(n);
+      expect(r, t).toBeLessThan(d);
+    } else expect(evalExpr(m[1]), `${m[0]} dans : ${t}`).toBe(num(m[2]));
+  }
+  // au plus un « = » par etape (une etape = phrase, ou morceau coupe par « : » / « , donc »)
+  for (const etape of t.split(/\. |: |, donc /)) expect((etape.match(/ = /g) ?? []).length, `${etape} dans : ${t}`).toBeLessThanOrEqual(1);
+  if (resultat !== undefined) {
+    const fin = t.slice(t.lastIndexOf("Donc"));
+    expect(t.includes("Donc"), t).toBe(true);
+    expect(fin, t).toContain(String(resultat));
+  }
+}
+
+// --- exemples par style (3 valeurs dont un cas limite) -----------------------
+const EXEMPLES: { style: string; cas: string[] }[] = [
+  { style: "Table de 2 (double)", cas: [C.correctionTable(2, 7), C.correctionTable(2, 1), C.correctionTable(2, 10)] },
+  { style: "Table de 3 (2 fois et encore 1 fois)", cas: [C.correctionTable(3, 6), C.correctionTable(3, 1), C.correctionTable(3, 10)] },
+  { style: "Table de 4 (double du double)", cas: [C.correctionTable(4, 6), C.correctionTable(4, 1), C.correctionTable(4, 10)] },
+  { style: "Table de 5 (moitié de 10 fois)", cas: [C.correctionTable(5, 7), C.correctionTable(5, 1), C.correctionTable(5, 9)] },
+  { style: "Tables de 6 et 8 (double de 3 fois / 4 fois)", cas: [C.correctionTable(6, 7), C.correctionTable(8, 1), C.correctionTable(8, 9)] },
+  { style: "Table de 7 (5 fois et 2 fois)", cas: [C.correctionTable(7, 8), C.correctionTable(7, 1), C.correctionTable(7, 10)] },
+  { style: "Table de 9 (10 fois moins 1 fois)", cas: [C.correctionTable(9, 6), C.correctionTable(9, 1), C.correctionTable(9, 10)] },
+  { style: "Combien de fois t dans p", cas: [C.correctionCombienDeFois(3, 6), C.correctionCombienDeFois(7, 1), C.correctionCombienDeFois(9, 10)] },
+  { style: "Commutativité", cas: [C.correctionCommutativite(7, 3), C.correctionCommutativite(2, 10), C.correctionCommutativite(4, 4)] },
+  { style: "Tables × dizaines (70 × 8, 7 × 80)", cas: [C.correctionTableDizaines(7, 8, "ligne"), C.correctionTableDizaines(7, 8, "colonne"), C.correctionTableDizaines(2, 1, "colonne")] },
+  { style: "× 10", cas: [C.correctionMulFacteur(55, 10), C.correctionMulFacteur(2, 10), C.correctionMulFacteur(99, 10)] },
+  { style: "× 100", cas: [C.correctionMulFacteur(7, 100), C.correctionMulFacteur(51, 100), C.correctionMulFacteur(10, 100)] },
+  { style: "× 20 et × 50", cas: [C.correctionMulFacteur(35, 20), C.correctionMulFacteur(23, 50), C.correctionMulFacteur(2, 50)] },
+  { style: "Double", cas: [C.correctionDouble(7), C.correctionDouble(1), C.correctionDouble(100)] },
+  { style: "Moitié", cas: [C.correctionMoitie(14), C.correctionMoitie(2), C.correctionMoitie(100)] },
+  { style: "Doubles et presque doubles", cas: [C.correctionDoublePresque(4, 5), C.correctionDoublePresque(1, 2), C.correctionDoublePresque(8, 8)] },
+  { style: "Addition simple (partir du plus grand)", cas: [C.correctionPlusGrand(2, 7), C.correctionPlusGrand(1, 8), C.correctionPlusGrand(4, 4)] },
+  { style: "Passage par 10", cas: [C.correctionPassage10(8, 9), C.correctionPassage10(9, 3), C.correctionPassage10(6, 4)] },
+  { style: "Terme manquant (addition à trou)", cas: [C.correctionTermeManquant(7, 13, true), C.correctionTermeManquant(9, 18, false), C.correctionTermeManquant(2, 11, true)] },
+  { style: "Ajouter / enlever des dizaines entières", cas: [C.correctionDizainesEntieres(31, 40, true), C.correctionDizainesEntieres(43, 30, false), C.correctionDizainesEntieres(89, 40, true)] },
+  { style: "+ 9, + 19, − 9", cas: [C.correctionProcheDizaine(47, 9), C.correctionProcheDizaine(17, 19), C.correctionProcheDizaine(10, -9)] },
+  { style: "Ordre de grandeur (approximation)", cas: [C.correctionOrdreGrandeur(369, 72, false), C.correctionOrdreGrandeur(160, 55, true), C.correctionOrdreGrandeur(995, 95, true)] },
+  { style: "Complément à 10", cas: [C.correctionComplementCible(2, 10), C.correctionComplementCible(9, 10), C.correctionComplementCible(5, 10)] },
+  { style: "Complément à 100 / 1000 (dizaines ou centaines entières)", cas: [C.correctionComplementCible(20, 100), C.correctionComplementCible(90, 100), C.correctionComplementCible(500, 1000)] },
+  { style: "Complément à 100 / 1000 (par la dizaine suivante)", cas: [C.correctionComplementCible(19, 100), C.correctionComplementCible(99, 100), C.correctionComplementCible(370, 1000)] },
+  { style: "Complément à la dizaine / centaine / millier au-dessus", cas: [C.correctionComplementRang(46, 50, 10), C.correctionComplementRang(702, 800, 100), C.correctionComplementRang(5837, 6000, 1000)] },
+  { style: "Division exacte", cas: [C.correctionDivisionExacte(18, 2), C.correctionDivisionExacte(5, 5), C.correctionDivisionExacte(50, 5)] },
+  { style: "Division avec reste", cas: [C.correctionDivisionReste(11, 5), C.correctionDivisionReste(78, 2), C.correctionDivisionReste(45, 50)] },
+  { style: "Addition posée", cas: [C.correctionAdditionPosee([497, 345]), C.correctionAdditionPosee([30, 47]), C.correctionAdditionPosee([5958, 8585])] },
+  { style: "Soustraction posée", cas: [C.correctionSoustractionPosee(64, 27), C.correctionSoustractionPosee(84, 21), C.correctionSoustractionPosee(5003, 7)] },
+  { style: "Multiplication posée", cas: [C.correctionMultiplicationPosee(576, 4), C.correctionMultiplicationPosee(31, 3), C.correctionMultiplicationPosee(999, 9)] },
+  { style: "Écrire un nombre dicté en lettres", cas: [C.correctionEcrire(253, enLettres(253)), C.correctionEcrire(5006, enLettres(5006)), C.correctionEcrire(21, enLettres(21))] },
+  { style: "Décomposer par rang", cas: [C.correctionDecomposer(1186, 4), C.correctionDecomposer(250, 3), C.correctionDecomposer(1000, 4)] },
+  { style: "Valeur d'un chiffre", cas: [C.correctionValeurChiffre(4528, 100), C.correctionValeurChiffre(3071, 10), C.correctionValeurChiffre(1236, 1)] },
+  { style: "Nombre de dizaines / centaines entières", cas: [C.correctionCompterRangs(4435, 100), C.correctionCompterRangs(1307, 10), C.correctionCompterRangs(100, 100)] },
+  { style: "Comparer deux nombres", cas: [C.correctionComparer(1850, 1849), C.correctionComparer(84, 100), C.correctionComparer(98, 98)] },
+  { style: "Le plus grand d'une liste", cas: [C.correctionRanger([3695, 7212, 6562]), C.correctionRanger([7322, 7301, 1450]), C.correctionRanger([999, 1000, 87])] },
+  { style: "Centaine juste en dessous (encadrer)", cas: [C.correctionEncadrer(5085, 100), C.correctionEncadrer(101, 100), C.correctionEncadrer(9999, 1000)] },
+  { style: "Nombre juste avant / après", cas: [C.correctionVoisin(182, true), C.correctionVoisin(1000, false), C.correctionVoisin(999, true)] },
+  { style: "Suite de 10 en 10, de 100 en 100", cas: [C.correctionBond(1806, 10, true), C.correctionBond(1996, 10, true), C.correctionBond(105, 100, false)] },
+  { style: "Droite graduée", cas: [C.correctionDroite(0, 100, 900), C.correctionDroite(300, 100, 400), C.correctionDroite(2000, 1000, 9000)] },
+  { style: "Conversion (grande unité vers petite)", cas: [C.correctionConversion(2, "kg", "g", 1000), C.correctionConversion(1, "m", "cm", 100), C.correctionConversion(3, { s: "semaine", p: "semaines" }, { s: "jour", p: "jours" }, 7)] },
+  { style: "Conversion (petite unité vers grande)", cas: [C.correctionConversionInverse(3, "m", "cm", 100), C.correctionConversionInverse(1, { s: "semaine", p: "semaines" }, { s: "jour", p: "jours" }, 7), C.correctionConversionInverse(25, "cm", "mm", 10)] },
+  { style: "Comparer deux mesures (conversion puis comparaison)", cas: [C.correctionComparerMesures(3, "m", 118, "cm", 100), C.correctionComparerMesures(1, "km", 3786, "m", 1000), C.correctionComparerMesures(2, "m", 200, "cm", 100)] },
+  { style: "Choisir l'unité", cas: [C.correctionUnite("la hauteur d'une porte", "m"), C.correctionUnite("l'épaisseur d'un cahier", "mm"), C.correctionUnite("une cuillère de sirop", "mL")] },
+  { style: "Lire l'heure", cas: [C.correctionLireHeure(7, 30), C.correctionLireHeure(12, 0), C.correctionLireHeure(12, 1)] },
+  { style: "Heure de l'après-midi (24 h / 12 h)", cas: [C.correctionApresMidi(14, true), C.correctionApresMidi(13, false), C.correctionApresMidi(18, true)] },
+  { style: "Heures en minutes", cas: [C.correctionConversion(2, "h", "min", 60), C.correctionConversion(1, "h", "min", 60), C.correctionHeuresEtDemie(1)] },
+  { style: "Durée entre deux heures", cas: [C.correctionDuree(11, 5, 12, 45), C.correctionDuree(16, 45, 17, 30), C.correctionDuree(12, 20, 12, 45)] },
+  { style: "Heure d'arrivée sur l'horloge", cas: [C.correctionArrivee(8, 30, 75), C.correctionArrivee(11, 30, 150), C.correctionArrivee(5, 15, 45)] },
+  { style: "Lire une règle, une balance, un verre", cas: [C.correctionRegle(10), C.correctionBalance(200), C.correctionVerre(70)] },
+  { style: "Fraction : nommer", cas: [C.correctionFractionNommer(2, 5), C.correctionFractionNommer(1, 2), C.correctionFractionNommer(9, 10)] },
+  { style: "Fraction : colorier", cas: [C.correctionFractionColorier(2, 3), C.correctionFractionColorier(1, 4), C.correctionFractionColorier(4, 5)] },
+  { style: "Fraction : comparer à 1", cas: [C.correctionFractionComparer1(4, 5), C.correctionFractionComparer1(10, 10), C.correctionFractionComparer1(6, 4)] },
+  { style: "Fraction d'une quantité", cas: [C.correctionFractionQuantite("le quart de", 4, 16), C.correctionFractionQuantite("la moitié de", 2, 4), C.correctionFractionQuantite("le dixième de", 10, 100)] },
+  { style: "Problème : réunir / ajouter", cas: [C.correctionProblemeAddSub("reunion", 12, 1), C.correctionProblemeAddSub("ajout", 5, 1), C.correctionProblemeAddSub("reunion", 965, 355, fmtEspace)] },
+  { style: "Problème : retirer", cas: [C.correctionProblemeAddSub("retrait", 13, 6), C.correctionProblemeAddSub("retrait", 2, 1), C.correctionProblemeAddSub("retrait", 1000, 999, fmtEspace)] },
+  { style: "Problème : de plus / de moins", cas: [C.correctionProblemeAddSub("de_plus", 52, 35), C.correctionProblemeAddSub("de_moins", 74, 19), C.correctionProblemeAddSub("de_moins", 4, 1)] },
+  { style: "Problème : combien au début (avant = fin − reçu)", cas: [C.correctionProblemeAddSub("etat_recu", 929, 252), C.correctionProblemeAddSub("etat_recu", 6, 1), C.correctionProblemeAddSub("etat_recu", 1000, 999, fmtEspace)] },
+  { style: "Problème : combien au début (au début = reste + donné)", cas: [C.correctionProblemeAddSub("etat_don", 475, 238), C.correctionProblemeAddSub("etat_don", 1, 1), C.correctionProblemeAddSub("etat_don", 600, 500, fmtEspace)] },
+  { style: "Problème : groupes (multiplication)", cas: [C.correctionProblemeMultDiv("groupement", 10, 2), C.correctionProblemeMultDiv("groupement", 2, 9), C.correctionProblemeMultDiv("fois_plus", 7, 5)] },
+  { style: "Problème : partage en parts égales", cas: [C.correctionProblemeMultDiv("partage", 18, 3), C.correctionProblemeMultDiv("partage", 4, 2), C.correctionProblemeMultDiv("partage", 90, 9)] },
+  { style: "Problème : paquets (combien de fois)", cas: [C.correctionProblemeMultDiv("quotition", 18, 3), C.correctionProblemeMultDiv("quotition", 4, 2), C.correctionProblemeMultDiv("quotition", 90, 9)] },
+  { style: "Monnaie : composer une somme", cas: [C.correctionComposer(2350, euro), C.correctionComposer(1000, euro), C.correctionComposer(710, euro)] },
+  { style: "Monnaie : rendre", cas: [C.correctionRendre(100, 85), C.correctionRendre(5, 4), C.correctionRendre(50, 49)] },
+  { style: "Monnaie : comparer deux prix", cas: [C.correctionComparer(63, 72, "€"), C.correctionComparer(55, 9, "€"), C.correctionComparer(14, 14, "€")] },
+  { style: "Deux étapes (groupes puis ajout / retrait)", cas: [C.correctionDeuxEtapes("mul_add", 5, 2, 5), C.correctionDeuxEtapes("mul_sub", 3, 4, 7), C.correctionDeuxEtapes("mul_sub", 2, 2, 3)] },
+  { style: "Deux étapes (réunir puis enlever / partager)", cas: [C.correctionDeuxEtapes("add_sub", 18, 96, 21), C.correctionDeuxEtapes("add_div", 10, 8, 2), C.correctionDeuxEtapes("add_sub", 2, 2, 3)] },
+  { style: "Deux étapes avec argent (prix total, reste)", cas: [C.correctionDeuxEtapes("mul_rsub", 10, 2, 50), C.correctionDeuxEtapes("add_rsub", 19, 44, 100), C.correctionDeuxEtapes("mul_rsub", 2, 2, 5)] },
+  { style: "Problème de mesures (convertir puis calculer)", cas: [C.correctionMesureAjoutRetrait(2, "h", "min", 60, 33, false), C.correctionMesureAjoutRetrait(1, "kg", "g", 1000, 792, true, fmtEspace), C.correctionMesureProduit(3, 2, "cm")] },
+];
+
+describe("corrections « pourquoi » : exemples", () => {
+  it("formulation × 10 et × 100 validee par Manu (03/12)", () => {
+    expect(C.correctionMulFacteur(55, 10)).toBe("55 × 10, c'est 55 dizaines. 55 dizaines, ça s'écrit 550. On écrit un zéro à la place des unités.");
+    expect(C.correctionMulFacteur(7, 100)).toBe("7 × 100, c'est 7 centaines. 7 centaines, ça s'écrit 700. On écrit deux zéros : un pour les dizaines, un pour les unités.");
+  });
+  it("retenue : jamais annoncee quand il n'y en a pas (bug « 0 + 7 = 7, je retiens 1 »)", () => {
+    const t = C.correctionAdditionPosee([30, 47]);
+    expect(t).not.toMatch(/retiens/);
+    expect(t).toContain("Unités : 0 + 7 = 7. Je pose 7.");
+    expect(C.correctionAdditionPosee([497, 345])).toContain("12 unités, c'est 1 dizaine et 2 unités : je pose 2 et je retiens 1.");
+  });
+  it("4435 : le reste est dit (plus de « 4435 ÷ 100 = 44 » seul)", () => {
+    expect(C.correctionCompterRangs(4435, 100)).toContain("4435, c'est 44 centaines et 35 unités.");
+    expect(C.correctionCompterRangs(4435, 100)).toContain("Donc il y a 44 centaines entières.");
+  });
+  it("accords au singulier (1 millier, 1 centaine, 0 unité)", () => {
+    expect(C.correctionDecomposer(1186, 4)).toContain("1 millier, 1 centaine, 8 dizaines et 6 unités");
+    expect(C.correctionDecomposer(250, 3)).toContain("0 unité");
+  });
+  it("monnaie : on donne pour payer (plus « On paie 100 € pour 85 € »)", () => {
+    expect(C.correctionRendre(100, 85)).toBe("On donne 100 € pour payer 85 €. On rend ce qui a été donné en trop : 100 − 85 = 15. Donc on rend 15 €.");
+  });
+  it("soustraction posee : echange a travers un zero", () => {
+    expect(C.correctionSoustractionPosee(5003, 7)).toContain("Il n'y a pas de dizaine en haut : j'échange 1 millier contre 10 centaines, puis 1 centaine contre 10 dizaines, puis 1 dizaine contre 10 unités.");
+  });
+  it("chaque style : 3 valeurs dont un cas limite, toutes justes", () => {
+    for (const e of EXEMPLES) {
+      expect(e.cas.length, e.style).toBeGreaterThanOrEqual(3);
+      for (const t of e.cas) verifier(t);
+    }
+    if (process.env.VOIX_WRITE_V2) {
+      const out = fileURLToPath(new URL("../../../../tools/tts/data/exemples-corrections-v2.json", import.meta.url));
+      writeFileSync(out, JSON.stringify(EXEMPLES, null, 2) + "\n", "utf8");
+    }
+  });
+});
+
+describe("corrections « pourquoi » : toutes les valeurs des generateurs", () => {
+  it("tables, commutativite, combien de fois, derives", () => {
+    for (let t = 2; t <= 9; t++)
+      for (let f = 0; f <= 10; f++) {
+        verifier(C.correctionTable(t, f), `${t} × ${f} = ${t * f}`);
+        if (f === 0) continue;
+        verifier(C.correctionCombienDeFois(t, f), `${f} fois ${t} dans ${t * f}`);
+        verifier(C.correctionCommutativite(t, f), `${t * f}`);
+        verifier(C.correctionTableDizaines(t, f, "ligne"), `${t * 10} × ${f} = ${t * f * 10}`);
+        verifier(C.correctionTableDizaines(t, f, "colonne"), `${t} × ${f * 10} = ${t * f * 10}`);
+      }
+  });
+  it("× 10, × 100, × 20, × 50", () => {
+    for (let a = 1; a <= 99; a++)
+      for (const f of [10, 100, 20, 50]) {
+        const t = C.correctionMulFacteur(a, f);
+        verifier(t);
+        expect(t).toContain(String(a * f));
+      }
+  });
+  it("doubles, moities, additions de calcul mental", () => {
+    for (let n = 1; n <= 100; n++) verifier(C.correctionDouble(n), `le double de ${n}, c'est ${2 * n}`);
+    for (let n = 2; n <= 100; n += 2) verifier(C.correctionMoitie(n), `la moitié de ${n}, c'est ${n / 2}`);
+    for (let a = 1; a <= 10; a++) {
+      verifier(C.correctionDoublePresque(a, a), `${2 * a}`);
+      verifier(C.correctionDoublePresque(a, a + 1), `${2 * a + 1}`);
+    }
+    for (let a = 1; a <= 9; a++)
+      for (let b = 1; b <= 9; b++) {
+        verifier(C.correctionPlusGrand(a, b), `${a + b}`);
+        verifier(C.correctionPassage10(a, b), `${a + b}`);
+      }
+    for (let s = 11; s <= 18; s++)
+      for (let c = 2; c <= 9; c++)
+        for (const g of [true, false]) verifier(C.correctionTermeManquant(c, s, g), `${s}`);
+    for (let a = 10; a <= 129; a++)
+      for (let b = 10; b <= 40; b += 10) {
+        verifier(C.correctionDizainesEntieres(a, b, true), `${a} + ${b} = ${a + b}`);
+        if (a >= b) verifier(C.correctionDizainesEntieres(a, b, false), `${a} − ${b} = ${a - b}`);
+      }
+    for (let a = 10; a <= 89; a++) {
+      verifier(C.correctionProcheDizaine(a, 9), `${a + 9}`);
+      verifier(C.correctionProcheDizaine(a, 19), `${a + 19}`);
+      verifier(C.correctionProcheDizaine(a, -9), `${a - 9}`);
+    }
+    const r10 = (n: number) => Math.round(n / 10) * 10;
+    for (let a = 100; a <= 999; a++)
+      for (let b = 11; b <= 99; b += 7) {
+        verifier(C.correctionOrdreGrandeur(a, b, true), `${r10(a) + r10(b)}`);
+        if (r10(a) >= r10(b)) verifier(C.correctionOrdreGrandeur(a, b, false), `${r10(a) - r10(b)}`);
+      }
+  });
+  it("complements", () => {
+    for (let n = 1; n <= 9; n++) verifier(C.correctionComplementCible(n, 10), `${10 - n}`);
+    for (let n = 1; n <= 99; n++) verifier(C.correctionComplementCible(n, 100), `${n} + ${100 - n} = 100`);
+    for (let n = 10; n <= 990; n += 10) verifier(C.correctionComplementCible(n, 1000), `${n} + ${1000 - n} = 1000`);
+    for (const [step, lo, hi] of [[10, 41, 98], [100, 410, 990], [1000, 4100, 9900]])
+      for (let n = lo; n <= hi; n++) {
+        const target = Math.floor(n / step) * step + step;
+        verifier(C.correctionComplementRang(n, target, step), `${n} + ${target - n} = ${target}`);
+      }
+  });
+  it("divisions", () => {
+    for (let d = 2; d <= 9; d++) for (let q = 1; q <= 10; q++) verifier(C.correctionDivisionExacte(d * q, d), `${d * q} ÷ ${d} = ${q}`);
+    for (const d of [2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 100])
+      for (let n = 0; n <= 999; n++) verifier(C.correctionDivisionReste(n, d), `${n} ÷ ${d} = ${Math.floor(n / d)}, et il reste ${n % d}`);
+  });
+  it("operations posees", () => {
+    const rng = makeRng(2024);
+    for (let i = 0; i < 4000; i++) {
+      const k = i % 3 === 0 ? 3 : 2;
+      const terms = Array.from({ length: k }, () => intBetween(rng, 10, i % 2 ? 9999 : 999));
+      verifier(C.correctionAdditionPosee(terms), `${terms.join(" + ")} = ${terms.reduce((s, t) => s + t, 0)}`);
+      let a = intBetween(rng, 10, 9999);
+      let b = intBetween(rng, 10, 9999);
+      if (a < b) [a, b] = [b, a];
+      verifier(C.correctionSoustractionPosee(a, b), `${a} − ${b} = ${a - b}`);
+    }
+    for (const [a, b] of [[5003, 7], [1000, 1], [100, 99], [4444, 4444], [9000, 8999], [10, 10]])
+      verifier(C.correctionSoustractionPosee(a, b), `${a} − ${b} = ${a - b}`);
+    for (let a = 10; a <= 999; a++) for (let b = 2; b <= 9; b++) verifier(C.correctionMultiplicationPosee(a, b), `${a} × ${b} = ${a * b}`);
+  });
+  it("numeration", () => {
+    for (let n = 1; n <= 9999; n++) {
+      verifier(C.correctionEcrire(n, enLettres(n)), `ça s'écrit ${n}`);
+      verifier(C.correctionValeurChiffre(n, [1, 10, 100, 1000][n % 4]));
+      if (n >= 10) verifier(C.correctionCompterRangs(n, 10), `${Math.floor(n / 10)} dizaine`);
+      if (n >= 100) verifier(C.correctionCompterRangs(n, 100), `${Math.floor(n / 100)} centaine`);
+      if (n >= 100 && n <= 999) verifier(C.correctionDecomposer(n, 3), `${n}, c'est`);
+      if (n >= 1000) verifier(C.correctionDecomposer(n, 4), `${n}, c'est`);
+      if (n > 100 && n % 100 !== 0) verifier(C.correctionEncadrer(n, 100), `${n - (n % 100)}`);
+      if (n > 1000 && n % 1000 !== 0) verifier(C.correctionEncadrer(n, 1000), `${n - (n % 1000)}`);
+      verifier(C.correctionVoisin(n, true), `${n + 1}`);
+      verifier(C.correctionVoisin(n, false), `${n - 1}`);
+      for (const pas of [10, 100, 1000]) {
+        if (n + pas <= 10000) verifier(C.correctionBond(n, pas, true), `${n} + ${pas} = ${n + pas}`);
+        if (n >= pas) verifier(C.correctionBond(n, pas, false), `${n} − ${pas} = ${n - pas}`);
+      }
+    }
+    for (let a = 0; a <= 120; a++)
+      for (let b = 0; b <= 120; b++) {
+        const s = a < b ? "<" : a > b ? ">" : "=";
+        verifier(C.correctionComparer(a, b), `${a} ${s} ${b}`);
+        verifier(C.correctionComparer(a, b, "€"), `${a} € ${s} ${b} €`);
+      }
+    const rng = makeRng(7);
+    for (let i = 0; i < 3000; i++) {
+      const a = intBetween(rng, 0, 9999);
+      const b = i % 3 ? intBetween(rng, 0, 9999) : a + [-100, -10, -1, 1, 10, 100][i % 6];
+      if (b < 0) continue;
+      const s = a < b ? "<" : a > b ? ">" : "=";
+      verifier(C.correctionComparer(a, b), `${a} ${s} ${b}`);
+      const list = [...new Set([intBetween(rng, 1000, 9999), intBetween(rng, 1000, 9999), i % 2 ? intBetween(rng, 1000, 9999) : intBetween(rng, 10, 999)])];
+      verifier(C.correctionRanger(list), `le plus grand est ${Math.max(...list)}`);
+    }
+    for (const [step, from0] of [[100, 0], [100, 300], [1000, 0]])
+      for (let k = 1; k <= 9; k++) verifier(C.correctionDroite(from0, step, from0 + k * step), `montre ${from0 + k * step}`);
+  });
+  it("mesures", () => {
+    const paires: [string, string, number][] = [["cm", "mm", 10], ["m", "cm", 100], ["km", "m", 1000], ["kg", "g", 1000], ["L", "cL", 100], ["L", "dL", 10], ["h", "min", 60], ["€", "c", 100]];
+    for (const [g, p, f] of paires)
+      for (let x = 1; x <= 50; x++) {
+        verifier(C.correctionConversion(x, g, p, f), `${x} ${g} = ${x * f} ${p}`);
+        verifier(C.correctionConversionInverse(x, g, p, f), `${x * f} ${p} = ${x} ${g}`);
+        verifier(C.correctionConversion(x, g, p, f, fmtEspace), `${fmtEspace(x * f)} ${p}`);
+        for (let b = 1; b <= 5000; b += 37) {
+          const s = x * f < b ? "<" : x * f > b ? ">" : "=";
+          verifier(C.correctionComparerMesures(x, g, b, p, f), `${x} ${g} ${s} ${b} ${p}`);
+        }
+        verifier(C.correctionComparerMesures(x, g, x * f, p, f), `${x} ${g} = ${x * f} ${p}`);
+      }
+    for (let s = 1; s <= 6; s++) {
+      verifier(C.correctionConversion(s, { s: "semaine", p: "semaines" }, { s: "jour", p: "jours" }, 7), `${s * 7} jours`);
+      verifier(C.correctionConversionInverse(s, { s: "semaine", p: "semaines" }, { s: "jour", p: "jours" }, 7), `= ${s} semaine`);
+    }
+    for (const u of ["mm", "cm", "m", "km", "g", "kg", "mL", "cL", "dL", "L"]) verifier(C.correctionUnite("la longueur d'un crayon", u), `en ${u}.`);
+    for (let h = 1; h <= 12; h++) for (let m = 0; m <= 59; m++) verifier(C.correctionLireHeure(h, m), `il est ${h} h`);
+    for (let h = 13; h <= 18; h++) verifier(C.correctionApresMidi(h, true), `${h - 12} h de l'après-midi`);
+    for (let h = 13; h <= 18; h++) verifier(C.correctionApresMidi(h, false), `c'est ${h} h`);
+    for (let h = 1; h <= 3; h++) verifier(C.correctionHeuresEtDemie(h), `${h * 60 + 30} min`);
+    for (let sH = 7; sH <= 20; sH++)
+      for (let sM = 0; sM < 60; sM += 5)
+        for (let dur = 5; dur <= 180; dur += 5) {
+          const end = sH * 60 + sM + dur;
+          if (end <= 23 * 60) verifier(C.correctionDuree(sH, sM, Math.floor(end / 60), end % 60), `il s'écoule ${dur} min`);
+          const clock = (h: number) => ((h + 11) % 12) + 1;
+          const arr = clock(Math.floor(end / 60));
+          const am = end % 60;
+          verifier(C.correctionArrivee(clock(sH), sM, dur), `l'horloge indique ${am === 0 ? `${arr} h` : `${arr} h ${String(am).padStart(2, "0")}`}`);
+        }
+    for (let v = 1; v <= 20; v++) verifier(C.correctionRegle(v), `${v} cm`);
+    for (let v = 100; v <= 900; v += 100) verifier(C.correctionBalance(v), `${v} g`);
+    for (let v = 10; v <= 90; v += 10) verifier(C.correctionVerre(v), `${v} cL`);
+  });
+  it("fractions", () => {
+    for (const den of [2, 3, 4, 5, 10]) {
+      for (let num = 1; num < den; num++) {
+        verifier(C.correctionFractionNommer(num, den), `${num}/${den}`);
+        verifier(C.correctionFractionColorier(num, den), `${num} part`);
+      }
+      for (let num = 1; num <= den + 2; num++) verifier(C.correctionFractionComparer1(num, den), `${num}/${den}`);
+      for (let k = 2; k <= 12; k++) verifier(C.correctionFractionQuantite("le quart de", den, den * k), `c'est ${k}`);
+    }
+  });
+  it("problemes et monnaie", () => {
+    const rng = makeRng(11);
+    for (let i = 0; i < 3000; i++) {
+      const a = intBetween(rng, 2, 1000);
+      const b = intBetween(rng, 1, a - 1);
+      for (const t of ["ajout", "reunion", "de_plus", "etat_don"]) verifier(C.correctionProblemeAddSub(t, a, b, fmtEspace), fmtEspace(a + b));
+      for (const t of ["retrait", "de_moins", "etat_recu"]) verifier(C.correctionProblemeAddSub(t, a, b, fmtEspace), fmtEspace(a - b));
+      const x = intBetween(rng, 2, 10);
+      const y = intBetween(rng, 2, 9);
+      verifier(C.correctionProblemeMultDiv("groupement", x, y), `${x * y}`);
+      verifier(C.correctionProblemeMultDiv("fois_plus", x, y), `${x * y}`);
+      verifier(C.correctionProblemeMultDiv("partage", x * y, y), `${x}`);
+      verifier(C.correctionProblemeMultDiv("quotition", x * y, y), `${x} paquets`);
+      const c = intBetween(rng, 1, 50);
+      verifier(C.correctionDeuxEtapes("mul_add", x, y, c), `${x * y + c}`);
+      if (c < x * y) verifier(C.correctionDeuxEtapes("mul_sub", x, y, c), `${x * y - c}`);
+      verifier(C.correctionDeuxEtapes("mul_rsub", x, y, x * y + c), `${c} €`);
+      verifier(C.correctionDeuxEtapes("add_rsub", x, y, x + y + c), `${c} €`);
+      verifier(C.correctionDeuxEtapes("add_div", x * y - 1, 1, y), `${x}`);
+      if (c < x + y) verifier(C.correctionDeuxEtapes("add_sub", x, y, c), `${x + y - c}`);
+      verifier(C.correctionMesureProduit(x, y, "g"), `${x * y} g`);
+      verifier(C.correctionMesureAjoutRetrait(x % 5 + 1, "kg", "g", 1000, a, true, fmtEspace), `${fmtEspace((x % 5 + 1) * 1000 + a)} g`);
+      verifier(C.correctionRendre(a + b, a), `${b} €`);
+    }
+    for (let e = 2; e <= 100; e++)
+      for (const ct of [0, 10, 20, 50]) {
+        const t = C.correctionComposer(e * 100 + ct, euro);
+        verifier(t);
+        // la somme proposee fait bien la cible
+        const ex = t.slice(t.indexOf("Par exemple : ") + 14);
+        if (t.includes("Par exemple")) {
+          const tot = [...ex.split(" = ")[0].matchAll(/(\d+) (€|c)/g)].reduce((s, m) => s + Number(m[1]) * (m[2] === "€" ? 100 : 1), 0);
+          expect(tot, t).toBe(e * 100 + ct);
+        }
+      }
+  });
+});

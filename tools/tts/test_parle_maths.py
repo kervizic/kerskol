@@ -1,104 +1,126 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Tests de la parole V2 des corrections de maths (pilote SIGNES-V2, 01/12).
+"""Tests de la parole V2 des corrections de maths.
+
+01/12 : pilote SIGNES-V2 (signes en lettres, une etape par ligne).
+03/12 : corrections « pourquoi » (texte affiche reecrit dans le front,
+frontend/src/domain/calcul/corrections.ts) : le texte parle suit le texte
+affiche, signes en lettres, une phrase par ligne.
 
 Lancer depuis tools/tts : python3 -m unittest test_parle_maths -v
-Cas reels : catalogue complet (data/voix-a-generer.json) + page SIGNES du 01/12.
+Donnees : data/voix-corrections-v2.json (toutes les corrections reecrites, ecrit
+par le front) et data/exemples-corrections-v2.json (3 valeurs par style, dont un
+cas limite, ecrit par corrections.test.ts).
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import unittest
+from pathlib import Path
 
-from catalogue import construire
+from catalogue import cle_texte, construire, corrections_v2
 from nettoyage import nettoyer, nettoyer_parle
 from parle_maths import (P, concerne, fraction, parler_v2, symboles_restants,
                          texte_parle)
 from respelling import respeller
 
+_DATA = Path(__file__).resolve().parent / "data"
 _CLIPS = construire()
-_CORRECTIONS = [c for c in _CLIPS if c["key"].startswith("txt:") and concerne(c["text"])]
+_V2 = corrections_v2()
+_CORRECTIONS = [e["texte"] for e in _V2 if e.get("kind") == "correction"]
+_EXEMPLES = json.loads((_DATA / "exemples-corrections-v2.json").read_text(encoding="utf-8"))
+_LISTE_NOIRE = re.compile(r"\b(unites|Unites|[Rr]esultat|moitie|entieres?|fleche|s'ecrit|apres|epaisseur|piece)\b")
+_ZERO_AJOUTE = re.compile(r"ajout\w* (un|deux|des) zéros?", re.I)
 
 
 def _nombres_affiches(t: str) -> list[str]:
     t = re.sub(r"(?<![\d,])(\d{1,3}) (\d{3})(?!\d)", r"\1\2", nettoyer(t))
     t = re.sub(r"\d+/\d+", " ", t)          # fractions : dites en lettres
-    t = re.sub(r"(?<!\d)0 € (\d+)", r"\1", t)  # 0 € 50 -> 50 centimes
     return re.findall(r"\d+", t)
 
 
-class Catalogue(unittest.TestCase):
-    def test_perimetre_non_vide(self):
-        self.assertGreater(len(_CORRECTIONS), 1000)
-
-    def test_aucun_symbole_dans_le_texte_parle(self):
-        for c in _CORRECTIONS:
-            p = texte_parle(c["text"])
-            self.assertEqual(symboles_restants(p), [], f"{c['text']!r} -> {p!r}")
-
-    def test_resultat_et_nombres_conserves(self):
-        for c in _CORRECTIONS:
-            p = texte_parle(c["text"])
-            dits = re.findall(r"\d+", p)
-            aff = _nombres_affiches(c["text"])
-            if aff:
-                self.assertIn(aff[-1], dits, f"resultat perdu : {c['text']!r} -> {p!r}")
-            for n in aff:
-                if n == "2" and re.search(r"moitié|double", p):
-                    continue  # « ÷ 2 » dit « la moitié », « 2 fois » dit « le double »
-                self.assertIn(n, dits, f"nombre {n} perdu : {c['text']!r} -> {p!r}")
-
-    def test_texte_parle_stable_au_nettoyage(self):
-        for c in _CORRECTIONS:
-            p = texte_parle(c["text"])
-            self.assertEqual(nettoyer_parle(p), p)
-            self.assertTrue(all(l and l[-1] in ".!?" for l in p.split("\n")), p)
-
-    def test_aucun_mot_de_gabarit_sans_accent(self):
-        for c in _CORRECTIONS:
-            p = texte_parle(c["text"])
-            self.assertIsNone(re.search(r"\b(unites|Unites|[Rr]esultat|moitie|entieres|fleche|s'ecrit|apres)\b", p), p)
+def _verifier_parle(test: unittest.TestCase, texte: str) -> str:
+    p = texte_parle(texte)
+    test.assertEqual(symboles_restants(p), [], f"{texte!r} -> {p!r}")
+    dits = re.findall(r"\d+", p)
+    aff = _nombres_affiches(texte)
+    if aff:
+        test.assertIn(aff[-1], dits, f"resultat perdu : {texte!r} -> {p!r}")
+    for n in aff:
+        test.assertIn(n, dits, f"nombre {n} perdu : {texte!r} -> {p!r}")
+    test.assertEqual(nettoyer_parle(p), p)
+    test.assertTrue(all(l and l[-1] in ".!?" for l in p.split("\n")), p)
+    test.assertIsNone(_LISTE_NOIRE.search(p), p)
+    test.assertIsNone(_ZERO_AJOUTE.search(p), p)
+    test.assertIsNone(_ZERO_AJOUTE.search(texte), texte)
+    return p
 
 
-class SignesPage(unittest.TestCase):
-    """Les 15 corrections ecoutees par Manu le 01/12 (votes A_REVOIR_20261201-1300)."""
+class CorrectionsPourquoi(unittest.TestCase):
+    """Toutes les corrections reecrites (catalogue V2) et les exemples par style."""
 
-    def test_egale_et_plus_grand(self):
-        self.assertEqual(texte_parle("3 m = 300 cm. Donc 3 m > 118 cm."),
-                         "3 mètres égale 300 centimètres.\nDonc 3 mètres est plus grand que 118 centimètres.")
+    def test_perimetre(self):
+        self.assertGreater(len(_CORRECTIONS), 1400)
+        for t in _CORRECTIONS:
+            self.assertTrue(concerne(t), t)  # toutes passent en parole V2
 
-    def test_division_dite_divise_par(self):
-        p = texte_parle("Je cherche combien de paquets de 7 dans 14 : 14 ÷ 7 = 2 paquets.")
-        self.assertIn("14 divisé par 7 égale 2.", p)
+    def test_toutes_les_corrections(self):
+        for t in _CORRECTIONS:
+            _verifier_parle(self, t)
 
-    def test_unites_avec_accent_et_fois_dit(self):
-        p = texte_parle("4 × 4 (unites) = 16 (je pose 6, je retiens 1) ; 4 × 8 (dizaines) + 1 = 33 "
-                        "(je pose 3, je retiens 3) ; je pose la retenue 3. Resultat : 336.")
-        self.assertIn("unités", p)
-        self.assertIn("4 fois 4 égale 16.", p)
-        self.assertIn("4 fois 8 égale 32.", p)
-        self.assertTrue(p.endswith("Le résultat est 336."))
-        self.assertGreaterEqual(p.count("\n"), 8)  # une etape par ligne
+    def test_exemples_par_style_trois_valeurs(self):
+        self.assertGreaterEqual(len(_EXEMPLES), 60)
+        for st in _EXEMPLES:
+            self.assertGreaterEqual(len(st["cas"]), 3, st["style"])
+            for t in st["cas"]:
+                p = _verifier_parle(self, t)
+                lignes = p.split("\n")
+                self.assertGreaterEqual(len(lignes), 2, p)  # l'idee puis au moins une etape
+                if st["style"] not in ("× 10", "× 100", "Monnaie : composer une somme"):
+                    # conclusion « Donc ... » (eventuellement suivie de sa reformulation)
+                    self.assertTrue(any(l.startswith("Donc") for l in lignes[-2:]), f"{st['style']} : {p}")
 
-    def test_au_debut_reste_donne_en_vraie_phrase(self):
-        p = texte_parle("au début = reste + donné : 475 + 238 = 713.")
-        self.assertNotIn("reste plusse donné", p)
-        self.assertIn(f"475 {P} 238 égale 713.", p)
+    def test_fois_10_et_100_formulation_de_manu(self):
+        self.assertEqual(texte_parle("55 × 10, c'est 55 dizaines. 55 dizaines, ça s'écrit 550. "
+                                     "On écrit un zéro à la place des unités.").split("\n"), [
+            "55 fois 10, c'est 55 dizaines.", "55 dizaines, ça s'écrit 550.",
+            "On écrit un zéro à la place des unités."])
+        self.assertEqual(texte_parle("7 × 100, c'est 7 centaines. 7 centaines, ça s'écrit 700. On écrit deux "
+                                     "zéros : un pour les dizaines, un pour les unités.").split("\n"), [
+            "7 fois 100, c'est 7 centaines.", "7 centaines, ça s'écrit 700.", "On écrit deux zéros.",
+            "Un pour les dizaines, un pour les unités."])
 
-    def test_table_style_telegraphique_reecrit(self):
-        p = texte_parle("8 fois 5 = 2 fois, 4 fois 5 : 4 × 5 = 20, puis 20 + 20 = 40.")
+    def test_table_de_8(self):
+        self.assertEqual(texte_parle("8 × 5, c'est le double de 4 × 5. 4 × 5 = 20. On double : 20 + 20 = 40. "
+                                     "Donc 8 × 5 = 40.").split("\n"), [
+            "8 fois 5, c'est le double de 4 fois 5.", "4 fois 5 égale 20.", "On double.",
+            f"20 {P} 20 égale 40.", "Donc 8 fois 5 égale 40."])
+
+    def test_retenue_expliquee(self):
+        p = texte_parle("On additionne colonne par colonne, en commençant par les unités. Unités : 7 + 5 = 12. "
+                        "12 unités, c'est 1 dizaine et 2 unités : je pose 2 et je retiens 1. "
+                        "Dizaines : 9 + 4 + 1 de retenue = 14. Je pose 4 et je retiens 1 centaine. "
+                        "Centaines : 4 + 3 + 1 de retenue = 8. Je pose 8. Donc 497 + 345 = 842.")
+        self.assertIn("12 unités, c'est 1 dizaine et 2 unités.\nJe pose 2 et je retiens 1.", p)
+        self.assertIn(f"9 {P} 4 {P} 1 de retenue égale 14.", p)
+        self.assertTrue(p.endswith(f"Donc 497 {P} 345 égale 842."))
+
+    def test_division_avec_reste(self):
+        p = texte_parle("On cherche combien de fois 5 il y a dans 11. 5 × 2 = 10 : ça ne dépasse pas 11. "
+                        "5 × 3 = 15 : c'est trop. Il reste 11 − 10 = 1. Donc 11 ÷ 5 = 2, et il reste 1.")
         self.assertEqual(p.split("\n"), [
-            "8 fois 5, c'est le double de 4 fois 5.", "D'abord, 4 fois 5 égale 20.",
-            "Ensuite, on double.", f"20 {P} 20 égale 40.", "Donc 8 fois 5 égale 40."])
+            "On cherche combien de fois 5 il y a dans 11.", "5 fois 2 égale 10.", "Ça ne dépasse pas 11.",
+            "5 fois 3 égale 15.", "C'est trop.", "11 moins 10 égale 1.", "Il reste 1.",
+            "Donc 11 divisé par 5 égale 2, et il reste 1."])
 
-    def test_moins_et_chaine(self):
-        self.assertEqual(texte_parle("33 − 9 = 33 − 10 + 1 = 23 + 1 = 24.").split("\n"), [
-            f"33 moins 9, c'est comme 33 moins 10, {P} 1.", "33 moins 10 égale 23.", f"23 {P} 1 égale 24."])
-
-    def test_multiple_et_reste(self):
-        p = texte_parle("Le plus grand multiple de 5 sous 11 est 10 (5 × 2). Il reste 11 − 10 = 1.")
-        self.assertIn("11 moins 10 égale 1.\nIl reste 1.", p)
+    def test_comparer_et_mesures(self):
+        p = texte_parle("Pour comparer, on met les deux mesures dans la même unité, en cm. 1 m = 100 cm, donc "
+                        "3 m = 300 cm. 300 cm > 118 cm. Donc 3 m > 118 cm.")
+        self.assertIn("en centimètres.", p)
+        self.assertIn("300 centimètres est plus grand que 118 centimètres.", p)
+        self.assertTrue(p.endswith("Donc 3 mètres est plus grand que 118 centimètres."))
 
     def test_fractions_comme_a_l_ecole(self):
         self.assertEqual(fraction(1, 2), "un demi")
@@ -106,13 +128,43 @@ class SignesPage(unittest.TestCase):
         self.assertEqual(fraction(2, 5), "deux cinquièmes")
         self.assertEqual(fraction(9, 10), "neuf dixièmes")
         self.assertEqual(fraction(1, 3), "un tiers")
-        self.assertIn("C'est deux cinquièmes.", texte_parle(
-            "La figure est partagée en 5 parts égales, 2 sont coloriées : c'est 2/5."))
+        self.assertIn("Donc c'est deux cinquièmes.", texte_parle(
+            "La figure est partagée en 5 parts égales. 2 sont coloriées. Donc c'est 2/5."))
+
+
+class FichiersDeCles(unittest.TestCase):
+    def test_cles_corrections_v2_a_jour(self):
+        attendu = {cle_texte(e["texte"]) for e in _V2}
+        lues = {l.strip() for l in (_DATA / "cles_corrections_v2.txt").read_text(encoding="utf-8").splitlines()
+                if l.strip() and not l.startswith("#")}
+        self.assertEqual(lues, attendu, "relancer : python3 styles_corrections_v2.py --ecrire")
+        pilote = {l.strip() for l in (_DATA / "cles_pilote_pourquoi_v2.txt").read_text(encoding="utf-8").splitlines()
+                  if l.strip() and not l.startswith("#")}
+        self.assertGreaterEqual(len(pilote), 60)
+        self.assertTrue(pilote <= attendu)
+
+    def test_catalogue_v2_contient_les_corrections(self):
+        os.environ["KERSKOL_PAROLE_V2"] = str(_DATA / "cles_pilote_pourquoi_v2.txt")
+        try:
+            clips = {c["key"]: c for c in construire()}
+        finally:
+            del os.environ["KERSKOL_PAROLE_V2"]
+        pilote = [l.strip() for l in (_DATA / "cles_pilote_pourquoi_v2.txt").read_text(encoding="utf-8").splitlines()
+                  if l.startswith("txt:")]
+        multi = 0
+        for k in pilote:
+            self.assertIn(k, clips)
+            multi += "\n" in clips[k]["spoken"]
+        self.assertGreaterEqual(multi, len(pilote) - 1)  # seul l'enonce (accent) reste d'une ligne
 
 
 class ProdInchangee(unittest.TestCase):
     def test_sans_variable_aucun_texte_v2(self):
         self.assertNotIn("KERSKOL_PAROLE_V2", os.environ)
+        cles = {c["key"] for c in _CLIPS}
+        for e in _V2[:50]:
+            k = cle_texte(e["texte"])
+            self.assertNotIn(k, cles)  # les nouvelles corrections n'entrent pas dans le catalogue prod
         for c in _CLIPS:
             self.assertEqual(c["spoken"], respeller(c["key"], c["cat"], c["text"]))
             self.assertNotIn("\n", c["spoken"])

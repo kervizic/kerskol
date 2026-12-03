@@ -27,6 +27,20 @@ from parle_maths import cles_parole_v2, parler_v2
 from respelling import respeller
 
 _DATA = Path(__file__).resolve().parent / "data" / "phrases.json"
+# Corrections de maths reecrites (« pourquoi », 03/12), ecrites par le front
+# (couverture.test.ts, VOIX_WRITE_V2=1) : voix a generer en parole V2.
+CORRECTIONS_V2 = _DATA.parent / "voix-corrections-v2.json"
+
+
+def corrections_v2() -> list[dict]:
+    if not CORRECTIONS_V2.exists():
+        return []
+    return json.loads(CORRECTIONS_V2.read_text(encoding="utf-8"))
+
+
+def cle_texte(texte: str) -> str:
+    """Cle logique d'un clip prose (meme regle que la section 2bis)."""
+    return "txt:" + clip_id(nettoyer(texte))
 
 # sous-ensembles du pilote
 PILOT_DICTEES = [1, 104]
@@ -107,6 +121,16 @@ def construire(pilot: bool = False) -> list[dict]:
     # PILOTE parole V2 (corrections de maths, 01/12) : uniquement les cles du
     # fichier KERSKOL_PAROLE_V2. Sans cette variable : aucun changement.
     v2 = cles_parole_v2()
+    if v2 and not pilot:
+        # Corrections « pourquoi » (03/12) : nouveaux textes affiches, pas encore
+        # en prod -> ajoutes au catalogue SEULEMENT en mode V2.
+        connues = {c["key"] for c in clips}
+        for e in corrections_v2():
+            key = cle_texte(e["texte"])
+            if key not in connues:
+                connues.add(key)
+                clips.append({"key": key, "text": e["texte"], "cat": e.get("cat", "enonce"),
+                              "spoken": respeller(key, e.get("cat", "enonce"), e["texte"])})
     if v2:
         for c in clips:
             if c["key"] in v2:

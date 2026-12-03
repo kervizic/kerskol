@@ -1,0 +1,562 @@
+[
+  {
+    "style": "Table de 2 (double)",
+    "cas": [
+      "2 × 7, c'est le double de 7. On double : 7 + 7 = 14. Donc 2 × 7 = 14.",
+      "2 × 1, c'est le double de 1. On double : 1 + 1 = 2. Donc 2 × 1 = 2.",
+      "2 × 10, c'est le double de 10. On double : 10 + 10 = 20. Donc 2 × 10 = 20."
+    ]
+  },
+  {
+    "style": "Table de 3 (2 fois et encore 1 fois)",
+    "cas": [
+      "3 × 6, c'est 2 fois 6, et encore 1 fois 6. 2 × 6 = 12. 12 + 6 = 18. Donc 3 × 6 = 18.",
+      "3 × 1, c'est 2 fois 1, et encore 1 fois 1. 2 × 1 = 2. 2 + 1 = 3. Donc 3 × 1 = 3.",
+      "3 × 10, c'est 2 fois 10, et encore 1 fois 10. 2 × 10 = 20. 20 + 10 = 30. Donc 3 × 10 = 30."
+    ]
+  },
+  {
+    "style": "Table de 4 (double du double)",
+    "cas": [
+      "4 × 6, c'est le double du double de 6. On double une fois : 6 + 6 = 12. On double encore : 12 + 12 = 24. Donc 4 × 6 = 24.",
+      "4 × 1, c'est le double du double de 1. On double une fois : 1 + 1 = 2. On double encore : 2 + 2 = 4. Donc 4 × 1 = 4.",
+      "4 × 10, c'est le double du double de 10. On double une fois : 10 + 10 = 20. On double encore : 20 + 20 = 40. Donc 4 × 10 = 40."
+    ]
+  },
+  {
+    "style": "Table de 5 (moitié de 10 fois)",
+    "cas": [
+      "5 × 7, c'est la moitié de 10 × 7, car 5 est la moitié de 10. 10 × 7 = 70. La moitié de 70, c'est 35. Donc 5 × 7 = 35.",
+      "5 × 1, c'est la moitié de 10 × 1, car 5 est la moitié de 10. 10 × 1 = 10. La moitié de 10, c'est 5. Donc 5 × 1 = 5.",
+      "5 × 9, c'est la moitié de 10 × 9, car 5 est la moitié de 10. 10 × 9 = 90. La moitié de 90, c'est 45. Donc 5 × 9 = 45."
+    ]
+  },
+  {
+    "style": "Tables de 6 et 8 (double de 3 fois / 4 fois)",
+    "cas": [
+      "6 × 7, c'est le double de 3 × 7. 3 × 7 = 21. On double : 21 + 21 = 42. Donc 6 × 7 = 42.",
+      "8 × 1, c'est le double de 4 × 1. 4 × 1 = 4. On double : 4 + 4 = 8. Donc 8 × 1 = 8.",
+      "8 × 9, c'est le double de 4 × 9. 4 × 9 = 36. On double : 36 + 36 = 72. Donc 8 × 9 = 72."
+    ]
+  },
+  {
+    "style": "Table de 7 (5 fois et 2 fois)",
+    "cas": [
+      "7 × 8, c'est 5 fois 8, et encore 2 fois 8. 5 × 8 = 40. 2 × 8 = 16. 40 + 16 = 56. Donc 7 × 8 = 56.",
+      "7 × 1, c'est 5 fois 1, et encore 2 fois 1. 5 × 1 = 5. 2 × 1 = 2. 5 + 2 = 7. Donc 7 × 1 = 7.",
+      "7 × 10, c'est 5 fois 10, et encore 2 fois 10. 5 × 10 = 50. 2 × 10 = 20. 50 + 20 = 70. Donc 7 × 10 = 70."
+    ]
+  },
+  {
+    "style": "Table de 9 (10 fois moins 1 fois)",
+    "cas": [
+      "9 × 6, c'est 10 fois 6, moins 1 fois 6. 10 × 6 = 60. 60 − 6 = 54. Donc 9 × 6 = 54.",
+      "9 × 1, c'est 10 fois 1, moins 1 fois 1. 10 × 1 = 10. 10 − 1 = 9. Donc 9 × 1 = 9.",
+      "9 × 10, c'est 10 fois 10, moins 1 fois 10. 10 × 10 = 100. 100 − 10 = 90. Donc 9 × 10 = 90."
+    ]
+  },
+  {
+    "style": "Combien de fois t dans p",
+    "cas": [
+      "On cherche combien de fois il faut prendre 3 pour faire 18. 3 × 6 = 18. Donc il y a 6 fois 3 dans 18.",
+      "On cherche combien de fois il faut prendre 7 pour faire 7. 7 × 1 = 7. Donc il y a 1 fois 7 dans 7.",
+      "On cherche combien de fois il faut prendre 9 pour faire 90. 9 × 10 = 90. Donc il y a 10 fois 9 dans 90."
+    ]
+  },
+  {
+    "style": "Commutativité",
+    "cas": [
+      "On peut changer l'ordre dans une multiplication : 3 × 7, c'est pareil que 7 × 3. 7 × 3 = 21. Donc 3 × 7 = 21.",
+      "On peut changer l'ordre dans une multiplication : 10 × 2, c'est pareil que 2 × 10. 2 × 10 = 20. Donc 10 × 2 = 20.",
+      "4 × 4, c'est le double du double de 4. On double une fois : 4 + 4 = 8. On double encore : 8 + 8 = 16. Donc 4 × 4 = 16."
+    ]
+  },
+  {
+    "style": "Tables × dizaines (70 × 8, 7 × 80)",
+    "cas": [
+      "70, c'est 7 dizaines. 70 × 8, c'est 8 fois 7 dizaines. 7 × 8 = 56 : ça fait 56 dizaines. 56 dizaines, ça s'écrit 560. Donc 70 × 8 = 560.",
+      "80, c'est 8 dizaines. 7 × 80, c'est 7 fois 8 dizaines. 7 × 8 = 56 : ça fait 56 dizaines. 56 dizaines, ça s'écrit 560. Donc 7 × 80 = 560.",
+      "10, c'est 1 dizaine. 2 × 10, c'est 2 fois 1 dizaine. 2 × 1 = 2 : ça fait 2 dizaines. 2 dizaines, ça s'écrit 20. Donc 2 × 10 = 20."
+    ]
+  },
+  {
+    "style": "× 10",
+    "cas": [
+      "55 × 10, c'est 55 dizaines. 55 dizaines, ça s'écrit 550. On écrit un zéro à la place des unités.",
+      "2 × 10, c'est 2 dizaines. 2 dizaines, ça s'écrit 20. On écrit un zéro à la place des unités.",
+      "99 × 10, c'est 99 dizaines. 99 dizaines, ça s'écrit 990. On écrit un zéro à la place des unités."
+    ]
+  },
+  {
+    "style": "× 100",
+    "cas": [
+      "7 × 100, c'est 7 centaines. 7 centaines, ça s'écrit 700. On écrit deux zéros : un pour les dizaines, un pour les unités.",
+      "51 × 100, c'est 51 centaines. 51 centaines, ça s'écrit 5100. On écrit deux zéros : un pour les dizaines, un pour les unités.",
+      "10 × 100, c'est 10 centaines. 10 centaines, ça s'écrit 1000. On écrit deux zéros : un pour les dizaines, un pour les unités."
+    ]
+  },
+  {
+    "style": "× 20 et × 50",
+    "cas": [
+      "35 × 20, c'est le double de 35 × 10, car 20, c'est 2 fois 10. 35 × 10 = 350. On double : 350 + 350 = 700. Donc 35 × 20 = 700.",
+      "23 × 50, c'est la moitié de 23 × 100, car 50, c'est la moitié de 100. 23 × 100 = 2300. La moitié de 2300, c'est 1150. Donc 23 × 50 = 1150.",
+      "2 × 50, c'est la moitié de 2 × 100, car 50, c'est la moitié de 100. 2 × 100 = 200. La moitié de 200, c'est 100. Donc 2 × 50 = 100."
+    ]
+  },
+  {
+    "style": "Double",
+    "cas": [
+      "Le double, c'est 2 fois le même nombre. 7 + 7 = 14. Donc le double de 7, c'est 14.",
+      "Le double, c'est 2 fois le même nombre. 1 + 1 = 2. Donc le double de 1, c'est 2.",
+      "Le double, c'est 2 fois le même nombre. 100 + 100 = 200. Donc le double de 100, c'est 200."
+    ]
+  },
+  {
+    "style": "Moitié",
+    "cas": [
+      "La moitié de 14, c'est 14 partagé en 2 parts égales. 7 + 7 = 14. Donc la moitié de 14, c'est 7.",
+      "La moitié de 2, c'est 2 partagé en 2 parts égales. 1 + 1 = 2. Donc la moitié de 2, c'est 1.",
+      "La moitié de 100, c'est 100 partagé en 2 parts égales. 50 + 50 = 100. Donc la moitié de 100, c'est 50."
+    ]
+  },
+  {
+    "style": "Doubles et presque doubles",
+    "cas": [
+      "4 + 5, c'est presque un double, car 5, c'est 4 + 1. Le double de 4, c'est 8. Puis on ajoute 1 : 8 + 1 = 9. Donc 4 + 5 = 9.",
+      "1 + 2, c'est presque un double, car 2, c'est 1 + 1. Le double de 1, c'est 2. Puis on ajoute 1 : 2 + 1 = 3. Donc 1 + 2 = 3.",
+      "8 + 8, c'est le double de 8. Le double de 8, c'est 16. Donc 8 + 8 = 16."
+    ]
+  },
+  {
+    "style": "Addition simple (partir du plus grand)",
+    "cas": [
+      "Je pars du plus grand nombre, 7, car il reste moins à compter. J'avance de 2 : 7 + 2 = 9. Donc 2 + 7 = 9.",
+      "Je pars du plus grand nombre, 8, car il reste moins à compter. J'avance de 1 : 8 + 1 = 9. Donc 1 + 8 = 9.",
+      "4 + 4, c'est le double de 4. Le double de 4, c'est 8. Donc 4 + 4 = 8."
+    ]
+  },
+  {
+    "style": "Passage par 10",
+    "cas": [
+      "On passe par 10, car c'est plus facile. 9, c'est 2 pour aller à 10, et encore 7. 8 + 2 = 10. 10 + 7 = 17. Donc 8 + 9 = 17.",
+      "On passe par 10, car c'est plus facile. 3, c'est 1 pour aller à 10, et encore 2. 9 + 1 = 10. 10 + 2 = 12. Donc 9 + 3 = 12.",
+      "Pour aller de 6 à 10, il faut 4. Donc 6 + 4 = 10."
+    ]
+  },
+  {
+    "style": "Terme manquant (addition à trou)",
+    "cas": [
+      "On cherche ce qu'il faut ajouter à 7 pour faire 13. Pour le trouver, on enlève 7 à 13 : 13 − 7 = 6. Donc 7 + 6 = 13.",
+      "On cherche ce qu'il faut ajouter à 9 pour faire 18. Pour le trouver, on enlève 9 à 18 : 18 − 9 = 9. Donc 9 + 9 = 18.",
+      "On cherche ce qu'il faut ajouter à 2 pour faire 11. Pour le trouver, on enlève 2 à 11 : 11 − 2 = 9. Donc 2 + 9 = 11."
+    ]
+  },
+  {
+    "style": "Ajouter / enlever des dizaines entières",
+    "cas": [
+      "40, c'est 4 dizaines. 31, c'est 3 dizaines et 1 unité. On ajoute les dizaines : 3 + 4 = 7. Les unités ne changent pas. Donc 31 + 40 = 71.",
+      "30, c'est 3 dizaines. 43, c'est 4 dizaines et 3 unités. On enlève les dizaines : 4 − 3 = 1. Les unités ne changent pas. Donc 43 − 30 = 13.",
+      "40, c'est 4 dizaines. 89, c'est 8 dizaines et 9 unités. On ajoute les dizaines : 8 + 4 = 12. Les unités ne changent pas. Donc 89 + 40 = 129."
+    ]
+  },
+  {
+    "style": "+ 9, + 19, − 9",
+    "cas": [
+      "9, c'est 1 de moins que 10 : on ajoute 10, puis on enlève 1, car on en a ajouté 1 de trop. 47 + 10 = 57. 57 − 1 = 56. Donc 47 + 9 = 56.",
+      "19, c'est 1 de moins que 20 : on ajoute 20, puis on enlève 1, car on en a ajouté 1 de trop. 17 + 20 = 37. 37 − 1 = 36. Donc 17 + 19 = 36.",
+      "9, c'est 1 de moins que 10 : on enlève 10, puis on remet 1, car on en a enlevé 1 de trop. 10 − 10 = 0. 0 + 1 = 1. Donc 10 − 9 = 1."
+    ]
+  },
+  {
+    "style": "Ordre de grandeur (approximation)",
+    "cas": [
+      "On arrondit chaque nombre à la dizaine la plus proche. 369 est proche de 370. 72 est proche de 70. 370 − 70 = 300. Donc 369 − 72 est proche de 300.",
+      "On arrondit chaque nombre à la dizaine la plus proche. 160 se termine par 0 : on le garde. 55 est juste au milieu entre 50 et 60 : on arrondit au-dessus, à 60. 160 + 60 = 220. Donc 160 + 55 est proche de 220.",
+      "On arrondit chaque nombre à la dizaine la plus proche. 995 est juste au milieu entre 990 et 1000 : on arrondit au-dessus, à 1000. 95 est juste au milieu entre 90 et 100 : on arrondit au-dessus, à 100. 1000 + 100 = 1100. Donc 995 + 95 est proche de 1100."
+    ]
+  },
+  {
+    "style": "Complément à 10",
+    "cas": [
+      "Pour aller de 2 à 10, on cherche ce qui manque. 2 + 8 = 10. Donc il manque 8.",
+      "Pour aller de 9 à 10, on cherche ce qui manque. 9 + 1 = 10. Donc il manque 1.",
+      "Pour aller de 5 à 10, on cherche ce qui manque. 5 + 5 = 10. Donc il manque 5."
+    ]
+  },
+  {
+    "style": "Complément à 100 / 1000 (dizaines ou centaines entières)",
+    "cas": [
+      "20, c'est 2 dizaines, et 100, c'est 10 dizaines. Il manque 8 dizaines, c'est 80. Donc 20 + 80 = 100.",
+      "90, c'est 9 dizaines, et 100, c'est 10 dizaines. Il manque 1 dizaine, c'est 10. Donc 90 + 10 = 100.",
+      "500, c'est 5 centaines, et 1000, c'est 10 centaines. Il manque 5 centaines, c'est 500. Donc 500 + 500 = 1000."
+    ]
+  },
+  {
+    "style": "Complément à 100 / 1000 (par la dizaine suivante)",
+    "cas": [
+      "On cherche ce qui manque pour aller de 19 à 100. On avance d'abord jusqu'à la dizaine suivante, 20. De 19 à 20, il manque 1. De 20 à 100, il manque 80. 1 + 80 = 81. Donc 19 + 81 = 100.",
+      "On cherche ce qui manque pour aller de 99 à 100. De 99 à 100, il manque 1. Donc 99 + 1 = 100.",
+      "On cherche ce qui manque pour aller de 370 à 1000. On avance d'abord jusqu'à la centaine suivante, 400. De 370 à 400, il manque 30. De 400 à 1000, il manque 600. 30 + 600 = 630. Donc 370 + 630 = 1000."
+    ]
+  },
+  {
+    "style": "Complément à la dizaine / centaine / millier au-dessus",
+    "cas": [
+      "La dizaine juste au-dessus de 46, c'est 50. De 46 à 50, il manque 4. Donc 46 + 4 = 50.",
+      "La centaine juste au-dessus de 702, c'est 800. On avance d'abord jusqu'à la dizaine suivante, 710. De 702 à 710, il manque 8. De 710 à 800, il manque 90. 8 + 90 = 98. Donc 702 + 98 = 800.",
+      "Le millier juste au-dessus de 5837, c'est 6000. On avance d'abord jusqu'à la centaine suivante, 5900. De 5837 à 5900, il manque 63. De 5900 à 6000, il manque 100. 63 + 100 = 163. Donc 5837 + 163 = 6000."
+    ]
+  },
+  {
+    "style": "Division exacte",
+    "cas": [
+      "Pour calculer 18 ÷ 2, on cherche combien de fois 2 il y a dans 18. 2 × 9 = 18. Donc 18 ÷ 2 = 9.",
+      "Pour calculer 5 ÷ 5, on cherche combien de fois 5 il y a dans 5. 5 × 1 = 5. Donc 5 ÷ 5 = 1.",
+      "Pour calculer 50 ÷ 5, on cherche combien de fois 5 il y a dans 50. 5 × 10 = 50. Donc 50 ÷ 5 = 10."
+    ]
+  },
+  {
+    "style": "Division avec reste",
+    "cas": [
+      "On cherche combien de fois 5 il y a dans 11. 5 × 2 = 10 : ça ne dépasse pas 11. 5 × 3 = 15 : c'est trop. Il reste 11 − 10 = 1. Donc 11 ÷ 5 = 2, et il reste 1.",
+      "On cherche combien de fois 2 il y a dans 78. 2 × 39 = 78 : ça tombe juste. Donc 78 ÷ 2 = 39, et il reste 0.",
+      "On cherche combien de fois 50 il y a dans 45. 50 est plus grand que 45 : il n'y est pas une seule fois. Donc 45 ÷ 50 = 0, et il reste 45."
+    ]
+  },
+  {
+    "style": "Addition posée",
+    "cas": [
+      "On additionne colonne par colonne, en commençant par les unités. Unités : 7 + 5 = 12. 12 unités, c'est 1 dizaine et 2 unités : je pose 2 et je retiens 1. Dizaines : 9 + 4 + 1 de retenue = 14. Je pose 4 et je retiens 1 centaine. Centaines : 4 + 3 + 1 de retenue = 8. Je pose 8. Donc 497 + 345 = 842.",
+      "On additionne colonne par colonne, en commençant par les unités. Unités : 0 + 7 = 7. Je pose 7. Dizaines : 3 + 4 = 7. Je pose 7. Donc 30 + 47 = 77.",
+      "On additionne colonne par colonne, en commençant par les unités. Unités : 8 + 5 = 13. 13 unités, c'est 1 dizaine et 3 unités : je pose 3 et je retiens 1. Dizaines : 5 + 8 + 1 de retenue = 14. Je pose 4 et je retiens 1 centaine. Centaines : 9 + 5 + 1 de retenue = 15. Je pose 5 et je retiens 1 millier. Milliers : 5 + 8 + 1 de retenue = 14. Je pose 4 et je retiens 1 dizaine de milliers. Il reste 1 dizaine de milliers de retenue : je l'écris à gauche. Donc 5958 + 8585 = 14543."
+    ]
+  },
+  {
+    "style": "Soustraction posée",
+    "cas": [
+      "On soustrait colonne par colonne, en commençant par les unités. Unités : je ne peux pas enlever 7 à 4. J'échange 1 dizaine contre 10 unités. 14 − 7 = 7. Dizaines : il reste 5 en haut. 5 − 2 = 3. Donc 64 − 27 = 37.",
+      "On soustrait colonne par colonne, en commençant par les unités. Unités : 4 − 1 = 3. Dizaines : 8 − 2 = 6. Donc 84 − 21 = 63.",
+      "On soustrait colonne par colonne, en commençant par les unités. Unités : je ne peux pas enlever 7 à 3. Il n'y a pas de dizaine en haut : j'échange 1 millier contre 10 centaines, puis 1 centaine contre 10 dizaines, puis 1 dizaine contre 10 unités. 13 − 7 = 6. Dizaines : rien à enlever, je pose 9. Centaines : rien à enlever, je pose 9. Milliers : rien à enlever, je pose 4. Donc 5003 − 7 = 4996."
+    ]
+  },
+  {
+    "style": "Multiplication posée",
+    "cas": [
+      "On multiplie chaque chiffre de 576 par 4, en commençant par les unités. Unités : 4 × 6 = 24. 24 unités, c'est 2 dizaines et 4 unités : je pose 4 et je retiens 2. Dizaines : 4 × 7 = 28. 28 + 2 de retenue = 30. Je pose 0 et je retiens 3 centaines. Centaines : 4 × 5 = 20. 20 + 3 de retenue = 23. Je pose 3 et je retiens 2 milliers. Il reste 2 milliers de retenue : je l'écris à gauche. Donc 576 × 4 = 2304.",
+      "On multiplie chaque chiffre de 31 par 3, en commençant par les unités. Unités : 3 × 1 = 3. Je pose 3. Dizaines : 3 × 3 = 9. Je pose 9. Donc 31 × 3 = 93.",
+      "On multiplie chaque chiffre de 999 par 9, en commençant par les unités. Unités : 9 × 9 = 81. 81 unités, c'est 8 dizaines et 1 unité : je pose 1 et je retiens 8. Dizaines : 9 × 9 = 81. 81 + 8 de retenue = 89. Je pose 9 et je retiens 8 centaines. Centaines : 9 × 9 = 81. 81 + 8 de retenue = 89. Je pose 9 et je retiens 8 milliers. Il reste 8 milliers de retenue : je l'écris à gauche. Donc 999 × 9 = 8991."
+    ]
+  },
+  {
+    "style": "Écrire un nombre dicté en lettres",
+    "cas": [
+      "« deux cent cinquante-trois », c'est 2 centaines, 5 dizaines et 3 unités. Donc ça s'écrit 253.",
+      "« cinq mille six », c'est 5 milliers, 0 centaine, 0 dizaine et 6 unités. Donc ça s'écrit 5006.",
+      "« vingt-et-un », c'est 2 dizaines et 1 unité. Donc ça s'écrit 21."
+    ]
+  },
+  {
+    "style": "Décomposer par rang",
+    "cas": [
+      "Chaque chiffre a sa place. Dans 1186, le 1 est aux milliers, le 1 aux centaines, le 8 aux dizaines, le 6 aux unités. Donc 1186, c'est 1 millier, 1 centaine, 8 dizaines et 6 unités.",
+      "Chaque chiffre a sa place. Dans 250, le 2 est aux centaines, le 5 aux dizaines, le 0 aux unités. Donc 250, c'est 2 centaines, 5 dizaines et 0 unité.",
+      "Chaque chiffre a sa place. Dans 1000, le 1 est aux milliers, le 0 aux centaines, le 0 aux dizaines, le 0 aux unités. Donc 1000, c'est 1 millier, 0 centaine, 0 dizaine et 0 unité."
+    ]
+  },
+  {
+    "style": "Valeur d'un chiffre",
+    "cas": [
+      "Dans 4528, le chiffre des centaines est 5. Il vaut 5 centaines. 5 centaines, c'est 500. Donc sa valeur est 500.",
+      "Dans 3071, le chiffre des dizaines est 7. Il vaut 7 dizaines. 7 dizaines, c'est 70. Donc sa valeur est 70.",
+      "Dans 1236, le chiffre des unités est 6. Il vaut 6 unités. Donc sa valeur est 6."
+    ]
+  },
+  {
+    "style": "Nombre de dizaines / centaines entières",
+    "cas": [
+      "Les centaines entières, ce sont les paquets complets de 100. 4435, c'est 44 centaines et 35 unités. On le voit dans l'écriture : 44, c'est le chiffre des centaines et tout ce qui est à sa gauche. Donc il y a 44 centaines entières.",
+      "Les dizaines entières, ce sont les paquets complets de 10. 1307, c'est 130 dizaines et 7 unités. On le voit dans l'écriture : 130, c'est le chiffre des dizaines et tout ce qui est à sa gauche. Donc il y a 130 dizaines entières.",
+      "Les centaines entières, ce sont les paquets complets de 100. 100, c'est 1 centaine tout juste. On le voit dans l'écriture : 1, c'est le chiffre des centaines et tout ce qui est à sa gauche. Donc il y a 1 centaine entière."
+    ]
+  },
+  {
+    "style": "Comparer deux nombres",
+    "cas": [
+      "1850 et 1849 ont tous les deux 4 chiffres : on compare les chiffres en partant de la gauche. Les deux commencent par 18. Au rang des dizaines, 5 > 4. Donc 1850 > 1849.",
+      "84 a 2 chiffres, 100 en a 3. Le nombre qui a le plus de chiffres est le plus grand. Donc 84 < 100.",
+      "98 et 98, c'est le même nombre. Donc 98 = 98."
+    ]
+  },
+  {
+    "style": "Le plus grand d'une liste",
+    "cas": [
+      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. Au rang des milliers, 7212 a le plus grand chiffre : 7. Donc le plus grand est 7212.",
+      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. Ils ont tous 4 chiffres. 7322 et 7301 commencent par 73. Au rang des dizaines, 7322 a le plus grand chiffre : 2. Donc le plus grand est 7322.",
+      "On compare d'abord le nombre de chiffres, puis les chiffres en partant de la gauche. 1000 est le seul nombre à 4 chiffres. Donc le plus grand est 1000."
+    ]
+  },
+  {
+    "style": "Centaine juste en dessous (encadrer)",
+    "cas": [
+      "5085, c'est 50 centaines et 85 unités. 50 centaines, ça s'écrit 5000. 5085 est entre 5000 et 5100. Donc la centaine juste en dessous de 5085, c'est 5000.",
+      "101, c'est 1 centaine et 1 unité. 1 centaine, ça s'écrit 100. 101 est entre 100 et 200. Donc la centaine juste en dessous de 101, c'est 100.",
+      "9999, c'est 9 milliers et 999 unités. 9 milliers, ça s'écrit 9000. 9999 est entre 9000 et 10000. Donc le millier juste en dessous de 9999, c'est 9000."
+    ]
+  },
+  {
+    "style": "Nombre juste avant / après",
+    "cas": [
+      "Le nombre juste après, c'est 1 de plus. 182 + 1 = 183. Donc juste après 182, c'est 183.",
+      "Le nombre juste avant, c'est 1 de moins. 1000 − 1 = 999. Donc juste avant 1000, c'est 999.",
+      "Le nombre juste après, c'est 1 de plus. 999 + 1 = 1000. Donc juste après 999, c'est 1000."
+    ]
+  },
+  {
+    "style": "Suite de 10 en 10, de 100 en 100",
+    "cas": [
+      "Ajouter 10, c'est ajouter 1 dizaine. 1806, c'est 180 dizaines et 6 unités. 180 + 1 = 181 : ça fait 181 dizaines et 6 unités. Donc 1806 + 10 = 1816.",
+      "Ajouter 10, c'est ajouter 1 dizaine. 1996, c'est 199 dizaines et 6 unités. 199 + 1 = 200 : ça fait 200 dizaines et 6 unités. Donc 1996 + 10 = 2006.",
+      "Enlever 100, c'est enlever 1 centaine. 105, c'est 1 centaine et 5 unités. 1 − 1 = 0 : ça fait 0 centaine et 5 unités. Donc 105 − 100 = 5."
+    ]
+  },
+  {
+    "style": "Droite graduée",
+    "cas": [
+      "D'une graduation à la suivante, on avance de 100. La flèche est 9 graduations après 0. 9 × 100 = 900. Donc la flèche montre 900.",
+      "D'une graduation à la suivante, on avance de 100. La flèche est 1 graduation après 300. 1 × 100 = 100. 300 + 100 = 400. Donc la flèche montre 400.",
+      "D'une graduation à la suivante, on avance de 1000. La flèche est 7 graduations après 2000. 7 × 1000 = 7000. 2000 + 7000 = 9000. Donc la flèche montre 9000."
+    ]
+  },
+  {
+    "style": "Conversion (grande unité vers petite)",
+    "cas": [
+      "1 kg = 1000 g. 2 kg, c'est 2 fois 1000 g. 2 × 1000 = 2000. Donc 2 kg = 2000 g.",
+      "1 m, c'est 100 cm. Donc 1 m = 100 cm.",
+      "1 semaine = 7 jours. 3 semaines, c'est 3 fois 7 jours. 3 × 7 = 21. Donc 3 semaines = 21 jours."
+    ]
+  },
+  {
+    "style": "Conversion (petite unité vers grande)",
+    "cas": [
+      "100 cm = 1 m. On cherche combien de fois 100 cm il y a dans 300 cm. 3 × 100 = 300. Donc 300 cm = 3 m.",
+      "7 jours = 1 semaine. On cherche combien de fois 7 jours il y a dans 7 jours. 1 × 7 = 7. Donc 7 jours = 1 semaine.",
+      "10 mm = 1 cm. On cherche combien de fois 10 mm il y a dans 250 mm. 25 × 10 = 250. Donc 250 mm = 25 cm."
+    ]
+  },
+  {
+    "style": "Comparer deux mesures (conversion puis comparaison)",
+    "cas": [
+      "Pour comparer, on met les deux mesures dans la même unité, en cm. 1 m = 100 cm, donc 3 m = 300 cm. 300 cm > 118 cm. Donc 3 m > 118 cm.",
+      "Pour comparer, on met les deux mesures dans la même unité, en m. 1 km = 1000 m. 1000 m < 3786 m. Donc 1 km < 3786 m.",
+      "Pour comparer, on met les deux mesures dans la même unité, en cm. 1 m = 100 cm, donc 2 m = 200 cm. 200 cm = 200 cm. Donc 2 m = 200 cm."
+    ]
+  },
+  {
+    "style": "Choisir l'unité",
+    "cas": [
+      "La hauteur d'une porte, c'est grand. 1 m, c'est déjà 100 cm, plus long qu'une règle. Donc on mesure en m.",
+      "L'épaisseur d'un cahier, c'est très petit. Il faut 10 mm pour faire 1 cm. Donc on mesure en mm.",
+      "Une cuillère de sirop, c'est très peu de liquide. Il faut 1000 mL pour faire 1 L. Donc on mesure en mL."
+    ]
+  },
+  {
+    "style": "Lire l'heure",
+    "cas": [
+      "La petite aiguille montre les heures : elle a passé le 7, mais pas encore le 8. La grande aiguille montre les minutes : 30 minutes. Donc il est 7 h 30.",
+      "La petite aiguille montre les heures : elle est sur le 12. La grande aiguille est sur le 12 : c'est l'heure pile. Donc il est 12 h.",
+      "La petite aiguille montre les heures : elle a passé le 12, mais pas encore le 1. La grande aiguille montre les minutes : 1 minute. Donc il est 12 h 01."
+    ]
+  },
+  {
+    "style": "Heure de l'après-midi (24 h / 12 h)",
+    "cas": [
+      "Le cadran ne va que jusqu'à 12. L'après-midi, l'aiguille fait un deuxième tour : on enlève 12. 14 − 12 = 2. Donc 14 h, c'est 2 h de l'après-midi.",
+      "Une journée a 24 heures, mais le cadran n'en montre que 12. L'après-midi, on ajoute les 12 heures du matin. 1 + 12 = 13. Donc 1 h de l'après-midi, c'est 13 h.",
+      "Le cadran ne va que jusqu'à 12. L'après-midi, l'aiguille fait un deuxième tour : on enlève 12. 18 − 12 = 6. Donc 18 h, c'est 6 h de l'après-midi."
+    ]
+  },
+  {
+    "style": "Heures en minutes",
+    "cas": [
+      "1 h = 60 min. 2 h, c'est 2 fois 60 min. 2 × 60 = 120. Donc 2 h = 120 min.",
+      "1 h, c'est 60 min. Donc 1 h = 60 min.",
+      "1 h 30, c'est 1 h et encore 30 min. 1 h = 60 min. 60 + 30 = 90. Donc 1 h 30 = 90 min."
+    ]
+  },
+  {
+    "style": "Durée entre deux heures",
+    "cas": [
+      "On avance de 11 h 05 à 12 h 45, en passant par les heures pile. De 11 h 05 à 12 h, il y a 55 min. De 12 h à 12 h 45, il y a 45 min. 55 + 45 = 100. Donc il s'écoule 100 min, c'est-à-dire 1 h 40 min.",
+      "On avance de 16 h 45 à 17 h 30, en passant par les heures pile. De 16 h 45 à 17 h, il y a 15 min. De 17 h à 17 h 30, il y a 30 min. 15 + 30 = 45. Donc il s'écoule 45 min.",
+      "On compte le temps de 12 h 20 à 12 h 45. De 12 h 20 à 12 h 45, il y a 25 min. Donc il s'écoule 25 min."
+    ]
+  },
+  {
+    "style": "Heure d'arrivée sur l'horloge",
+    "cas": [
+      "On avance l'horloge de 1 h 15 min : d'abord les heures, puis les minutes. 8 h 30, et 1 h de plus : il est 9 h 30. Puis 15 min de plus : il est 9 h 45. Donc l'horloge indique 9 h 45.",
+      "On avance l'horloge de 2 h 30 min : d'abord les heures, puis les minutes. Après 12, l'horloge repart à 1. 11 h 30, et 2 h de plus : il est 1 h 30. Puis 30 min de plus : il est 2 h. Donc l'horloge indique 2 h.",
+      "On avance l'horloge de 45 min. Puis 45 min de plus : il est 6 h. Donc l'horloge indique 6 h."
+    ]
+  },
+  {
+    "style": "Lire une règle, une balance, un verre",
+    "cas": [
+      "On place le 0 de la règle au début du trait. La fin du trait arrive sur 10. Donc il mesure 10 cm.",
+      "L'aiguille montre la masse en grammes : elle pointe sur 200. Donc l'objet pèse 200 g.",
+      "On lit le trait où arrive le liquide : 70. Donc il y a 70 cL."
+    ]
+  },
+  {
+    "style": "Fraction : nommer",
+    "cas": [
+      "La figure est partagée en 5 parts égales. 2 sont coloriées. Donc c'est 2/5.",
+      "La figure est partagée en 2 parts égales. 1 est coloriée. Donc c'est 1/2.",
+      "La figure est partagée en 10 parts égales. 9 sont coloriées. Donc c'est 9/10."
+    ]
+  },
+  {
+    "style": "Fraction : colorier",
+    "cas": [
+      "Pour 2/3, on partage la figure en 3 parts égales et on en prend 2. Donc on colorie 2 parts sur 3.",
+      "Pour 1/4, on partage la figure en 4 parts égales et on en prend 1. Donc on colorie 1 part sur 4.",
+      "Pour 4/5, on partage la figure en 5 parts égales et on en prend 4. Donc on colorie 4 parts sur 5."
+    ]
+  },
+  {
+    "style": "Fraction : comparer à 1",
+    "cas": [
+      "5/5, c'est toutes les parts : ça fait 1. 4/5, c'est seulement 4 parts sur 5. Donc 4/5 < 1.",
+      "10/10, c'est toutes les parts : ça fait 1. Donc 10/10 = 1.",
+      "4/4, c'est toutes les parts : ça fait 1. 6/4, c'est 6 parts : plus que les 4 parts du tout. Donc 6/4 > 1."
+    ]
+  },
+  {
+    "style": "Fraction d'une quantité",
+    "cas": [
+      "Le quart de 16, c'est une part quand on partage 16 en 4 parts égales. 4 × 4 = 16. Donc 16 ÷ 4 = 4 : le quart de 16, c'est 4.",
+      "La moitié de 4, c'est une part quand on partage 4 en 2 parts égales. 2 × 2 = 4. Donc 4 ÷ 2 = 2 : la moitié de 4, c'est 2.",
+      "Le dixième de 100, c'est une part quand on partage 100 en 10 parts égales. 10 × 10 = 100. Donc 100 ÷ 10 = 10 : le dixième de 100, c'est 10."
+    ]
+  },
+  {
+    "style": "Problème : réunir / ajouter",
+    "cas": [
+      "On réunit les deux quantités : on fait une addition. 12 + 1 = 13. Donc il y en a 13 en tout.",
+      "On en ajoute, donc il y en a plus : on fait une addition. 5 + 1 = 6. Donc il y en a 6 maintenant.",
+      "On réunit les deux quantités : on fait une addition. 965 + 355 = 1 320. Donc il y en a 1 320 en tout."
+    ]
+  },
+  {
+    "style": "Problème : retirer",
+    "cas": [
+      "On en enlève, donc il en reste moins : on fait une soustraction. 13 − 6 = 7. Donc il en reste 7.",
+      "On en enlève, donc il en reste moins : on fait une soustraction. 2 − 1 = 1. Donc il en reste 1.",
+      "On en enlève, donc il en reste moins : on fait une soustraction. 1 000 − 999 = 1. Donc il en reste 1."
+    ]
+  },
+  {
+    "style": "Problème : de plus / de moins",
+    "cas": [
+      "C'est autant que 52, et encore 35 de plus : on fait une addition. 52 + 35 = 87. Donc il y en a 87.",
+      "C'est 19 de moins que 74 : on fait une soustraction. 74 − 19 = 55. Donc il y en a 55.",
+      "C'est 1 de moins que 4 : on fait une soustraction. 4 − 1 = 3. Donc il y en a 3."
+    ]
+  },
+  {
+    "style": "Problème : combien au début (avant = fin − reçu)",
+    "cas": [
+      "Au début, il y en avait 252 de moins qu'à la fin. Pour retrouver le début, on enlève 252 : 929 − 252 = 677. Donc au début, il y en avait 677.",
+      "Au début, il y en avait 1 de moins qu'à la fin. Pour retrouver le début, on enlève 1 : 6 − 1 = 5. Donc au début, il y en avait 5.",
+      "Au début, il y en avait 999 de moins qu'à la fin. Pour retrouver le début, on enlève 999 : 1 000 − 999 = 1. Donc au début, il y en avait 1."
+    ]
+  },
+  {
+    "style": "Problème : combien au début (au début = reste + donné)",
+    "cas": [
+      "Au début, il y en avait plus : ce qui reste, et ce qui est parti. On les ajoute : 475 + 238 = 713. Donc au début, il y en avait 713.",
+      "Au début, il y en avait plus : ce qui reste, et ce qui est parti. On les ajoute : 1 + 1 = 2. Donc au début, il y en avait 2.",
+      "Au début, il y en avait plus : ce qui reste, et ce qui est parti. On les ajoute : 600 + 500 = 1 100. Donc au début, il y en avait 1 100."
+    ]
+  },
+  {
+    "style": "Problème : groupes (multiplication)",
+    "cas": [
+      "10 groupes de 2, c'est 2 répété 10 fois : on fait une multiplication. 10 × 2 = 20. Donc il y en a 20 en tout.",
+      "2 groupes de 9, c'est 9 répété 2 fois : on fait une multiplication. 2 × 9 = 18. Donc il y en a 18 en tout.",
+      "5 fois plus que 7, c'est 7 répété 5 fois : on fait une multiplication. 7 × 5 = 35. Donc il y en a 35."
+    ]
+  },
+  {
+    "style": "Problème : partage en parts égales",
+    "cas": [
+      "On partage 18 en 3 parts égales : on fait une division. 3 × 6 = 18. Donc 18 ÷ 3 = 6 : chaque part a 6.",
+      "On partage 4 en 2 parts égales : on fait une division. 2 × 2 = 4. Donc 4 ÷ 2 = 2 : chaque part a 2.",
+      "On partage 90 en 9 parts égales : on fait une division. 9 × 10 = 90. Donc 90 ÷ 9 = 10 : chaque part a 10."
+    ]
+  },
+  {
+    "style": "Problème : paquets (combien de fois)",
+    "cas": [
+      "On fait des paquets de 3 : on cherche combien de fois 3 il y a dans 18. 6 × 3 = 18. Donc il y a 6 paquets.",
+      "On fait des paquets de 2 : on cherche combien de fois 2 il y a dans 4. 2 × 2 = 4. Donc il y a 2 paquets.",
+      "On fait des paquets de 9 : on cherche combien de fois 9 il y a dans 90. 10 × 9 = 90. Donc il y a 10 paquets."
+    ]
+  },
+  {
+    "style": "Monnaie : composer une somme",
+    "cas": [
+      "Il faut faire exactement 23 € 50. On prend à chaque fois le plus grand billet ou la plus grande pièce qui ne dépasse pas ce qui manque. Par exemple : 20 € + 2 € + 1 € + 50 c = 23 € 50.",
+      "Il faut faire exactement 10 €. Il existe un billet ou une pièce de cette valeur. Donc on peut donner 10 €, tout simplement.",
+      "Il faut faire exactement 7 € 10. On prend à chaque fois le plus grand billet ou la plus grande pièce qui ne dépasse pas ce qui manque. Par exemple : 5 € + 2 € + 10 c = 7 € 10."
+    ]
+  },
+  {
+    "style": "Monnaie : rendre",
+    "cas": [
+      "On donne 100 € pour payer 85 €. On rend ce qui a été donné en trop : 100 − 85 = 15. Donc on rend 15 €.",
+      "On donne 5 € pour payer 4 €. On rend ce qui a été donné en trop : 5 − 4 = 1. Donc on rend 1 €.",
+      "On donne 50 € pour payer 49 €. On rend ce qui a été donné en trop : 50 − 49 = 1. Donc on rend 1 €."
+    ]
+  },
+  {
+    "style": "Monnaie : comparer deux prix",
+    "cas": [
+      "63 et 72 ont tous les deux 2 chiffres : on compare les chiffres en partant de la gauche. Au rang des dizaines, 6 < 7. Donc 63 € < 72 €.",
+      "55 a 2 chiffres, 9 en a 1. Le nombre qui a le plus de chiffres est le plus grand. Donc 55 € > 9 €.",
+      "14 et 14, c'est le même nombre. Donc 14 € = 14 €."
+    ]
+  },
+  {
+    "style": "Deux étapes (groupes puis ajout / retrait)",
+    "cas": [
+      "D'abord, 5 groupes de 2 : 5 × 2 = 10. Ensuite, on en ajoute 5 : 10 + 5 = 15. Donc il y en a 15.",
+      "D'abord, 3 groupes de 4 : 3 × 4 = 12. Ensuite, on en enlève 7 : 12 − 7 = 5. Donc il en reste 5.",
+      "D'abord, 2 groupes de 2 : 2 × 2 = 4. Ensuite, on en enlève 3 : 4 − 3 = 1. Donc il en reste 1."
+    ]
+  },
+  {
+    "style": "Deux étapes (réunir puis enlever / partager)",
+    "cas": [
+      "D'abord, on réunit : 18 + 96 = 114. Ensuite, on enlève ce qui part : 114 − 21 = 93. Donc il en reste 93.",
+      "D'abord, on réunit tout : 10 + 8 = 18. Ensuite, on partage en 2 parts égales : 2 × 9 = 18. Donc 18 ÷ 2 = 9 : chaque part a 9.",
+      "D'abord, on réunit : 2 + 2 = 4. Ensuite, on enlève ce qui part : 4 − 3 = 1. Donc il en reste 1."
+    ]
+  },
+  {
+    "style": "Deux étapes avec argent (prix total, reste)",
+    "cas": [
+      "D'abord, le prix total : 10 × 2 = 20 €. Ensuite, ce qui n'est pas dépensé : 50 − 20 = 30 €. Donc la réponse est 30 €.",
+      "D'abord, tout ce qui est dépensé : 19 + 44 = 63 €. Ensuite, ce qui n'est pas dépensé : 100 − 63 = 37 €. Donc il reste 37 €.",
+      "D'abord, le prix total : 2 × 2 = 4 €. Ensuite, ce qui n'est pas dépensé : 5 − 4 = 1 €. Donc la réponse est 1 €."
+    ]
+  },
+  {
+    "style": "Problème de mesures (convertir puis calculer)",
+    "cas": [
+      "On met tout dans la même unité, en min. 1 h = 60 min, donc 2 h = 120 min. Ensuite, 120 − 33 = 87. Donc ça fait 87 min.",
+      "On met tout dans la même unité, en g. 1 kg = 1 000 g. Ensuite, 1 000 + 792 = 1 792. Donc ça fait 1 792 g.",
+      "Il y a 3 fois 2 cm : on fait une multiplication. 3 × 2 = 6. Donc ça fait 6 cm."
+    ]
+  }
+]

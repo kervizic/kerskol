@@ -133,6 +133,7 @@ export interface CouvertureResult {
   // dedupes par cle, avec le texte a prononcer. Ne contient QUE les fragments qui
   // debloquent reellement une correction (aucun autre element manquant).
   fragmentsAGenerer: { cle: string; texte: string }[];
+  correctionsEnBriques: { texte: string; matiere: string }[];
 }
 
 function bump(b: BucketStat, champ: keyof BucketStat) { b[champ]++; }
@@ -176,6 +177,7 @@ export function mesurerCouverture(
   const proseAvecChiffres = new Set<string>();
   const briquesManquantes = new Set<string>();
   const fragmentsAGenerer = new Map<string, string>(); // frag:cle -> texte
+  const correctionsEnBriques = new Map<string, string>(); // texte nettoye -> matiere
   let nbExercices = 0;
 
   const traiter = (matiere: string, kind: ChampKind, texte: string) => {
@@ -190,6 +192,9 @@ export function mesurerCouverture(
     bump(mat, "total"); bump(kd, "total"); bump(global, "total");
 
     const { lisible, voie } = lisibiliteTexte(texte, kind, manifest, textIndex);
+    // Correction lue par ASSEMBLAGE de briques (pas de clip entier) : candidate
+    // a un clip prose (parole V2), qui sera alors prioritaire a la lecture.
+    if (lisible && voie === "brique" && kind === "correction") correctionsEnBriques.set(cle, matiere);
     if (lisible) {
       bump(mat, "lisibles"); bump(kd, "lisibles"); bump(global, "lisibles");
       return;
@@ -251,6 +256,7 @@ export function mesurerCouverture(
     proseAvecChiffres: [...proseAvecChiffres].sort(),
     briquesManquantes: [...briquesManquantes].sort(),
     fragmentsAGenerer: [...fragmentsAGenerer.entries()].sort().map(([cle, texte]) => ({ cle, texte })),
+    correctionsEnBriques: [...correctionsEnBriques.entries()].sort().map(([texte, matiere]) => ({ texte, matiere })),
   };
 }
 

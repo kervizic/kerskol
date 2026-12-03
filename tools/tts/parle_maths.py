@@ -10,9 +10,8 @@ Regle V2 (le texte AFFICHE ne change pas, seul le texte envoye au moteur) :
 1. accents restaures (les gabarits du front ecrivent « unites », « Resultat »,
    « moitie », « entieres », « a » pour « à »... : le modele lit ce qu'on lui
    donne, d'ou « unite ») ;
-2. GABARITS (un par style de generateur : generator.ts, problemes.ts,
-   measures.ts, fractions.ts) reecrits en phrases simples, sans changer ni le
-   sens ni le resultat ;
+2. (03/12) les corrections sont ecrites en phrases « pourquoi » des le front
+   (corrections.ts) : plus de gabarit ici, le texte parle suit le texte affiche ;
 3. TOUS les signes en lettres : = egale, × fois, − moins, ÷ divise par,
    + plusse (regle validee), < est plus petit que, > est plus grand que,
    ≈ est proche de, a/b en fraction parlee (un demi, deux cinquiemes) ;
@@ -105,300 +104,16 @@ def fractions(t: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 4. gabarits (un par style de generateur). Sortie : lignes « \n », signes
-#    encore ecrits (verbalises ensuite par la passe generique).
+# 4. gabarits : SUPPRIMES le 03/12. Les corrections sont desormais ecrites en
+#    phrases courtes des le front (frontend/src/domain/calcul/corrections.ts :
+#    l'idee, puis une etape par phrase, puis « Donc ... », au plus un « = » par
+#    phrase). Le texte parle = le texte affiche, signes dits en lettres, une
+#    phrase par ligne : la passe generique ci-dessous suffit.
 # --------------------------------------------------------------------------- #
-_RANGS = ["unités", "dizaines", "centaines", "milliers"]
-_INTRO_RANG = {"unités": "On commence par les unités.", "dizaines": "Puis les dizaines.",
-               "centaines": "Puis les centaines.", "milliers": "Puis les milliers."}
 
 
 def _L(*lignes: str) -> str:
     return "\n".join(lignes)
-
-
-def _pose_multiplication(t: str) -> str | None:
-    if "je pose" not in t or "×" not in t or "Résultat" not in t:
-        return None
-    out: list[str] = []
-    for morceau in re.split(r" ; |\. (?=Résultat)", t.rstrip(".")):
-        m = re.fullmatch(r"(\d+) × (\d+), (unités|dizaines|centaines|milliers),(?: \+ (\d+))? = (\d+), "
-                         r"je pose (\d+)(?:, je retiens (\d+))?", morceau)
-        if m:
-            a, b, rang, c, p, x, y = m.groups()
-            prod = int(a) * int(b)
-            out.append(_INTRO_RANG[rang])
-            out.append(f"{a} × {b} = {prod}.")
-            if c:
-                if prod + int(c) != int(p):
-                    return None
-                out.append(f"On ajoute la retenue {c}. Ça fait {p}.")
-            elif prod != int(p):
-                return None
-            out.append(f"Je pose {x} et je retiens {y}." if y else f"Je pose {x}.")
-            continue
-        m = re.fullmatch(r"je pose la retenue (\d+)", morceau)
-        if m:
-            out.append(f"À la fin, je pose la retenue {m.group(1)}.")
-            continue
-        m = re.fullmatch(r"Résultat : (\d+)", morceau)
-        if m:
-            out.append(f"Le résultat est {m.group(1)}.")
-            continue
-        return None
-    return _L(*out)
-
-
-def _pose_addition(t: str) -> str | None:
-    if "je pose" not in t or "Total" not in t or "×" in t:
-        return None
-    out: list[str] = []
-    for morceau in re.split(r" ; |\. ", t.rstrip(".")):
-        m = re.fullmatch(r"(unités|dizaines|centaines|milliers) : ((?:\d+ \+ )+\d+)(?:, \+ (\d+) retenue,)? = (\d+), "
-                         r"je pose (\d+)(?:, je retiens (\d+))?", morceau, re.I)
-        if m:
-            rang, termes, c, s, x, y = m.groups()
-            somme = sum(int(v) for v in termes.split(" + ")) + int(c or 0)
-            if somme != int(s):
-                return None
-            out.append(_INTRO_RANG[rang.lower()])
-            out.append(f"{termes}, + la retenue {c}, = {s}." if c else f"{termes} = {s}.")
-            out.append(f"Je pose {x} et je retiens {y}." if y else f"Je pose {x}.")
-            continue
-        m = re.fullmatch(r"il reste (\d+) à poser à gauche", morceau)
-        if m:
-            out.append(f"Il reste la retenue {m.group(1)}. Je la pose à gauche.")
-            continue
-        m = re.fullmatch(r"Puis les (dizaines|centaines)", morceau)
-        if m:
-            out.append(f"Puis on fait pareil avec les {m.group(1)}.")
-            continue
-        m = re.fullmatch(r"Total : (\d+)", morceau)
-        if m:
-            out.append(f"Le total est {m.group(1)}.")
-            continue
-        return None
-    return _L(*out)
-
-
-def _soustraction_posee(t: str) -> str | None:
-    m = re.fullmatch(r"Je soustrais colonne par colonne en partant des unités, avec emprunt si le chiffre "
-                     r"du haut est plus petit\. (\d+ − \d+ = \d+)\.", t)
-    if not m:
-        return None
-    return _L("Je soustrais colonne par colonne.", "Je commence par les unités.",
-              "Si le chiffre du haut est plus petit, je fais un emprunt.", f"{m.group(1)}.")
-
-
-_TEXTE_ENTIER = [_pose_multiplication, _pose_addition, _soustraction_posee]
-
-
-def _ok(cond: bool) -> None:
-    if not cond:
-        raise ValueError("gabarit incoherent")
-
-
-def _g_table_decomp(m):  # 3, 7, 9 : « 7 fois 5 = 5 fois 5 plus 2 fois 5 : 25 + 10 = 35. »
-    a, b, x, op, y, v1, sg, v2, r = m.groups()
-    yy = 1 if y == "une" else int(y)
-    _ok(int(v1) == int(x) * int(b) and int(v2) == yy * int(b) and int(r) == int(a) * int(b))
-    mot = P if op == "plus" else "moins"
-    return _L(f"{a} fois {b}, c'est {x} fois {b}, {mot} {y} fois {b}.",
-              f"{x} × {b} = {v1}.", *([] if y == "une" else [f"{y} × {b} = {v2}."]),
-              f"{v1} {sg} {v2} = {r}.", f"Donc {a} fois {b} = {r}.")
-
-
-def _g_table_double(m):  # 6, 8 : « 8 fois 5 = 2 fois, 4 fois 5 : 4 × 5 = 20, puis 20 + 20 = 40. »
-    a, b, h, p, r = m.groups()
-    _ok(int(h) * int(b) == int(p) and 2 * int(p) == int(r))
-    return _L(f"{a} fois {b}, c'est le double de {h} fois {b}.", f"D'abord, {h} × {b} = {p}.",
-              "Ensuite, on double.", f"{p} + {p} = {r}.", f"Donc {a} fois {b} = {r}.")
-
-
-def _g_table_4(m):
-    a, b, d1, d2 = m.groups()
-    _ok(2 * int(b) == int(d1) and 2 * int(d1) == int(d2))
-    return _L(f"{a} fois {b}, c'est le double du double de {b}.", f"Le double de {b}, c'est {d1}.",
-              f"Le double de {d1}, c'est {d2}.", f"Donc {a} fois {b} = {d2}.")
-
-
-def _g_table_5(m):
-    a, b, t10, r = m.groups()
-    _ok(10 * int(b) == int(t10) and int(t10) == 2 * int(r))
-    return _L(f"{a} fois {b}, c'est la moitié de 10 fois {b}.", f"10 × {b} = {t10}.",
-              f"La moitié de {t10}, c'est {r}.", f"Donc {a} fois {b} = {r}.")
-
-
-def _g_ordre(m):
-    a, b, p = m.groups()
-    return _L(f"{a} fois {b}, c'est pareil que {b} fois {a}.", f"Ça fait {p}.",
-              "L'ordre ne change pas le résultat.")
-
-
-def _g_dans(m):
-    a, b, p, x, y = m.groups()
-    return _L(f"{a} × {b} = {p}.", f"Donc, dans {p}, il y a {x} fois {y}.")
-
-
-def _g_multiple(m):
-    d, n, p, q = m.groups()
-    _ok(int(d) * int(q) == int(p))
-    return _L(f"Dans la table de {d}, le plus grand nombre qui ne dépasse pas {n}, c'est {p}.",
-              f"Car {d} × {q} = {p}.")
-
-
-def _g_presque_double(m):
-    a, b, d, k, r = m.groups()
-    return _L(f"{a} + {b}, c'est presque un double.", f"{a} + {a} = {d}.",
-              f"Puis on ajoute {k}.", f"Ça fait {r}.")
-
-
-def _g_au_debut(m):
-    return _L("Pour trouver combien il y avait au début, on ajoute ce qui reste et ce qui a été donné.",
-              f"{m.group(1)}.")
-
-
-def _g_avant(m):
-    b, c, r = m.groups()
-    return _L(f"On a ajouté {b} au nombre du début, et on a trouvé {c}.",
-              f"Pour retrouver le nombre du début, on enlève {b}.", f"{c} − {b} = {r}.")
-
-
-def _g_paquets(m):
-    p, n, q = m.groups()
-    return _L(f"Je cherche combien de paquets de {p} il y a dans {n}.", f"{n} ÷ {p} = {q}.",
-              f"Il y a {q} paquet." if int(q) < 2 else f"Il y a {q} paquets.")
-
-
-def _g_x10(m):
-    a, b, z, r = m.groups()
-    return _L(f"Pour calculer {a} × {b}, on écrit {z} à la fin de {a}.", f"Ça fait {r}.")
-
-
-def _g_entieres(m):
-    n, d, q, nom = m.groups()
-    reste = int(n) % int(d)
-    _ok(int(n) // int(d) == int(q))
-    return _L(f"On cherche combien il y a de {nom} entières dans {n}.",
-              f"{n} ÷ {d} = {q}, et il reste {reste}." if reste else f"{n} ÷ {d} = {q}.",
-              f"Il y a donc {q} {nom} entières.")
-
-
-def _g_decomp(m):
-    n, liste = m.groups()
-    morceaux = liste.split(", ")
-    dit = ", ".join(morceaux[:-1]) + " et " + morceaux[-1]
-    return f"Dans {n}, il y a {dit}."
-
-
-def _g_valeur(m):
-    rang, c, a, b, v = m.groups()
-    return _L(f"Le chiffre des {rang} est {c}.", f"Il vaut {a} fois {b}.", f"Ça fait {v}.")
-
-
-def _g_fleche(m):
-    a, f, t, s = m.groups()
-    return _L(f"La flèche est à {a}.", f"La ligne va de {f} à {t}, de {s} en {s}.")
-
-
-def _g_frac_colorie(m):
-    n, d, reste = m.groups()
-    return f"Pour faire {n}/{d}, on colorie {reste}"
-
-
-def _g_frac_un(m):
-    d, n, cmp_, qual = m.groups()
-    return _L(f"1, c'est {d}/{d}.", f"Comme {n} {cmp_} {d}, la fraction {n}/{d} est {qual} 1.")
-
-
-def _g_horloge(m):
-    a, b, c = m.groups()
-    return _L(f"Sur l'horloge, on part de {a}.", f"On ajoute {b}.", f"On arrive à {c}.")
-
-
-def _g_moitie(m):
-    n, h = m.groups()
-    return _L(f"La moitié de {n}, c'est {n} partagé en deux.", f"{h} + {h} = {n}.",
-              f"Donc la moitié de {n}, c'est {h}.")
-
-
-def _g_aller(m):
-    c, t, c2, d = m.groups()
-    return _L(f"Pour aller de {c} à {t}, il faut ajouter {d}.", f"{c} + {d} = {t}.")
-
-
-def _g_vise(m):
-    cible, art, rang, n = m.groups()
-    return _L(f"On vise {cible}.", f"C'est {art} {rang} juste au-dessus de {n}.")
-
-
-# gabarits PAR PHRASE (fullmatch sur une phrase du texte affiche, accents remis)
-_PHRASE = [
-    (r"(\d+) fois (\d+) = (\d+) fois \2 (plus|moins) (une|\d+) fois \2 : (\d+) ([+−]) (\d+) = (\d+)\.", _g_table_decomp),
-    (r"(\d+) fois (\d+) = 2 fois, (\d+) fois \2 : \3 × \2 = (\d+), puis \4 \+ \4 = (\d+)\.", _g_table_double),
-    (r"(\d+) fois (\d+), c'est le double du double : \2, puis (\d+), puis (\d+)\.", _g_table_4),
-    (r"(\d+) fois (\d+), c'est la moitié de 10 fois \2 : (\d+) ÷ 2 = (\d+)\.", _g_table_5),
-    (r"(\d+) × (\d+) = \2 × \1 = (\d+), l'ordre ne change pas le résultat\.", _g_ordre),
-    (r"(\d+) × (\d+) = (\d+), donc il y a (\d+) fois (\d+) dans \3\.", _g_dans),
-    (r"Le plus grand multiple de (\d+) sous (\d+) est (\d+), \1 × (\d+)\.", _g_multiple),
-    (r"(\d+) \+ (\d+), c'est presque un double : \1 \+ \1 = (\d+), puis \+ (\d+) = (\d+)\.", _g_presque_double),
-    (r"au début = reste \+ donné : (.+)\.", _g_au_debut),
-    (r"avant \+ (\d+) = (\d+), donc avant = \2 − \1 = (\d+)\.", _g_avant),
-    (r"Je cherche combien de paquets de (\d+) dans (\d+) : \2 ÷ \1 = (\d+) paquets?\.", _g_paquets),
-    (r"(\d+) × (10|100) : on ajoute (un zéro|deux zéros), ça fait (\d+)\.", _g_x10),
-    (r"(\d+) ÷ (10|100|1000) = (\d+), il y a \3 (dizaines|centaines|milliers) entières\.", _g_entieres),
-    (r"(\d+) = (\d+ (?:milliers|centaines|dizaines|unités)(?:, \d+ (?:centaines|dizaines|unités))+)\.", _g_decomp),
-    (r"Le chiffre des (\w+) est (\d+) : sa valeur est (\d+) × (\d+) = (\d+)\.", _g_valeur),
-    (r"La flèche est à (\d+), de (\d+) à (\d+), pas de (\d+)\.", _g_fleche),
-    (r"(\d+)/(\d+) : on colorie (.+)", _g_frac_colorie),
-    (r"1 = (\d+)/\1\. Comme (\d+) ([<>=]) \1, \2/\1 est (plus petite que|plus grande que|égale à) 1\.", _g_frac_un),
-    (r"Sur l'horloge : (.+?) \+ (.+?) = (.+?)\.", _g_horloge),
-    (r"La moitié de (\d+), c'est \1 partagé en deux : (\d+) \+ \2 = \1\.", _g_moitie),
-    (r"(\d+) pour aller à (\d+) : (\d+) \+ (\d+) = \2\.", _g_aller),
-    (r"On vise (\d+), (la|le) (dizaine|centaine|millier) juste au-dessus de (\d+)\.", _g_vise),
-    (r"On paie (\d+ euros?) pour (\d+ euros?)\.", lambda m: f"On donne {m.group(1)} pour payer {m.group(2)}."),
-    (r"Je pars du plus grand, (\d+), et j'ajoute (\d+), ça fait (\d+)\.",
-     lambda m: _L(f"Je pars du plus grand nombre, {m.group(1)}.", f"J'ajoute {m.group(2)}.", f"Ça fait {m.group(3)}.")),
-    (r"(\d+) \+ \1, c'est un double : (\d+)\.",
-     lambda m: _L(f"{m.group(1)} + {m.group(1)}, c'est un double.", f"Ça fait {m.group(2)}.")),
-]
-_PHRASE = [(re.compile(r), f) for r, f in _PHRASE]
-
-# decoupe en phrases du texte affiche (point + espace + majuscule/chiffre)
-_RE_PHRASES = re.compile(r"(?<=\.) (?=[A-ZÀ-Ý0-9«])")
-
-
-def _gabarits(t: str) -> str:
-    for f in _TEXTE_ENTIER:
-        r = f(t)
-        if r:
-            return r
-    sorties = []
-    phrases = _RE_PHRASES.split(t)
-    i = 0
-    while i < len(phrases):
-        fait = False
-        # gabarits sur 2 phrases (ex. « 1 = 5/5. Comme 4 < 5, ... »)
-        for n in (2, 1):
-            bloc = " ".join(phrases[i:i + n])
-            if n == 2 and i + 1 >= len(phrases):
-                continue
-            for rx, f in _PHRASE:
-                m = rx.fullmatch(bloc)
-                if m:
-                    try:
-                        sorties.append(f(m))
-                    except ValueError:
-                        continue
-                    i += n
-                    fait = True
-                    break
-            if fait:
-                break
-        if not fait:
-            sorties.append(phrases[i])
-            i += 1
-    return "\n".join(sorties)
 
 
 # --------------------------------------------------------------------------- #
@@ -543,7 +258,7 @@ def texte_parle(texte: str) -> str:
     from nettoyage import nettoyer
     t = accents(nettoyer(texte))
     t = re.sub(r"(?<![\d,])(\d{1,3}) (\d{3})(?![\d])", r"\1\2", t)  # 1 000 -> 1000
-    t = _gabarits(unites(_singuliers(t)))
+    t = unites(_singuliers(t))
     lignes: list[str] = []
     for bloc in t.split("\n"):
         for l in _decouper(bloc):
@@ -573,7 +288,7 @@ def symboles_restants(parle: str) -> list[str]:
 # ecrit sans accent. Les autres textes gardent le respelling de prod.
 _RE_CONCERNE = re.compile(
     rf"[=×÷−+<>≤≥≈→]|\d/\d|\d ({_U_ALT})(?![\w/])|\b(unites|Unites|Resultat|resultat|moitie|entieres|fleche|s'ecrit|apres)\b"
-    r"|double du double")
+    r"|double du double|\bDonc\b.*\d")
 
 
 def concerne(texte: str) -> bool:
