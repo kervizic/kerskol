@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { MotionConfig } from "motion/react";
 import { App } from "./App";
 
 // Tokens du theme (police Andika auto-hebergee incluse) : importe via Vite ->
@@ -12,7 +13,11 @@ import "./styles/app.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    {/* Animations motion : respecte le reglage systeme « reduire les animations »
+        (transformations et mises en page coupees, fondus conserves). */}
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
   </StrictMode>
 );
 
