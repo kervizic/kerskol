@@ -1195,3 +1195,42 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-univers-tile:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
 .kk-univers-tile__nom { font-weight: 700; font-size: var(--fs-body); }
 .kk-univers-tile__monnaie { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-caption); color: var(--kk-text-2); }
+
+/* ------------------------ Accueil public (phase 3) ----------------------- */
+.kk-public { min-height: 100dvh; }
+.kk-public__main {
+  flex: 1; width: 100%; max-width: 1080px; margin: 0 auto;
+  display: grid; gap: clamp(24px, 5vw, 64px); align-items: center;
+  padding: clamp(24px, 6vh, 72px) var(--kk-gutter) var(--kk-space-5);
+}
+@media (min-width: 900px) { .kk-public__main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.kk-public__texte { display: flex; flex-direction: column; gap: var(--kk-space-3); }
+.kk-public__titre { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; }
+.kk-public__slogan { font-size: clamp(1.3rem, 3.6vw, 1.75rem); line-height: 1.25; font-weight: 700; color: var(--kk-text); text-wrap: balance; }
+.kk-public__intro { color: var(--kk-text-2); font-size: var(--fs-body); line-height: var(--lh-body); max-width: 46ch; }
+.kk-public__points { list-style: none; display: flex; flex-direction: column; gap: var(--kk-space-3); margin: var(--kk-space-2) 0; }
+.kk-public__points li { display: flex; align-items: flex-start; gap: var(--kk-space-3); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--kk-text); max-width: 48ch; }
+.kk-public__points svg {
+  flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 999px;
+  color: var(--kk-accent-text, var(--kk-accent)); background: var(--kk-accent-soft);
+}
+.kk-public__cta { display: flex; flex-direction: column; gap: var(--kk-space-2); max-width: 400px; margin-top: var(--kk-space-2); }
+.kk-public__note { color: var(--kk-text-2); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+/* Visuel : l'hermine qui lit, entouree de trois avatars d'enfants. */
+.kk-public__visuel { display: flex; justify-content: center; order: -1; }
+@media (min-width: 900px) { .kk-public__visuel { order: 0; } }
+.kk-public__scene {
+  position: relative; width: min(100%, 380px); aspect-ratio: 1; display: grid; place-items: center;
+  border-radius: 50%; background: radial-gradient(circle at 50% 55%, var(--kk-accent-soft) 0 62%, transparent 63%);
+}
+.kk-public__mascotte img { width: clamp(150px, 46vw, 240px) !important; height: auto !important; }
+.kk-public__avatar { position: absolute; display: inline-flex; padding: 6px; border-radius: 50%; background: var(--kk-surface); box-shadow: 0 6px 16px -8px rgb(41 37 36 / 0.35); }
+.kk-public__avatar--1 { top: 8%; left: 6%; }
+.kk-public__avatar--2 { top: 2%; right: 12%; }
+.kk-public__avatar--3 { bottom: 10%; right: 2%; }
+@media (max-width: 899px) {
+  .kk-public__scene { width: min(70vw, 300px); }
+  .kk-public__avatar :is(svg) { width: 40px; height: 40px; }
+}
+.kk-public__footer { padding: 0 var(--kk-gutter) var(--kk-space-4); }
+.kk-public__footer .kk-legal { margin-top: 0; }
