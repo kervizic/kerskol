@@ -13,6 +13,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ScrollText, Clock } from "lucide-react";
 import Parcours from "../components/Parcours";
 import Frise from "../components/Frise";
+import { ParcoursListe } from "../components/ParcoursListe";
+import { KkButton, Page } from "@/components/kit";
 import {
   PARCOURS_HISTOIRE,
   itemsParcoursTousQm,
@@ -40,23 +42,11 @@ function uuid(): string {
 // cle d'item QM -> (competence, niveau), pour construire la reponse serveur.
 const QM_INDEX = new Map(itemsParcoursTousQm().map((i) => [i.cle, i]));
 
-// Chapitres groupes par theme (dans l'ordre du catalogue).
-function groupesParTheme(): Array<{ theme: string; chapitres: ParcoursChapitre[] }> {
-  const out: Array<{ theme: string; chapitres: ParcoursChapitre[] }> = [];
-  for (const c of PARCOURS_HISTOIRE) {
-    const g = out.find((x) => x.theme === c.theme);
-    if (g) g.chapitres.push(c);
-    else out.push({ theme: c.theme, chapitres: [c] });
-  }
-  return out;
-}
-
 export function Histoire({ profil, onExit }: { profil: Profil; onExit: () => void }) {
   const [clesPlacees, setClesPlacees] = useState<string[] | null>(null);
   const [chapitre, setChapitre] = useState<ParcoursChapitre | null>(null);
   const [voirFrise, setVoirFrise] = useState(false);
   const [seanceId, setSeanceId] = useState<string | null>(null);
-  const groupes = useMemo(groupesParTheme, []);
 
   // Charge la frise du profil.
   useEffect(() => {
@@ -159,7 +149,7 @@ export function Histoire({ profil, onExit }: { profil: Profil; onExit: () => voi
     // Cartes deja placees HORS celles de ce chapitre (evite les doublons en rejeu).
     const base = cartesPlacees.filter((c) => !chapitre.frise.some((fc) => fc.cle === c.cle));
     return (
-      <div className="kk-page" style={{ padding: 16 }}>
+      <div className="kk-page kk-parcours-page">
         <Parcours
           chapitre={chapitre}
           frisePlacees={base}
@@ -175,51 +165,33 @@ export function Histoire({ profil, onExit }: { profil: Profil; onExit: () => voi
   // --- Vue : consultation de la frise -------------------------------------
   if (voirFrise) {
     return (
-      <div className="kk-page" style={{ padding: 16 }}>
-        <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          <Frise cartes={cartesPlacees} titre="Ma frise du temps" onContinuer={() => setVoirFrise(false)} />
-        </div>
-      </div>
+      <Page width="reading">
+        <Frise cartes={cartesPlacees} titre="Ma frise du temps" onContinuer={() => setVoirFrise(false)} />
+      </Page>
     );
   }
 
   // --- Vue : liste des chapitres ------------------------------------------
   return (
-    <div className="kk-page" style={{ padding: 16 }}>
-      <div className="kk-stack" style={{ maxWidth: 720, margin: "0 auto" }}>
-        <div className="kk-row" style={{ alignItems: "center", gap: 8 }}>
-          <button className="kk-btn" onClick={onExit} aria-label="Retour à mon village">←</button>
-          <h1 style={{ margin: 0, flex: 1 }}>
-            <ScrollText size={22} aria-hidden="true" /> Parcours d'Histoire
-          </h1>
-        </div>
-        <p className="kk-muted" style={{ margin: 0 }}>
+    <ParcoursListe
+      titre="Parcours d'Histoire"
+      icone={ScrollText}
+      intro={
+        <>
           Choisis un chapitre. Tu liras un récit, tu répondras à des questions, tu gagneras des cartes pour ta frise,
           et tu retiendras les mots importants.
-        </p>
-
-        <button className="kk-btn kk-btn--block" onClick={() => setVoirFrise(true)}>
-          <Clock size={18} aria-hidden="true" /> Voir ma frise ({cartesPlacees.length} carte{cartesPlacees.length > 1 ? "s" : ""})
-        </button>
-
-        {groupes.map((g) => (
-          <section key={g.theme} className="kk-stack" style={{ gap: 8 }}>
-            <h2 style={{ margin: "8px 0 0", fontSize: "1rem" }}>{g.theme}</h2>
-            {g.chapitres.map((c) => {
-              const fait = c.frise.every((fc) => (clesPlacees ?? []).includes(fc.cle));
-              return (
-                <button key={c.cle} className="kk-btn kk-btn--block" style={{ textAlign: "left" }}
-                  onClick={() => void demarrer(c)}>
-                  {fait ? "✅ " : ""}{c.titre}
-                  <span className="kk-muted" style={{ display: "block", fontSize: "0.8rem" }}>
-                    {c.personnage}
-                  </span>
-                </button>
-              );
-            })}
-          </section>
-        ))}
-      </div>
-    </div>
+        </>
+      }
+      chapitres={PARCOURS_HISTOIRE}
+      parTheme
+      estFait={(c) => c.frise.every((fc) => (clesPlacees ?? []).includes(fc.cle))}
+      onOuvrir={(c) => void demarrer(c)}
+      onExit={onExit}
+      actions={
+        <KkButton variant="secondary" icon={Clock} className="self-start" onClick={() => setVoirFrise(true)}>
+          Voir ma frise ({cartesPlacees.length} carte{cartesPlacees.length > 1 ? "s" : ""})
+        </KkButton>
+      }
+    />
   );
 }

@@ -8,8 +8,9 @@
 // (onSoumettre pour QM, onPlacerFrise pour la frise), ce qui le rend testable et
 // garde le SERVEUR seul juge. Feedback toujours valorisant.
 
+import { BackButton, KkButton } from "@/components/kit";
 import { useRef, useState } from "react";
-import { BookOpen, ScrollText } from "lucide-react";
+import { BookOpen, Check, ScrollText } from "lucide-react";
 import type { ParcoursChapitre, FriseCarte } from "../domain/histoire/parcours";
 import type { QmScene } from "../domain/qm/types";
 import QuestionnerLeMonde from "./QuestionnerLeMonde";
@@ -224,28 +225,23 @@ export default function Parcours({
   };
 
   return (
-    <div className="kk-stack kk-parcours" style={{ maxWidth: 640, margin: "0 auto", width: "100%" }}>
-      {/* En-tete : titre + progression des etapes. */}
-      <div className="kk-row" style={{ alignItems: "center", gap: 8 }}>
-        {onQuitter && (
-          <button className="kk-btn" onClick={onQuitter} aria-label="Quitter le parcours">←</button>
-        )}
-        <div style={{ flex: 1 }}>
-          <h1 style={{ margin: 0, fontSize: "1.15rem" }}>{chapitre.titre}</h1>
-          <p className="kk-muted" style={{ margin: 0, fontSize: "0.85rem" }}>{chapitre.theme}</p>
+    <div className="kk-stack kk-parcours" style={{ maxWidth: 680, margin: "0 auto", width: "100%" }}>
+      {/* En-tete : retour du kit, titre + theme, progression des etapes. */}
+      <div className="kk-parcours__entete">
+        {onQuitter && <BackButton onClick={onQuitter} label="Quitter le parcours" />}
+        <div className="min-w-0 flex-1">
+          <h1 className="kk-parcours__titre">{chapitre.titre}</h1>
+          <p className="kk-parcours__theme">{chapitre.theme}</p>
         </div>
       </div>
-      <ol className="kk-parcours__etapes" aria-label="étapes du parcours"
-        style={{ display: "flex", gap: 6, listStyle: "none", padding: 0, margin: 0, flexWrap: "wrap" }}>
+      <ol className="kk-parcours__etapes" aria-label="étapes du parcours">
         {ETAPES.map((e, i) => (
-          <li key={e}
+          <li
+            key={e}
             aria-current={e === etape ? "step" : undefined}
-            style={{
-              fontSize: "0.72rem", padding: "2px 8px", borderRadius: 999,
-              border: `1px solid ${i <= etapeIdx ? "var(--kk-accent)" : "var(--kk-border)"}`,
-              color: i <= etapeIdx ? "var(--kk-accent)" : "var(--kk-muted, #888)",
-              fontWeight: e === etape ? 700 : 400,
-            }}>
+            data-etat={e === etape ? "en-cours" : i < etapeIdx ? "fait" : "a-venir"}
+          >
+            {i < etapeIdx && <Check className="kk-parcours__coche" aria-hidden="true" />}
             {i + 1}. {ETAPE_LABEL[e]}
           </li>
         ))}
@@ -256,9 +252,9 @@ export default function Parcours({
         <>
           <RecitView chapitre={chapitre} />
           <div className="kk-row" style={{ justifyContent: "center" }}>
-            <button className="kk-btn kk-btn--accent kk-btn--big" onClick={() => setEtape("questions")}>
+            <KkButton variant="accent" size="big" onClick={() => setEtape("questions")}>
               Commencer les questions
-            </button>
+            </KkButton>
           </div>
         </>
       )}
@@ -267,12 +263,12 @@ export default function Parcours({
       {etape === "questions" && question && (
         <>
           <div className="kk-row" style={{ justifyContent: "space-between", alignItems: "center" }}>
-            <span className="kk-muted" style={{ fontSize: "0.85rem" }}>
+            <span className="kk-muted kk-parcours__compte">
               Question {qIndex + 1} / {chapitre.questions.length}
             </span>
-            <button className="kk-btn" aria-expanded={revoirRecit} onClick={() => setRevoirRecit((v) => !v)}>
-              <BookOpen size={16} aria-hidden="true" /> Revoir le récit
-            </button>
+            <KkButton variant="secondary" icon={BookOpen} aria-expanded={revoirRecit} onClick={() => setRevoirRecit((v) => !v)}>
+              Revoir le récit
+            </KkButton>
           </div>
           {revoirRecit && (
             <div className="kk-card" style={{ padding: 10 }}>

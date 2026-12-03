@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import { Globe } from "lucide-react";
+import { ParcoursListe } from "../components/ParcoursListe";
 import Parcours from "../components/Parcours";
 import {
   PARCOURS_GEOGRAPHIE,
@@ -94,7 +95,7 @@ export function GeographieParcours({ profil, onExit }: { profil: Profil; onExit:
 
   if (chapitre) {
     return (
-      <div className="kk-page" style={{ padding: 16 }}>
+      <div className="kk-page kk-parcours-page">
         <Parcours
           chapitre={chapitre}
           frisePlacees={[]}
@@ -108,26 +109,18 @@ export function GeographieParcours({ profil, onExit }: { profil: Profil; onExit:
   }
 
   return (
-    <div className="kk-page" style={{ padding: 16 }}>
-      <div className="kk-stack" style={{ maxWidth: 720, margin: "0 auto" }}>
-        <div className="kk-row" style={{ alignItems: "center", gap: 8 }}>
-          <button className="kk-btn" onClick={onExit} aria-label="Retour à mon village">←</button>
-          <h1 style={{ margin: 0, flex: 1 }}>
-            <Globe size={22} aria-hidden="true" /> Parcours de Géographie
-          </h1>
-        </div>
-        <p className="kk-muted" style={{ margin: 0 }}>
+    <ParcoursListe
+      titre="Parcours de Géographie"
+      icone={Globe}
+      intro={
+        <>
           Un enfant d'un autre pays te raconte sa vie. Lis le récit, observe la carte, réponds aux questions et
           retiens les mots importants.
-        </p>
-        {PARCOURS_GEOGRAPHIE.map((c) => (
-          <button key={c.cle} className="kk-btn kk-btn--block" style={{ textAlign: "left" }}
-            onClick={() => void demarrer(c)}>
-            {c.titre}
-            <span className="kk-muted" style={{ display: "block", fontSize: "0.8rem" }}>{c.personnage}</span>
-          </button>
-        ))}
-      </div>
-    </div>
+        </>
+      }
+      chapitres={PARCOURS_GEOGRAPHIE}
+      onOuvrir={(c) => void demarrer(c)}
+      onExit={onExit}
+    />
   );
 }
