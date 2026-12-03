@@ -88,8 +88,9 @@ télégraphiques incompréhensibles pour un enfant de 8 ans.
 
 Demande de Manu : chaque correction dit d'abord POURQUOI (l'idée, avec les mots
 de l'école), puis une étape par phrase, puis « Donc … ». Ex. « 55 × 10, c'est
-55 dizaines. 55 dizaines, ça s'écrit 550. On écrit un zéro à la place des
-unités. » (jamais « on ajoute un zéro »).
+55 dizaines. 55 dizaines et 0 unité, ça s'écrit 550. Donc 55 × 10 = 550. »
+(jamais « on ajoute un zéro » ni « un zéro à la place des unités », refusé
+par Manu le 03/12).
 
 - Les textes AFFICHÉS sont réécrits dans le front (source unique :
   `frontend/src/domain/calcul/corrections.ts`, testé sur toutes les valeurs des

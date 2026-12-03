@@ -74,25 +74,25 @@
   {
     "style": "Tables × dizaines (70 × 8, 7 × 80)",
     "cas": [
-      "70, c'est 7 dizaines. 70 × 8, c'est 8 fois 7 dizaines. 7 × 8 = 56 : ça fait 56 dizaines. 56 dizaines, ça s'écrit 560. Donc 70 × 8 = 560.",
-      "80, c'est 8 dizaines. 7 × 80, c'est 7 fois 8 dizaines. 7 × 8 = 56 : ça fait 56 dizaines. 56 dizaines, ça s'écrit 560. Donc 7 × 80 = 560.",
-      "10, c'est 1 dizaine. 2 × 10, c'est 2 fois 1 dizaine. 2 × 1 = 2 : ça fait 2 dizaines. 2 dizaines, ça s'écrit 20. Donc 2 × 10 = 20."
+      "70, c'est 7 dizaines. 70 × 8, c'est 8 fois 7 dizaines. 7 × 8 = 56 : ça fait 56 dizaines. 56 dizaines et 0 unité, ça s'écrit 560. Donc 70 × 8 = 560.",
+      "80, c'est 8 dizaines. 7 × 80, c'est 7 fois 8 dizaines. 7 × 8 = 56 : ça fait 56 dizaines. 56 dizaines et 0 unité, ça s'écrit 560. Donc 7 × 80 = 560.",
+      "10, c'est 1 dizaine. 2 × 10, c'est 2 fois 1 dizaine. 2 × 1 = 2 : ça fait 2 dizaines. 2 dizaines et 0 unité, ça s'écrit 20. Donc 2 × 10 = 20."
     ]
   },
   {
     "style": "× 10",
     "cas": [
-      "55 × 10, c'est 55 dizaines. 55 dizaines, ça s'écrit 550. On écrit un zéro à la place des unités.",
-      "2 × 10, c'est 2 dizaines. 2 dizaines, ça s'écrit 20. On écrit un zéro à la place des unités.",
-      "99 × 10, c'est 99 dizaines. 99 dizaines, ça s'écrit 990. On écrit un zéro à la place des unités."
+      "55 × 10, c'est 55 dizaines. 55 dizaines et 0 unité, ça s'écrit 550. Donc 55 × 10 = 550.",
+      "2 × 10, c'est 2 dizaines. 2 dizaines et 0 unité, ça s'écrit 20. Donc 2 × 10 = 20.",
+      "99 × 10, c'est 99 dizaines. 99 dizaines et 0 unité, ça s'écrit 990. Donc 99 × 10 = 990."
     ]
   },
   {
     "style": "× 100",
     "cas": [
-      "7 × 100, c'est 7 centaines. 7 centaines, ça s'écrit 700. On écrit deux zéros : un pour les dizaines, un pour les unités.",
-      "51 × 100, c'est 51 centaines. 51 centaines, ça s'écrit 5100. On écrit deux zéros : un pour les dizaines, un pour les unités.",
-      "10 × 100, c'est 10 centaines. 10 centaines, ça s'écrit 1000. On écrit deux zéros : un pour les dizaines, un pour les unités."
+      "7 × 100, c'est 7 centaines. 7 centaines, 0 dizaine et 0 unité, ça s'écrit 700. Donc 7 × 100 = 700.",
+      "51 × 100, c'est 51 centaines. 51 centaines, 0 dizaine et 0 unité, ça s'écrit 5100. Donc 51 × 100 = 5100.",
+      "10 × 100, c'est 10 centaines. 10 centaines, 0 dizaine et 0 unité, ça s'écrit 1000. Donc 10 × 100 = 1000."
     ]
   },
   {
@@ -298,8 +298,8 @@
   {
     "style": "Centaine juste en dessous (encadrer)",
     "cas": [
-      "5085, c'est 50 centaines et 85 unités. 50 centaines, ça s'écrit 5000. 5085 est entre 5000 et 5100. Donc la centaine juste en dessous de 5085, c'est 5000.",
-      "101, c'est 1 centaine et 1 unité. 1 centaine, ça s'écrit 100. 101 est entre 100 et 200. Donc la centaine juste en dessous de 101, c'est 100.",
+      "5085, c'est 50 centaines et 85 unités. 50 centaines, 0 dizaine et 0 unité, ça s'écrit 5000. 5085 est entre 5000 et 5100. Donc la centaine juste en dessous de 5085, c'est 5000.",
+      "101, c'est 1 centaine et 1 unité. 1 centaine, 0 dizaine et 0 unité, ça s'écrit 100. 101 est entre 100 et 200. Donc la centaine juste en dessous de 101, c'est 100.",
       "9999, c'est 9 milliers et 999 unités. 9 milliers, ça s'écrit 9000. 9999 est entre 9000 et 10000. Donc le millier juste en dessous de 9999, c'est 9000."
     ]
   },

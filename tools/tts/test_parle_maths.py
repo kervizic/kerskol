@@ -32,7 +32,7 @@ _V2 = corrections_v2()
 _CORRECTIONS = [e["texte"] for e in _V2 if e.get("kind") == "correction"]
 _EXEMPLES = json.loads((_DATA / "exemples-corrections-v2.json").read_text(encoding="utf-8"))
 _LISTE_NOIRE = re.compile(r"\b(unites|Unites|[Rr]esultat|moitie|entieres?|fleche|s'ecrit|apres|epaisseur|piece)\b")
-_ZERO_AJOUTE = re.compile(r"ajout\w* (un|deux|des) zéros?", re.I)
+_ZERO_AJOUTE = re.compile(r"ajout\w* (un|deux|des) zéros?|à la place des unités|écrit (un|deux|trois) zéros?", re.I)
 
 
 def _nombres_affiches(t: str) -> list[str]:
@@ -78,19 +78,20 @@ class CorrectionsPourquoi(unittest.TestCase):
                 p = _verifier_parle(self, t)
                 lignes = p.split("\n")
                 self.assertGreaterEqual(len(lignes), 2, p)  # l'idee puis au moins une etape
-                if st["style"] not in ("× 10", "× 100", "Monnaie : composer une somme"):
+                if st["style"] != "Monnaie : composer une somme":
                     # conclusion « Donc ... » (eventuellement suivie de sa reformulation)
                     self.assertTrue(any(l.startswith("Donc") for l in lignes[-2:]), f"{st['style']} : {p}")
 
     def test_fois_10_et_100_formulation_de_manu(self):
-        self.assertEqual(texte_parle("55 × 10, c'est 55 dizaines. 55 dizaines, ça s'écrit 550. "
-                                     "On écrit un zéro à la place des unités.").split("\n"), [
-            "55 fois 10, c'est 55 dizaines.", "55 dizaines, ça s'écrit 550.",
-            "On écrit un zéro à la place des unités."])
-        self.assertEqual(texte_parle("7 × 100, c'est 7 centaines. 7 centaines, ça s'écrit 700. On écrit deux "
-                                     "zéros : un pour les dizaines, un pour les unités.").split("\n"), [
-            "7 fois 100, c'est 7 centaines.", "7 centaines, ça s'écrit 700.", "On écrit deux zéros.",
-            "Un pour les dizaines, un pour les unités."])
+        # 03/12 : « On ecrit un zero a la place des unites » refuse par Manu.
+        self.assertEqual(texte_parle("55 × 10, c'est 55 dizaines. 55 dizaines et 0 unité, ça s'écrit 550. "
+                                     "Donc 55 × 10 = 550.").split("\n"), [
+            "55 fois 10, c'est 55 dizaines.", "55 dizaines et 0 unité, ça s'écrit 550.",
+            "Donc 55 fois 10 égale 550."])
+        self.assertEqual(texte_parle("7 × 100, c'est 7 centaines. 7 centaines, 0 dizaine et 0 unité, "
+                                     "ça s'écrit 700. Donc 7 × 100 = 700.").split("\n"), [
+            "7 fois 100, c'est 7 centaines.", "7 centaines, 0 dizaine et 0 unité, ça s'écrit 700.",
+            "Donc 7 fois 100 égale 700."])
 
     def test_table_de_8(self):
         self.assertEqual(texte_parle("8 × 5, c'est le double de 4 × 5. 4 × 5 = 20. On double : 20 + 20 = 40. "

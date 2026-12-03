@@ -21,11 +21,11 @@ txt:0d1e84999808d7e3
 # Commutativité
 txt:1bd7fd085196a5af
 # Tables × dizaines (70 × 8, 7 × 80)
-txt:9b81b4703ae976f8
+txt:279ebaf1aebf8ca3
 # × 10
-txt:a067064ed88ea6f8
+txt:576bd3b012309fb8
 # × 100
-txt:cafb15a3fc7dee60
+txt:34f3357bdb48869d
 # × 20 et × 50
 txt:05d87acc8eded89a
 # Double
@@ -77,7 +77,7 @@ txt:949d600bb2d518d5
 # Le plus grand d'une liste
 txt:7e63ad26413efc35
 # Centaine juste en dessous (encadrer)
-txt:7b9f5e37b419bb3a
+txt:02ea8079b2b657ce
 # Nombre juste avant / après
 txt:4f955f7acb82eecf
 # Suite de 10 en 10, de 100 en 100

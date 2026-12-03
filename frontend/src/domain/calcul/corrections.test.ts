@@ -36,6 +36,8 @@ const ACCORD_FAUX = /(?<![\d ])[01] (dizaines|centaines|milliers|unités|parts|g
 function verifier(t: string, resultat?: number | string): void {
   expect(t, t).not.toMatch(/undefined|NaN|Infinity|\[object/);
   expect(t, t).not.toMatch(/ajout\w* (un|deux|des|trois) zéros?/i);
+  // refuse par Manu (03/12) : « Ça veut dire quoi ? On remplace les unités par 0 ? »
+  expect(t, t).not.toMatch(/à la place des unités|ajoute un zéro|ajouter un zéro|écrit (un|deux|trois) zéros?/i);
   expect(t, t).not.toMatch(LISTE_NOIRE);
   expect(t, t).not.toMatch(ACCORD_FAUX);
   // chaque egalite ecrite est juste (« + 1 de retenue » compte comme + 1)
@@ -135,8 +137,11 @@ const EXEMPLES: { style: string; cas: string[] }[] = [
 
 describe("corrections « pourquoi » : exemples", () => {
   it("formulation × 10 et × 100 validee par Manu (03/12)", () => {
-    expect(C.correctionMulFacteur(55, 10)).toBe("55 × 10, c'est 55 dizaines. 55 dizaines, ça s'écrit 550. On écrit un zéro à la place des unités.");
-    expect(C.correctionMulFacteur(7, 100)).toBe("7 × 100, c'est 7 centaines. 7 centaines, ça s'écrit 700. On écrit deux zéros : un pour les dizaines, un pour les unités.");
+    expect(C.correctionMulFacteur(55, 10)).toBe("55 × 10, c'est 55 dizaines. 55 dizaines et 0 unité, ça s'écrit 550. Donc 55 × 10 = 550.");
+    expect(C.correctionMulFacteur(7, 100)).toBe("7 × 100, c'est 7 centaines. 7 centaines, 0 dizaine et 0 unité, ça s'écrit 700. Donc 7 × 100 = 700.");
+    expect(C.correctionMulFacteur(1, 10)).toBe("1 × 10, c'est 1 dizaine. 1 dizaine et 0 unité, ça s'écrit 10. Donc 1 × 10 = 10.");
+    expect(C.correctionTableDizaines(4, 5, "colonne")).toContain("20 dizaines et 0 unité, ça s'écrit 200.");
+    expect(C.correctionEncadrer(345, 100)).toContain("3 centaines, 0 dizaine et 0 unité, ça s'écrit 300.");
   });
   it("retenue : jamais annoncee quand il n'y en a pas (bug « 0 + 7 = 7, je retiens 1 »)", () => {
     const t = C.correctionAdditionPosee([30, 47]);

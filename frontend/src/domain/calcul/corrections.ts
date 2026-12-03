@@ -8,8 +8,8 @@
 // - phrases courtes, vocabulaire d'un enfant de 8 ans, ton bienveillant ;
 // - EXACT pour toutes les valeurs que les generateurs peuvent produire
 //   (pas de retenue, zero, reste nul, egalite, 1 au singulier...) ;
-// - jamais « on ajoute un zero » (faux avec les nombres a virgule) : on dit
-//   « 55 × 10, c'est 55 dizaines » ;
+// - jamais « on ajoute un zero » ni « un zero a la place des unites » : on dit
+//   « 55 × 10, c'est 55 dizaines. 55 dizaines et 0 unité, ça s'écrit 550. » ;
 // - au plus UN signe « = » par phrase (la voix lit chaque phrase comme une
 //   etape) ; jamais « car X = Y » dans une phrase qui a deja un « = ».
 //
@@ -44,6 +44,15 @@ function nomRang(r: number, pluriel = true): string {
 }
 function cap(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+/** « 55 dizaines et 0 unité » / « 7 centaines, 0 dizaine et 0 unité » : un
+ *  nombre rond dit rang par rang (formulation validee par Manu le 03/12, a la
+ *  place de « on ecrit un zero a la place des unites »). Milliers et au-dela :
+ *  rang seul (on ne rallonge pas). Majuscule initiale. */
+function rangRond(q: number, r: number): string {
+  if (r === 1) return `${cap(rang(q, 1))} et 0 unité`;
+  if (r === 2) return `${cap(rang(q, 2))}, 0 dizaine et 0 unité`;
+  return cap(rang(q, r));
 }
 function chiffres(n: number): number[] {
   return String(n).split("").map(Number);
@@ -98,10 +107,10 @@ export function correctionTableDizaines(t: number, f: number, sens: "ligne" | "c
   const ans = tf * 10;
   if (sens === "ligne") {
     const a = t * 10;
-    return `${a}, c'est ${rang(t, 1)}. ${a} × ${f}, c'est ${f} fois ${rang(t, 1)}. ${t} × ${f} = ${tf} : ça fait ${rang(tf, 1)}. ${cap(rang(tf, 1))}, ça s'écrit ${ans}. Donc ${a} × ${f} = ${ans}.`;
+    return `${a}, c'est ${rang(t, 1)}. ${a} × ${f}, c'est ${f} fois ${rang(t, 1)}. ${t} × ${f} = ${tf} : ça fait ${rang(tf, 1)}. ${rangRond(tf, 1)}, ça s'écrit ${ans}. Donc ${a} × ${f} = ${ans}.`;
   }
   const b = f * 10;
-  return `${b}, c'est ${rang(f, 1)}. ${t} × ${b}, c'est ${t} fois ${rang(f, 1)}. ${t} × ${f} = ${tf} : ça fait ${rang(tf, 1)}. ${cap(rang(tf, 1))}, ça s'écrit ${ans}. Donc ${t} × ${b} = ${ans}.`;
+  return `${b}, c'est ${rang(f, 1)}. ${t} × ${b}, c'est ${t} fois ${rang(f, 1)}. ${t} × ${f} = ${tf} : ça fait ${rang(tf, 1)}. ${rangRond(tf, 1)}, ça s'écrit ${ans}. Donc ${t} × ${b} = ${ans}.`;
 }
 
 // --------------------------------------------------------------------------
@@ -110,9 +119,9 @@ export function correctionTableDizaines(t: number, f: number, sens: "ligne" | "c
 export function correctionMulFacteur(a: number, f: number): string {
   const ans = a * f;
   if (f === 10)
-    return `${a} × 10, c'est ${rang(a, 1)}. ${cap(rang(a, 1))}, ça s'écrit ${ans}. On écrit un zéro à la place des unités.`;
+    return `${a} × 10, c'est ${rang(a, 1)}. ${rangRond(a, 1)}, ça s'écrit ${ans}. Donc ${a} × 10 = ${ans}.`;
   if (f === 100)
-    return `${a} × 100, c'est ${rang(a, 2)}. ${cap(rang(a, 2))}, ça s'écrit ${ans}. On écrit deux zéros : un pour les dizaines, un pour les unités.`;
+    return `${a} × 100, c'est ${rang(a, 2)}. ${rangRond(a, 2)}, ça s'écrit ${ans}. Donc ${a} × 100 = ${ans}.`;
   if (f === 20)
     return `${a} × 20, c'est le double de ${a} × 10, car 20, c'est 2 fois 10. ${a} × 10 = ${a * 10}. On double : ${a * 10} + ${a * 10} = ${ans}. Donc ${a} × 20 = ${ans}.`;
   if (f === 50)
@@ -492,7 +501,7 @@ export function correctionEncadrer(n: number, pas: number): string {
   const art = r === 3 ? "le" : "la";
   return [
     `${n}, c'est ${rang(q, r)} et ${rang(reste, 0)}.`,
-    `${cap(rang(q, r))}, ça s'écrit ${inf}.`,
+    `${rangRond(q, r)}, ça s'écrit ${inf}.`,
     `${n} est entre ${inf} et ${inf + pas}.`,
     `Donc ${art} ${nomRang(r, false)} juste en dessous de ${n}, c'est ${inf}.`,
   ].join(" ");
