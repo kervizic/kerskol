@@ -3,6 +3,7 @@
 //   - anciens avatars SVG maison  -> rendu inchange (retrocompatibilite : le
 //     profil d'Iris continue de s'afficher tant qu'il n'en choisit pas un neuf)
 import { useMemo } from "react";
+import type { JSX } from "react";
 import {
   AVATAR_COLORS,
   isDicebearAvatar,

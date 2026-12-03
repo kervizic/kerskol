@@ -1,4 +1,5 @@
 import type { UniversId } from "../lib/types";
+import type { JSX } from "react";
 
 // Definition des 6 univers : libelle, monnaie (nom + icone SVG originale),
 // couleur d'ambiance, degrade de fond et petite vignette SVG. Aucun personnage

@@ -11,7 +11,7 @@
 // qu'au feedback local.
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import RemiseEnOrdre from "./RemiseEnOrdre";
 
 const LABELS = ["Léo demande de l'aide", "Maman ouvre la boîte", "Léo dit merci"];
@@ -126,7 +126,8 @@ describe("<RemiseEnOrdre>", () => {
   });
 
   it("10bis : la solution est montree au 3e echec", async () => {
-    monter(vi.fn().mockResolvedValue({ correct: false }));
+    const soumettre = vi.fn().mockResolvedValue({ correct: false });
+    monter(soumettre);
     for (let essai = 0; essai < 3; essai++) {
       // Remplit les cases libres puis valide.
       for (const l of LABELS) {
@@ -134,8 +135,12 @@ describe("<RemiseEnOrdre>", () => {
         if (btn) fireEvent.click(btn);
       }
       fireEvent.click(screen.getByRole("button", { name: /Valider/ }));
+      // Attend que CETTE validation soit traitee (le bouton reste actif pendant
+      // l'attente : un clic trop tot serait ignore et l'essai perdu).
       // eslint-disable-next-line no-await-in-loop
-      await waitFor(() => expect(screen.getByRole("button", { name: /Valider|Continuer/ })).toBeInTheDocument());
+      await waitFor(() => expect(soumettre).toHaveBeenCalledTimes(essai + 1));
+      // eslint-disable-next-line no-await-in-loop
+      await act(async () => {});
     }
     expect(await screen.findByText(/Voici l'ordre/)).toBeInTheDocument();
     // La solution affiche l'ordre correct dans les cases.

@@ -10,6 +10,7 @@
 // facile a ajuster d'un seul endroit.
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { JSX } from "react";
 import {
   MoteurBriques,
   NOM_JEU,
