@@ -13,6 +13,11 @@ Sortie :
   <out>/<voice>/<clip_id>.mp3   (livrable web : loudnorm -18 LUFS/-1.5 dBTP, 64k mono 24k)
   <out>/manifest.json           (voice, format, clips{id:{text,ms,cat}}, keys{key:id})
   <out>/journal.json            (progression/reprise, controles)
+  <out>/avancement.txt          (une ligne lisible : fait/total, derniere cle,
+                                 cadence, fin estimee ; reecrite a chaque clip)
+  <cache>/<h>.npy + <h>.json    (--cache-phrases : une PHRASE de parole V2
+                                 synthetisee une seule fois, reutilisee telle
+                                 quelle par toutes les corrections qui la disent)
 
 Controles par bloc (recette + adaptation Manu) :
   - MUET    : crete < -40 dB
@@ -26,11 +31,14 @@ Controles par bloc (recette + adaptation Manu) :
 
 Usage (PC Windows, venv C:\\Audiobooks\\venv) :
   python gen_kerskol.py --out C:\\kerskol-tts\\sortie [--pilot] [--only KEY,KEY]
-                        [--keys-file cles.txt]
+                        [--keys-file cles.txt[,autres.txt]] [--cache-phrases DIR]
+  --keys-file : l'ORDRE des fichiers puis des lignes est l'ordre de generation
+  (ex. pilote d'abord, puis la liste complete ; les doublons sont ignores).
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -133,6 +141,125 @@ def generer_texte(engine, texte: str, seed: int):
     return w, sr, cap_tot, len(w) / sr, crete, muet, emballe
 
 
+class CachePhrases:
+    """Cache disque des PHRASES de parole V2 (une ligne = une etape).
+
+    Une meme phrase (« On double. », « Unités. », « On additionne colonne par
+    colonne, en commençant par les unités. ») revient dans des centaines de
+    corrections : elle est synthetisee UNE fois (premiere graine sans defaut
+    MUET / EMBALLE) puis reutilisee telle quelle -> moins de calcul et une voix
+    reguliere. Cle = (voix, texte exact de la ligne). Ecriture atomique (.npy +
+    .json), donc reprenable apres un arret brutal."""
+
+    def __init__(self, dossier: Path, voice: str):
+        self.dossier = dossier
+        self.voice = voice
+        dossier.mkdir(parents=True, exist_ok=True)
+        self.lus = 0       # phrases reprises du cache (cette session)
+        self.crees = 0     # phrases synthetisees (cette session)
+
+    def _base(self, ligne: str) -> Path:
+        h = hashlib.sha1(f"{self.voice}\n{ligne}".encode("utf-8")).hexdigest()[:20]
+        return self.dossier / h
+
+    def taille(self) -> int:
+        return sum(1 for _ in self.dossier.glob("*.json"))
+
+    def lire(self, ligne: str):
+        import numpy as np
+        b = self._base(ligne)
+        js, npy = b.with_suffix(".json"), b.with_suffix(".npy")
+        if not (js.exists() and npy.exists()):
+            return None
+        try:
+            meta = json.loads(js.read_text(encoding="utf-8"))
+            if meta.get("texte") != ligne:
+                return None
+            w = np.load(str(npy))
+        except Exception:
+            return None
+        self.lus += 1
+        return w, meta
+
+    def ecrire(self, ligne: str, w, meta: dict) -> None:
+        import numpy as np
+        b = self._base(ligne)
+        tmp = b.with_name(b.name + ".partiel.npy")
+        np.save(str(tmp), np.asarray(w))
+        os.replace(tmp, b.with_suffix(".npy"))
+        _ecrire_atomic(b.with_suffix(".json"), {**meta, "texte": ligne})
+        self.crees += 1
+
+
+def generer_texte_cache(engine, texte: str, seeds: list[int], cache: CachePhrases):
+    """Comme generer_texte, mais phrase par phrase AVEC cache : chaque ligne
+    prend la 1re graine sans defaut (MUET / EMBALLE), est memorisee, puis
+    reutilisee. Une ligne seule (texte d'une phrase) passe aussi par le cache.
+    Renvoie (w, sr, cap, duree, crete, muet, emballe, graines)."""
+    import numpy as np
+    morceaux, cap_tot, crete, muet, emballe, sr, graines = [], 0, -200.0, False, False, None, []
+    for i, l in enumerate(texte.split("\n")):
+        lu = cache.lire(l)
+        if lu is None:
+            meilleur = None
+            for sd in seeds:
+                w, sr_l, cap, d, pk, m, e = engine.generer_bloc(l, seed=sd)
+                ok = not m and not e
+                if meilleur is None or ok:
+                    meilleur = (w, sr_l, cap, pk, m, e, sd)
+                if ok:
+                    break
+            w, sr_l, cap, pk, m, e, sd = meilleur
+            meta = {"seed": sd, "sr": int(sr_l), "cap": int(cap), "crete_db": float(pk),
+                    "muet": bool(m), "emballe": bool(e)}
+            cache.ecrire(l, w, meta)
+        else:
+            w, meta = lu
+        sr = meta["sr"]
+        w = np.asarray(w)
+        if i:
+            morceaux.append(np.zeros(int(sr * PAUSE_ETAPE), dtype=w.dtype))
+        morceaux.append(w)
+        cap_tot += meta["cap"]
+        crete = max(crete, meta["crete_db"])
+        muet = muet or meta["muet"]
+        emballe = emballe or meta["emballe"]
+        graines.append(meta["seed"])
+    w = np.concatenate(morceaux)
+    return w, sr, cap_tot, len(w) / sr, crete, muet, emballe, graines
+
+
+def lire_cles(keys_file: str) -> list[str]:
+    """Cles a generer, dans l'ordre (plusieurs fichiers separes par des
+    virgules : on les enchaine, doublons ignores ; # = commentaire)."""
+    vues: dict[str, None] = {}
+    for f in keys_file.split(","):
+        for l in Path(f.strip()).read_text(encoding="utf-8").splitlines():
+            l = l.strip()
+            if l and not l.startswith("#"):
+                vues.setdefault(l, None)
+    return list(vues)
+
+
+def ecrire_avancement(path: Path, fait: int, total: int, session: int, cle: str,
+                      durees: list[float], cache: "CachePhrases | None") -> None:
+    """Une ligne lisible (et parsable) : ou en est la generation."""
+    maintenant = datetime.now()
+    rec = durees[-30:]
+    cad = sum(rec) / len(rec) if rec else 0.0
+    reste = max(total - fait, 0)
+    fin = (datetime.fromtimestamp(maintenant.timestamp() + cad * reste).strftime("%Y-%m-%d %H:%M")
+           if cad and reste else ("fini" if not reste else "?"))
+    ph = (f" | phrases en cache {cache.taille()} (reprises {cache.lus}, creees {cache.crees})"
+          if cache else "")
+    ligne = (f"maj {maintenant.strftime('%Y-%m-%d %H:%M:%S')} | fait {fait}/{total} "
+             f"| cette session {session} | derniere {cle} | cadence {cad:.1f} s/clip "
+             f"(30 derniers) | fin estimee {fin} (heure du PC){ph}\n")
+    tmp = path.with_name(path.name + ".partiel")
+    tmp.write_text(ligne, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def _encoder_mp3(wav: Path, mp3: Path, core) -> None:
     """WAV -> MP3 web : loudnorm EBU R128 (-18 LUFS / -1.5 dBTP), mono 24k, 64k."""
     tmp = mp3.parent / f".{mp3.stem}.partiel.mp3"
@@ -150,7 +277,7 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
             ref_json: str | None = None, voice: str | None = None,
             wait_gpu: bool = False, frags_only: bool = False,
             keys_file: str | None = None, regen_suspect: bool = True,
-            seeds: list[int] | None = None) -> dict:
+            seeds: list[int] | None = None, cache_dir: str | None = None) -> dict:
     import core
     from voix import VoixEngine
 
@@ -172,10 +299,9 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
     clips = construire(pilot=pilot)
     if only:
         clips = [c for c in clips if c["key"] in only]
-    if keys_file:  # liste de cles (une par ligne, # = commentaire)
-        voulues = {l.strip() for l in Path(keys_file).read_text(encoding="utf-8").splitlines()
-                   if l.strip() and not l.lstrip().startswith("#")}
-        clips = [c for c in clips if c["key"] in voulues]
+    if keys_file:  # liste(s) de cles : filtre ET ordre de generation
+        ordre = {k: i for i, k in enumerate(lire_cles(keys_file))}
+        clips = sorted((c for c in clips if c["key"] in ordre), key=lambda c: ordre[c["key"]])
     if frags_only:  # ne generer QUE les fragments de correction (frag:<slug>)
         clips = [c for c in clips if c["cat"] == "fragment"]
     _log(f"catalogue : {len(clips)} cles ({'pilote' if pilot else 'complet'})")
@@ -186,6 +312,17 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
     t0 = time.time()
     gen_total = 0.0
     n_gen = 0
+    cache = CachePhrases(Path(cache_dir), voice) if cache_dir else None
+    avancement = out_dir / "avancement.txt"
+
+    def _deja(c) -> bool:
+        cid = manifest["keys"].get(c["key"])
+        m = vdir / f"{cid}.mp3" if cid else None
+        return bool(cid and cid in manifest["clips"] and m.exists() and m.stat().st_size > 400)
+
+    fait = 0 if force else sum(1 for c in clips if _deja(c) or c["key"] in CLIPS_FIGES)
+    durees: list[float] = []
+    _log(f"deja faits : {fait}/{len(clips)}")
 
     for idx, c in enumerate(clips, 1):
         key, cat = c["key"], c["cat"]
@@ -207,8 +344,16 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         if wait_gpu:
             _wait_for_gpu()
 
+        t_clip = time.time()
         meilleur = None
-        for sd in (seeds or SEEDS):
+        if cache is not None:
+            t = time.time()
+            w, sr, cap, d, pk, muet, emballe, graines = generer_texte_cache(
+                engine, texte, seeds or SEEDS, cache)
+            gen_total += time.time() - t; n_gen += 1
+            sd = graines[0] if len(set(graines)) == 1 else "+".join(map(str, sorted(set(graines))))
+            meilleur = (sd, w, sr, cap, d, pk, muet, emballe, not (lo <= d <= hi))
+        for sd in ([] if cache is not None else (seeds or SEEDS)):
             t = time.time()
             w, sr, cap, d, pk, muet, emballe = generer_texte(engine, texte, sd)
             gen_total += time.time() - t; n_gen += 1
@@ -252,6 +397,9 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         # persistance incrementale (reprise)
         _ecrire_atomic(manifest_path, manifest)
         _ecrire_atomic(journal_path, journal)
+        fait += 1
+        durees.append(time.time() - t_clip)
+        ecrire_avancement(avancement, fait, len(clips), journal["faits"], key, durees, cache)
 
     dt = time.time() - t0
     rtf = (gen_total / n_gen) if n_gen else 0.0
@@ -304,7 +452,11 @@ def main(argv=None) -> int:
     ap.add_argument("--seeds", default=None,
                     help="graines a essayer dans l'ordre (ex. 4321,2025) ; defaut 1234,4321,2025,777,9999")
     ap.add_argument("--keys-file", default=None,
-                    help="fichier texte : une cle par ligne (lot cible, ex. lot plusse)")
+                    help="fichier(s) texte separes par des virgules : une cle par ligne ; "
+                         "l'ordre des fichiers et des lignes = ordre de generation")
+    ap.add_argument("--cache-phrases", default=None,
+                    help="dossier cache des phrases (parole V2) : chaque phrase est "
+                         "synthetisee une fois puis reutilisee")
     ap.add_argument("--frags-only", action="store_true",
                     help="ne generer que les fragments de correction (cat=fragment)")
     a = ap.parse_args(argv)
@@ -312,7 +464,8 @@ def main(argv=None) -> int:
     generer(Path(a.out), a.pilot, only, force=a.force, ref_json=a.ref, voice=a.voice,
             wait_gpu=a.wait_gpu, frags_only=a.frags_only, keys_file=a.keys_file,
             regen_suspect=not a.sans_regen_suspect,
-            seeds=[int(x) for x in a.seeds.split(",")] if a.seeds else None)
+            seeds=[int(x) for x in a.seeds.split(",")] if a.seeds else None,
+            cache_dir=a.cache_phrases)
     return 0
 
 

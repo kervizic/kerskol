@@ -10,7 +10,11 @@ langue fr) et verifie, par rapport au texte PRONONCE (manifest clips[].spoken) :
   - clip COMPLET : les 3 derniers mots attendus sont a la fin de la transcription.
 OK = WER <= 0,15 ET signes OK ET complet. Ecrit <out>/asr_parole_v2.json.
 
-Usage : python asr_parole_v2.py --out C:\\kerskol-tts\\sortie_signes_v2 --keys-file cles.txt
+Reprenable : les cles deja controlees (meme cid dans asr_parole_v2.json) sont
+sautees ; le rapport est ecrit tous les 10 clips. --max N : au plus N nouveaux
+clips par appel (traitement par lots).
+
+Usage : python asr_parole_v2.py --out C:\\kerskol-tts\\sortie_signes_v2 --keys-file cles.txt [--max 200]
 """
 from __future__ import annotations
 
@@ -76,6 +80,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--keys-file", required=True)
+    ap.add_argument("--max", type=int, default=0, help="au plus N nouveaux clips (0 = tous)")
     a = ap.parse_args()
     out = Path(a.out)
     man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
@@ -86,26 +91,48 @@ def main() -> int:
     # cublas absent sur manu-win : CPU int8. Modele local (KERSKOL_ASR_DIR).
     model = WhisperModel("small", device="cpu", compute_type="int8",
                          download_root=os.environ.get("KERSKOL_ASR_DIR"))
-    res = {}
+    rapport = out / "asr_parole_v2.json"
+    res = json.loads(rapport.read_text(encoding="utf-8")) if rapport.exists() else {}
+    nouveaux = 0
     for k in keys:
         cid = man["keys"].get(k)
         if not cid or cid not in man["clips"]:
             res[k] = {"absent": True, "ok": False}
             continue
+        wav = out / man["voice"] / f"{cid}.wav"
+        mtime = int(wav.stat().st_mtime) if wav.exists() else 0
+        # deja controle (reprise) : meme cid ET meme fichier (un clip regenere
+        # avec une autre graine garde son cid mais change de date -> recontrole)
+        if res.get(k, {}).get("cid") == cid and res[k].get("mtime") == mtime:
+            continue
+        if a.max and nouveaux >= a.max:
+            break
+        nouveaux += 1
         c = man["clips"][cid]
         attendu = c.get("spoken") or c["text"]
-        segs, info = model.transcribe(str(out / man["voice"] / f"{cid}.wav"), language="fr",
+        segs, info = model.transcribe(str(wav), language="fr",
                                       beam_size=5, temperature=0.0,
                                       condition_on_previous_text=False)
         entendu = " ".join(s.text for s in segs).strip()
         v = verdict(attendu, entendu)
-        v.update({"cid": cid, "attendu": attendu, "entendu": entendu})
+        v.update({"cid": cid, "mtime": mtime, "attendu": attendu, "entendu": entendu})
         res[k] = v
         print(f"[{'OK ' if v['ok'] else 'KO '}] {k} wer={v['wer']} manque={v['signes_manquants']} "
               f"complet={v['complet']} | {entendu}", flush=True)
-    (out / "asr_parole_v2.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"FIN ASR : {sum(1 for v in res.values() if v.get('ok'))}/{len(res)} OK", flush=True)
+        if nouveaux % 10 == 0:
+            _ecrire(rapport, res)
+    _ecrire(rapport, res)
+    faits = [k for k in keys if res.get(k, {}).get("cid") == man["keys"].get(k) and "mtime" in res.get(k, {})]
+    print(f"FIN ASR : {sum(1 for k in faits if res[k].get('ok'))}/{len(faits)} OK ; "
+          f"controles {len(faits)}/{len(keys)} ; restants {len(keys) - len(faits)}", flush=True)
     return 0
+
+
+def _ecrire(path: Path, obj) -> None:
+    import os
+    tmp = path.with_name(path.name + ".partiel")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 if __name__ == "__main__":
