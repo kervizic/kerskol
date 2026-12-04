@@ -118,7 +118,9 @@ def main() -> int:
     from faster_whisper import WhisperModel
     import os
     # cublas absent sur manu-win : CPU int8. Modele local (KERSKOL_ASR_DIR).
+    # cpu_threads : par defaut CTranslate2 n'occupait que ~1,5 coeur sur 24 (04/12)
     model = WhisperModel("small", device="cpu", compute_type="int8",
+                         cpu_threads=int(os.environ.get("KERSKOL_ASR_THREADS", "8")),
                          download_root=os.environ.get("KERSKOL_ASR_DIR"))
     rapport = out / "asr_parole_v2.json"
     res = json.loads(rapport.read_text(encoding="utf-8")) if rapport.exists() else {}
