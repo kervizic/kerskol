@@ -10,6 +10,13 @@ langue fr) et verifie, par rapport au texte PRONONCE (manifest clips[].spoken) :
   - clip COMPLET : les 3 derniers mots attendus sont a la fin de la transcription.
 OK = WER <= 0,15 ET signes OK ET complet. Ecrit <out>/asr_parole_v2.json.
 
+Clip refuse sur la transcription d'un bloc : 2e lecture PHRASE PAR PHRASE
+(decoupe sur les silences >= 0,4 s, la pause entre etapes est de 0,55 s).
+Sur un clip entier, whisper ecrit les nombres en chiffres et se laisse porter
+par le contexte : « 8 plusse 4 egale 12 » au milieu de « fois » devient
+« 8 × 4 egale 12 » (verifie le 04/12 : la meme phrase seule donne « 8 plus 4 »).
+Le clip est accepte si l'une des deux lectures est OK (mode « phrases »).
+
 Reprenable : les cles deja controlees (meme cid dans asr_parole_v2.json) sont
 sautees ; le rapport est ecrit tous les 10 clips. --max N : au plus N nouveaux
 clips par appel (traitement par lots).
@@ -43,7 +50,7 @@ def normaliser(t: str) -> list[str]:
            "cl": "centilitres", "dl": "décilitres", "l": "litres"}
     t = re.sub(r"(\d) ?(km|cm|mm|kg|min|m|g|h|cl|dl|l)\b", lambda x: f"{x.group(1)} {abr[x.group(2).lower()]}", t)
     t = t.replace("€", " euros ").replace("%", " pour cent ")
-    t = re.sub(r"(\d) (\d{3})\b", r"\1\2", t)
+    t = re.sub(r"(\d)[ .](\d{3})\b", r"\1\2", t)               # 5 066 / 5.066
     m = toks(t)
     # variantes d'ecriture sans incidence a l'oreille (pluriel muet compris)
     eq = {"égal": "égale", "égales": "égale", "égaux": "égale", "divisée": "divisé",
@@ -76,6 +83,28 @@ def verdict(attendu: str, entendu: str) -> dict:
             "ok": w <= 0.15 and not manque and complet}
 
 
+def phrases(wav: Path, sr: int = 16000, seuil: float = 0.01, pause: float = 0.4,
+            marge: float = 0.15) -> list:
+    """Audio 16 kHz decoupe sur les silences >= pause (une etape par morceau)."""
+    import numpy as np
+    from faster_whisper.audio import decode_audio
+    w = decode_audio(str(wav), sampling_rate=sr)
+    idx = np.flatnonzero(np.abs(w) > seuil)
+    if not len(idx):
+        return []
+    coupe = np.flatnonzero(np.diff(idx) > int(pause * sr))
+    debuts = [idx[0]] + [idx[c + 1] for c in coupe]
+    fins = [idx[c] for c in coupe] + [idx[-1]]
+    m = int(marge * sr)
+    return [w[max(d - m, 0):f + m] for d, f in zip(debuts, fins)]
+
+
+def transcrire(model, audio) -> str:
+    segs, _ = model.transcribe(audio, language="fr", beam_size=5, temperature=0.0,
+                               condition_on_previous_text=False)
+    return " ".join(s.text for s in segs).strip()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -103,26 +132,34 @@ def main() -> int:
         mtime = int(wav.stat().st_mtime) if wav.exists() else 0
         # deja controle (reprise) : meme cid ET meme fichier (un clip regenere
         # avec une autre graine garde son cid mais change de date -> recontrole)
-        if res.get(k, {}).get("cid") == cid and res[k].get("mtime") == mtime:
+        # (un refus d'avant la 2e lecture par phrases est recontrole)
+        if res.get(k, {}).get("cid") == cid and res[k].get("mtime") == mtime \
+                and (res[k].get("ok") or "entendu_phrases" in res[k]):
             continue
         if a.max and nouveaux >= a.max:
             break
         nouveaux += 1
         c = man["clips"][cid]
         attendu = c.get("spoken") or c["text"]
-        segs, info = model.transcribe(str(wav), language="fr",
-                                      beam_size=5, temperature=0.0,
-                                      condition_on_previous_text=False)
-        entendu = " ".join(s.text for s in segs).strip()
+        entendu = transcrire(model, str(wav))
         v = verdict(attendu, entendu)
-        v.update({"cid": cid, "mtime": mtime, "attendu": attendu, "entendu": entendu})
+        v.update({"cid": cid, "mtime": mtime, "attendu": attendu, "entendu": entendu, "mode": "bloc"})
+        if not v["ok"]:
+            ph = " ".join(transcrire(model, a) for a in phrases(wav))
+            v2 = verdict(attendu, ph)
+            v["entendu_phrases"] = ph
+            if v2["ok"]:
+                v.update(v2); v["mode"] = "phrases"
+            else:
+                v["phrases"] = v2
         res[k] = v
-        print(f"[{'OK ' if v['ok'] else 'KO '}] {k} wer={v['wer']} manque={v['signes_manquants']} "
-              f"complet={v['complet']} | {entendu}", flush=True)
+        print(f"[{'OK ' if v['ok'] else 'KO '}] {k} {v['mode']} wer={v['wer']} manque={v['signes_manquants']} "
+              f"complet={v['complet']} | {v.get('entendu_phrases') or entendu}", flush=True)
         if nouveaux % 10 == 0:
             _ecrire(rapport, res)
     _ecrire(rapport, res)
-    faits = [k for k in keys if res.get(k, {}).get("cid") == man["keys"].get(k) and "mtime" in res.get(k, {})]
+    faits = [k for k in keys if res.get(k, {}).get("cid") == man["keys"].get(k) and "mtime" in res.get(k, {})
+             and (res[k].get("ok") or "entendu_phrases" in res[k])]
     print(f"FIN ASR : {sum(1 for k in faits if res[k].get('ok'))}/{len(faits)} OK ; "
           f"controles {len(faits)}/{len(keys)} ; restants {len(keys) - len(faits)}", flush=True)
     return 0
