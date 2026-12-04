@@ -401,6 +401,14 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         durees.append(time.time() - t_clip)
         ecrire_avancement(avancement, fait, len(clips), journal["faits"], key, durees, cache)
 
+    # recomptage final : deux cles au MEME texte prononce partagent un clip
+    # (meme cid) ; la 2e est sautee sans etre comptee -> « fait 1515/1518 » a
+    # vie et boucle de relance infinie. On compte donc les cles servies.
+    if not force:
+        fait = sum(1 for c in clips if _deja(c) or c["key"] in CLIPS_FIGES)
+    ecrire_avancement(avancement, fait, len(clips), journal["faits"],
+                      clips[-1]["key"] if clips else "-", durees, cache)
+
     dt = time.time() - t0
     rtf = (gen_total / n_gen) if n_gen else 0.0
     journal["duree_totale_s"] = round(dt, 1)
