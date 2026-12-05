@@ -1528,3 +1528,38 @@ li[data-etat="en-cours"] > .kk-etapes__num { background: var(--kk-accent); color
   background: var(--kk-success-bg); color: var(--kk-success-text); border: 2px solid var(--kk-success-text);
   font-size: 0.85rem; font-weight: 700;
 }
+
+/* ------------------------------------------------------------------------
+   CORRECTIF 2 - Zone sure iPhone (encoche, heure/batterie, barre d'accueil).
+   viewport-fit=cover est deja dans index.html : la page s'etend sous la barre
+   d'etat. Donc :
+   - toute l'app est decalee des marges sures (haut, gauche, droite) ;
+   - une bande opaque fixe couvre la barre d'etat : en faisant defiler, plus
+     aucun texte ne passe sous l'heure et la batterie ;
+   - la barre de seance reste COLLEE en haut, juste sous cette bande (fond
+     opaque : le contenu defile dessous, jamais par-dessus) ;
+   - en bas, l'exercice et « Continuer » gardent la marge de la barre d'accueil.
+   ------------------------------------------------------------------------ */
+#root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  height: env(safe-area-inset-top, 0px); background: var(--kk-bg); pointer-events: none;
+}
+.kk-seance, .kk-public { min-height: calc(100dvh - env(safe-area-inset-top, 0px)); }
+.kk-village { min-height: calc(100vh - env(safe-area-inset-top, 0px)); }
+.kk-seance__top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+  background: var(--kk-bg);
+}
+.kk-seance__main {
+  padding-bottom: calc(var(--kk-space-7) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 640px) and (min-height: 900px) {
+  .kk-seance__main { padding-bottom: calc(12vh + env(safe-area-inset-bottom, 0px)); }
+}
+.kk-toolbar { top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); }
+.kk-parcours-page { padding-bottom: calc(var(--kk-space-7) + env(safe-area-inset-bottom, 0px)); }
