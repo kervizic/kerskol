@@ -10,8 +10,8 @@ import { AvatarEditor } from "../components/AvatarEditor";
 import { UNIVERS_LIST } from "../domain/univers";
 import { Feedback } from "../components/ui";
 import { Mascotte } from "../components/Mascotte";
-import { KkButton, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
-import { Check, Lock } from "lucide-react";
+import { KkButton, MinutesField, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
+import { Check } from "lucide-react";
 import { createProfil } from "../lib/api";
 import { clearDraft, loadDraft, saveDraft } from "../lib/session";
 import { CLASSES, CLASSE_DISPONIBLE, classeDisponible, type Classe, type Matiere, type Profil, type UniversId } from "../lib/types";
@@ -142,9 +142,11 @@ export function CreateProfile({
             <div className="kk-field">
               <span>Matières</span>
               <div className="kk-chips kk-profil-matieres">
-                <button className="kk-chip" aria-pressed="true" disabled>
-                  <Lock aria-hidden="true" /> Calcul
-                </button>
+                {/* Calcul : toujours inclus. Coche + « toujours » (un cadenas se
+                    lisait « bloque », audit final B8). */}
+                <span className="kk-chip kk-chip--fixe" aria-label="Calcul : toujours inclus">
+                  <Check aria-hidden="true" /> Calcul <small>toujours</small>
+                </span>
                 {matieres
                   .filter((m) => m.code !== MATIERE_ACTIVE)
                   .map((m) => {
@@ -190,29 +192,11 @@ export function CreateProfile({
               </p>
               <SwitchRow label="Limiter le temps par jour" checked={jourOn} onToggle={() => setJourOn((v) => !v)} />
               {jourOn && (
-                <input
-                  type="number"
-                  min={1}
-                  inputMode="numeric"
-                  value={jour}
-                  onChange={(e) => setJour(e.target.value)}
-                  aria-label="Minutes par jour"
-                  placeholder="minutes par jour"
-                  className="kk-input kk-parent-minutes"
-                />
+                <MinutesField value={jour} onChange={setJour} per="jour" />
               )}
               <SwitchRow label="Limiter le temps par semaine" checked={semaineOn} onToggle={() => setSemaineOn((v) => !v)} />
               {semaineOn && (
-                <input
-                  type="number"
-                  min={1}
-                  inputMode="numeric"
-                  value={semaine}
-                  onChange={(e) => setSemaine(e.target.value)}
-                  aria-label="Minutes par semaine"
-                  placeholder="minutes par semaine"
-                  className="kk-input kk-parent-minutes"
-                />
+                <MinutesField value={semaine} onChange={setSemaine} per="semaine" />
               )}
             </div>
 

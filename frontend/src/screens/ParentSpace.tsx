@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { IconComponent } from "@/lib/icon-context";
 import { BookOpen, CircleCheck, Hourglass, Plus, Save } from "lucide-react";
 import { Toaster, toast } from "sonner";
-import { KkButton, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
+import { KkButton, MinutesField, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
 import { Tabs, TabsItem } from "@/components/ui/tabs";
 import { AvatarView } from "../domain/avatars";
 import { Feedback, Spinner } from "../components/ui";
@@ -356,19 +356,11 @@ function ProfilEditor({
           <h3 className="kk-parent-h3">Temps d’écran</h3>
           <SwitchRow label="Limiter le temps par jour" checked={jourOn} onToggle={() => setJourOn((v) => !v)} />
           {jourOn && (
-            <label className="kk-parent-minutes-row">
-              <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={jour}
-                onChange={(e) => setJour(e.target.value)} aria-label="Minutes par jour" />
-              <span className="kk-parent-minutes-unit" aria-hidden="true">minutes par jour</span>
-            </label>
+            <MinutesField value={jour} onChange={setJour} per="jour" />
           )}
           <SwitchRow label="Limiter le temps par semaine" checked={semaineOn} onToggle={() => setSemaineOn((v) => !v)} />
           {semaineOn && (
-            <label className="kk-parent-minutes-row">
-              <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={semaine}
-                onChange={(e) => setSemaine(e.target.value)} aria-label="Minutes par semaine" />
-              <span className="kk-parent-minutes-unit" aria-hidden="true">minutes par semaine</span>
-            </label>
+            <MinutesField value={semaine} onChange={setSemaine} per="semaine" />
           )}
         </div>
 

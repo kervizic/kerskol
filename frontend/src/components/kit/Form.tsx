@@ -124,3 +124,33 @@ export function TextField({ label, hint, error, className, ...input }: TextField
     </Field>
   );
 }
+
+/** Champ « minutes » du temps d'ecran (creation de profil + espace parent) :
+ *  unite visible a cote du nombre (audit final A6 : « 20 » seul ne disait pas
+ *  minutes ou heures). Les limites sont stockees en minutes (limite_*_min). */
+export function MinutesField({
+  value,
+  onChange,
+  per,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  per: "jour" | "semaine";
+}) {
+  return (
+    <label className="kk-parent-minutes-row">
+      <input
+        className="kk-input kk-parent-minutes"
+        type="number"
+        min={1}
+        inputMode="numeric"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={`Minutes par ${per}`}
+      />
+      <span className="kk-parent-minutes-unit" aria-hidden="true">
+        minutes par {per}
+      </span>
+    </label>
+  );
+}

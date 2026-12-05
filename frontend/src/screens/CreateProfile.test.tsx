@@ -28,6 +28,9 @@ describe("CreateProfile (refonte)", () => {
     // Temps d'ecran : interrupteurs (role switch) qui revelent le champ minutes.
     fireEvent.click(screen.getByRole("switch", { name: "Limiter le temps par jour" }));
     expect(screen.getByLabelText("Minutes par jour")).toBeInTheDocument();
+    // Unite visible (audit final A6) et Calcul « toujours » inclus, sans cadenas (B8).
+    expect(screen.getByText("minutes par jour")).toBeInTheDocument();
+    expect(screen.getByLabelText("Calcul : toujours inclus")).toBeInTheDocument();
     fireEvent.change(screen.getByPlaceholderText("Ex. Lou"), { target: { value: "Iris" } });
     expect(cont).toBeEnabled();
     fireEvent.click(cont);

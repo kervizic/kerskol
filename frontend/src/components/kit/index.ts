@@ -5,7 +5,7 @@ export { KkButton, type KkButtonProps, type KkButtonVariant, type KkButtonSize }
 export { IconButton, IconToolbar, type IconButtonProps } from "./IconButton";
 export { Page, ScreenHeader, BackButton, SplitLayout, CardGrid, type PageProps, type ScreenHeaderProps, type PageWidth, type Zone } from "./Page";
 export { Panel, ChoiceCard, type PanelProps, type ChoiceCardProps } from "./Panel";
-export { ChoiceCheckbox, SwitchRow, TextField, type ChoiceCheckboxProps, type SwitchRowProps, type TextFieldProps } from "./Form";
+export { ChoiceCheckbox, MinutesField, SwitchRow, TextField, type ChoiceCheckboxProps, type SwitchRowProps, type TextFieldProps } from "./Form";
 export { ErrorBoundary, ErrorScreen, MessageScreen, type ErrorBoundaryProps, type MessageScreenProps } from "./ErrorBoundary";
 export { FilterChips, type FilterChipsProps } from "./FilterChips";
 export { Card, CardGroup, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";

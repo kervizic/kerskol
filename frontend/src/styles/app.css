@@ -1194,7 +1194,11 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-profil-matieres .kk-chip[aria-pressed="true"] { background: var(--kk-accent-soft); color: var(--kk-text); border-color: var(--kk-accent); }
 .kk-profil-matieres .kk-chip[disabled] { opacity: 1; cursor: not-allowed; }
 .kk-profil-matieres .kk-chip[disabled]:not([aria-pressed="true"]) { border-style: dashed; color: var(--kk-text-2); background: transparent; }
-.kk-profil-matieres .kk-chip small { opacity: 1; font-size: var(--fs-micro, 0.8rem); }
+.kk-profil-matieres .kk-chip small { opacity: 1; font-size: var(--fs-caption, 0.875rem); }
+/* Matiere toujours incluse (Calcul) : pastille pleine, non cliquable, sans
+   aspect « desactive » (audit final B8). */
+.kk-profil-matieres .kk-chip--fixe { background: var(--kk-accent-soft); color: var(--kk-text); border-color: var(--kk-accent); cursor: default; }
+.kk-profil-matieres .kk-chip--fixe small { color: var(--kk-text-2); }
 .kk-couleur {
   width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
   border: 3px solid var(--kk-surface); box-shadow: 0 0 0 1px var(--kk-border);
