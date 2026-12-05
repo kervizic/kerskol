@@ -1122,6 +1122,15 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-parent-actions { display: flex; flex-wrap: wrap; gap: var(--kk-space-2); }
 .kk-parent-tabs { overflow-x: auto; padding-bottom: 2px; }
 .kk-parent-tabs [role="tab"] { min-height: var(--kk-target-parent); padding-inline: 16px; font-size: var(--fs-body); }
+/* Onglets enfants plus visibles (audit final B7) : Andika n'est pas une police
+   variable, le « gras » @fluid (font-variation-settings) ne faisait rien. */
+.kk-parent-tabs { border-bottom: 1px solid var(--kk-border); }
+.kk-parent-tabs [role="tab"] { gap: 10px; font-weight: 700; }
+.kk-parent-tabs [role="tab"] .text-muted-foreground { color: var(--kk-text-2); }
+.kk-parent-tabs [role="tab"][aria-selected="true"] .text-foreground { color: var(--kk-text); }
+.kk-parent-tabs [role="tab"][aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--kk-accent); }
+.kk-parent-tab-avatar { display: inline-flex; width: 28px; height: 28px; border-radius: 999px; overflow: hidden; flex: none; }
+.kk-parent-tab-avatar svg, .kk-parent-tab-avatar img { width: 28px; height: 28px; }
 .kk-parent-enfant { display: flex; flex-direction: column; gap: var(--kk-space-4); }
 .kk-parent-enfant[hidden] { display: none; }
 .kk-parent-enfant__head { display: flex; align-items: center; gap: var(--kk-space-3); }
@@ -1142,7 +1151,14 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-parent-group { display: flex; flex-direction: column; gap: var(--kk-space-1); }
 .kk-parent-field { margin-bottom: 0; }
 .kk-parent-hint { font-size: var(--fs-caption); margin-top: 6px; }
-.kk-parent-minutes { max-width: 200px; margin: 0 0 var(--kk-space-2) calc(var(--spacing) * 5 + 34px); }
+/* Temps d'ecran : champ + unite visible (audit final A6 : « 20 » sans unite). */
+.kk-parent-minutes-row {
+  display: flex; align-items: center; gap: var(--kk-space-3); flex-wrap: wrap;
+  margin: 0 0 var(--kk-space-2) calc(var(--spacing) * 5 + 34px);
+}
+.kk-parent-minutes { max-width: 120px; margin: 0; font-variant-numeric: tabular-nums; }
+.kk-parent-minutes-unit { color: var(--kk-text-2); font-size: var(--fs-body); }
+@media (max-width: 639px) { .kk-parent-minutes-row { margin-left: 0; } }
 .kk-parent-etat { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .kk-parent-etat svg { width: 1.1em; height: 1.1em; flex: none; color: var(--kk-success-text); }
 .kk-parent-savebar {

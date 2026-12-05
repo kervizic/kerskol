@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { IconComponent } from "@/lib/icon-context";
 import { BookOpen, CircleCheck, Hourglass, Plus, Save } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { KkButton, Page, Panel, ScreenHeader, SwitchRow } from "@/components/kit";
@@ -48,7 +49,7 @@ import {
 import DicteeMaitresse from "../components/DicteeMaitresse";
 import { FEATURE_DICTEE_PARENT } from "../domain/featureFlags";
 import { MatieresEditor } from "../components/MatieresEditor";
-import { TOUS_DOMAINES } from "../domain/matieres";
+import { MATIERES, TOUS_DOMAINES } from "../domain/matieres";
 import { messageClasse } from "./CreateProfile";
 
 function defiThemeLabel(id: string): string {
@@ -207,9 +208,11 @@ function num(v: string): number | null {
 function journalLabel(cle: string): string {
   switch (cle) {
     case "limite_jour_min":
-      return "Limite par jour (min)";
+      return "Temps par jour";
     case "limite_semaine_min":
-      return "Limite par semaine (min)";
+      return "Temps par semaine";
+    case "domaines_actifs":
+      return "Sous-matières actives";
     case "matieres_actives":
       return "Matières actives";
     case "lecture_auto":
@@ -223,9 +226,21 @@ function journalLabel(cle: string): string {
   }
 }
 
-function fmt(v: unknown): string {
-  if (v === null || v === undefined) return "—";
-  if (Array.isArray(v)) return v.join(", ");
+// Libelles lisibles des codes de matiere / sous-matiere (« MA » -> « Maths »).
+const LIBELLE_CODE: Record<string, string> = Object.fromEntries(
+  MATIERES.flatMap((m) => [[m.code, m.libelle], ...m.sousMatieres.map((d) => [d.domaine, d.libelle])]),
+);
+
+/** Valeur d'un reglage du journal, en clair pour le parent (audit final B7). */
+export function fmtJournal(cle: string, v: unknown): string {
+  if (v === null || v === undefined) {
+    return cle === "limite_jour_min" || cle === "limite_semaine_min" ? "pas de limite" : "aucun";
+  }
+  if (typeof v === "boolean") return v ? "oui" : "non";
+  if (Array.isArray(v)) return v.length === 0 ? "aucune" : v.map((x) => LIBELLE_CODE[String(x)] ?? String(x)).join(", ");
+  if ((cle === "limite_jour_min" || cle === "limite_semaine_min") && (typeof v === "number" || /^\d+$/.test(String(v)))) {
+    return `${v}\u00A0min`;
+  }
   return String(v);
 }
 
@@ -341,15 +356,19 @@ function ProfilEditor({
           <h3 className="kk-parent-h3">Temps d’écran</h3>
           <SwitchRow label="Limiter le temps par jour" checked={jourOn} onToggle={() => setJourOn((v) => !v)} />
           {jourOn && (
-            <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={jour}
-              onChange={(e) => setJour(e.target.value)} aria-label="Minutes par jour"
-              placeholder="minutes par jour" />
+            <label className="kk-parent-minutes-row">
+              <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={jour}
+                onChange={(e) => setJour(e.target.value)} aria-label="Minutes par jour" />
+              <span className="kk-parent-minutes-unit" aria-hidden="true">minutes par jour</span>
+            </label>
           )}
           <SwitchRow label="Limiter le temps par semaine" checked={semaineOn} onToggle={() => setSemaineOn((v) => !v)} />
           {semaineOn && (
-            <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={semaine}
-              onChange={(e) => setSemaine(e.target.value)} aria-label="Minutes par semaine"
-              placeholder="minutes par semaine" />
+            <label className="kk-parent-minutes-row">
+              <input className="kk-input kk-parent-minutes" type="number" min={1} inputMode="numeric" value={semaine}
+                onChange={(e) => setSemaine(e.target.value)} aria-label="Minutes par semaine" />
+              <span className="kk-parent-minutes-unit" aria-hidden="true">minutes par semaine</span>
+            </label>
           )}
         </div>
 
@@ -793,6 +812,7 @@ export function ParentSpace({
 }) {
   const [journal, setJournal] = useState<JournalReglage[] | null>(null);
   const [onglet, setOnglet] = useState(0);
+  const avatarIcones = useRef(new Map<string, IconComponent>());
   const [liens, setLiens] = useState<LienEnAttente[]>([]);
   const [confirming, setConfirming] = useState(false);
   const [reauthNeeded, setReauthNeeded] = useState(false);
@@ -874,6 +894,26 @@ export function ParentSpace({
 
   const actif = profils[Math.min(onglet, Math.max(0, profils.length - 1))];
 
+  // Onglets enfants (audit final B7) : avatar + prenom. Composant d'icone
+  // memorise par profil (un nouveau composant a chaque rendu remonterait
+  // l'avatar).
+  const avatarIcone = (p: Profil): IconComponent => {
+    const cle = `${p.id}:${JSON.stringify(p.avatar ?? null)}`;
+    let c = avatarIcones.current.get(cle);
+    if (!c) {
+      const avatar = p.avatar;
+      c = function AvatarOnglet() {
+        return (
+          <span className="kk-parent-tab-avatar" aria-hidden="true">
+            <AvatarView avatar={avatar} size={28} />
+          </span>
+        );
+      };
+      avatarIcones.current.set(cle, c);
+    }
+    return c;
+  };
+
   return (
     <Page zone="parent" width="wide" className="kk-parent">
       <Toaster position="top-center" richColors closeButton toastOptions={{ className: "kk-toast" }} />
@@ -898,7 +938,7 @@ export function ParentSpace({
         <div className="kk-parent-tabs">
           <Tabs selectedIndex={onglet} onSelect={setOnglet} idPrefix="kk-enfant" aria-label="Enfants">
             {profils.map((p, i) => (
-              <TabsItem key={p.id} index={i} label={p.surnom} />
+              <TabsItem key={p.id} index={i} label={p.surnom} icon={avatarIcone(p)} />
             ))}
           </Tabs>
         </div>
@@ -961,7 +1001,7 @@ export function ParentSpace({
                   <strong>{journalLabel(j.cle)}</strong> · {profilName(j.profil_id)}
                   <br />
                   <span className="kk-muted">
-                    {fmt(j.ancienne)} → {fmt(j.nouvelle)} · {new Date(j.cree_le).toLocaleString("fr-FR")}
+                    {fmtJournal(j.cle, j.ancienne)} → {fmtJournal(j.cle, j.nouvelle)} · {new Date(j.cree_le).toLocaleString("fr-FR")}
                   </span>
                 </li>
               ))}

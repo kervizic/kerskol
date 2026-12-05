@@ -81,3 +81,13 @@ describe("ParentSpace (refonte)", () => {
     expect(await screen.findByText(new RegExp(`Réglages de ${a.surnom} enregistrés`))).toBeInTheDocument();
   });
 });
+
+describe("fmtJournal (journal des réglages en clair)", () => {
+  it("codes de matière, booléens, minutes et valeurs vides", async () => {
+    const { fmtJournal } = await import("./ParentSpace");
+    expect(fmtJournal("matieres_actives", ["MA", "FR"])).toBe("Maths, Français");
+    expect(fmtJournal("lecture_auto", true)).toBe("oui");
+    expect(fmtJournal("limite_jour_min", 20)).toBe("20 min");
+    expect(fmtJournal("limite_jour_min", null)).toBe("pas de limite");
+  });
+});
