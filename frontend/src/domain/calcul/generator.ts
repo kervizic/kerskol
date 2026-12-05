@@ -587,6 +587,7 @@ export interface GeneratedExercise {
     consigne: string;
     options?: string[];
     bins?: string[];
+    binsLibelles?: Record<string, string>;
     attendu: string;
     explication: string;
     figure?: QmFigure;
