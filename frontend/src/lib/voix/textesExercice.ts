@@ -10,6 +10,7 @@ import type { GeneratedExercise } from "../../domain/calcul/generator";
 import { indicePour } from "../../domain/indices";
 import { ordreAffiche } from "../melangeOrdre";
 import { SEP_ORDRE } from "../../domain/francais/comprehension";
+import { explicationApresErreur } from "../../domain/francais/ecriture";
 
 export type ChampKind =
   | "enonce"
@@ -30,7 +31,7 @@ export interface TexteLu {
 // correction. Textes EXACTS affiches (le correctif voix doit matcher a l'octet).
 export const MESSAGES_STATIQUES: string[] = [
   "Bravo, c'est juste !",
-  "Ce n'est pas ca, voici comment trouver",
+  "Ce n'est pas ça, voici comment trouver",
 ];
 
 function push(out: TexteLu[], kind: ChampKind, t: string | null | undefined) {
@@ -75,6 +76,8 @@ export function textesLus(ex: GeneratedExercise): TexteLu[] {
   }
   // Ecriture : modele / amorce / exemple sont des textes montres et lisibles.
   if (ex.ecr) {
+    // Explication montree et lue apres une ERREUR (sans felicitation).
+    push(out, "correction", explicationApresErreur(ex.ecr.explication));
     push(out, "phrase", ex.ecr.modele);
     push(out, "phrase", ex.ecr.amorce);
     push(out, "phrase", ex.ecr.exemple);
