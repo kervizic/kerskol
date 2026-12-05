@@ -537,7 +537,9 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 :root.dark .kk-google-btn { background: #131314; color: #E3E3E3; border-color: #8E918F; }
 :root.dark .kk-google-btn:hover { background: #1E1F20; }
 :root.dark .kk-google-btn:active { background: #2A2B2C; }
-.kk-demo-banner { background: var(--kk-accent); color: var(--kk-on-accent); text-align: center; font-weight: 700; padding: 6px; font-size: 0.85rem; }
+/* Bandeau demo : orange fonce (#BD5500, 4,7:1 avec le blanc) en clair. */
+.kk-demo-banner { background: var(--kk-accent-text); color: var(--kk-on-accent); text-align: center; font-weight: 700; padding: 6px; font-size: 0.85rem; }
+:root.dark .kk-demo-banner { background: var(--kk-accent); }
 .kk-toolbar { position: fixed; top: 12px; right: 12px; z-index: 5; display: flex; align-items: center; gap: 10px; }
 .kk-list { list-style: none; }
 .kk-list li { padding: 12px 0; border-bottom: 1px solid var(--kk-border); }
