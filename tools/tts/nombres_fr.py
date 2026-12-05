@@ -85,6 +85,37 @@ def grand_nombre_en_lettres(n: int) -> str:
     return mille if r == 0 else f"{mille} {_trois_chiffres(r)}"
 
 
+# --- accord au feminin (05/12) --------------------------------------------- #
+# Retour de Manu (c1s33-v1/6da64a7539b81125 : « 7 milliers, 1 centaine ») : le
+# moteur lit « 1 » « un » devant un nom FEMININ. Dans le texte PARLE, un nombre
+# qui finit par « un » (1, 21, 31... 61, 81, 101, 1001 ; jamais 11, 71, 91 qui
+# finissent par « onze ») se dit au feminin devant ces noms. Liste relevee sur
+# les textes reels du catalogue + noms frequents des enonces. Partagee avec
+# l'ASR (asr_parole_v2 : « un » entendu devant l'un de ces noms = refus).
+NOMS_FEMININS = frozenset(
+    m for base in (
+        "centaine", "dizaine", "unité", "unite", "heure", "minute", "seconde", "fois",
+        "part", "graduation", "pièce", "colonne", "retenue", "étape", "case", "ligne",
+        "fraction", "moitié", "semaine", "journée", "année", "tonne", "page", "bille",
+        "pomme", "fleur", "carte", "voiture", "boîte", "bouteille", "personne", "fille",
+        "classe", "équipe", "rangée", "table", "règle", "image", "étoile", "perle",
+        "orange", "poire", "fraise", "cerise", "tomate", "salade", "tarte", "crêpe",
+        "assiette", "chaise", "maison", "école", "chose", "question",
+        "réponse", "erreur", "lettre", "syllabe", "phrase", "dent", "main", "patte",
+        "roue", "porte", "fenêtre", "boule", "bougie", "brique", "photo", "histoire",
+    )
+    for m in (base, base if base.endswith(("s", "x")) else base + "s")
+)
+
+
+def au_feminin(lettres: str) -> str:
+    """« vingt et un » -> « vingt et une », « mille un » -> « mille une ».
+    Inchange si le nombre ne finit pas par « un » (« soixante et onze »)."""
+    if lettres == "un" or lettres.endswith((" un", "-un")):
+        return lettres + "e"
+    return lettres
+
+
 # --- cles logiques (identiques cote front) --------------------------------- #
 def cle_nombre(n: int) -> str:
     return f"num:{n}"

@@ -27,9 +27,14 @@ from parle_maths import cles_parole_v2, parler_v2
 from respelling import respeller
 
 _DATA = Path(__file__).resolve().parent / "data" / "phrases.json"
-# Corrections de maths reecrites (« pourquoi », 03/12), ecrites par le front
-# (couverture.test.ts, VOIX_WRITE_V2=1) : voix a generer en parole V2.
-CORRECTIONS_V2 = _DATA.parent / "voix-corrections-v2.json"
+# Corrections de maths reecrites (« pourquoi », 03/12) : TEXTES SOURCE de la
+# generation en parole V2 (1 518 textes, cles = data/cles_corrections_v2.txt).
+# 05/12 : separe de la liste de tolerance « sans voix » du garde-fou front
+# (voix-corrections-v2.json, ecrite par couverture.test.ts VOIX_WRITE_V2=1 et
+# videe au deploiement) : le vidage avait supprime les textes, donc toute
+# regeneration (et 3 tests). Copie figee de cette liste avant vidage (1b110e8^).
+CORRECTIONS_V2 = _DATA.parent / "corrections-v2-textes.json"
+TOLERANCE_SANS_VOIX = _DATA.parent / "voix-corrections-v2.json"
 
 
 def corrections_v2() -> list[dict]:

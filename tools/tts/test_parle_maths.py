@@ -8,8 +8,8 @@ frontend/src/domain/calcul/corrections.ts) : le texte parle suit le texte
 affiche, signes en lettres, une phrase par ligne.
 
 Lancer depuis tools/tts : python3 -m unittest test_parle_maths -v
-Donnees : data/voix-corrections-v2.json (toutes les corrections reecrites, ecrit
-par le front) et data/exemples-corrections-v2.json (3 valeurs par style, dont un
+Donnees : data/corrections-v2-textes.json (toutes les corrections reecrites, copie
+figee de la liste ecrite par le front avant son vidage au deploiement du 05/12) et data/exemples-corrections-v2.json (3 valeurs par style, dont un
 cas limite, ecrit par corrections.test.ts).
 """
 from __future__ import annotations
@@ -225,11 +225,9 @@ class TestOptionAMilliers(unittest.TestCase):
             cls.v2 = {c["key"]: c for c in construire() if c["key"] in ks}
         finally:
             del os.environ["KERSKOL_PAROLE_V2"]
-        if len(cls.v2) < len(cls.cles):
-            # apres mise en ligne, data/voix-corrections-v2.json (liste de
-            # tolerance du garde-fou front) est reduit aux seuls refus : les
-            # textes des cles deployees n'y sont plus.
-            raise unittest.SkipTest(f"textes V2 reduits ({len(cls.v2)}/{len(cls.cles)}) : deja en prod")
+        # textes source dans data/corrections-v2-textes.json (05/12) : plus de
+        # skip apres mise en ligne, toutes les cles doivent etre la.
+        assert len(cls.v2) == len(cls.cles), f"textes V2 manquants ({len(cls.v2)}/{len(cls.cles)})"
 
     def test_aucun_millier_en_chiffres_et_mille_dit(self):
         touchees = 0
@@ -252,15 +250,77 @@ class TestOptionAMilliers(unittest.TestCase):
         """Les mots attendus (normalisation ASR : chiffres -> lettres) sont
         identiques avec ou sans la regle : rien n'est perdu ni change."""
         from asr_parole_v2 import normaliser
-        from parle_maths import milliers_en_lettres
+        from parle_maths import feminins, milliers_en_lettres
         for k in self.cles:
             dit = self.v2[k]["spoken"]
             avant = texte_parle(self.v2[k]["text"]) if concerne(self.v2[k]["text"]) \
                 else respeller(k, self.v2[k]["cat"], self.v2[k]["text"])
-            self.assertEqual(milliers_en_lettres(avant), dit)
+            self.assertEqual(feminins(milliers_en_lettres(avant)), dit)
             self.assertEqual(normaliser(avant), normaliser(dit), k)
-            if not _grands_nombres(self.v2[k]["text"]):
+            if not _grands_nombres(self.v2[k]["text"]) and feminins(avant) == avant:
                 self.assertEqual(avant, dit, f"{k} : clip < 1000 modifie")
+
+
+class TestFeminin(unittest.TestCase):
+    """05/12, retour de Manu sur c1s33-v1/6da64a7539b81125 : « Un centaine...
+    une centaine ! ». « 1 » devant un nom feminin se dit « une » (texte PARLE)."""
+
+    def test_cas_reels(self):
+        from parle_maths import feminins as f
+        cas = {
+            "7 milliers, 1 centaine, 1 dizaine et 8 unités.": "7 milliers, une centaine, une dizaine et 8 unités.",
+            "Ça fait 21 unités.": "Ça fait vingt et une unités.",
+            "Il y a 1 fois 7.": "Il y a une fois 7.",
+            "Donc 51 fois 100 égale 5100.": "Donc cinquante et une fois 100 égale 5100.",
+            "Il manque 1 centaine, c'est 100.": "Il manque une centaine, c'est 100.",
+            "1 heure, c'est 60 minutes.": "Une heure, c'est 60 minutes.",
+            "Ça fait\n1 heure.": "Ça fait\nUne heure.",
+            "Elle indique 21 minutes.": "Elle indique vingt et une minutes.",
+            "7 jours égale 1 semaine.": "7 jours égale une semaine.",
+            "On colorie 1 part sur 2.": "On colorie une part sur 2.",
+            "plusse 1 retenue": "plusse une retenue",
+            "68 centaines et 61 unités": "68 centaines et soixante et une unités",
+            "Il y a 81 pommes, 101 billes, 31 pages": "Il y a quatre-vingt-une pommes, cent une billes, trente et une pages",
+            "deux mille un unités": "deux mille une unités",
+            "quatre-vingt-un pages et vingt et un cases": "quatre-vingt-une pages et vingt et une cases",
+        }
+        for a, b in cas.items():
+            self.assertEqual(f(a), b, a)
+        inchanges = ["1 euro égale 100 centimes.", "11 centaines", "71 unités", "91 dizaines",
+                     "111 pommes", "1 mètre", "1 kilo", "1 litre", "1 millier", "1 jour",
+                     "1 de moins que 20", "le 1 aux dizaines", "1,5 heure", "D1 et D4",
+                     "soixante et onze unités", "Je pose 1 et je retiens 1.", "2 centaines"]
+        for a in inchanges:
+            self.assertEqual(f(a), a)
+
+    def test_exemple_de_manu(self):
+        dit = parler_v2("txt:x", "enonce", "7118, c'est 7 milliers, 1 centaine, 1 dizaine et 8 unités.")
+        self.assertIn("une centaine, une dizaine", dit)
+        self.assertNotRegex(dit, r"\b1 (centaine|dizaine)")
+
+    def test_unites_abregees(self):
+        dit = parler_v2("txt:x", "enonce", "1 h = 60 min, donc 2 h = 120 min.")
+        self.assertIn("Une heure", dit)
+
+    def test_aucune_correction_v2_ne_garde_1_devant_un_feminin(self):
+        from nombres_fr import NOMS_FEMININS
+        os.environ["KERSKOL_PAROLE_V2"] = str(_DATA / "cles_corrections_v2.txt")
+        try:
+            ks = {l.strip() for l in (_DATA / "cles_corrections_v2.txt").read_text(encoding="utf-8").splitlines()
+                  if l.startswith("txt:")}
+            dits = [c["spoken"] for c in construire() if c["key"] in ks]
+        finally:
+            del os.environ["KERSKOL_PAROLE_V2"]
+        fem = "|".join(NOMS_FEMININS)
+        mauvais = re.compile(rf"(?<![\w,.])(\d*1) (?:{fem})\b|\bun (?:{fem})\b", re.I)
+        touchees = 0
+        for d in dits:
+            for m in mauvais.finditer(d):
+                n = m.group(1)
+                self.assertTrue(n is not None and n.endswith("11") or n is not None and int(n) % 100 in (71, 91),
+                                f"{m.group(0)!r} dans {d!r}")
+            touchees += "une " in d
+        self.assertGreater(touchees, 200)
 
 
 if __name__ == "__main__":
