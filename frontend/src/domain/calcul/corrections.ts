@@ -88,10 +88,18 @@ export function correctionTable(t: number, f: number): string {
   }
 }
 
-/** « Combien de fois t dans p ? » */
+/** « Combien de fois t dans p ? » (textes v3, lot 1) : jusqu'a 6 fois, on
+ *  compte de t en t (geste que l'enfant refait) ; au-dela, on cherche p dans la
+ *  table de t. */
 export function correctionCombienDeFois(t: number, f: number): string {
   const p = t * f;
-  return `On cherche combien de fois il faut prendre ${t} pour faire ${p}. ${t} × ${f} = ${p}. Donc il y a ${f} fois ${t} dans ${p}.`;
+  const donc = `Donc il y a ${f} fois ${t} dans ${p}.`;
+  if (f === 1) return `On compte de ${t} en ${t} jusqu'à ${p} : on y arrive tout de suite. On a compté 1 fois. ${donc}`;
+  if (f <= 6) {
+    const liste = Array.from({ length: f }, (_, i) => t * (i + 1)).join(", ");
+    return `On compte de ${t} en ${t} jusqu'à ${p} : ${liste}. On a compté ${f} fois. ${donc}`;
+  }
+  return `${p}, c'est dans la table de ${t} : ${t} × ${f} = ${p}. ${donc}`;
 }
 
 /** « f × … = p » : la reponse est t (table connue), l'ordre ne compte pas. */
@@ -132,14 +140,40 @@ export function correctionMulFacteur(a: number, f: number): string {
 // --------------------------------------------------------------------------
 // Doubles, moities, additions de calcul mental
 // --------------------------------------------------------------------------
+/** Double (textes v3, lot 1) : petit nombre ou nombre rond, on ajoute le
+ *  nombre a lui-meme ; sinon on double les dizaines, puis les unites. */
 export function correctionDouble(n: number, nf: (x: number) => string = ID): string {
   const d = 2 * n;
-  return `Le double, c'est 2 fois le même nombre. ${nf(n)} + ${nf(n)} = ${nf(d)}. Donc le double de ${nf(n)}, c'est ${nf(d)}.`;
+  const debut = `Le double de ${nf(n)}, c'est ${nf(n)} + ${nf(n)}.`;
+  const donc = `Donc le double de ${nf(n)}, c'est ${nf(d)}.`;
+  if (n < 10 || n % 10 === 0) return `${debut} ${nf(n)} + ${nf(n)} = ${nf(d)}. ${donc}`;
+  const D = n - (n % 10);
+  const U = n % 10;
+  return [
+    debut,
+    `On double les dizaines : le double de ${nf(D)}, c'est ${nf(2 * D)}.`,
+    `On double les unités : le double de ${U}, c'est ${2 * U}.`,
+    `${nf(2 * D)} + ${2 * U} = ${nf(d)}.`,
+    donc,
+  ].join(" ");
 }
 
+/** Moitie (textes v3, lot 1) : jusqu'a 20, l'image du partage ; au-dela, on
+ *  coupe le nombre en morceaux dont la moitie se voit (dizaines paires, 10,
+ *  unites). n est toujours pair. */
 export function correctionMoitie(n: number): string {
   const h = n / 2;
-  return `La moitié de ${n}, c'est ${n} partagé en 2 parts égales. ${h} + ${h} = ${n}. Donc la moitié de ${n}, c'est ${h}.`;
+  const donc = `Donc la moitié de ${n}, c'est ${h}.`;
+  if (n <= 20)
+    return `La moitié de ${n}, c'est partager ${n} en 2 parts égales, comme ${n} bonbons pour 2 enfants. Chacun en a ${h}, car ${h} + ${h} = ${n}. ${donc}`;
+  const k = Math.floor(n / 10);
+  const U = n % 10;
+  if (U === 0 && k % 2 === 0)
+    return `${n}, c'est ${rang(k, 1)}. La moitié de ${rang(k, 1)}, c'est ${rang(k / 2, 1)}. ${cap(rang(k / 2, 1))}, ça s'écrit ${h}. ${donc}`;
+  // morceaux : (dizaines, unites), ou (dizaines paires, 10) pour un nombre rond
+  // a nombre impair de dizaines (30, 50, 70, 90).
+  const [a, b] = U === 0 ? [n - 10, 10] : [n - U, U];
+  return `${n}, c'est ${a} et ${b}. La moitié de ${a}, c'est ${a / 2}. La moitié de ${b}, c'est ${b / 2}. ${a / 2} + ${b / 2} = ${h}. ${donc}`;
 }
 
 /** a + a (double) ou a + (a + 1) (presque double). */
@@ -170,7 +204,7 @@ export function correctionPassage10(a: number, b: number): string {
   }
   const p10 = 10 - a;
   const r = b - p10;
-  return `On passe par 10, car c'est plus facile. ${b}, c'est ${p10} pour aller à 10, et encore ${r}. ${a} + ${p10} = 10. 10 + ${r} = ${ans}. Donc ${a} + ${b} = ${ans}.`;
+  return `Je passe par 10. À ${a}, il manque ${p10} pour faire 10. Je coupe ${b} en ${p10} et ${r}. ${a} + ${p10} = 10. 10 + ${r} = ${ans}. Donc ${a} + ${b} = ${ans}.`;
 }
 
 /** Terme manquant : c + … = s (gauche) ou … + c = s. */
@@ -251,7 +285,8 @@ function sautsComplement(n: number, cible: number, pas: number): string[] {
 export function correctionComplementCible(n: number, cible: number): string {
   const a = cible - n;
   const donc = `Donc ${n} + ${a} = ${cible}.`;
-  if (cible === 10) return `Pour aller de ${n} à 10, on cherche ce qui manque. ${n} + ${a} = 10. Donc il manque ${a}.`;
+  if (cible === 10)
+    return `Pense à tes 10 doigts. ${qte(n, "doigt")} ${n < 2 ? "est levé" : "sont levés"}. Il reste ${qte(a, "doigt")} ${a < 2 ? "baissé" : "baissés"}. Donc ${n} + ${a} = 10 : il manque ${a}.`;
   if (cible === 100 || cible === 1000) {
     const pas = cible / 10;
     const r = pas === 10 ? 1 : 2;
@@ -279,8 +314,18 @@ export function correctionComplementRang(n: number, target: number, step: number
 // --------------------------------------------------------------------------
 // Division
 // --------------------------------------------------------------------------
+/** ÷ 10 / ÷ 100 « en billets » (textes v3, lot 1, variante 1 recommandee) :
+ *  la somme est changee en billets de 10 € ou de 100 €. Jamais « on enleve un
+ *  zero » ni « entieres ». n est un multiple de d. */
+function correctionBillets(n: number, d: 10 | 100): string {
+  const q = n / d;
+  const r = d === 100 ? 2 : 1;
+  return `Avec ${n} €, combien de billets de ${d} € ? ${n}, c'est ${rangRond(q, r).replace(/^./, (c) => c.toLowerCase())}. Chaque ${nomRang(r, false)} fait un billet de ${d} €. Ça fait ${qte(q, "billet")}. Donc ${n} ÷ ${d} = ${q}.`;
+}
+
 export function correctionDivisionExacte(n: number, d: number): string {
   const q = n / d;
+  if ((d === 10 || d === 100) && n % d === 0) return correctionBillets(n, d);
   return `Pour calculer ${n} ÷ ${d}, on cherche combien de fois ${d} il y a dans ${n}. ${d} × ${q} = ${n}. Donc ${n} ÷ ${d} = ${q}.`;
 }
 
@@ -289,6 +334,15 @@ export function correctionDivisionReste(n: number, d: number): string {
   const q = Math.floor(n / d);
   const r = n % d;
   const p = d * q;
+  if (d === 10 || d === 100) {
+    // Billets de 10 € / 100 € (textes v3, lot 1) : le quotient se lit dans le
+    // nombre, il n'est plus devine par essais.
+    const rg = d === 100 ? 2 : 1;
+    if (q === 0)
+      return `Avec ${n} €, on ne peut pas faire un billet de ${d} € : ${n} est plus petit que ${d}. Donc ${n} ÷ ${d} = 0, et il reste ${n}.`;
+    if (r === 0) return `${correctionBillets(n, d).slice(0, -1)}, et il reste 0.`;
+    return `Avec ${n} €, combien de billets de ${d} € ? ${n}, c'est ${rang(q, rg)} et ${rang(r, 0)}. ${cap(rang(q, rg))}, ça fait ${qte(q, "billet")} de ${d} €. Il reste ${r} € : pas assez pour un billet de plus. Donc ${n} ÷ ${d} = ${q}, et il reste ${r}.`;
+  }
   const idee = `On cherche combien de fois ${d} il y a dans ${n}.`;
   if (q === 0)
     return `${idee} ${d} est plus grand que ${n} : il n'y est pas une seule fois. Donc ${n} ÷ ${d} = 0, et il reste ${n}.`;
@@ -429,18 +483,30 @@ export function correctionValeurChiffre(n: number, place: number): string {
   return `Dans ${n}, le chiffre des ${nomRang(r)} est ${c}. Il vaut ${rang(c, r)}. ${cap(rang(c, r))}, c'est ${val}. Donc sa valeur est ${val}.`;
 }
 
-/** Nombre de dizaines / centaines entieres. */
+/** Nombre de dizaines / centaines dans n (textes v3, lot 1) : on change la
+ *  somme en billets de 10 € ou de 100 €, rang par rang (milliers, centaines,
+ *  dizaines). Plus de « entieres » ni de « 44, c'est le chiffre des centaines ». */
 export function correctionCompterRangs(n: number, diviseur: number): string {
   const r = diviseur === 100 ? 2 : 1;
   const q = Math.floor(n / diviseur);
   const reste = n % diviseur;
-  const entieres = q < 2 ? `${nomRang(r, false)} entière` : `${nomRang(r)} entières`;
-  return [
-    `Les ${nomRang(r)} entières, ce sont les paquets complets de ${diviseur}.`,
-    reste > 0 ? `${n}, c'est ${rang(q, r)} et ${rang(reste, 0)}.` : `${n}, c'est ${rang(q, r)} tout juste.`,
-    `On le voit dans l'écriture : ${q}, c'est le chiffre des ${nomRang(r)} et tout ce qui est à sa gauche.`,
-    `Donc il y a ${q} ${entieres}.`,
-  ].join(" ");
+  // rangs utiles, du plus grand au rang du billet : [rang, chiffre, billets]
+  const rangs: [number, number, number][] = [];
+  for (let k = String(n).length - 1; k >= r; k--) {
+    const c = Math.floor(n / 10 ** k) % 10;
+    rangs.push([k, c, c * 10 ** (k - r)]);
+  }
+  const parts = [`On change ${n} € en billets de ${diviseur} €.`];
+  if (rangs.length === 1) parts.push(`${cap(rang(rangs[0][1], r))}, c'est ${qte(q, "billet")}.`);
+  else {
+    rangs.forEach(([k, c, b], i) =>
+      parts.push(`${cap(rang(c, k))}, c'est ${i > 0 && r === 2 && c > 0 ? "encore " : ""}${qte(b, "billet")}.`),
+    );
+    parts.push(`${rangs.map((x) => x[2]).join(" + ")} = ${q}.`);
+  }
+  parts.push(reste > 0 ? `Il reste ${reste} € : pas assez pour un billet de plus.` : "Il ne reste rien.");
+  parts.push(`Donc dans ${n}, il y a ${rang(q, r)}.`);
+  return parts.join(" ");
 }
 
 /** Comparer deux nombres (avec unite eventuelle, ex. « € »). */

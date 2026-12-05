@@ -1403,15 +1403,16 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
     };
   }
 
-  // --- Nombre de dizaines / centaines entieres ---
+  // --- Nombre de dizaines / centaines dans n (billets de 10 € / 100 €) ---
+  // Textes v3, lot 1 : plus de « entieres » ; la reponse attendue est
+  // inchangee (partie entiere de n / diviseur, verif serveur 'div').
   if (type === "compter_rangs") {
     const diviseur = pick(rng, [10, 100]);
     const n = intBetween(rng, diviseur === 100 ? 100 : 10, Math.min(max, 9999));
     const answer = Math.floor(n / diviseur);
-    const nom = diviseur === 100 ? "centaines" : "dizaines";
     return {
       ...base,
-      prompt: `Combien de ${nom} entières y a-t-il dans ${n} ?`,
+      prompt: `Avec ${n} €, combien de billets de ${diviseur} € peut-on avoir ?`,
       answer,
       verif: { op: "div", a: n, b: diviseur },
       correction: correctionCompterRangs(n, diviseur),

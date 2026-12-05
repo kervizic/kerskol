@@ -11,8 +11,9 @@ import { describe, it, expect } from "vitest";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import * as C from "./corrections";
-import { enLettres } from "./generator";
+import { enLettres, generateExercise } from "./generator";
 import { makeRng, intBetween } from "./rng";
+import { SEED_SOURCES } from "./seedSources";
 
 const fmtEspace = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 const euro = (c: number) => (c % 100 === 0 ? `${fmtEspace(c / 100)} €` : `${fmtEspace(Math.floor(c / 100))} € ${String(c % 100).padStart(2, "0")}`);
@@ -30,8 +31,8 @@ function evalExpr(e: string): number {
   }
   return v;
 }
-const LISTE_NOIRE = /\b(unites|Unites|[Rr]esultat|moitie|entieres?|fleche|s'ecrit|apres|epaisseur|piece|partage en deux|complete a)\b|\b(aller|poser|est|complète) a\b|\ba (la dizaine|gauche|poser)\b/;
-const ACCORD_FAUX = /(?<![\d ])[01] (dizaines|centaines|milliers|unités|parts|graduations|chiffres|minutes|paquets|semaines|jours)\b/;
+const LISTE_NOIRE = /\b(unites|Unites|[Rr]esultat|moitie|entieres?|enti[eè]res?|fleche|s'ecrit|apres|epaisseur|piece|partage en deux|complete a)\b|\b(aller|poser|est|complète) a\b|\ba (la dizaine|gauche|poser)\b/;
+const ACCORD_FAUX = /(?<![\d ])[01] (dizaines|centaines|milliers|unités|parts|graduations|chiffres|minutes|paquets|semaines|jours|billets|doigts|bonbons)\b/;
 
 function verifier(t: string, resultat?: number | string): void {
   expect(t, t).not.toMatch(/undefined|NaN|Infinity|\[object/);
@@ -76,8 +77,8 @@ const EXEMPLES: { style: string; cas: string[] }[] = [
   { style: "× 10", cas: [C.correctionMulFacteur(55, 10), C.correctionMulFacteur(2, 10), C.correctionMulFacteur(99, 10)] },
   { style: "× 100", cas: [C.correctionMulFacteur(7, 100), C.correctionMulFacteur(51, 100), C.correctionMulFacteur(10, 100)] },
   { style: "× 20 et × 50", cas: [C.correctionMulFacteur(35, 20), C.correctionMulFacteur(23, 50), C.correctionMulFacteur(2, 50)] },
-  { style: "Double", cas: [C.correctionDouble(7), C.correctionDouble(1), C.correctionDouble(100)] },
-  { style: "Moitié", cas: [C.correctionMoitie(14), C.correctionMoitie(2), C.correctionMoitie(100)] },
+  { style: "Double", cas: [C.correctionDouble(7), C.correctionDouble(1), C.correctionDouble(100), C.correctionDouble(37), C.correctionDouble(25)] },
+  { style: "Moitié", cas: [C.correctionMoitie(14), C.correctionMoitie(2), C.correctionMoitie(100), C.correctionMoitie(34), C.correctionMoitie(50)] },
   { style: "Doubles et presque doubles", cas: [C.correctionDoublePresque(4, 5), C.correctionDoublePresque(1, 2), C.correctionDoublePresque(8, 8)] },
   { style: "Addition simple (partir du plus grand)", cas: [C.correctionPlusGrand(2, 7), C.correctionPlusGrand(1, 8), C.correctionPlusGrand(4, 4)] },
   { style: "Passage par 10", cas: [C.correctionPassage10(8, 9), C.correctionPassage10(9, 3), C.correctionPassage10(6, 4)] },
@@ -90,14 +91,16 @@ const EXEMPLES: { style: string; cas: string[] }[] = [
   { style: "Complément à 100 / 1000 (par la dizaine suivante)", cas: [C.correctionComplementCible(19, 100), C.correctionComplementCible(99, 100), C.correctionComplementCible(370, 1000)] },
   { style: "Complément à la dizaine / centaine / millier au-dessus", cas: [C.correctionComplementRang(46, 50, 10), C.correctionComplementRang(702, 800, 100), C.correctionComplementRang(5837, 6000, 1000)] },
   { style: "Division exacte", cas: [C.correctionDivisionExacte(18, 2), C.correctionDivisionExacte(5, 5), C.correctionDivisionExacte(50, 5)] },
+  { style: "Division exacte ÷ 10 / ÷ 100 (billets)", cas: [C.correctionDivisionExacte(450, 10), C.correctionDivisionExacte(20, 10), C.correctionDivisionExacte(1200, 100), C.correctionDivisionExacte(9900, 100)] },
   { style: "Division avec reste", cas: [C.correctionDivisionReste(11, 5), C.correctionDivisionReste(78, 2), C.correctionDivisionReste(45, 50)] },
+  { style: "Division avec reste ÷ 10 / ÷ 100 (billets)", cas: [C.correctionDivisionReste(987, 10), C.correctionDivisionReste(435, 100), C.correctionDivisionReste(75, 100), C.correctionDivisionReste(300, 100)] },
   { style: "Addition posée", cas: [C.correctionAdditionPosee([497, 345]), C.correctionAdditionPosee([30, 47]), C.correctionAdditionPosee([5958, 8585])] },
   { style: "Soustraction posée", cas: [C.correctionSoustractionPosee(64, 27), C.correctionSoustractionPosee(84, 21), C.correctionSoustractionPosee(5003, 7)] },
   { style: "Multiplication posée", cas: [C.correctionMultiplicationPosee(576, 4), C.correctionMultiplicationPosee(31, 3), C.correctionMultiplicationPosee(999, 9)] },
   { style: "Écrire un nombre dicté en lettres", cas: [C.correctionEcrire(253, enLettres(253)), C.correctionEcrire(5006, enLettres(5006)), C.correctionEcrire(21, enLettres(21))] },
   { style: "Décomposer par rang", cas: [C.correctionDecomposer(1186, 4), C.correctionDecomposer(250, 3), C.correctionDecomposer(1000, 4)] },
   { style: "Valeur d'un chiffre", cas: [C.correctionValeurChiffre(4528, 100), C.correctionValeurChiffre(3071, 10), C.correctionValeurChiffre(1236, 1)] },
-  { style: "Nombre de dizaines / centaines entières", cas: [C.correctionCompterRangs(4435, 100), C.correctionCompterRangs(1307, 10), C.correctionCompterRangs(100, 100)] },
+  { style: "Nombre de dizaines / centaines (billets)", cas: [C.correctionCompterRangs(4435, 100), C.correctionCompterRangs(1307, 10), C.correctionCompterRangs(100, 100), C.correctionCompterRangs(2000, 100), C.correctionCompterRangs(47, 10)] },
   { style: "Comparer deux nombres", cas: [C.correctionComparer(1850, 1849), C.correctionComparer(84, 100), C.correctionComparer(98, 98)] },
   { style: "Le plus grand d'une liste", cas: [C.correctionRanger([3695, 7212, 6562]), C.correctionRanger([7322, 7301, 1450]), C.correctionRanger([999, 1000, 87])] },
   { style: "Centaine juste en dessous (encadrer)", cas: [C.correctionEncadrer(5085, 100), C.correctionEncadrer(101, 100), C.correctionEncadrer(9999, 1000)] },
@@ -149,9 +152,30 @@ describe("corrections « pourquoi » : exemples", () => {
     expect(t).toContain("Unités : 0 + 7 = 7. Je pose 7.");
     expect(C.correctionAdditionPosee([497, 345])).toContain("12 unités, c'est 1 dizaine et 2 unités : je pose 2 et je retiens 1.");
   });
-  it("4435 : le reste est dit (plus de « 4435 ÷ 100 = 44 » seul)", () => {
-    expect(C.correctionCompterRangs(4435, 100)).toContain("4435, c'est 44 centaines et 35 unités.");
-    expect(C.correctionCompterRangs(4435, 100)).toContain("Donc il y a 44 centaines entières.");
+  it("÷ 10 / ÷ 100 en billets (textes v3, lot 1 : APERCU-MANU 1 à 4)", () => {
+    expect(C.correctionDivisionExacte(450, 10)).toBe("Avec 450 €, combien de billets de 10 € ? 450, c'est 45 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 45 billets. Donc 450 ÷ 10 = 45.");
+    expect(C.correctionDivisionExacte(1200, 100)).toBe("Avec 1200 €, combien de billets de 100 € ? 1200, c'est 12 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 12 billets. Donc 1200 ÷ 100 = 12.");
+    expect(C.correctionCompterRangs(4435, 100)).toBe("On change 4435 € en billets de 100 €. 4 milliers, c'est 40 billets. 4 centaines, c'est encore 4 billets. 40 + 4 = 44. Il reste 35 € : pas assez pour un billet de plus. Donc dans 4435, il y a 44 centaines.");
+    expect(C.correctionCompterRangs(1307, 10)).toBe("On change 1307 € en billets de 10 €. 1 millier, c'est 100 billets. 3 centaines, c'est 30 billets. 0 dizaine, c'est 0 billet. 100 + 30 + 0 = 130. Il reste 7 € : pas assez pour un billet de plus. Donc dans 1307, il y a 130 dizaines.");
+    expect(C.correctionCompterRangs(100, 100)).toBe("On change 100 € en billets de 100 €. 1 centaine, c'est 1 billet. Il ne reste rien. Donc dans 100, il y a 1 centaine.");
+    expect(C.correctionDivisionReste(435, 100)).toBe("Avec 435 €, combien de billets de 100 € ? 435, c'est 4 centaines et 35 unités. 4 centaines, ça fait 4 billets de 100 €. Il reste 35 € : pas assez pour un billet de plus. Donc 435 ÷ 100 = 4, et il reste 35.");
+    expect(C.correctionDivisionReste(987, 10)).toBe("Avec 987 €, combien de billets de 10 € ? 987, c'est 98 dizaines et 7 unités. 98 dizaines, ça fait 98 billets de 10 €. Il reste 7 € : pas assez pour un billet de plus. Donc 987 ÷ 10 = 98, et il reste 7.");
+    expect(C.correctionDivisionReste(75, 100)).toBe("Avec 75 €, on ne peut pas faire un billet de 100 € : 75 est plus petit que 100. Donc 75 ÷ 100 = 0, et il reste 75.");
+    // jamais « zero » enleve ni « entieres », ni « chiffre des centaines » pour 44
+    for (const t of [C.correctionCompterRangs(4435, 100), C.correctionDivisionExacte(450, 10), C.correctionDivisionReste(435, 100)]) {
+      expect(t).not.toMatch(/zéro|entière|chiffre des/);
+    }
+  });
+  it("styles B du lot 1 (APERCU-MANU 5 à 7, complément à 10)", () => {
+    expect(C.correctionCombienDeFois(3, 6)).toBe("On compte de 3 en 3 jusqu'à 18 : 3, 6, 9, 12, 15, 18. On a compté 6 fois. Donc il y a 6 fois 3 dans 18.");
+    expect(C.correctionCombienDeFois(9, 10)).toBe("90, c'est dans la table de 9 : 9 × 10 = 90. Donc il y a 10 fois 9 dans 90.");
+    expect(C.correctionDouble(37)).toBe("Le double de 37, c'est 37 + 37. On double les dizaines : le double de 30, c'est 60. On double les unités : le double de 7, c'est 14. 60 + 14 = 74. Donc le double de 37, c'est 74.");
+    expect(C.correctionDouble(7)).toBe("Le double de 7, c'est 7 + 7. 7 + 7 = 14. Donc le double de 7, c'est 14.");
+    expect(C.correctionMoitie(14)).toBe("La moitié de 14, c'est partager 14 en 2 parts égales, comme 14 bonbons pour 2 enfants. Chacun en a 7, car 7 + 7 = 14. Donc la moitié de 14, c'est 7.");
+    expect(C.correctionMoitie(34)).toBe("34, c'est 30 et 4. La moitié de 30, c'est 15. La moitié de 4, c'est 2. 15 + 2 = 17. Donc la moitié de 34, c'est 17.");
+    expect(C.correctionPassage10(8, 9)).toBe("Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 9 en 2 et 7. 8 + 2 = 10. 10 + 7 = 17. Donc 8 + 9 = 17.");
+    expect(C.correctionComplementCible(2, 10)).toBe("Pense à tes 10 doigts. 2 doigts sont levés. Il reste 8 doigts baissés. Donc 2 + 8 = 10 : il manque 8.");
+    expect(C.correctionComplementCible(9, 10)).toBe("Pense à tes 10 doigts. 9 doigts sont levés. Il reste 1 doigt baissé. Donc 9 + 1 = 10 : il manque 1.");
   });
   it("accords au singulier (1 millier, 1 centaine, 0 unité)", () => {
     expect(C.correctionDecomposer(1186, 4)).toContain("1 millier, 1 centaine, 8 dizaines et 6 unités");
@@ -239,8 +263,25 @@ describe("corrections « pourquoi » : toutes les valeurs des generateurs", () =
   });
   it("divisions", () => {
     for (let d = 2; d <= 9; d++) for (let q = 1; q <= 10; q++) verifier(C.correctionDivisionExacte(d * q, d), `${d * q} ÷ ${d} = ${q}`);
+    // MA.CM.DIV10_100 n1 a n4 : quotient 2 a 99 (÷ 10) et 2 a 99 (÷ 100), donc
+    // jusqu'a 9900 (nombres >= 1000).
+    for (const d of [10, 100])
+      for (let q = 1; q <= 99; q++) {
+        const t = C.correctionDivisionExacte(d * q, d);
+        verifier(t, `${d * q} ÷ ${d} = ${q}`);
+        expect(t, t).toContain(`Ça fait ${q} billet`);
+        expect(t, t).toMatch(/^Avec \d+ €, combien de billets de (10|100) € \?/);
+        expect(t, t).not.toMatch(/zéro|entière/);
+      }
     for (const d of [2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 100])
       for (let n = 0; n <= 999; n++) verifier(C.correctionDivisionReste(n, d), `${n} ÷ ${d} = ${Math.floor(n / d)}, et il reste ${n % d}`);
+    for (const d of [10, 100])
+      for (let n = 0; n <= 9999; n += 7) {
+        const t = C.correctionDivisionReste(n, d);
+        verifier(t, `${n} ÷ ${d} = ${Math.floor(n / d)}, et il reste ${n % d}`);
+        const r = n % d;
+        if (r > 0 && n >= d) expect(t, t).toContain(`Il reste ${r} € : pas assez pour un billet de plus.`);
+      }
   });
   it("operations posees", () => {
     const rng = makeRng(2024);
@@ -261,8 +302,16 @@ describe("corrections « pourquoi » : toutes les valeurs des generateurs", () =
     for (let n = 1; n <= 9999; n++) {
       verifier(C.correctionEcrire(n, enLettres(n)), `ça s'écrit ${n}`);
       verifier(C.correctionValeurChiffre(n, [1, 10, 100, 1000][n % 4]));
-      if (n >= 10) verifier(C.correctionCompterRangs(n, 10), `${Math.floor(n / 10)} dizaine`);
-      if (n >= 100) verifier(C.correctionCompterRangs(n, 100), `${Math.floor(n / 100)} centaine`);
+      for (const d of [10, 100]) {
+        if (n < d) continue;
+        const t = C.correctionCompterRangs(n, d);
+        verifier(t, `il y a ${Math.floor(n / d)} ${d === 10 ? "dizaine" : "centaine"}`);
+        // somme des billets = quotient ; le reste est dit
+        const somme = /\. ([\d +]+) = (\d+)\. /.exec(t);
+        if (somme) expect(num(somme[2]), t).toBe(Math.floor(n / d));
+        expect(t, t).toContain(n % d ? `Il reste ${n % d} €` : "Il ne reste rien.");
+        expect(t, t).not.toMatch(/entière|chiffre des|zéro/);
+      }
       if (n >= 100 && n <= 999) verifier(C.correctionDecomposer(n, 3), `${n}, c'est`);
       if (n >= 1000) verifier(C.correctionDecomposer(n, 4), `${n}, c'est`);
       if (n > 100 && n % 100 !== 0) verifier(C.correctionEncadrer(n, 100), `${n - (n % 100)}`);
@@ -374,5 +423,33 @@ describe("corrections « pourquoi » : toutes les valeurs des generateurs", () =
           expect(tot, t).toBe(e * 100 + ct);
         }
       }
+  });
+});
+
+// Textes v3, lot 1 : les corrections reecrites sont verifiees sur des
+// exercices REELLEMENT generes (plusieurs graines), avec la reponse attendue
+// par le serveur (verif) : la correction conclut toujours sur cette reponse.
+describe("textes v3 lot 1 : exercices generes (plusieurs graines)", () => {
+  const COMPETENCES = ["MA.CM.DIV10_100", "MA.CM.DIV_RESTE", "MA.NUM.DECOMPOSER", "MA.CM.DOUBLES", "MA.CM.MOITIES", "MA.CM.ADDITION", "MA.CM.COMPL_SUP"];
+  const sources = SEED_SOURCES.filter((s) => COMPETENCES.includes(s.competence));
+  it("chaque correction est juste et finit par « Donc » + la bonne reponse", () => {
+    expect(sources.length).toBeGreaterThanOrEqual(COMPETENCES.length * 4);
+    let n = 0;
+    for (const src of sources)
+      for (let seed = 1; seed <= 150; seed++) {
+        const ex = generateExercise(src, seed * 7919 + src.niveau);
+        if (!ex.correction || ex.verif?.op === undefined) continue;
+        n++;
+        verifier(ex.correction, String(ex.answer));
+        if (src.competence === "MA.NUM.DECOMPOSER" && /billets/.test(ex.prompt)) {
+          const m = /^Avec (\d+) €, combien de billets de (10|100) € peut-on avoir \?$/.exec(ex.prompt);
+          expect(m, ex.prompt).toBeTruthy();
+          // reponse inchangee : partie entiere de n / diviseur
+          expect(ex.answer).toBe(Math.floor(Number(m![1]) / Number(m![2])));
+        }
+        if (src.competence === "MA.CM.DIV10_100") expect(ex.correction).toMatch(/billets? de (10|100) €/);
+        expect(ex.prompt, ex.prompt).not.toMatch(/entière/);
+      }
+    expect(n).toBeGreaterThan(1000);
   });
 });
