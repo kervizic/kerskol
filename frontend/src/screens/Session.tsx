@@ -89,7 +89,7 @@ import { moneyAsset } from "../domain/calcul/moneyAssets";
 import { diagnostiquer, diagnostiquerConjugaison, diagnostiquerPasseCompose, type Diagnostic, type Faute } from "../domain/diagnostic";
 import { indicePour } from "../domain/indices";
 import { Mascotte } from "../components/Mascotte";
-import { expressionBonneReponse, expressionErreur, expressionFinSeance } from "../domain/mascotte";
+import { expressionBonneReponse, expressionErreur, expressionFinSeance, sousTitreFinSeance, titreFinSeance } from "../domain/mascotte";
 
 function uuid(): string {
   try {
@@ -2452,8 +2452,8 @@ function EndScreen({
           taille={160}
           className="kk-mascotte--centre kk-seance-end__mascotte"
         />
-        <h1 className="kk-seance-end__title">Belle séance, {profil.surnom} !</h1>
-        <p className="kk-seance-end__lead">Ton village grandit : de nouvelles pierres sont posées.</p>
+        <h1 className="kk-seance-end__title">{typoAffichage(titreFinSeance(profil.surnom, stats.correct, stats.answered))}</h1>
+        <p className="kk-seance-end__lead">{typoAffichage(sousTitreFinSeance(stats.answered))}</p>
         <ul className="kk-seance-end__stats">
           <li>
             <Sparkles aria-hidden="true" />

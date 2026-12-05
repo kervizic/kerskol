@@ -77,3 +77,21 @@ export function expressionFinSeance(reponses: number, tempsAtteint: boolean): Ex
   if (tempsAtteint) return "fatiguee";
   return Math.abs(Math.trunc(reponses)) % 2 === 0 ? "bravo" : "rit";
 }
+
+// Titre de fin de seance (audit final B6) : on recompense TOUJOURS l'effort,
+// mais le titre ne doit pas sonner faux (« Belle seance » avec 0 sur 18).
+// Formulations neutres (pas d'accord masculin / feminin a deviner).
+export function titreFinSeance(surnom: string, correctes: number, reponses: number): string {
+  if (reponses <= 0) return `À bientôt, ${surnom} !`;
+  const taux = correctes / reponses;
+  if (taux >= 0.7) return `Belle séance, ${surnom} !`;
+  if (taux >= 0.4) return `Bon travail, ${surnom} !`;
+  return `Merci pour tes efforts, ${surnom} !`;
+}
+
+// Phrase sous le titre de fin de seance.
+export function sousTitreFinSeance(reponses: number): string {
+  return reponses <= 0
+    ? "Reviens quand tu veux : ton village t’attend."
+    : "Ton village grandit : de nouvelles pierres sont posées.";
+}

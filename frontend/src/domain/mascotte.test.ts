@@ -65,3 +65,17 @@ describe("mascotte hermine", () => {
     }
   });
 });
+
+describe("titreFinSeance (audit final B6)", () => {
+  it("adapte le titre au score, toujours bienveillant", async () => {
+    const { titreFinSeance, sousTitreFinSeance } = await import("./mascotte");
+    expect(titreFinSeance("Lou", 15, 18)).toBe("Belle séance, Lou !");
+    expect(titreFinSeance("Lou", 9, 18)).toBe("Bon travail, Lou !");
+    expect(titreFinSeance("Lou", 0, 18)).toBe("Merci pour tes efforts, Lou !");
+    expect(titreFinSeance("Lou", 0, 0)).toBe("À bientôt, Lou !");
+    expect(sousTitreFinSeance(0)).toMatch(/village/);
+    for (const [c, n] of [[0, 18], [0, 0], [3, 10]] as const) {
+      expect(titreFinSeance("Lou", c, n)).not.toMatch(/dommage|rat[ée]|nul|perdu/i);
+    }
+  });
+});
