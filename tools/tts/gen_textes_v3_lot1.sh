@@ -31,6 +31,10 @@ etat() { ssh "${OPTS[@]}" "$WIN" "Get-Content $AVANCEMENT -ErrorAction SilentlyC
 if [ "${1:-}" = "--preparer" ]; then
   cd "$REPO" || exit 1
   [ "$(git branch --show-current)" = "textes-v3-lot1" ] || { echo "pas sur la branche textes-v3-lot1"; exit 1; }
+  # Les 374 cles doivent etre dans le catalogue de generation (si voix-une-feminin
+  # est fusionnee, la source du catalogue est corrections-v2-textes.json :
+  # python3 tools/tts/textes_v3_lot1.py --fusionner-source, puis commit).
+  (cd tools/tts && python3 textes_v3_lot1.py --verifier) || { echo "cles absentes du catalogue : rien copie"; exit 1; }
   ssh "${OPTS[@]}" "$WIN" "New-Item -ItemType Directory -Force -Path $CODE_WIN\\data | Out-Null" || { echo "manu-win injoignable"; exit 1; }
   scp -q "${OPTS[@]}" tools/tts/*.py tools/tts/gen_textes_v3_lot1.cmd "$WIN:$CODE_WIN_FWD/" || exit 1
   scp -q "${OPTS[@]}" tools/tts/data/*.json tools/tts/data/*.txt "$WIN:$CODE_WIN_FWD/data/" || exit 1
