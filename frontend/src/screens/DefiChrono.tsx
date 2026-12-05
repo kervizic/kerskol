@@ -310,7 +310,7 @@ export function DefiChrono({
     const nouveau = result?.nouveau_record ?? false;
     return (
       <main className="kk-page kk-center">
-        <div className="kk-seance-end">
+        <div className="kk-seance-end kk-seance-end--duo">
           <Mascotte
             expression={limite ? "fatiguee" : nouveau ? "bravo" : "joie"}
             taille={144}

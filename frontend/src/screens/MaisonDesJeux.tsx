@@ -336,7 +336,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
     const def = palierDef(fin.nouveauPalier);
     return (
       <main className="kk-page kk-center">
-        <div className="kk-seance-end">
+        <div className="kk-seance-end kk-seance-end--duo">
           <Mascotte expression="bravo" taille={144} className="kk-mascotte--centre kk-seance-end__mascotte" decorative />
           <h1 className="kk-seance-end__title">Bravo&nbsp;!</h1>
           <p className="kk-seance-end__lead">Tu as relié tous les fruits.</p>
@@ -387,9 +387,19 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
               </span>
             </Feedback>
           )}
-          <CardGrid min="20rem">
+          <CardGrid min="20rem" className="kk-jeux-grille">
             {JEUX.map((jeu) => (
-              <article key={jeu.id} className="kk-jeu" aria-labelledby={`jeu-${jeu.id}`}>
+              <article
+                key={jeu.id}
+                className="kk-jeu"
+                aria-labelledby={`jeu-${jeu.id}`}
+                style={{ ["--kk-jeu-teinte" as string]: jeu.type === "grille" ? "#F9E0E6" : "#E3E8FB" }}
+              >
+                {/* Tablette / ordinateur : grande vignette « affiche » (B3). */}
+                <div className="kk-jeu__affiche" aria-hidden="true">
+                  <VignetteJeu jeu={jeu} />
+                </div>
+                <div className="kk-jeu__corps">
                 <div className="kk-jeu__entete">
                   <VignetteJeu jeu={jeu} />
                   <div className="min-w-0">
@@ -414,6 +424,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
                 >
                   Jouer <span className="kk-jeu__prix">{PRIX_PARTIE} {u.monnaie}</span>
                 </KkButton>
+                </div>
               </article>
             ))}
           </CardGrid>

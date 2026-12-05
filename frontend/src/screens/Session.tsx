@@ -2446,7 +2446,7 @@ function EndScreen({
 
   return (
     <main className="kk-page kk-center">
-      <div className="kk-seance-end">
+      <div className="kk-seance-end kk-seance-end--duo">
         <Mascotte
           expression={expressionFinSeance(stats.answered, atteinte)}
           taille={160}
