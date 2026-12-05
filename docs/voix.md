@@ -239,3 +239,7 @@ de 1 000 à 999 999 en lettres dans le texte PRONONCÉ (l'écran ne change pas ;
 sans nombre ≥ 1000 le texte, donc le son, est strictement inchangé). 344
 corrections concernées (liste informative `tools/tts/data/cles_milliers_option_a.txt`).
 Tests : `test_parle_maths.TestOptionAMilliers`.
+Deux textes affichés qui ne diffèrent que par l'espace des milliers (« 1 000 m » /
+« 1000 m ») ont le même texte prononcé, donc UN seul clip ; le front
+(`manifest.ts`, `clipPourTexte`) retrouve ce clip en ignorant cet espace si le
+texte exact est absent (sinon 3 corrections restaient muettes).
