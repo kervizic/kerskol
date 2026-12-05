@@ -22,7 +22,7 @@ describe("JeuBriques (rendu)", () => {
     expect(screen.getByRole("button", { name: /Descendre/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Droite/i })).toBeInTheDocument();
     // Apercu de la prochaine piece present.
-    expect(screen.getByLabelText(/Prochaine piece/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Prochaine pièce/i)).toBeInTheDocument();
   });
 
   it("jamais la marque « Tetris »", () => {

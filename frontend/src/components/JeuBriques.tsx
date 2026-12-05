@@ -629,7 +629,7 @@ function ApercuSuivante({ forme, couleur }: { forme: number[][]; couleur: string
     <div style={{ textAlign: "center" }}>
       <div style={{ fontSize: 15, color: COULEUR.texte2 }}>Suivante</div>
       <div
-        aria-label="Prochaine piece"
+        aria-label="Prochaine pièce"
         style={{
           width: n * cell,
           height: n * cell,

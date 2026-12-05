@@ -45,7 +45,7 @@ export default function DecimalInput({ onCode }: { onCode: (code: number) => voi
   }, [onDigit, onComma, onDelete]);
 
   return (
-    <div className="kk-fracinput" role="group" aria-label="ecrire le nombre decimal">
+    <div className="kk-fracinput" role="group" aria-label="Écrire le nombre décimal">
       <div
         className="kk-answer__box kk-answer__box--active"
         aria-label={`nombre : ${txt || "a completer"}`}

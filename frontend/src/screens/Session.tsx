@@ -151,7 +151,7 @@ function SupportView({ data }: { data: SupportData }) {
         dots.push(<circle key={`${x}-${y}`} cx={12 + x * gap} cy={12 + y * gap} r={r} fill="var(--kk-accent)" />);
     return (
       <div className="kk-support">
-        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${rows} rangees de ${cols}`}>
+        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${rows} rangées de ${cols}`}>
           {dots}
         </svg>
       </div>
@@ -177,7 +177,7 @@ function SupportView({ data }: { data: SupportData }) {
 
   return (
     <div className="kk-support">
-      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="droite graduee">
+      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="droite graduée">
         <line x1={pad} y1={axisY} x2={W - pad} y2={axisY} stroke="var(--kk-border)" strokeWidth={3} />
         {ticks.map((v, i) => (
           <line key={`t${i}`} x1={x(v)} y1={axisY - 6} x2={x(v)} y2={axisY + 6} stroke="var(--kk-border)" strokeWidth={2} />
@@ -243,7 +243,7 @@ function DroiteView({ data }: { data: DroiteData }) {
   for (let v = from; v <= to + 1e-6; v += step) ticks.push(Math.round(v));
   return (
     <div className="kk-support">
-      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="droite graduee">
+      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="droite graduée">
         <line x1={pad} y1={axisY} x2={W - pad} y2={axisY} stroke="var(--kk-border)" strokeWidth={3} />
         {ticks.map((v, i) => (
           <g key={i}>
@@ -514,7 +514,7 @@ function PoseView({
     return c >= width - s.length ? s[c - (width - s.length)] : "";
   };
   return (
-    <div className="kk-pose" role="group" aria-label="operation posee">
+    <div className="kk-pose" role="group" aria-label="opération posée">
       <div className="kk-pose__carries">
         {cols.map((c) => (
           <button key={c} type="button" className="kk-pose__carry" onClick={() => cycle(c)} aria-label="retenue (aide)">
@@ -666,7 +666,7 @@ function BarModelView({ model, reveal }: { model: BarModel; reveal: boolean }) {
     const H = barH * 2 + gap + 22;
     return (
       <div className="kk-support kk-barres">
-        <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="schema en barres (comparaison)">
+        <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="schéma en barres (comparaison)">
           <g transform={`translate(${pad},0)`}>{seg(0, gw, grand, "var(--kk-accent)")}</g>
           <g transform={`translate(${pad},${barH + gap})`}>
             {seg(0, pw, petit, "var(--kk-accent)")}
@@ -691,7 +691,7 @@ function BarModelView({ model, reveal }: { model: BarModel; reveal: boolean }) {
   let x = 0;
   return (
     <div className="kk-support kk-barres">
-      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="schema en barres (tout et parties)">
+      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="schéma en barres (tout et parties)">
         <g transform={`translate(${pad},0)`}>
           <rect x={0} y={0} width={ww} height={barH} rx={6} fill="var(--kk-accent)" stroke="var(--kk-border)" />
           <text x={ww / 2} y={barH / 2 + 5} textAnchor="middle" fontSize="15" fontWeight={700} fill="var(--kk-on-accent)">
@@ -890,12 +890,12 @@ function FractionInput({ onCode }: { onCode: (code: number) => void }) {
   useDigitKeyboard(onDigit, onDelete);
 
   return (
-    <div className="kk-fracinput" role="group" aria-label="ecrire la fraction">
+    <div className="kk-fracinput" role="group" aria-label="Écrire la fraction">
       <div className="kk-fracinput__stack">
         <button
           type="button"
           className={`kk-answer__box${active === "num" ? " kk-answer__box--active" : ""}`}
-          aria-label={`numerateur : ${numStr || "a completer"}`}
+          aria-label={`numérateur : ${numStr || "a completer"}`}
           onClick={() => setActive("num")}
         >
           {numStr || "?"}
@@ -904,7 +904,7 @@ function FractionInput({ onCode }: { onCode: (code: number) => void }) {
         <button
           type="button"
           className={`kk-answer__box${active === "den" ? " kk-answer__box--active" : ""}`}
-          aria-label={`denominateur : ${denStr || "a completer"}`}
+          aria-label={`dénominateur : ${denStr || "a completer"}`}
           onClick={() => setActive("den")}
         >
           {denStr || "?"}
@@ -1045,7 +1045,7 @@ function HorlogeStepperInput({
           <div className="kk-heure__btns">
             <button type="button" className="kk-btn kk-btn--accent kk-heure__btn" aria-label="Ajouter 1 heure" onClick={() => addH(1)}>+1</button>
             <button type="button" className="kk-btn kk-btn--accent kk-heure__btn" aria-label="Ajouter 3 heures" onClick={() => addH(3)}>+3</button>
-            <button type="button" className="kk-btn kk-heure__btn kk-heure__btn--reset" aria-label="Remettre les heures a zero" onClick={resetH}>
+            <button type="button" className="kk-btn kk-heure__btn kk-heure__btn--reset" aria-label="Remettre les heures à zéro" onClick={resetH}>
               <RotateCcw size={22} aria-hidden="true" />
             </button>
           </div>
@@ -1063,7 +1063,7 @@ function HorlogeStepperInput({
             <button type="button" className="kk-btn kk-btn--accent kk-heure__btn" aria-label="Ajouter 1 minute" onClick={() => addM(1)}>+1</button>
             <button type="button" className="kk-btn kk-btn--accent kk-heure__btn" aria-label="Ajouter 5 minutes" onClick={() => addM(5)}>+5</button>
             <button type="button" className="kk-btn kk-btn--accent kk-heure__btn" aria-label="Ajouter 15 minutes" onClick={() => addM(15)}>+15</button>
-            <button type="button" className="kk-btn kk-heure__btn kk-heure__btn--reset" aria-label="Remettre les minutes a zero" onClick={resetM}>
+            <button type="button" className="kk-btn kk-heure__btn kk-heure__btn--reset" aria-label="Remettre les minutes à zéro" onClick={resetM}>
               <RotateCcw size={22} aria-hidden="true" />
             </button>
           </div>
@@ -1085,7 +1085,7 @@ function RegleView({ data }: { data: RegleData }) {
   for (let v = 0; v <= max; v++) ticks.push(v);
   return (
     <div className="kk-support kk-regle">
-      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`regle graduee en ${unit}, trait de 0 a ${length}`}>
+      <svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`règle graduée en ${unit}, trait de 0 à ${length}`}>
         {/* Segment a mesurer (rouge), pose sur le zero de la regle. */}
         <line x1={x(0)} y1={top - 10} x2={x(length)} y2={top - 10} stroke="#e23" strokeWidth={5} strokeLinecap="round" />
         {/* Corps de la regle. */}
@@ -1123,7 +1123,7 @@ function BalanceView({ data }: { data: BalanceData }) {
     for (let v = 0; v <= max; v += step) ticks.push(v);
     return (
       <div className="kk-support kk-balance">
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`verre gradue, niveau a ${value} ${unit}`}>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`verre gradué, niveau à ${value} ${unit}`}>
           <rect x={level < gBot ? gx : gx} y={level} width={gw} height={gBot - level} fill="color-mix(in srgb, var(--kk-accent) 45%, transparent)" />
           <rect x={gx} y={gTop} width={gw} height={gBot - gTop} fill="none" stroke="var(--kk-border)" strokeWidth={3} />
           {ticks.map((v) => {
@@ -1200,7 +1200,7 @@ function FractionShape({
     }
     return (
       <div className="kk-support kk-fraction">
-        <svg width="184" height="184" viewBox="0 0 180 180" role="img" aria-label={`figure en ${den} parts, ${filled.filter(Boolean).length} coloriee(s)`}>
+        <svg width="184" height="184" viewBox="0 0 180 180" role="img" aria-label={`figure en ${den} parts, ${filled.filter(Boolean).length} coloriée(s)`}>
           {parts}
         </svg>
       </div>
@@ -1218,7 +1218,7 @@ function FractionShape({
   return (
     <div className="kk-support kk-fraction">
       <svg width="100%" height={H + 4} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet"
-        role="img" aria-label={`figure en ${den} parts, ${filled.filter(Boolean).length} coloriee(s)`}>
+        role="img" aria-label={`figure en ${den} parts, ${filled.filter(Boolean).length} coloriée(s)`}>
         {cells}
       </svg>
     </div>
@@ -2037,7 +2037,7 @@ export function Session({
     <div className="kk-seance">
       <header className="kk-seance__top">
         <Tooltip content="Retour au village" side="bottom">
-          <button className="kk-avatar-corner kk-seance__quit" onClick={onExit} aria-label="Quitter la seance">
+          <button className="kk-avatar-corner kk-seance__quit" onClick={onExit} aria-label="Quitter la séance">
             <AvatarView avatar={profil.avatar} size={40} />
           </button>
         </Tooltip>
@@ -2045,7 +2045,7 @@ export function Session({
           <div
             className="kk-progress"
             role="progressbar"
-            aria-label="Avancement de la seance"
+            aria-label="Avancement de la séance"
             aria-valuenow={prog.done}
             aria-valuemin={0}
             aria-valuemax={prog.total}
@@ -2060,10 +2060,10 @@ export function Session({
           <u.MonnaieIcon size={20} />
           {monnaie}
         </span>
-        <IconToolbar label="Outils de la seance" className="kk-seance__tools">
+        <IconToolbar label="Outils de la séance" className="kk-seance__tools">
           <IconButton
             icon={inputMode === "pad" ? Keyboard : Grid3x3}
-            label={inputMode === "pad" ? "Basculer en saisie clavier" : "Reafficher le pave numerique"}
+            label={inputMode === "pad" ? "Écrire avec le clavier" : "Réafficher le clavier des chiffres"}
             onClick={handleToggleInputMode}
           />
           {ex && ex.saisie !== "dictee" && ex.prompt && (
@@ -2320,7 +2320,7 @@ export function Session({
                         className={`kk-answer__box${active === 1 ? " kk-answer__box--active" : ""}${
                           active === 1 && inputMode === "keyboard" ? " kk-answer__box--caret" : ""
                         }`}
-                        aria-label="resultat"
+                        aria-label="résultat"
                         onClick={() => {
                           setActive(1);
                           touchAnswerZone();
@@ -2351,7 +2351,7 @@ export function Session({
                     className={`kk-answer__box kk-answer__box--active${
                       inputMode === "keyboard" ? " kk-answer__box--caret" : ""
                     }`}
-                    aria-label="reponse"
+                    aria-label="réponse"
                     onClick={touchAnswerZone}
                   >
                     {f1 || "?"}
