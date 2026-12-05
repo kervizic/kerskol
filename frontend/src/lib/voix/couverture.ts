@@ -35,7 +35,7 @@ const TYPES_SKIP = new Set(["dictee", "dictee_maitresse", "mots_maitresse"]);
 
 // Reproduit le mapping type -> (operation, forme) des loaders de lib/api.ts
 // (getFrancais / getGeometrie / getDonnees / getQM / getEMC).
-function rowToSource(r: RefRow): ExCalcul | null {
+export function rowToSource(r: RefRow): ExCalcul | null {
   if (TYPES_SKIP.has(r.type)) return null;
   if (r.type === "calcul") {
     if (!r.operation || !r.forme) return null;
