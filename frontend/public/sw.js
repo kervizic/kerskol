@@ -45,7 +45,9 @@ function isImmutableAsset(url) {
     url.pathname.startsWith("/assets/") ||
     url.pathname.startsWith("/theme/") ||
     url.pathname.startsWith("/audio/") ||
-    url.pathname.startsWith("/voix/lecture/")
+    url.pathname.startsWith("/voix/lecture/") ||
+    // Couvertures de la bibliotheque (nom = id du texte, liste figee au build).
+    url.pathname.startsWith("/biblio/couvertures/")
   );
 }
 

@@ -1,9 +1,11 @@
 // Bibliotheque (refonte phase 3) : aides de PRESENTATION uniquement.
 //   - textes deja lus : memorises sur l'appareil (localStorage, cle kerskol_*
 //     donc purgee a la deconnexion), jamais envoyes au serveur ;
-//   - couverture : emoji Fluent + teinte, deduits du theme du texte ;
+//   - couverture : illustration si presente (manifeste), sinon aplat de la
+//     couleur du theme + initiale du titre ;
 //   - filtres : familles de themes lisibles par une enfant.
 import type { BiblioTexte } from "../../domain/francais/bibliotheque";
+import manifeste from "./couvertures.json";
 
 const PREFIX = "kerskol_biblio_lus_";
 
@@ -53,39 +55,59 @@ export function filtrerTextes(textes: BiblioTexte[], filtre: FiltreBiblio, lus: 
   return textes.filter((t) => re.test(t.theme));
 }
 
-// Couverture : premiere correspondance dans l'ordre (theme le plus parlant).
-const COUVERTURES: [RegExp, string][] = [
-  [/abeille|papillon/i, "papillon"],
-  [/oiseau|voyage/i, "soleil"],
-  [/princesse|royaut|conte/i, "etoile"],
-  [/lune|nuit|sommeil|s[eé]r[eé]nit/i, "etoile"],
-  [/humour|b[eê]tise|rire/i, "joie"],
-  [/jouet|enfance/i, "jouet"],
-  [/[eé]cole|curiosit/i, "crayon"],
-  [/fleur|printemps|jardin/i, "fleur"],
-  [/ferme|vacances/i, "poule"],
-  [/amiti|famille|tendresse/i, "cadeau"],
-  [/merveilleux|r[eê]ve|images|imagination/i, "etoile"],
-  [/animaux/i, "@animal"],
-  [/nature|promenade/i, "plante"],
-];
+// ----------------------------------------------------------------------------
+// Couvertures (audit final B2). Une illustration par histoire est dessinee a
+// part (public/biblio/couvertures/<id>.webp, carre 512 px, WebP < 40 Ko). La
+// liste des fichiers PRESENTS est generee par tools/biblio/couvertures-manifest.mjs
+// dans couvertures.json : on ne demande jamais une image absente (pas de 404).
+// Sans image : repli HONNETE, aplat de la couleur du theme + initiale du titre.
+// Plus aucun pictogramme devine (le papillon pour « Le Corbeau et le Renard »
+// induisait l'enfant en erreur).
+const COUVERTURES_PRESENTES: ReadonlySet<string> = new Set((manifeste as { ids: string[] }).ids);
 
-// Teintes douces (fond de couverture), lisibles en clair ; en sombre elles
-// sont melangees au fond par color-mix dans le CSS.
-const TEINTES = ["#FDE7C8", "#DCF0E3", "#E3E8FB", "#F9E0E6", "#EDE4F7", "#FFF3BF", "#DDF1F4"];
+export type CategorieCouverture = Exclude<FiltreBiblio, "tous" | "a-lire"> | "autre";
 
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
-  return h >>> 0;
+// Aplat (fond) et encre (initiale) par categorie : couples verifies >= 4.5:1.
+export const TEINTES_COUVERTURE: Record<CategorieCouverture, { fond: string; encre: string }> = {
+  animaux: { fond: "#DCF0E3", encre: "#1E6B45" },
+  nature: { fond: "#FFF3BF", encre: "#6B4E00" },
+  merveilleux: { fond: "#EDE4F7", encre: "#5B3F86" },
+  rire: { fond: "#FDE7C8", encre: "#8F3F00" },
+  autre: { fond: "#E3E8FB", encre: "#33478F" },
+};
+
+const ORDRE_CATEGORIES: Exclude<CategorieCouverture, "autre">[] = ["merveilleux", "rire", "animaux", "nature"];
+
+export function categorieTexte(t: Pick<BiblioTexte, "theme">): CategorieCouverture {
+  return ORDRE_CATEGORIES.find((c) => MOTS[c].test(t.theme)) ?? "autre";
 }
 
-// Textes d'animaux (les plus nombreux : fables, Histoires naturelles) : un
-// animal different selon le titre, pour que la grille ne soit pas monotone.
-const ANIMAUX = ["lapin", "chat", "lion", "grenouille", "papillon", "poule", "tetard"];
+// Articles retires pour l'initiale (« Le Corbeau… » -> C, « L'Écureuil » -> É).
+const ARTICLE = /^(?:(?:le|la|les|un|une|des|du|de)\s+|l['’]\s*)/i;
 
-export function couvertureTexte(t: BiblioTexte): { emoji: string; teinte: string } {
-  let emoji = COUVERTURES.find(([re]) => re.test(t.theme))?.[1] ?? "livre";
-  if (emoji === "@animal") emoji = ANIMAUX[hash(t.titre) % ANIMAUX.length];
-  return { emoji, teinte: TEINTES[hash(t.auteur) % TEINTES.length] };
+export function initialeTitre(titre: string): string {
+  const sans = titre.trim().replace(ARTICLE, "");
+  const lettre = [...sans].find((ch) => /\p{L}/u.test(ch)) ?? titre.trim()[0] ?? "?";
+  return lettre.toLocaleUpperCase("fr-FR");
+}
+
+export interface CouvertureInfo {
+  /** Chemin de l'illustration si elle existe, sinon null (repli). */
+  image: string | null;
+  categorie: CategorieCouverture;
+  fond: string;
+  encre: string;
+  initiale: string;
+}
+
+export function couvertureTexte(t: BiblioTexte, presentes: ReadonlySet<string> = COUVERTURES_PRESENTES): CouvertureInfo {
+  const categorie = categorieTexte(t);
+  const { fond, encre } = TEINTES_COUVERTURE[categorie];
+  return {
+    image: presentes.has(t.id) ? `/biblio/couvertures/${t.id}.webp` : null,
+    categorie,
+    fond,
+    encre,
+    initiale: initialeTitre(t.titre),
+  };
 }

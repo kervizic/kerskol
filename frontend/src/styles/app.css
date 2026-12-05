@@ -750,10 +750,19 @@ button.kk-don__picto-row { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .kk-biblio-carte, .kk-biblio-carte:hover { transition: none; transform: none; } }
 .kk-biblio-carte__cover {
   position: relative; display: flex; align-items: center; justify-content: center;
-  width: 100%; aspect-ratio: 2 / 1; background: color-mix(in srgb, var(--kk-cover) 85%, var(--kk-bg));
+  width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: color-mix(in srgb, var(--kk-cover) 85%, var(--kk-bg));
 }
 :root.dark .kk-biblio-carte__cover { background: color-mix(in srgb, var(--kk-cover) 22%, var(--kk-surface)); }
-.kk-biblio-carte__cover img { width: 64px; height: 64px; }
+/* Illustration (carre 512 px) affichee en 4:3, recadree au centre. */
+.kk-biblio-carte__cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+/* Repli sans illustration : aplat du theme + initiale du titre (Andika gras). */
+.kk-biblio-carte__initiale {
+  font-weight: 700; font-size: clamp(48px, 9vw, 72px); line-height: 1;
+  color: var(--kk-cover-ink, var(--kk-text));
+  user-select: none;
+}
+:root.dark .kk-biblio-carte__initiale { color: color-mix(in srgb, var(--kk-cover-ink) 35%, var(--kk-text)); }
+:root.dark .kk-biblio-carte__cover--image img { filter: brightness(0.92); }
 .kk-biblio-carte__lu {
   position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 10px; border-radius: 999px; font-size: var(--fs-caption); font-weight: 700;

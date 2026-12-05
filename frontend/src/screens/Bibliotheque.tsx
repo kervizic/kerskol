@@ -93,11 +93,23 @@ function Lecture({
 const TEXTES_ORDONNES: BiblioTexte[] = BIBLIO_AUTEURS.flatMap((a) => BIBLIOTHEQUE.filter((t) => t.auteur === a));
 
 function Couverture({ texte, lu, onOpen }: { texte: BiblioTexte; lu: boolean; onOpen: () => void }) {
-  const { emoji, teinte } = couvertureTexte(texte);
+  const c = couvertureTexte(texte);
+  // Image declaree mais illisible (fichier abime) : on retombe sur le repli.
+  const [imageKo, setImageKo] = useState(false);
+  const image = c.image && !imageKo ? c.image : null;
   return (
-    <button type="button" className="kk-biblio-carte" onClick={onOpen} style={{ ["--kk-cover" as string]: teinte }}>
-      <span className="kk-biblio-carte__cover" aria-hidden="true">
-        <img src={`/img/emoji/${emoji}.svg`} alt="" width={64} height={64} loading="lazy" />
+    <button
+      type="button"
+      className="kk-biblio-carte"
+      onClick={onOpen}
+      style={{ ["--kk-cover" as string]: c.fond, ["--kk-cover-ink" as string]: c.encre }}
+    >
+      <span className={`kk-biblio-carte__cover${image ? " kk-biblio-carte__cover--image" : ""}`} aria-hidden="true">
+        {image ? (
+          <img src={image} alt="" width={512} height={512} loading="lazy" decoding="async" onError={() => setImageKo(true)} />
+        ) : (
+          <span className="kk-biblio-carte__initiale">{c.initiale}</span>
+        )}
         {lu && (
           <span className="kk-biblio-carte__lu">
             <Check aria-hidden="true" /> Déjà lu
