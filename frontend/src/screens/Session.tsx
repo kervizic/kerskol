@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { typoAffichage } from "../lib/typo";
 import { CLASSE_ENONCE, classeEnonce } from "../lib/enonce";
 import { Check, Clock, Grid3x3, Info, Keyboard, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
@@ -10,6 +10,9 @@ import { ThemeToggle } from "../components/ThemeToggle";
 import { SpeakerButton } from "../components/SpeakerButton";
 import { AutoReadToggle } from "../components/AutoReadToggle";
 import { useVoix } from "../lib/voix/useVoix";
+import { textesEcran } from "../lib/voix/textesExercice";
+import { RappelChoix } from "../components/Correction";
+import { LecteurEcranContext, type LecteurEcran } from "../lib/voix/LecteurEcran";
 import {
   getStoredInputMode,
   initialInputMode,
@@ -1266,6 +1269,21 @@ export function Session({
   const voix = useVoix(profil);
   const voixRef = useRef(voix);
   voixRef.current = voix;
+  // Explication de correction deja lue pour l'exercice courant : « Relire » la
+  // relit apres la consigne et les items (ordre de l'ecran).
+  const correctionLueRef = useRef<string[]>([]);
+  const lecteurEcran = useMemo<LecteurEcran>(
+    () => ({
+      disponible: voix.disponible,
+      proseJouable: voix.proseJouable,
+      lire: (t: string) => void voix.direProse(t),
+      lireCorrection: (t: string) => {
+        correctionLueRef.current = [t];
+        voix.direProse(t, { auto: true });
+      },
+    }),
+    [voix]
+  );
 
   const [engine, setEngine] = useState<EngineState | null>(null);
   const [phase, setPhase] = useState<Phase>("answering");
@@ -1429,6 +1447,7 @@ export function Session({
   useEffect(() => {
     // Nouvelle question : coupe la voix en cours puis reinitialise saisie/chrono.
     voixRef.current.couper();
+    correctionLueRef.current = [];
     setF1("");
     setF2("");
     setActive(1);
@@ -1455,7 +1474,9 @@ export function Session({
   // (gere dans useVoix). La dictee a sa propre lecture dans DicteeDetective.
   useEffect(() => {
     if (!voix.disponible || !ex || ex.saisie === "dictee" || !ex.prompt) return;
-    voix.direEnonce(ex.prompt, { auto: true });
+    // Consigne (lecture inchangee), puis, pour Vivre ensemble / Questionner le
+    // monde / remise en ordre, chaque mot ou phrase a classer (sons existants).
+    voix.direSuite(textesEcran(ex), { auto: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex?.key, voix.disponible]);
 
@@ -2071,9 +2092,9 @@ export function Session({
             <>
               <SpeakerButton
                 disponible={voix.disponible}
-                jouable={voix.enonceJouable(ex.prompt)}
+                jouable={voix.enonceJouable(ex.prompt) || textesEcran(ex).some((t) => voix.proseJouable(t))}
                 label="Relire la consigne"
-                onClick={() => voix.direEnonce(ex.prompt)}
+                onClick={() => voix.direSuite([...textesEcran(ex), ...correctionLueRef.current])}
               />
               <AutoReadToggle
                 disponible={voix.disponible}
@@ -2086,6 +2107,7 @@ export function Session({
         </IconToolbar>
       </header>
 
+      <LecteurEcranContext.Provider value={lecteurEcran}>
       <main className="kk-seance__main">
         <h1 className="sr-only">Séance d'exercices</h1>
         {ex.saisie === "dictee" ? (
@@ -2400,6 +2422,13 @@ export function Session({
                   phrase (constante inchangee dans l'effet de lecture). */}
               <span className="kk-banner__title">Ce n'est pas ça, voici comment trouver</span>
             </div>
+            {/* QCM de calcul : le choix de l'enfant (✗) et la bonne reponse (✓)
+                restent visibles, comme dans les autres matieres. */}
+            {ex.saisie === "qcm" && ex.options && choice != null && (() => {
+              const choisi = ex.options.find((o) => o.value === choice);
+              const bon = ex.options.find((o) => o.value === ex.answer);
+              return bon ? <RappelChoix choisi={choisi?.label ?? null} attendu={bon.label} juste={false} /> : null;
+            })()}
             {ex.barres && <BarModelView model={ex.barres} reveal={true} />}
             {(ex.saisie === "lettres" || ex.saisie === "qcm_texte") && diag ? (
               <LettresCorrection diag={diag} />
@@ -2421,6 +2450,7 @@ export function Session({
         </>
         )}
       </main>
+      </LecteurEcranContext.Provider>
     </div>
   );
 }

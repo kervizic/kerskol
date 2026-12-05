@@ -19,6 +19,8 @@ import type { CompRender } from "../domain/francais/comprehension";
 import { comparerComprehension, SEP_ORDRE } from "../domain/francais/comprehension";
 import RemiseEnOrdre from "./RemiseEnOrdre";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
+import { useLectureCorrection } from "@/lib/voix/LecteurEcran";
+import { classeChoix, etatChoix, MarqueChoix, RappelChoix, titreCorrection } from "./Correction";
 
 interface Props {
   item: CompRender;
@@ -90,6 +92,8 @@ export default function Comprehension({ item, indice, onSoumettre, onContinuer }
   const [res, setRes] = useState<{ correct: boolean } | null>(null);
   const [erreurReseau, setErreurReseau] = useState(false);
   const [montrerIndice, setMontrerIndice] = useState(false);
+  // Explication lue a voix haute quand la correction apparait (son existant).
+  useLectureCorrection(Boolean(res), item.explication);
 
   // Reponse courante envoyee au serveur, selon le format. Le format « ordre » est
   // delegue a RemiseEnOrdre (early return ci-dessous) : il gere sa propre reponse.
@@ -168,7 +172,7 @@ export default function Comprehension({ item, indice, onSoumettre, onContinuer }
   }
 
   return (
-    <div className="kk-stack kk-lecture">
+    <div className={`kk-stack kk-lecture${res ? " kk-corrige" : ""}`}>
       {/* TEXTE a lire (silencieux). En mode clic, les mots sont cliquables. */}
       <TexteView
         texte={item.texte}
@@ -228,18 +232,18 @@ export default function Comprehension({ item, indice, onSoumettre, onContinuer }
         <div className="kk-qcm">
           {item.options.map((o, i) => {
             const choisi = choix === o;
-            const bon = res && comparerComprehension("qcm", o, item.attendu);
-            const extra = (choisi && !res) || (res && bon) ? " kk-qcm__opt--active" : "";
+            const etat = etatChoix(choisi, comparerComprehension("qcm", o, item.attendu), Boolean(res));
             return (
               <button
                 key={i}
                 type="button"
-                className={`kk-btn kk-qcm__opt${extra}`}
+                className={`kk-btn kk-qcm__opt${classeChoix(etat)}`}
                 disabled={Boolean(res)}
                 onClick={() => setChoix(o)}
                 aria-pressed={choisi}
               >
-                {o}
+                <span>{o}</span>
+                <MarqueChoix etat={etat} />
               </button>
             );
           })}
@@ -262,6 +266,11 @@ export default function Comprehension({ item, indice, onSoumettre, onContinuer }
             spellCheck={false}
           />
         </div>
+      )}
+
+      {res && item.format === "texte" && (
+        <RappelChoix choisi={saisie} attendu={item.attendu}
+          juste={res.correct || comparerComprehension("texte", saisie, item.attendu)} />
       )}
 
       {/* Validation. */}
@@ -288,10 +297,10 @@ export default function Comprehension({ item, indice, onSoumettre, onContinuer }
           <span className="kk-banner__title">
             {res.correct ? <Check size={22} aria-hidden="true" /> : null}{" "}
             {res.correct
-              ? "Bravo ! C'est la bonne réponse."
+              ? titreCorrection({ correct: true })
               : item.preuve
                 ? `Relis cette phrase : ${item.preuve}`
-                : "Ce n'est pas tout à fait ça. Regarde la réponse."}
+                : titreCorrection({ correct: false })}
           </span>
           <p className="kk-geo__expl" aria-live="polite" style={{ margin: "8px 0" }}>{item.explication}</p>
           <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => onContinuer(res.correct)}>

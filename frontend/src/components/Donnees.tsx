@@ -17,6 +17,8 @@ import type { DonRender, DonTable, DonBars, DonPicto } from "../domain/donnees/d
 import { imagePourSymbole } from "../domain/images";
 import { comparerDonnees } from "../domain/donnees/donnees";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
+import { useLectureCorrection } from "@/lib/voix/LecteurEcran";
+import { classeChoix, etatChoix, MarqueChoix, RappelChoix, titreCorrection } from "./Correction";
 
 interface Props {
   item: DonRender;
@@ -278,6 +280,8 @@ export default function Donnees({ item, onSoumettre, onContinuer }: Props) {
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<{ correct: boolean } | null>(null);
   const [erreurReseau, setErreurReseau] = useState(false);
+  // Explication lue a voix haute quand la correction apparait (son existant).
+  useLectureCorrection(Boolean(res), item.explication);
 
   const fig = item.figure;
   const isBar = item.format === "grille" && item.interact === "bar" && fig.kind === "bars";
@@ -310,7 +314,7 @@ export default function Donnees({ item, onSoumettre, onContinuer }: Props) {
   };
 
   return (
-    <div className="kk-stack kk-geo kk-don">
+    <div className={`kk-stack kk-geo kk-don${res ? " kk-corrige" : ""}`}>
       <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {/* Representation */}
@@ -344,24 +348,29 @@ export default function Donnees({ item, onSoumettre, onContinuer }: Props) {
           correctLabel={res && clicPicto ? item.attendu : null}
         />
       )}
+      {/* Clic dans un tableau / un graphique : rappel du choix et de la reponse. */}
+      {res && (clicTable || clicBars || clicPicto) && (
+        <RappelChoix choisi={choix} attendu={item.attendu}
+          juste={res.correct || (choix != null && comparerDonnees("clic", choix, item.attendu))} />
+      )}
 
       {/* QCM : gros boutons empiles. */}
       {item.format === "qcm" && item.options && (
         <div className="kk-qcm">
           {item.options.map((o, i) => {
             const choisi = choix === o;
-            const bon = res && comparerDonnees("qcm", o, item.attendu);
-            const extra = (choisi && !res) || (res && bon) ? " kk-qcm__opt--active" : "";
+            const etat = etatChoix(choisi, comparerDonnees("qcm", o, item.attendu), Boolean(res));
             return (
               <button
                 key={i}
                 type="button"
-                className={`kk-btn kk-qcm__opt${extra}`}
+                className={`kk-btn kk-qcm__opt${classeChoix(etat)}`}
                 disabled={Boolean(res)}
                 onClick={() => setChoix(o)}
                 aria-pressed={choisi}
               >
-                {o}
+                <span>{o}</span>
+                <MarqueChoix etat={etat} />
               </button>
             );
           })}
@@ -387,6 +396,11 @@ export default function Donnees({ item, onSoumettre, onContinuer }: Props) {
         </div>
       )}
 
+      {res && item.format === "texte" && (
+        <RappelChoix choisi={saisie} attendu={item.attendu}
+          juste={res.correct || comparerDonnees("texte", saisie, item.attendu)} />
+      )}
+
       {/* Validation. */}
       {!res && !erreurReseau && (
         <div className="kk-row" style={{ justifyContent: "center" }}>
@@ -410,7 +424,7 @@ export default function Donnees({ item, onSoumettre, onContinuer }: Props) {
         <div className={`kk-banner ${res.correct ? "kk-banner--ok" : ""}`}>
           <span className="kk-banner__title">
             {res.correct ? <Check size={22} aria-hidden="true" /> : null}{" "}
-            {res.correct ? "Bravo ! C'est la bonne réponse." : "Ce n'est pas tout à fait ça. Regarde la réponse."}
+            {titreCorrection({ correct: res.correct })}
           </span>
           <p className="kk-geo__expl" aria-live="polite" style={{ margin: "8px 0" }}>{item.explication}</p>
           <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => onContinuer(res.correct)}>

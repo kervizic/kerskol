@@ -18,6 +18,9 @@ import { comparerQm } from "../domain/qm/types";
 import { illustrationPourCle } from "../domain/images";
 import RemiseEnOrdre from "./RemiseEnOrdre";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
+import { useLectureCorrection } from "@/lib/voix/LecteurEcran";
+import { HautParleurItem } from "./HautParleurItem";
+import { classeChoix, etatChoix, MarqueChoix, PastilleItem, CetaitLigne, RappelChoix, titreCorrection } from "./Correction";
 
 interface Props {
   item: QmRender;
@@ -135,6 +138,24 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
 
   const peutValider = complet && !res && !busy;
 
+  // Correction du TRI, item par item : categorie attendue et justesse.
+  const attenduTri = useMemo(() => {
+    const m: Record<string, string> = {};
+    if (item.format !== "tri") return m;
+    for (const p of item.attendu.split(";")) {
+      const k = p.indexOf("=");
+      if (k > 0) m[p.slice(0, k).trim()] = p.slice(k + 1).trim();
+    }
+    return m;
+  }, [item.format, item.attendu]);
+  const attenduDe = (o: string): string => attenduTri[o] ?? attenduTri[o.trim()] ?? "";
+  const triJuste = (o: string): boolean =>
+    Boolean(res?.correct) || comparerQm("tri", `${o}=${classe[o] ?? ""}`, `${o}=${attenduDe(o)}`);
+  const nbJustes = item.format === "tri" ? options.filter(triJuste).length : undefined;
+
+  // Explication lue a voix haute quand la correction apparait (son existant).
+  useLectureCorrection(Boolean(res), item.explication);
+
   const soumettre = async () => {
     if (!peutValider) return;
     setBusy(true);
@@ -170,7 +191,7 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
   }
 
   return (
-    <div className="kk-stack kk-geo kk-qm">
+    <div className={`kk-stack kk-geo kk-qm${res ? " kk-corrige" : ""}`}>
       <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {illus && (
@@ -195,19 +216,30 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
           correctLabel={res && item.format === "clic" ? item.attendu : null}
         />
       )}
+      {scene && res && item.format === "clic" && (
+        <RappelChoix
+          choisi={choix}
+          attendu={item.attendu}
+          juste={res.correct || (choix != null && comparerQm("clic", choix, item.attendu))}
+        />
+      )}
 
       {/* QCM : gros boutons empiles. */}
       {item.format === "qcm" && (
         <div className="kk-qcm">
           {options.map((o, i) => {
             const choisi = choix === o;
-            const bon = res && comparerQm("qcm", o, item.attendu);
-            const extra = (choisi && !res) || (res && bon) ? " kk-qcm__opt--active" : "";
+            const bon = comparerQm("qcm", o, item.attendu);
+            const etat = etatChoix(choisi, bon, Boolean(res));
             return (
-              <button key={i} type="button" className={`kk-btn kk-qcm__opt${extra}`}
-                disabled={Boolean(res)} onClick={() => setChoix(o)} aria-pressed={choisi}>
-                {o}
-              </button>
+              <div key={i} className="kk-qcm__ligne">
+                <button type="button" className={`kk-btn kk-qcm__opt${classeChoix(etat)}`}
+                  disabled={Boolean(res)} onClick={() => setChoix(o)} aria-pressed={choisi}>
+                  <span>{o}</span>
+                  <MarqueChoix etat={etat} />
+                </button>
+                <HautParleurItem texte={o} />
+              </div>
             );
           })}
         </div>
@@ -216,24 +248,35 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
       {/* TRI : chaque objet recoit une categorie. */}
       {item.format === "tri" && (
         <div className="kk-qm__tri">
-          {options.map((o, i) => (
-            <div key={i} className="kk-qm__trirow">
-              <span className="kk-qm__triitem">{o}</span>
-              <span className="kk-qm__tribins">
-                {bins.map((b, j) => {
-                  const choisi = classe[o] === b;
-                  const bon = res && comparerQm("tri", `${o}=${b}`,
-                    item.attendu.split(";").find((p) => p.startsWith(`${o}=`)) ?? "");
-                  const extra = (choisi && !res) || (res && bon) ? " kk-qcm__opt--active" : "";
-                  return (
-                    <button key={j} type="button" className={`kk-btn kk-qm__binbtn${extra}`}
-                      disabled={Boolean(res)} aria-pressed={choisi}
-                      onClick={() => setClasse((c) => ({ ...c, [o]: b }))}>{b}</button>
-                  );
-                })}
-              </span>
-            </div>
-          ))}
+          {options.map((o, i) => {
+            const juste = res ? triJuste(o) : false;
+            const ligne = res ? (juste ? " kk-qm__trirow--juste" : " kk-qm__trirow--faux") : "";
+            return (
+              <div key={i} className={`kk-qm__trirow${ligne}`}>
+                <span className="kk-qm__triitem">
+                  {res && <PastilleItem juste={juste} />}
+                  {o}
+                  {!res && <HautParleurItem texte={o} />}
+                </span>
+                <span className="kk-qm__tribins">
+                  {bins.map((b, j) => {
+                    const choisi = classe[o] === b;
+                    const bon = res ? (res.correct ? choisi : comparerQm("tri", `${o}=${b}`, `${o}=${attenduDe(o)}`)) : false;
+                    const etat = etatChoix(choisi, bon, Boolean(res));
+                    return (
+                      <button key={j} type="button" className={`kk-btn kk-qm__binbtn${classeChoix(etat)}`}
+                        disabled={Boolean(res)} aria-pressed={choisi}
+                        onClick={() => setClasse((c) => ({ ...c, [o]: b }))}>
+                        <span>{b}</span>
+                        <MarqueChoix etat={etat} compact />
+                      </button>
+                    );
+                  })}
+                </span>
+                {res && !juste && attenduDe(o) && <CetaitLigne attendu={attenduDe(o)} />}
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -245,6 +288,11 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
             onKeyDown={(ev) => { if (ev.key === "Enter") void soumettre(); }}
             aria-label={item.consigne} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
         </div>
+      )}
+
+      {res && item.format === "texte" && (
+        <RappelChoix choisi={saisie} attendu={item.attendu}
+          juste={res.correct || comparerQm("texte", saisie, item.attendu)} />
       )}
 
       {/* Validation. */}
@@ -270,7 +318,7 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
         <div className={`kk-banner ${res.correct ? "kk-banner--ok" : ""}`}>
           <span className="kk-banner__title">
             {res.correct ? <Check size={22} aria-hidden="true" /> : null}{" "}
-            {res.correct ? "Bravo ! C'est la bonne réponse." : "Ce n'est pas tout à fait ça. Regarde la réponse."}
+            {titreCorrection({ correct: res.correct, justes: nbJustes, total: item.format === "tri" ? options.length : undefined })}
           </span>
           <p className="kk-geo__expl" aria-live="polite" style={{ margin: "8px 0" }}>{item.explication}</p>
           <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => onContinuer(res.correct)}>

@@ -35,6 +35,9 @@ import { spring } from "@/lib/springs";
 import { SpeakerButton } from "./SpeakerButton";
 import { pictoImageSrc, pictoPourEtiquette } from "../domain/pictos";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
+import { ordreAffiche } from "@/lib/melangeOrdre";
+import { useLectureCorrection } from "@/lib/voix/LecteurEcran";
+import { CetaitLigne, PastilleItem } from "./Correction";
 
 // Picto d'une etiquette : emoji systeme ou image Fluent (decoratif : le texte
 // de l'etiquette porte le sens, d'ou aria-hidden / alt vide).
@@ -77,33 +80,6 @@ export interface RemiseEnOrdreProps {
   onContinuer: (correct: boolean) => void;
 }
 
-// Melange DETERMINISTE (graine = cle) : stable entre deux rendus, mais garanti
-// different de l'ordre correct (sinon l'exercice serait deja resolu).
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-function melanger(labels: string[], seed: number): string[] {
-  if (labels.length < 2) return labels.slice();
-  const correct = labels.join("");
-  let s = seed || 1;
-  for (let essai = 0; essai < 6; essai++) {
-    const a = labels.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-      const j = s % (i + 1);
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    if (a.join("") !== correct) return a;
-  }
-  // Repli : rotation d'un cran (toujours != ordre correct pour n >= 2).
-  return [...labels.slice(1), labels[0]];
-}
-
 // Demo « 1re fois de ce type seulement » : un drapeau localStorage par famille
 // d'exercice. Pas de fenetre a fermer : une petite main animee se joue une fois.
 function demoDejaVue(): boolean {
@@ -144,7 +120,7 @@ export default function RemiseEnOrdre({
   onContinuer,
 }: RemiseEnOrdreProps) {
   const n = labels.length;
-  const melange = useMemo(() => melanger(labels, hash(cle)), [labels, cle]);
+  const melange = useMemo(() => ordreAffiche(labels, cle), [labels, cle]);
   // L'ordre correct est DIRECTEMENT la liste `labels` (deja dans le bon ordre).
   const ordreCorrect = useMemo(() => labels.map(normaliser), [labels]);
 
@@ -159,6 +135,9 @@ export default function RemiseEnOrdre({
   const [essais, setEssais] = useState(0);
   const [indice, setIndice] = useState<string | null>(null);
   const [solutionMontree, setSolutionMontree] = useState(false);
+  // Derniere tentative de l'enfant quand la solution est montree (3e echec) :
+  // gardee visible, case par case, juste ✓ / faux ✗ + « c'était : … ».
+  const [tentative, setTentative] = useState<(string | null)[] | null>(null);
   const [demo, setDemo] = useState(() => !demoDejaVue());
 
   const dernierTap = useRef<{ cible: string; t: number }>({ cible: "", t: 0 }); // garde anti double-toucher
@@ -247,6 +226,7 @@ export default function RemiseEnOrdre({
       const bonnes = placement.map((lab, i) => lab != null && normaliser(lab) === ordreCorrect[i]);
       if (nouvelEssai >= 3) {
         // 3e echec : on MONTRE la solution (animation BD) et on la lit.
+        setTentative(placement.slice());
         setPlacement(labels.slice());
         setVerrou(Array(n).fill(true));
         setSolutionMontree(true);
@@ -273,6 +253,9 @@ export default function RemiseEnOrdre({
       setBusy(false);
     }
   }, [peutValider, placement, separateur, onSoumettre, n, essais, ordreCorrect, labels, explication, voix]);
+
+  // Explication lue a voix haute quand la correction apparait (son existant).
+  useLectureCorrection(Boolean(res), explication);
 
   // Phrase relue a la reussite : « D'abord X, ensuite Y, enfin Z. »
   const relecture = useMemo(() => {
@@ -444,6 +427,25 @@ export default function RemiseEnOrdre({
                 ? "Voici l'ordre. Regarde bien, on recommencera une autre fois."
                 : "Presque ! Regarde la bonne réponse."}
           </span>
+          {!res.correct && tentative && (
+            <div className="kk-stack" style={{ gap: 6 }}>
+              <p className="kk-ord__tentative-titre">Ta réponse :</p>
+              <ol className="kk-ord__tentative">
+                {tentative.map((lab, i) => {
+                  const juste = lab != null && normaliser(lab) === ordreCorrect[i];
+                  return (
+                    <li key={i}>
+                      <PastilleItem juste={juste} />
+                      <span>
+                        {i + 1}. {lab ?? "…"}
+                      </span>
+                      {!juste && <CetaitLigne attendu={labels[i]} />}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          )}
           {res.correct && (
             <p className="kk-ord__relecture" aria-live="polite">
               {relecture}

@@ -25,6 +25,8 @@ import {
 import { normaliserMot } from "../domain/francais/dictee";
 import RemiseEnOrdre from "./RemiseEnOrdre";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
+import { useLectureCorrection } from "@/lib/voix/LecteurEcran";
+import { classeChoix, etatChoix, MarqueChoix } from "./Correction";
 
 export interface EcrRender {
   cle: string;
@@ -77,6 +79,8 @@ export default function Ecriture({ item, indice, onSoumettre, onContinuer }: Pro
   const [res, setRes] = useState<{ correct: boolean } | null>(null);
   const [erreurReseau, setErreurReseau] = useState(false);
   const [montrerIndice, setMontrerIndice] = useState(false);
+  // Explication lue a voix haute quand la correction apparait (son existant).
+  useLectureCorrection(Boolean(res), item.explication);
 
   const img = item.image ? IMAGES[item.image] : undefined;
 
@@ -185,11 +189,11 @@ export default function Ecriture({ item, indice, onSoumettre, onContinuer }: Pro
         <div className="kk-qcm">
           {item.options.map((o, i) => {
             const choisi = choix === o;
-            const bon = res && comparerEcriture("qcm", o, item.attendu);
-            const extra = (choisi && !res) || (res && bon) ? " kk-qcm__opt--active" : "";
+            const etat = etatChoix(choisi, comparerEcriture("qcm", o, item.attendu), Boolean(res));
             return (
-              <button key={i} type="button" className={`kk-btn kk-qcm__opt${extra}`} disabled={Boolean(res)} aria-pressed={choisi} onClick={() => setChoix(o)}>
-                {o}
+              <button key={i} type="button" className={`kk-btn kk-qcm__opt${classeChoix(etat)}`} disabled={Boolean(res)} aria-pressed={choisi} onClick={() => setChoix(o)}>
+                <span>{o}</span>
+                <MarqueChoix etat={etat} />
               </button>
             );
           })}

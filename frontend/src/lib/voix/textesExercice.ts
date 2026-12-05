@@ -8,6 +8,8 @@
 
 import type { GeneratedExercise } from "../../domain/calcul/generator";
 import { indicePour } from "../../domain/indices";
+import { ordreAffiche } from "../melangeOrdre";
+import { SEP_ORDRE } from "../../domain/francais/comprehension";
 
 export type ChampKind =
   | "enonce"
@@ -81,4 +83,23 @@ export function textesLus(ex: GeneratedExercise): TexteLu[] {
   if (ex.comp) push(out, "correction", ex.comp.preuve);
 
   return out;
+}
+
+// Textes LUS A L'AFFICHAGE d'un exercice, dans l'ordre de l'ecran (lecture auto
+// et bouton « Relire »). Pour la plupart des exercices : la seule consigne /
+// l'enonce (lecture des maths INCHANGEE). Pour Vivre ensemble / Questionner le
+// monde (QCM, classement, remise en ordre) et la remise en ordre de lecture
+// (defaut n° 4 de l'audit voix/ecrit) : la consigne, puis chaque mot / phrase /
+// choix tel qu'il apparait a l'ecran. Le lecteur saute les morceaux sans son.
+export function textesEcran(ex: GeneratedExercise): string[] {
+  const out: string[] = [];
+  if (ex.prompt && ex.prompt.trim()) out.push(ex.prompt);
+  if (ex.saisie === "qm" && ex.qm) {
+    const q = ex.qm;
+    if (q.format === "qcm" || q.format === "tri") out.push(...(q.options ?? []));
+    else if (q.format === "ordre") out.push(...ordreAffiche(q.options ?? [], q.cle));
+  } else if (ex.saisie === "comprehension" && ex.comp && ex.comp.format === "ordre") {
+    out.push(...ordreAffiche(ex.comp.attendu.split(SEP_ORDRE), ex.comp.cle));
+  }
+  return out.filter((t) => t && t.trim());
 }

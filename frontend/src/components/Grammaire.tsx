@@ -15,6 +15,8 @@ import { Check } from "lucide-react";
 import type { GramRender } from "../domain/francais/grammaire";
 import { comparerGrammaire } from "../domain/francais/grammaire";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
+import { useLectureCorrection } from "@/lib/voix/LecteurEcran";
+import { classeChoix, etatChoix, MarqueChoix, RappelChoix, titreCorrection } from "./Correction";
 
 interface Props {
   item: GramRender;
@@ -36,6 +38,8 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<{ correct: boolean } | null>(null);
   const [erreurReseau, setErreurReseau] = useState(false);
+  // Explication lue a voix haute quand la correction apparait (son existant).
+  useLectureCorrection(Boolean(res), item.explication);
 
   const tokens = useMemo(() => mots(item.phrase), [item.phrase]);
 
@@ -82,19 +86,18 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
           <div className="kk-qcm">
             {item.options.map((o, i) => {
               const choisi = choixQcm === o;
-              const bon = res && comparerGrammaire("qcm", o, item.attendu);
-              let extra = choisi ? " kk-qcm__opt--active" : "";
-              if (res && bon) extra = " kk-qcm__opt--active";
+              const etat = etatChoix(choisi, comparerGrammaire("qcm", o, item.attendu), Boolean(res));
               return (
                 <button
                   key={i}
                   type="button"
-                  className={`kk-btn kk-qcm__opt${extra}`}
+                  className={`kk-btn kk-qcm__opt${classeChoix(etat)}`}
                   disabled={Boolean(res)}
                   onClick={() => setChoixQcm(o)}
                   aria-pressed={choisi}
                 >
-                  {o}
+                  <span>{o}</span>
+                  <MarqueChoix etat={etat} />
                 </button>
               );
             })}
@@ -113,9 +116,11 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
             const bon = res && comparerGrammaire("clic", mot, item.attendu);
             let bg = "transparent";
             let color = "inherit";
+            let marque = "";
             if (res) {
-              if (bon) { bg = "var(--kk-success-bg)"; color = "var(--kk-success-text)"; }
-              else if (on) { bg = "var(--kk-accent)"; color = "var(--kk-on-accent)"; }
+              // Bonne reponse ✓ ; mot touche a tort ✗ (pictogramme + couleur).
+              if (bon) { bg = "var(--kk-success-bg)"; color = "var(--kk-success-text)"; marque = " kk-gram__mot--ok"; }
+              else if (on) { bg = "var(--kk-danger-bg)"; color = "var(--kk-danger-text)"; marque = " kk-gram__mot--ko"; }
             } else if (on) {
               bg = "var(--kk-accent)";
               color = "var(--kk-on-accent)";
@@ -124,7 +129,7 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
               <button
                 key={i}
                 type="button"
-                className="kk-grammaire__mot"
+                className={`kk-grammaire__mot${marque}`}
                 disabled={Boolean(res)}
                 onClick={() => setMotClique(i)}
                 style={{
@@ -168,6 +173,11 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
         </>
       )}
 
+      {res && item.format === "texte" && (
+        <RappelChoix choisi={saisie} attendu={item.attendu}
+          juste={res.correct || comparerGrammaire("texte", saisie, item.attendu)} />
+      )}
+
       {/* Validation. */}
       {!res && !erreurReseau && (
         <div className="kk-row" style={{ justifyContent: "center" }}>
@@ -191,7 +201,7 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
         <div className={`kk-banner ${res.correct ? "kk-banner--ok" : ""}`}>
           <span className="kk-banner__title">
             {res.correct ? <Check size={22} aria-hidden="true" /> : null}{" "}
-            {res.correct ? "Bravo ! C'est la bonne réponse." : "Ce n'est pas tout à fait ça. Regarde la réponse."}
+            {titreCorrection({ correct: res.correct })}
           </span>
           <p className="kk-grammaire__expl" aria-live="polite" style={{ margin: "8px 0" }}>
             {item.explication}

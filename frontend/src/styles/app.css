@@ -766,8 +766,8 @@ button.kk-don__picto-row { cursor: pointer; }
 }
 .kk-lecture__mot:hover { background: var(--kk-border); }
 .kk-lecture__mot--sel { background: var(--kk-accent); color: var(--kk-on-accent); }
-.kk-lecture__mot--ok { background: #16a34a; color: #fff; }
-.kk-lecture__mot--ko { background: #dc2626; color: #fff; }
+.kk-lecture__mot--ok { background: var(--kk-success-bg); color: var(--kk-success-text); box-shadow: inset 0 0 0 2px var(--kk-success-text); font-weight: 700; }
+.kk-lecture__mot--ko { background: var(--kk-danger-bg); color: var(--kk-danger-text); box-shadow: inset 0 0 0 2px var(--kk-danger-text); font-weight: 700; }
 .kk-lecture__ordre { gap: 8px; }
 .kk-lecture__gloss { margin: 0 auto; max-width: 520px; width: 100%; }
 .kk-lecture__gloss > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; min-height: 44px; }
@@ -1453,3 +1453,78 @@ li[data-etat="en-cours"] > .kk-etapes__num { background: var(--kk-accent); color
 }
 @media (max-width: 767px) { .kk-jeu__corps { display: contents; } }
 .kk-parcours__credit { text-align: center; margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); }
+
+/* ------------------------------------------------------------------------
+   CORRECTIF 2 - Ecran de correction : le choix de l'enfant reste visible,
+   chaque item est marque juste (✓) ou faux (✗) - pictogramme + mention +
+   couleur, jamais la couleur seule - et la bonne reponse est montree.
+   Couleurs : tokens bandeau succes/erreur (contraste AA clair ET sombre).
+   Place en fin de fichier pour l'emporter sur .kk-btn[disabled].
+   ------------------------------------------------------------------------ */
+.kk-btn.kk-choix--juste, .kk-btn.kk-choix--juste[disabled],
+.kk-btn.kk-choix--attendu, .kk-btn.kk-choix--attendu[disabled] {
+  background: var(--kk-success-bg); color: var(--kk-success-text);
+  border: 2px solid var(--kk-success-text); border-style: solid; box-shadow: none; cursor: default;
+}
+.kk-btn.kk-choix--juste, .kk-btn.kk-choix--juste[disabled] { box-shadow: inset 0 0 0 2px var(--kk-success-text); font-weight: 700; }
+.kk-btn.kk-choix--faux, .kk-btn.kk-choix--faux[disabled] {
+  background: var(--kk-danger-bg); color: var(--kk-danger-text);
+  border: 2px solid var(--kk-danger-text); border-style: solid; box-shadow: inset 0 0 0 2px var(--kk-danger-text);
+  font-weight: 700; cursor: default;
+}
+/* Pas choisi, pas la reponse : en retrait mais lisible (texte secondaire plein). */
+.kk-corrige .kk-btn[disabled]:not(.kk-choix--juste):not(.kk-choix--faux):not(.kk-choix--attendu) {
+  border-style: solid; opacity: 0.85;
+}
+.kk-marque { display: inline-flex; align-items: center; gap: 4px; flex: none; font-weight: 700; }
+.kk-marque__txt { font-size: 0.8em; font-weight: 600; white-space: nowrap; }
+.kk-btn .kk-marque { margin-left: 4px; }
+.kk-qcm__opt.kk-choix--juste, .kk-qcm__opt.kk-choix--faux, .kk-qcm__opt.kk-choix--attendu { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
+.kk-pastille {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
+}
+.kk-pastille--juste { color: var(--kk-success-text); background: var(--kk-success-bg); }
+.kk-pastille--faux { color: var(--kk-danger-text); background: var(--kk-danger-bg); }
+.kk-cetait {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  color: var(--kk-success-text); background: var(--kk-success-bg);
+  border-radius: 8px; padding: 2px 8px; font-size: 0.95rem;
+}
+.kk-rappel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.kk-rappel__ligne {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+  padding: 6px 12px; border-radius: 10px; border: 2px solid currentColor; font-size: 1rem;
+}
+.kk-rappel__ligne--juste { color: var(--kk-success-text); background: var(--kk-success-bg); }
+.kk-rappel__ligne--faux { color: var(--kk-danger-text); background: var(--kk-danger-bg); }
+/* Ligne de classement corrigee : pastille + mot, puis les etiquettes. */
+.kk-qm__trirow--juste { border-color: var(--kk-success-text); border-width: 2px; }
+.kk-qm__trirow--faux { border-color: var(--kk-danger-text); border-width: 2px; }
+.kk-qm__triitem { display: inline-flex; align-items: center; gap: 8px; }
+.kk-qm__trirow .kk-cetait { flex: 1 0 100%; justify-content: flex-start; width: fit-content; }
+/* Ordre : rappel de la derniere tentative. */
+.kk-ord__tentative { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kk-ord__tentative li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kk-ord__tentative-titre { font-weight: 700; margin: 0; }
+/* Mots cliques (lecture, grammaire) corriges : pictogramme en plus de la couleur. */
+.kk-lecture__mot--ok::after, .kk-gram__mot--ok::after { content: " ✓"; font-weight: 700; }
+.kk-lecture__mot--ko::after, .kk-gram__mot--ko::after { content: " ✗"; font-weight: 700; }
+
+/* Petit haut-parleur par item (mot a classer, choix) : 40 px, discret. */
+.kk-hp-item {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--kk-border);
+  background: var(--kk-surface); color: var(--kk-text-2); cursor: pointer; padding: 0;
+}
+.kk-hp-item:hover { color: var(--kk-accent); border-color: var(--kk-accent); }
+.kk-hp-item:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
+.kk-qcm__ligne { display: flex; align-items: center; gap: 8px; }
+.kk-qcm__ligne > .kk-qcm__opt { flex: 1; min-width: 0; }
+/* Case d'ordre juste : pictogramme ✓ en plus du vert (jamais la couleur seule). */
+.kk-ord__case--ok::after {
+  content: "✓"; position: absolute; top: -10px; right: -10px;
+  width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--kk-success-bg); color: var(--kk-success-text); border: 2px solid var(--kk-success-text);
+  font-size: 0.85rem; font-weight: 700;
+}

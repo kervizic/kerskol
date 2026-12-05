@@ -13,6 +13,7 @@
 // Le SERVEUR (ops mmots / mtrou / mdictee) reste SEUL JUGE. Quand c'est faux, on
 // explique la faute de facon bienveillante (diagnostiquerMot).
 
+import { classeChoix, etatChoix, MarqueChoix } from "./Correction";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Eye, EyeOff, Lightbulb, RotateCcw } from "lucide-react";
 import DicteeDetective from "./DicteeDetective";
@@ -258,18 +259,18 @@ export default function MaitresseExo({ bank, competence, niveau, exKey, indice, 
         <div className="kk-qcm">
           {plan.options.map((o, i) => {
             const choisi = choix === o;
-            const bon = res && o === correct;
-            const extra = (choisi && !res) || bon ? " kk-qcm__opt--active" : "";
+            const etat = etatChoix(choisi, o === correct, Boolean(res));
             return (
               <button
                 key={i}
                 type="button"
-                className={`kk-btn kk-qcm__opt${extra}`}
+                className={`kk-btn kk-qcm__opt${classeChoix(etat)}`}
                 disabled={Boolean(res)}
                 aria-pressed={choisi}
                 onClick={() => setChoix(o)}
               >
-                {o}
+                <span>{o}</span>
+                <MarqueChoix etat={etat} />
               </button>
             );
           })}
