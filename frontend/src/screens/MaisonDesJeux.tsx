@@ -315,13 +315,11 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
   if (mode === "briques") {
     return (
       <div className="kk-page">
-        <header className="kk-jeux-top">
-          <BackButton onClick={quitterBriques} label="Quitter la partie" />
-          {compteur}
-        </header>
+        {/* Sortie unique : la fleche retour du jeu (avec confirmation). */}
         <main className="kk-container kk-jeux-plateau" style={{ maxWidth: 600 }}>
           <JeuBriques
             key={briquesRun}
+            compteur={compteur}
             palierDepart={briquesDepart}
             onFini={(r) => void onFiniBriques(r)}
             onAbandon={(r) => void onAbandonBriques(r)}

@@ -1,10 +1,10 @@
 // « Les briques » : rendu du composant dans un DOM (jsdom). Le canvas n'est pas
 // dessine (jsdom n'implemente pas getContext), mais l'IHM (titre, infos,
 // commandes tactiles, apercu de la piece suivante, bouton quitter) doit etre la
-// et le bouton ✕ doit appeler onQuitter.
+// et la sortie unique (retour + confirmation) doit appeler onQuitter.
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { EcranFin, JeuBriques } from "./JeuBriques";
+import { EcranFin, JeuBriques, couleursPlateau } from "./JeuBriques";
 import { NOM_JEU } from "../domain/jeux/briques/moteur";
 
 describe("JeuBriques (rendu)", () => {
@@ -30,19 +30,43 @@ describe("JeuBriques (rendu)", () => {
     expect(container.textContent?.toLowerCase()).not.toContain("tetris");
   });
 
-  it("le bouton ✕ appelle onQuitter", () => {
+  it("titre h1 et une seule sortie : « Quitter » demande confirmation, puis appelle onQuitter", () => {
     const onQuitter = vi.fn();
     render(<JeuBriques onFini={() => {}} onQuitter={onQuitter} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Les briques" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Quitter/i })).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: /Quitter le jeu/i }));
+    expect(onQuitter).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Arrêter la partie/i }));
     expect(onQuitter).toHaveBeenCalledTimes(1);
   });
 
-  it("✕ en cours de partie signale UN abandon (score/lignes), puis quitte", () => {
+  it("« Continuer à jouer » ferme la confirmation sans quitter", () => {
+    const onQuitter = vi.fn();
+    render(<JeuBriques onFini={() => {}} onQuitter={onQuitter} />);
+    fireEvent.click(screen.getByRole("button", { name: /Quitter le jeu/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Continuer à jouer/i }));
+    expect(onQuitter).not.toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: /Arrêter la partie/i })).not.toBeInTheDocument();
+  });
+
+  it("couleursPlateau lit les tokens du theme (fond et quadrillage)", () => {
+    const el = document.createElement("div");
+    el.style.setProperty("--kk-bg", "#1c1917");
+    el.style.setProperty("--kk-border", "#44403c");
+    document.body.appendChild(el);
+    expect(couleursPlateau(el)).toEqual({ fond: "#1c1917", ligne: "#44403c" });
+    expect(couleursPlateau(null).fond).toBe("#FFFFFF");
+    el.remove();
+  });
+
+  it("quitter en cours de partie signale UN abandon (score/lignes), puis quitte", () => {
     const onAbandon = vi.fn();
     const onQuitter = vi.fn();
     const onFini = vi.fn();
     const { unmount } = render(<JeuBriques onFini={onFini} onQuitter={onQuitter} onAbandon={onAbandon} />);
     fireEvent.click(screen.getByRole("button", { name: /Quitter le jeu/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Arrêter la partie/i }));
     expect(onAbandon).toHaveBeenCalledTimes(1);
     expect(onAbandon.mock.calls[0][0]).toMatchObject({ score: 0, lignes: 0 });
     expect(onQuitter).toHaveBeenCalledTimes(1);

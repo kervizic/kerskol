@@ -96,6 +96,7 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     await screen.findByText("Les briques");
     fireEvent.click(screen.getAllByRole("button", { name: /^Jouer/i })[1]);
     fireEvent.click(await screen.findByRole("button", { name: /Quitter le jeu/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /Arrêter la partie/i }));
     await screen.findByText("Les briques");
     fireEvent.click((await screen.findAllByRole("button", { name: /^Jouer/i }))[1]);
     await waitFor(() => expect(api.jouerPartieJeu).toHaveBeenCalledTimes(2));
@@ -103,13 +104,14 @@ describe("MaisonDesJeux — deux jeux + débit", () => {
     expect(c2).not.toBe(c1);
   });
 
-  it("quitter Les briques en cours avec ✕ : partie journalisée en abandon", async () => {
+  it("quitter Les briques en cours (retour + confirmation) : partie journalisée en abandon", async () => {
     api.getMonnaie.mockResolvedValue(50);
     api.jouerPartieJeu.mockResolvedValue({ monnaie: 40 });
     render(<MaisonDesJeux profil={PROFIL} onExit={() => {}} />);
     await screen.findByText("Les briques");
     fireEvent.click(screen.getAllByRole("button", { name: /^Jouer/i })[1]);
     fireEvent.click(await screen.findByRole("button", { name: /Quitter le jeu/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /Arrêter la partie/i }));
     await waitFor(() =>
       expect(api.terminerPartieJeu).toHaveBeenCalledWith(
         expect.objectContaining({ jeu: "les-briques", abandon: true, reussi: false })

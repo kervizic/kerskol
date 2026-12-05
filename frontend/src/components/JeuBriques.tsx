@@ -10,8 +10,10 @@
 // facile a ajuster d'un seul endroit.
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { JSX } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, RotateCw, X } from "lucide-react";
+import type { JSX, ReactNode } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, RotateCw } from "lucide-react";
+import { BackButton } from "./kit/Page";
+import { subscribeMode } from "../theme/mode";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Mascotte } from "./Mascotte";
 import {
@@ -43,6 +45,8 @@ export interface JeuBriquesProps {
   onRejouer?: () => void;
   /** Palier de vitesse de depart (0 par defaut). Permet de reprendre plus vite. */
   palierDepart?: number;
+  /** Element affiche a droite du titre (compteur de bonbons de l'hote). */
+  compteur?: ReactNode;
 }
 
 // Couleurs des 7 pieces : derivees de la palette chaude Kerskol (orange accent,
@@ -67,6 +71,7 @@ const COULEUR = {
   texte: "var(--kk-text, #292524)",
   texte2: "var(--kk-text-2, #57534E)",
   accent: "var(--kk-accent, #E06A00)",
+  accentTexte: "var(--kk-accent-text, var(--kk-accent, #E06A00))",
   surAccent: "var(--kk-on-accent, #FFFFFF)",
   succesBg: "var(--kk-success-bg, #DCF5E7)",
   succesTexte: "var(--kk-success-text, #1E6B45)",
@@ -75,9 +80,20 @@ const COULEUR = {
 
 const TAILLE_BOUTON = 56; // >= 56 px (cible tactile enfant)
 
-// Dimensions couleur du plateau (grille). Valeurs fixes pour le canvas.
-const COULEUR_GRILLE_VIDE = "#FFFFFF"; // repli, remplace au dessin par la surface lue
+// Couleurs du plateau (canvas) : le canvas ne lit pas les variables CSS, on les
+// resout au moment du dessin (fond = --kk-bg, quadrillage = --kk-border) pour
+// suivre le theme clair / sombre (audit final A1 : plateau blanc en sombre).
+const COULEUR_GRILLE_VIDE = "#FFFFFF"; // repli si la variable est absente
 const COULEUR_LIGNE = "rgba(0,0,0,0.06)";
+
+/** Couleurs du plateau lues sur l'element (tokens --kk-*), avec repli. */
+export function couleursPlateau(el: Element | null): { fond: string; ligne: string } {
+  if (!el || typeof window === "undefined") return { fond: COULEUR_GRILLE_VIDE, ligne: COULEUR_LIGNE };
+  const cs = window.getComputedStyle(el);
+  const fond = cs.getPropertyValue("--kk-bg").trim() || COULEUR_GRILLE_VIDE;
+  const ligne = cs.getPropertyValue("--kk-border").trim() || COULEUR_LIGNE;
+  return { fond, ligne };
+}
 
 interface Ihm {
   score: number;
@@ -100,6 +116,7 @@ export function JeuBriques({
   onAbandon,
   onRejouer,
   palierDepart = 0,
+  compteur,
 }: JeuBriquesProps): JSX.Element {
   const conteneurRef = useRef<HTMLDivElement>(null);
   // Plateau : conteneur de l'ecran de fin (Dialog ancre sur le plateau).
@@ -111,6 +128,9 @@ export function JeuBriques({
   const finEnvoyeeRef = useRef<boolean>(false);
   const repeatRef = useRef<number | null>(null);
   const tailleCelluleRef = useRef<number>(24);
+  // Confirmation « Arreter la partie ? » ouverte : la partie est en pause.
+  const pauseRef = useRef<boolean>(false);
+  const [confirmer, setConfirmer] = useState(false);
 
   const [ihm, setIhm] = useState<Ihm>({
     score: 0,
@@ -131,13 +151,15 @@ export function JeuBriques({
     const w = COLONNES * taille;
     const h = LIGNES * taille;
 
-    // Fond du plateau.
+    // Fond du plateau (suit le theme).
+    const teinte = couleursPlateau(canvas);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = COULEUR_GRILLE_VIDE;
+    ctx.fillStyle = teinte.fond;
     ctx.fillRect(0, 0, w, h);
 
     // Quadrillage leger.
-    ctx.strokeStyle = COULEUR_LIGNE;
+    ctx.strokeStyle = teinte.ligne;
+    ctx.globalAlpha = 0.7;
     ctx.lineWidth = 1;
     for (let c = 0; c <= COLONNES; c++) {
       ctx.beginPath();
@@ -151,6 +173,7 @@ export function JeuBriques({
       ctx.lineTo(w, r * taille + 0.5);
       ctx.stroke();
     }
+    ctx.globalAlpha = 1;
 
     const dessinerCase = (x: number, y: number, couleur: string, alpha = 1) => {
       if (y < 0) return;
@@ -192,7 +215,7 @@ export function JeuBriques({
   const boucle = useCallback(
     (t: number) => {
       const moteur = moteurRef.current;
-      if (!moteur) return;
+      if (!moteur || pauseRef.current) return;
       const dt = dernierTempsRef.current ? t - dernierTempsRef.current : 0;
       dernierTempsRef.current = t;
       // Borne le dt (onglet en arriere-plan) pour ne pas « sauter » la partie.
@@ -290,9 +313,50 @@ export function JeuBriques({
   }, []);
 
   const quitter = useCallback(() => {
+    pauseRef.current = false;
+    setConfirmer(false);
     signalerAbandon(true);
     onQuitter();
   }, [signalerAbandon, onQuitter]);
+
+  // Sortie UNIQUE (audit final B9) : fleche retour en haut a gauche. En cours
+  // de partie, on demande confirmation (la partie est mise en pause) ; apres la
+  // fin, on sort directement.
+  const demanderQuitter = useCallback(() => {
+    const m = moteurRef.current;
+    if (!m || m.terminee) {
+      quitter();
+      return;
+    }
+    pauseRef.current = true;
+    cancelAnimationFrame(rafRef.current);
+    setConfirmer(true);
+  }, [quitter]);
+
+  const reprendre = useCallback(() => {
+    setConfirmer(false);
+    if (!pauseRef.current) return;
+    pauseRef.current = false;
+    dernierTempsRef.current = 0;
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(boucle);
+  }, [boucle]);
+
+  // Changement de theme (bouton ou systeme) : redessine le plateau tout de
+  // suite, meme en pause ou partie finie.
+  useEffect(() => {
+    const redessiner = () => dessiner();
+    const stop = subscribeMode(redessiner);
+    const obs =
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(redessiner)
+        : null;
+    obs?.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+    return () => {
+      stop();
+      obs?.disconnect();
+    };
+  }, [dessiner]);
 
   // --- Cycle de vie ---------------------------------------------------------
   useEffect(() => {
@@ -309,7 +373,7 @@ export function JeuBriques({
   const action = useCallback(
     (type: "gauche" | "droite" | "tourner" | "bas" | "chute") => {
       const m = moteurRef.current;
-      if (!m || m.terminee) return;
+      if (!m || m.terminee || pauseRef.current) return;
       if (type === "gauche") m.deplacer(-1, 0);
       else if (type === "droite") m.deplacer(1, 0);
       else if (type === "tourner") m.tourner();
@@ -440,35 +504,29 @@ export function JeuBriques({
         minHeight: "100%",
       }}
     >
-      {/* Bandeau d'info */}
+      {/* Titre + sortie unique (retour en haut a gauche) */}
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <strong style={{ fontSize: 20, color: COULEUR.accent }}>{NOM_JEU}</strong>
-        <div style={{ marginLeft: "auto", display: "flex", gap: 14, alignItems: "center" }}>
-          <Info label="Lignes" valeur={String(ihm.lignes)} />
-          <Info label="Score" valeur={String(ihm.score)} />
-          <Info label="Temps" valeur={formaterTemps(ihm.tempsRestantMs)} />
-          <ApercuSuivante forme={formeSuivante} couleur={couleurSuivante} />
-          <button
-            type="button"
-            onClick={quitter}
-            aria-label="Quitter le jeu"
-            style={{
-              minWidth: 48,
-              minHeight: 48,
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 999,
-              border: `1px solid ${COULEUR.bordure}`,
-              background: COULEUR.surface,
-              color: COULEUR.texte2,
-              fontSize: 18,
-              cursor: "pointer",
-            }}
-          >
-            <X size={22} aria-hidden="true" />
-          </button>
-        </div>
+        <BackButton onClick={demanderQuitter} label="Quitter le jeu" />
+        <h1 style={{ margin: 0, fontSize: 22, lineHeight: 1.2, color: COULEUR.accentTexte }}>{NOM_JEU}</h1>
+        {compteur && <div style={{ marginLeft: "auto" }}>{compteur}</div>}
+      </div>
+      {/* Bandeau d'info */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-around",
+          gap: 14,
+          padding: "6px 8px",
+          borderRadius: 12,
+          background: COULEUR.surface,
+          border: `1px solid ${COULEUR.bordure}`,
+        }}
+      >
+        <Info label="Lignes" valeur={String(ihm.lignes)} />
+        <Info label="Score" valeur={String(ihm.score)} />
+        <Info label="Temps" valeur={formaterTemps(ihm.tempsRestantMs)} />
+        <ApercuSuivante forme={formeSuivante} couleur={couleurSuivante} />
       </div>
 
       {/* Plateau */}
@@ -487,6 +545,10 @@ export function JeuBriques({
             boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
           }}
         />
+
+        {confirmer && !ihm.termine && (
+          <ConfirmerQuitter onContinuer={reprendre} onArreter={quitter} container={plateauEl} />
+        )}
 
         {ihm.termine && ihm.resultat && (
           <EcranFin
@@ -554,7 +616,7 @@ export function JeuBriques({
 function Info({ label, valeur }: { label: string; valeur: string }): JSX.Element {
   return (
     <div style={{ textAlign: "center", lineHeight: 1.1 }}>
-      <div style={{ fontSize: 13, color: COULEUR.texte2 }}>{label}</div>
+      <div style={{ fontSize: 15, color: COULEUR.texte2 }}>{label}</div>
       <div style={{ fontSize: 20, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{valeur}</div>
     </div>
   );
@@ -565,7 +627,7 @@ function ApercuSuivante({ forme, couleur }: { forme: number[][]; couleur: string
   const cell = 10;
   return (
     <div style={{ textAlign: "center" }}>
-      <div style={{ fontSize: 13, color: COULEUR.texte2 }}>Suivante</div>
+      <div style={{ fontSize: 15, color: COULEUR.texte2 }}>Suivante</div>
       <div
         aria-label="Prochaine piece"
         style={{
@@ -590,6 +652,45 @@ function ApercuSuivante({ forme, couleur }: { forme: number[][]; couleur: string
         ))}
       </div>
     </div>
+  );
+}
+
+// Confirmation de sortie en cours de partie (la partie est en pause pendant
+// ce temps). Echap = « Continuer a jouer » (choix le plus sur).
+export function ConfirmerQuitter({
+  onContinuer,
+  onArreter,
+  container,
+}: {
+  onContinuer: () => void;
+  onArreter: () => void;
+  container?: HTMLElement | null;
+}): JSX.Element {
+  return (
+    <Dialog open onOpenChange={(o) => { if (!o) onContinuer(); }}>
+      <DialogContent
+        container={container}
+        showCloseButton={false}
+        onInteractOutside={(e) => e.preventDefault()}
+        className="flex max-w-[min(360px,calc(100%-2rem))] flex-col items-center gap-3 text-center"
+      >
+        <Mascotte expression="encourage" taille={80} decorative />
+        <DialogTitle style={{ margin: 0, fontSize: 22, fontWeight: 700, color: COULEUR.texte }}>
+          Arrêter la partie ?
+        </DialogTitle>
+        <DialogDescription style={{ margin: 0, fontSize: 17, color: COULEUR.texte2 }}>
+          Le jeu est en pause. Tu peux continuer ou arrêter.
+        </DialogDescription>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", marginTop: 4 }}>
+          <button type="button" onClick={onContinuer} className="kk-btn kk-btn--accent" style={{ minHeight: TAILLE_BOUTON }}>
+            Continuer à jouer
+          </button>
+          <button type="button" onClick={onArreter} className="kk-btn" style={{ minHeight: TAILLE_BOUTON }}>
+            Arrêter la partie
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
