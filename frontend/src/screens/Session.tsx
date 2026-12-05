@@ -2326,7 +2326,7 @@ export function Session({
                           touchAnswerZone();
                         }}
                       >
-                        {f1 || "?"}
+                        {f1 || <span className="kk-answer__ph">?</span>}
                       </button>
                     </div>
                     <div>
@@ -2341,7 +2341,7 @@ export function Session({
                           touchAnswerZone();
                         }}
                       >
-                        {f2 || "?"}
+                        {f2 || <span className="kk-answer__ph">?</span>}
                       </button>
                     </div>
                   </>
@@ -2354,7 +2354,7 @@ export function Session({
                     aria-label="réponse"
                     onClick={touchAnswerZone}
                   >
-                    {f1 || "?"}
+                    {f1 || <span className="kk-answer__ph">?</span>}
                   </button>
                 )}
               </div>
