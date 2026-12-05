@@ -8,6 +8,7 @@
 // (onSoumettre pour QM, onPlacerFrise pour la frise), ce qui le rend testable et
 // garde le SERVEUR seul juge. Feedback toujours valorisant.
 
+import { typoAffichage } from "@/lib/typo";
 import { BackButton, KkButton } from "@/components/kit";
 import { useRef, useState } from "react";
 import { BookOpen, Check, ScrollText } from "lucide-react";
@@ -231,7 +232,7 @@ export default function Parcours({
         {onQuitter && <BackButton onClick={onQuitter} label="Quitter le parcours" />}
         <div className="min-w-0 flex-1">
           <h1 className="kk-parcours__titre">{chapitre.titre}</h1>
-          <p className="kk-parcours__theme">{chapitre.theme}</p>
+          <p className="kk-parcours__theme">{typoAffichage(chapitre.theme)}</p>
         </div>
       </div>
       <ol className="kk-parcours__etapes" aria-label="étapes du parcours">

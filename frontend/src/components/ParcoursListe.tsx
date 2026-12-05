@@ -2,6 +2,7 @@
 // partagé (refonte phase 3) au lieu de trois copies. En-tête du kit, chapitres
 // en cartes (1 colonne sur téléphone, 2 ou 3 ensuite), repère « Terminé »,
 // regroupement facultatif par thème et état vide explicatif.
+import { typoAffichage } from "@/lib/typo";
 import type { ReactNode } from "react";
 import { Check, ChevronRight, type LucideIcon } from "lucide-react";
 import { CardGrid, Page, ScreenHeader } from "@/components/kit";
@@ -90,7 +91,7 @@ export function ParcoursListe<C extends ChapitreResume>({
       ) : (
         groupes.map((g) => (
           <section key={g.theme || "tous"} className="kk-parcours-groupe" aria-label={g.theme || undefined}>
-            {g.theme && <h2 className="kk-parcours-groupe__titre">{g.theme}</h2>}
+            {g.theme && <h2 className="kk-parcours-groupe__titre">{typoAffichage(g.theme)}</h2>}
             <CardGrid min="18rem">{g.chapitres.map(carte)}</CardGrid>
           </section>
         ))

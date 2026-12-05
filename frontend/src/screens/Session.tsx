@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { typoAffichage } from "../lib/typo";
 import { Check, Clock, Grid3x3, Info, Keyboard, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
 import { IconButton, IconToolbar, KkButton } from "@/components/kit";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -2166,7 +2167,7 @@ export function Session({
           />
         ) : ex.saisie === "potence" && ex.potenceData ? (
           <>
-            <div className="kk-enonce" aria-live="polite">{ex.prompt}</div>
+            <div className="kk-enonce" aria-live="polite">{typoAffichage(ex.prompt)}</div>
             <PotenceView
               data={ex.potenceData}
               f1={f1}
@@ -2401,7 +2402,7 @@ export function Session({
             {(ex.saisie === "lettres" || ex.saisie === "qcm_texte") && diag ? (
               <LettresCorrection diag={diag} />
             ) : (
-              <p className="kk-banner__text">{ex.correction}</p>
+              <p className="kk-banner__text">{typoAffichage(ex.correction)}</p>
             )}
             <KkButton
               variant="accent"
@@ -2468,8 +2469,8 @@ function EndScreen({
           <li>
             <Clock aria-hidden="true" />
             <span>
-              Temps joué aujourd'hui : <strong>{min} min</strong>
-              {restant != null && !atteinte ? ` (il te reste ${restant} min)` : ""}
+              Temps joué aujourd'hui&nbsp;: <strong>{min}&nbsp;min</strong>
+              {restant != null && !atteinte ? ` (il te reste ${restant}\u00A0min)` : ""}
             </span>
           </li>
         </ul>
