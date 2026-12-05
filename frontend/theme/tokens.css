@@ -87,6 +87,7 @@
   --kk-danger: var(--kk-danger-text);
   --kk-accent-soft: color-mix(in srgb, var(--kk-accent) 14%, var(--kk-bg));
   --kk-support-bg: #FFF8E1;   /* fond de support (regle graduee...) */
+  --kk-success: #16A34A;      /* trait / point « juste » dans les figures */
 
   /* Controle a l'etat « eteint » (rail d'interrupteur, case vide) :
      >= 3:1 sur --kk-bg et --kk-surface, en clair comme en sombre. */
@@ -153,6 +154,7 @@
     --kk-danger-text: #F7BDB4;
 
     --kk-support-bg: #3A3220;
+    --kk-success: #4ADE80;
   }
 }
 
@@ -175,4 +177,5 @@
   --kk-danger-text: #F7BDB4;
 
   --kk-support-bg: #3A3220;
+  --kk-success: #4ADE80;
 }

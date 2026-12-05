@@ -65,16 +65,16 @@ export const COULEURS_PIECES: readonly string[] = [
 // Repli de couleurs de theme pour la demo autonome (surchargees par --kk-* si le
 // theme Kerskol est charge dans la page hote).
 const COULEUR = {
-  fond: "var(--kk-bg, #FFFFFF)",
-  surface: "var(--kk-surface, #F5F5F4)",
-  bordure: "var(--kk-border, #E7E5E4)",
-  texte: "var(--kk-text, #292524)",
-  texte2: "var(--kk-text-2, #57534E)",
-  accent: "var(--kk-accent, #E06A00)",
-  accentTexte: "var(--kk-accent-text, var(--kk-accent, #E06A00))",
-  surAccent: "var(--kk-on-accent, #FFFFFF)",
-  succesBg: "var(--kk-success-bg, #DCF5E7)",
-  succesTexte: "var(--kk-success-text, #1E6B45)",
+  fond: "var(--kk-bg)",
+  surface: "var(--kk-surface)",
+  bordure: "var(--kk-border)",
+  texte: "var(--kk-text)",
+  texte2: "var(--kk-text-2)",
+  accent: "var(--kk-accent)",
+  accentTexte: "var(--kk-accent-text)",
+  surAccent: "var(--kk-on-accent)",
+  succesBg: "var(--kk-success-bg)",
+  succesTexte: "var(--kk-success-text)",
   police: "var(--kk-font, 'Andika', system-ui, sans-serif)",
 } as const;
 

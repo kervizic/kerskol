@@ -113,8 +113,8 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
             let bg = "transparent";
             let color = "inherit";
             if (res) {
-              if (bon) { bg = "#16a34a"; color = "#fff"; }
-              else if (on) { bg = "#E06A00"; color = "#fff"; }
+              if (bon) { bg = "var(--kk-success-bg)"; color = "var(--kk-success-text)"; }
+              else if (on) { bg = "var(--kk-accent)"; color = "var(--kk-on-accent)"; }
             } else if (on) {
               bg = "var(--kk-accent)";
               color = "var(--kk-on-accent)";

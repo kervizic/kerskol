@@ -54,13 +54,13 @@ function ShapeEl({ s, clickable, selected, onPick }: {
   s: GeoShape; clickable: boolean; selected: boolean; onPick: () => void;
 }) {
   const fill = s.fill ? "var(--kk-accent)" : "transparent";
-  const stroke = s.hi ? "#16a34a" : "var(--kk-text)";
+  const stroke = s.hi ? "var(--kk-success)" : "var(--kk-text)";
   const sw = 2.2;
   const active = clickable && !!s.name;
   const common = {
     stroke,
     strokeWidth: sw,
-    fill: s.kind === "dot" ? (s.hi ? "#16a34a" : "var(--kk-text)") : fill,
+    fill: s.kind === "dot" ? (s.hi ? "var(--kk-success)" : "var(--kk-text)") : fill,
     style: active ? { cursor: "pointer" as const } : undefined,
     onClick: active ? onPick : undefined,
   };
@@ -234,7 +234,7 @@ function GridView({
       if (isObst) f = "var(--kk-text)";
       else if (isPrefilled || isColored) f = "var(--kk-accent)";
       else if (isSelected) f = "var(--kk-accent)";
-      else if (isGoal || isTarget) f = "#16a34a";
+      else if (isGoal || isTarget) f = "var(--kk-success)";
       const clickable = mode === "color" ? !isPrefilled : mode === "clickCell";
       cellsEls.push(
         <rect
@@ -283,10 +283,10 @@ function GridView({
   if (axis) {
     if (axis.dir === "v") {
       const x = cellX(axis.at);
-      axisEl = <line x1={x} y1={0} x2={x} y2={rows * S} stroke="#E06A00" strokeWidth={3} strokeDasharray="5 3" />;
+      axisEl = <line x1={x} y1={0} x2={x} y2={rows * S} stroke="var(--kk-accent)" strokeWidth={3} strokeDasharray="5 3" />;
     } else {
       const y = cellYTop(axis.at);
-      axisEl = <line x1={LEFT * S} y1={y} x2={(LEFT + cols) * S} y2={y} stroke="#E06A00" strokeWidth={3} strokeDasharray="5 3" />;
+      axisEl = <line x1={LEFT * S} y1={y} x2={(LEFT + cols) * S} y2={y} stroke="var(--kk-accent)" strokeWidth={3} strokeDasharray="5 3" />;
     }
   }
 
@@ -398,7 +398,7 @@ function BuildView({
       <svg width="100%" style={{ maxWidth: px }} viewBox={`0 0 ${Wv} ${Hv}`} role="img" aria-label="quadrillage à construire">
         {lines}
         {model && modelVisible && model.length >= 2 && (
-          <polygon points={modelPoly} fill="#16a34a" fillOpacity={0.12} stroke="#16a34a" strokeWidth={2} strokeDasharray="4 2" />
+          <polygon points={modelPoly} fill="var(--kk-success)" fillOpacity={0.12} stroke="var(--kk-success)" strokeWidth={2} strokeDasharray="4 2" />
         )}
         {placed.length >= 3 && (
           <polygon points={poly} fill="var(--kk-accent)" fillOpacity={0.14} stroke="var(--kk-accent)" strokeWidth={2} />
@@ -531,7 +531,7 @@ function RuleView({ rule, taps, onTap, locked, attenduMm }: {
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="règle graduée"
         style={{ touchAction: "none", maxWidth: "none" }} onPointerDown={pick}>
         {/* corps de la regle */}
-        <rect x={PAD} y={yRule} width={maxCm * CMPX} height={20} fill="var(--kk-support-bg, #fff8e1)" stroke="var(--kk-text)" strokeWidth={1.4} />
+        <rect x={PAD} y={yRule} width={maxCm * CMPX} height={20} fill="var(--kk-support-bg)" stroke="var(--kk-text)" strokeWidth={1.4} />
         {ticks}
         {/* segment pose (mesurer / milieu) */}
         {seg && (
@@ -543,17 +543,17 @@ function RuleView({ rule, taps, onTap, locked, attenduMm }: {
         {/* appuis de l'enfant */}
         {taps.map((c, i) => (
           <g key={`tap${i}`}>
-            <line x1={xOf(c)} y1={yRule - 24} x2={xOf(c)} y2={yRule + 18} stroke="#E06A00" strokeWidth={2.4} />
-            <circle cx={xOf(c)} cy={yRule - 24} r={5} fill="#E06A00" />
+            <line x1={xOf(c)} y1={yRule - 24} x2={xOf(c)} y2={yRule + 18} stroke="var(--kk-accent)" strokeWidth={2.4} />
+            <circle cx={xOf(c)} cy={yRule - 24} r={5} fill="var(--kk-accent)" />
           </g>
         ))}
         {/* trait trace entre deux appuis */}
         {task !== "milieu" && taps.length >= 2 && (
-          <line x1={xOf(taps[0])} y1={yRule - 14} x2={xOf(taps[1])} y2={yRule - 14} stroke="#16a34a" strokeWidth={5} strokeLinecap="round" />
+          <line x1={xOf(taps[0])} y1={yRule - 14} x2={xOf(taps[1])} y2={yRule - 14} stroke="var(--kk-success)" strokeWidth={5} strokeLinecap="round" />
         )}
         {/* correction : milieu attendu */}
         {locked && task === "milieu" && attenduMm != null && (
-          <circle cx={xOf(attenduMm / 10)} cy={yRule - 14} r={6} fill="#16a34a" />
+          <circle cx={xOf(attenduMm / 10)} cy={yRule - 14} r={6} fill="var(--kk-success)" />
         )}
       </svg>
     </div>
@@ -613,9 +613,9 @@ function CompassView({ compass, taps, onTap, locked }: {
           <circle cx={sx(centerMm[0] / 10)} cy={sy(centerMm[1] / 10)} r={rPx} fill="var(--kk-accent)" fillOpacity={0.12} stroke="var(--kk-accent)" strokeWidth={2.2} />
         )}
         {/* pointe (centre) */}
-        {centerMm && <circle cx={sx(centerMm[0] / 10)} cy={sy(centerMm[1] / 10)} r={4.5} fill="#E06A00" />}
+        {centerMm && <circle cx={sx(centerMm[0] / 10)} cy={sy(centerMm[1] / 10)} r={4.5} fill="var(--kk-accent)" />}
         {/* point du cercle (ecartement) */}
-        {edgeMm && <circle cx={sx(edgeMm[0] / 10)} cy={sy(edgeMm[1] / 10)} r={4.5} fill="#16a34a" />}
+        {edgeMm && <circle cx={sx(edgeMm[0] / 10)} cy={sy(edgeMm[1] / 10)} r={4.5} fill="var(--kk-success)" />}
       </svg>
     </div>
   );
@@ -658,12 +658,12 @@ function NetView({ net, choice, onChoose, locked, bonId }: {
               className="kk-btn"
               style={{
                 padding: 10, minHeight: 44,
-                outline: sel ? "3px solid var(--kk-accent)" : bon ? "3px solid #16a34a" : "2px solid var(--kk-border)",
+                outline: sel ? "3px solid var(--kk-accent)" : bon ? "3px solid var(--kk-success)" : "2px solid var(--kk-border)",
                 background: bon ? "rgba(22,163,74,0.08)" : undefined,
                 animation: bon ? "kk-fold 1.2s ease-in-out" : undefined,
               }}
               aria-pressed={sel} aria-label={`patron ${ch.id}`}>
-              <NetDrawing cells={ch.cells} color={bon ? "#16a34a" : "var(--kk-accent)"} />
+              <NetDrawing cells={ch.cells} color={bon ? "var(--kk-success)" : "var(--kk-accent)"} />
             </button>
           );
         })}

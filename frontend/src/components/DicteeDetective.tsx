@@ -185,10 +185,12 @@ export default function DicteeDetective({ niveau, bank, ctx, onSoumettre, onCont
           let bg = "transparent";
           let color = "inherit";
           if (res) {
-            if (e && e.trouvee && (niveau <= 1 || e.correction_ok)) { bg = "#16a34a"; color = "#fff"; }
-            else if (e && e.trouvee) { bg = "#E06A00"; color = "#fff"; }
-            else if (e) { bg = "#f59e0b"; color = "#fff"; }
-            else if (fa) { bg = "#3b82f6"; color = "#fff"; }
+            // Couleurs du theme (C8) et contrastes >= 4,5:1 en clair et sombre
+            // (le blanc sur vert / ambre / bleu ne passait pas).
+            if (e && e.trouvee && (niveau <= 1 || e.correction_ok)) { bg = "var(--kk-success-bg)"; color = "var(--kk-success-text)"; }
+            else if (e && e.trouvee) { bg = "var(--kk-accent)"; color = "var(--kk-on-accent)"; }
+            else if (e) { bg = "var(--kk-support-bg)"; color = "var(--kk-text)"; }
+            else if (fa) { bg = "color-mix(in srgb, #2563eb 16%, var(--kk-bg))"; color = "var(--kk-text)"; }
           } else if (on) {
             bg = "var(--kk-accent)"; color = "var(--kk-on-accent)";
           }
@@ -203,9 +205,9 @@ export default function DicteeDetective({ niveau, bank, ctx, onSoumettre, onCont
               style={{
                 display: "inline-block", margin: "2px 4px", padding: "4px 10px",
                 minHeight: 40, borderRadius: 10,
-                border: surligne ? "2px solid #2563eb" : "2px solid var(--kk-border, #ccc)",
-                background: surligne && bg === "transparent" ? "#dbeafe" : bg,
-                color: surligne && bg === "transparent" ? "#1e3a8a" : color,
+                border: surligne ? "2px solid #2563eb" : "2px solid var(--kk-border)",
+                background: surligne && bg === "transparent" ? "color-mix(in srgb, #2563eb 16%, var(--kk-bg))" : bg,
+                color: surligne && bg === "transparent" ? "var(--kk-text)" : color,
                 boxShadow: surligne ? "0 0 0 3px rgba(37,99,235,0.35)" : undefined,
                 font: "inherit", cursor: res ? "default" : "pointer",
                 transition: "background 80ms, box-shadow 80ms",
