@@ -1158,15 +1158,25 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-parcours__titre { margin: 0; font-size: var(--fs-title); line-height: var(--lh-title); text-wrap: balance; }
 .kk-parcours__theme { margin: 0; color: var(--kk-text-2); font-size: var(--fs-caption); }
 .kk-parcours__compte { font-size: var(--fs-caption); }
-.kk-parcours__etapes { display: flex; flex-wrap: wrap; gap: var(--kk-space-2); list-style: none; padding: 0; margin: 0; }
-.kk-parcours__etapes li {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
-  font-size: var(--fs-caption); line-height: 1.2; color: var(--kk-text-2); border: 1px solid var(--kk-border); background: var(--kk-bg);
+/* Barre d'etapes compacte (audit final C1). */
+.kk-etapes { display: flex; flex-direction: column; align-items: center; gap: var(--kk-space-2); }
+.kk-etapes__points { display: flex; align-items: center; list-style: none; padding: 0; margin: 0; }
+.kk-etapes__points li { display: flex; align-items: center; }
+.kk-etapes__points li + li::before {
+  content: ""; width: clamp(24px, 8vw, 56px); height: 3px; border-radius: 2px; background: var(--kk-border);
 }
-.kk-parcours__coche { width: 1em; height: 1em; }
-.kk-parcours__etapes li[data-etat="fait"] { color: var(--kk-text); }
-.kk-parcours__etapes li[data-etat="fait"] { background: var(--kk-success-bg); color: var(--kk-success-text); border-color: transparent; }
-.kk-parcours__etapes li[data-etat="en-cours"] { color: var(--kk-text); font-weight: 700; border-color: var(--kk-accent); background: var(--kk-accent-soft); }
+.kk-etapes__points li[data-etat="fait"] + li::before,
+.kk-etapes__points li[data-etat="en-cours"]::before { background: var(--kk-success-text); }
+.kk-etapes__num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: 999px; font-weight: 700; font-size: var(--fs-body);
+  border: 2px solid var(--kk-border); background: var(--kk-bg); color: var(--kk-text-2);
+}
+.kk-etapes__num svg { width: 18px; height: 18px; }
+li[data-etat="fait"] > .kk-etapes__num { background: var(--kk-success-bg); color: var(--kk-success-text); border-color: var(--kk-success-text); }
+li[data-etat="en-cours"] > .kk-etapes__num { background: var(--kk-accent); color: var(--kk-on-accent); border-color: var(--kk-accent); }
+.kk-etapes__nom { margin: 0; color: var(--kk-text-2); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.kk-etapes__nom strong { color: var(--kk-text); }
 
 /* --------------------- Espace parent (refonte phase 3) ------------------- */
 .kk-parent { gap: var(--kk-space-5); }
@@ -1384,3 +1394,4 @@ button.kk-don__picto-row { cursor: pointer; }
   .kk-jeu__entete .kk-jeu__vignette { display: none; }
 }
 @media (max-width: 767px) { .kk-jeu__corps { display: contents; } }
+.kk-parcours__credit { text-align: center; margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); }

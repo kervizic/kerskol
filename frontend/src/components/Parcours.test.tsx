@@ -65,3 +65,11 @@ describe("Parcours — étapes", () => {
     expect(screen.getByText(/Raconté par/)).toBeInTheDocument();
   });
 });
+
+describe("creditDocument (audit final C2)", () => {
+  it("« Schéma Kerskol » pour nos schémas, sinon nature · auteur · date", async () => {
+    const { creditDocument } = await import("./Parcours");
+    expect(creditDocument({ nature: "schéma", auteur: "Kerskol (schéma fait maison)", date: "aujourd'hui" })).toBe("Schéma Kerskol");
+    expect(creditDocument({ nature: "gravure", auteur: "Anonyme", date: "XVIe siècle" })).toBe("gravure · Anonyme · XVIe siècle");
+  });
+});

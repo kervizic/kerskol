@@ -42,11 +42,22 @@ const ETAPE_LABEL: Record<Etape, string> = {
   retiens: "Je retiens",
 };
 
+// Credit du document, simple et sans tirets (audit final C2) : « Schéma
+// Kerskol » pour nos schemas maison, sinon « nature · auteur · date ».
+// Affichage seul : les donnees du chapitre ne changent pas.
+export function creditDocument(doc: { nature: string; auteur: string; date: string }): string {
+  if (/kerskol/i.test(doc.auteur)) return `${doc.nature.charAt(0).toUpperCase()}${doc.nature.slice(1)} Kerskol`;
+  return [doc.nature, doc.auteur, doc.date].filter(Boolean).join(" · ");
+}
+
 // Rendu du DOCUMENT (schema SVG maison, sans zones cliquables).
 function DocScene({ scene }: { scene: QmScene }) {
   return (
     <div className="kk-support kk-qm__scene" style={{ textAlign: "center" }}>
-      <svg width="100%" style={{ maxWidth: 360 }} viewBox={scene.viewBox} role="img" aria-label="document">
+      {/* Schema plus grand (560 px max) : legendes >= 15 px sur tablette et
+          ordinateur (audit final C2). Taille minimale des legendes a 8,5
+          unites (au lieu de 7) pour rester lisibles sur telephone. */}
+      <svg width="100%" style={{ maxWidth: 560 }} viewBox={scene.viewBox} role="img" aria-label="document">
         {scene.els.map((el, i) => {
           const common = {
             fill: el.fill ?? "none",
@@ -64,7 +75,7 @@ function DocScene({ scene }: { scene: QmScene }) {
             case "polygon": return <polygon key={i} points={el.points} {...common} />;
             case "path": return <path key={i} d={el.d} {...common} />;
             case "text": return (
-              <text key={i} x={el.x} y={el.y} fontSize={el.fontSize ?? 9}
+              <text key={i} x={el.x} y={el.y} fontSize={Math.max(el.fontSize ?? 9, 8.5)}
                 textAnchor={el.anchor ?? "middle"} fill={el.fill ?? "var(--kk-text)"}>{el.text}</text>
             );
             default: return null;
@@ -88,9 +99,7 @@ function RecitView({ chapitre }: { chapitre: ParcoursChapitre }) {
         ))}
       </div>
       <DocScene scene={chapitre.document.scene} />
-      <p className="kk-muted" style={{ textAlign: "center", fontSize: "0.85rem", margin: 0 }}>
-        {chapitre.document.nature} — {chapitre.document.auteur} — {chapitre.document.date}
-      </p>
+      <p className="kk-muted kk-parcours__credit">{creditDocument(chapitre.document)}</p>
       <p style={{ textAlign: "center", margin: 0 }}>{chapitre.document.legende}</p>
     </div>
   );
@@ -235,18 +244,29 @@ export default function Parcours({
           <p className="kk-parcours__theme">{typoAffichage(chapitre.theme)}</p>
         </div>
       </div>
-      <ol className="kk-parcours__etapes" aria-label="étapes du parcours">
-        {ETAPES.map((e, i) => (
-          <li
-            key={e}
-            aria-current={e === etape ? "step" : undefined}
-            data-etat={e === etape ? "en-cours" : i < etapeIdx ? "fait" : "a-venir"}
-          >
-            {i < etapeIdx && <Check className="kk-parcours__coche" aria-hidden="true" />}
-            {i + 1}. {ETAPE_LABEL[e]}
-          </li>
-        ))}
-      </ol>
+      {/* Barre d'etapes compacte (audit final C1) : 1-2-3-4 relies, et le nom
+          de l'etape en cours en dessous (les pastilles ressemblaient aux filtres). */}
+      <div className="kk-etapes">
+        <ol className="kk-etapes__points" aria-label="étapes du parcours">
+          {ETAPES.map((e, i) => {
+            const etat = e === etape ? "en-cours" : i < etapeIdx ? "fait" : "a-venir";
+            return (
+              <li key={e} aria-current={e === etape ? "step" : undefined} data-etat={etat}>
+                <span className="kk-etapes__num" aria-hidden="true">
+                  {etat === "fait" ? <Check className="kk-parcours__coche" /> : i + 1}
+                </span>
+                <span className="sr-only">
+                  {i + 1}. {ETAPE_LABEL[e]}
+                  {etat === "fait" ? ", fait" : ""}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="kk-etapes__nom" aria-hidden="true">
+          Étape {etapeIdx + 1} sur {ETAPES.length}&nbsp;: <strong>{ETAPE_LABEL[etape]}</strong>
+        </p>
+      </div>
 
       {/* ETAPE 1 : RECIT */}
       {etape === "recit" && (
