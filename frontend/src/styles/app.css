@@ -1071,10 +1071,52 @@ button.kk-don__picto-row { cursor: pointer; }
   max-width: 360px;
   margin-top: 8px;
 }
-/* Telephone : le visuel d'en-tete (mascotte 88 px) passe a 64 px pour laisser
-   la place au titre (sinon « Bibliothèque » se coupait en plein mot). */
+/* En-tete d'ecran (ScreenHeader) en grille. Les colonnes absentes font 0 px :
+   les ecarts sont portes par des marges, pas par column-gap. */
+.kk-screen-header {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "back lead title actions"
+    ".    lead sub   sub";
+  align-items: center;
+  row-gap: var(--kk-space-1);
+}
+.kk-screen-header__back { grid-area: back; margin-inline-end: var(--kk-space-3); align-self: center; }
+.kk-screen-header__lead { grid-area: lead; margin-inline-end: var(--kk-space-3); display: flex; align-items: center; align-self: center; }
+.kk-screen-header__title { grid-area: title; margin: 0; min-width: 0; }
+.kk-screen-header__sub { grid-area: sub; margin-top: 0; }
+.kk-screen-header__actions {
+  grid-area: actions; margin-inline-start: var(--kk-space-3);
+  display: flex; align-items: center; justify-content: flex-end; min-width: 0;
+}
+/* Sans sous-titre, le visuel reste sur la ligne du titre. */
+.kk-screen-header:not(:has(.kk-screen-header__sub)) { grid-template-areas: "back lead title actions"; }
+
+@media (max-width: 1023px) {
+  .kk-screen-header--actions-below { grid-template-areas: "back lead title title" ". lead sub sub" "actions actions actions actions"; }
+  .kk-screen-header--actions-below:not(:has(.kk-screen-header__sub)) { grid-template-areas: "back lead title title" "actions actions actions actions"; }
+  .kk-screen-header--actions-below .kk-screen-header__actions { margin: var(--kk-space-2) 0 0; justify-content: flex-start; flex-wrap: wrap; }
+}
+
+/* Telephone (audit final B1) : retour + titre + actions sur la 1re ligne,
+   mascotte reduite (48 px) a cote du sous-titre, textes plus compacts. */
 @media (max-width: 639px) {
-  .kk-screen-leading img, .kk-screen-leading svg { width: 64px !important; height: 64px !important; }
+  .kk-screen-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "back title actions"
+      "lead sub   sub";
+    row-gap: var(--kk-space-2);
+  }
+  .kk-screen-header:not(:has(.kk-screen-header__sub)) { grid-template-areas: "back title actions" "lead lead lead"; }
+  .kk-screen-header:not(:has(.kk-screen-header__sub)) .kk-screen-header__lead { display: none; }
+  .kk-screen-header--actions-below { grid-template-areas: "back title title" "lead sub sub" "actions actions actions"; }
+  .kk-screen-header--actions-below:not(:has(.kk-screen-header__sub)) { grid-template-areas: "back title title" "actions actions actions"; }
+  .kk-screen-header__title { font-size: var(--fs-title); line-height: var(--lh-title); }
+  .kk-screen-header__sub { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+  .kk-screen-header__lead { align-self: start; justify-content: center; }
+  .kk-screen-leading img, .kk-screen-leading svg { width: 48px !important; height: 48px !important; }
 }
 
 /* ------------------------- Parcours (refonte phase 3) -------------------- */

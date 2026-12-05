@@ -64,25 +64,39 @@ export interface ScreenHeaderProps {
   /** Element visuel avant le titre (emoji, avatar, mascotte). Il garde sa
    *  propre semantique : passer `decorative` / alt="" s'il n'apporte rien. */
   leading?: ReactNode;
-  /** Actions a droite (IconToolbar, compteur de graines...). Passent sous le
-   *  titre quand la place manque, jamais en debordement horizontal. */
+  /** Actions a droite (IconToolbar, compteur de graines...). */
   actions?: ReactNode;
+  /** Actions larges (plusieurs boutons) : sur telephone et tablette, elles
+   *  passent sur leur propre ligne sous l'en-tete au lieu d'ecraser le titre. */
+  actionsBelow?: boolean;
   className?: string;
 }
 
-/** En-tete d'ecran unique : [retour] [visuel] titre / sous-titre [actions]. */
-export function ScreenHeader({ title, subtitle, onBack, backLabel, leading, actions, className }: ScreenHeaderProps) {
+/** En-tete d'ecran unique (grille) :
+ *  - ordinateur / tablette : [retour] [visuel] titre        [actions]
+ *                                     [visuel] sous-titre
+ *  - telephone (< 640 px, audit final B1) : retour + titre + actions sur UNE
+ *    ligne en haut (le retour est la ou le doigt l'attend), puis la mascotte en
+ *    petit a cote du sous-titre. L'en-tete passe de ~250 px a ~130 px. */
+export function ScreenHeader({ title, subtitle, onBack, backLabel, leading, actions, actionsBelow, className }: ScreenHeaderProps) {
   return (
-    <header className={cn("flex flex-wrap items-center gap-x-[var(--kk-space-3)] gap-y-[var(--kk-space-2)]", className)}>
-      {onBack && <BackButton onClick={onBack} label={backLabel} />}
-      {leading && (
-        <span className="kk-screen-leading flex shrink-0 items-center">{leading}</span>
+    <header
+      className={cn(
+        "kk-screen-header",
+        leading != null && "kk-screen-header--lead",
+        actionsBelow && "kk-screen-header--actions-below",
+        className,
       )}
-      <div className="min-w-0 flex-1 basis-[12rem]">
-        <h1 className="kk-screen-title">{title}</h1>
-        {subtitle && <p className="kk-screen-subtitle">{subtitle}</p>}
-      </div>
-      {actions && <div className="ml-auto flex max-w-full min-w-0 items-center">{actions}</div>}
+    >
+      {onBack && (
+        <div className="kk-screen-header__back">
+          <BackButton onClick={onBack} label={backLabel} />
+        </div>
+      )}
+      {leading && <span className="kk-screen-leading kk-screen-header__lead">{leading}</span>}
+      <h1 className="kk-screen-title kk-screen-header__title">{title}</h1>
+      {subtitle && <p className="kk-screen-subtitle kk-screen-header__sub">{subtitle}</p>}
+      {actions && <div className="kk-screen-header__actions">{actions}</div>}
     </header>
   );
 }

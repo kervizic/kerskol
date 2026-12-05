@@ -914,6 +914,7 @@ export function ParentSpace({
         backLabel="Retour à « Qui joue ? »"
         title="Espace parent"
         subtitle="Réglages de chaque enfant, suivi de ses activités et réglages du foyer."
+        actionsBelow
         actions={
           <div className="kk-parent-actions">
             <KkButton variant="secondary" icon={BookOpen} onClick={onBiblio}>
