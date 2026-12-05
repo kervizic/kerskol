@@ -62,3 +62,50 @@ ou dossier `migrations/` à côté des scripts (les 3 fichiers `0032/0033/0035`)
 MP3 mono 24 kHz 64 kb/s, normalisé EBU R128 (−18 LUFS, −1,5 dBTP). Choisi car lu
 nativement partout **y compris Safari iOS** (contrairement à Opus/OGG), léger,
 sans conteneur, trivial à mettre en cache côté PWA.
+
+## Parole V2 des corrections de maths (PILOTE du 01/12, pas en prod)
+
+Retour d'écoute de Manu (kit SIGNES, 01/12) : « = » lu « agoile » ou sauté,
+« > » et « × » sautés, « ÷ » mal lu, « unités » lu « unite », phrases
+télégraphiques incompréhensibles pour un enfant de 8 ans.
+
+- `parle_maths.py` : texte AFFICHÉ → texte PARLÉ V2. Accents remis (les gabarits
+  du front écrivent « unites », « Resultat », « moitie »…), un gabarit réécrit en
+  phrases simples par style de générateur (tables, opérations posées, conversions,
+  fractions, monnaie…), tous les signes en lettres (= égale, × fois, − moins,
+  ÷ divisé par, + plusse, < est plus petit que, > est plus grand que, a/b en
+  fraction d'école), unités abrégées en toutes lettres, UNE étape par ligne.
+- `gen_kerskol.generer_texte` : un texte multi-lignes est synthétisé ligne par
+  ligne puis collé avec `PAUSE_ETAPE` (0,55 s) de silence. Un texte d'une ligne
+  (toute la prod actuelle) est généré exactement comme avant.
+- Activation UNIQUEMENT par `KERSKOL_PAROLE_V2=<fichier de clés>` (ex.
+  `data/cles_pilote_signes_v2.txt`, 46 clés). Sans cette variable, catalogue,
+  clip_id et manifest sont strictement ceux de la prod (testé).
+- `asr_parole_v2.py` (PC Windows, CPU) : WER, signes entendus, clip complet.
+- Tests : `python3 -m unittest test_parle_maths test_respelling`.
+
+### Corrections « pourquoi » (03/12, branche `voix-parole-v2-pilote`, pas en prod)
+
+Demande de Manu : chaque correction dit d'abord POURQUOI (l'idée, avec les mots
+de l'école), puis une étape par phrase, puis « Donc … ». Ex. « 55 × 10, c'est
+55 dizaines. 55 dizaines et 0 unité, ça s'écrit 550. Donc 55 × 10 = 550. »
+(jamais « on ajoute un zéro » ni « un zéro à la place des unités », refusé
+par Manu le 03/12).
+
+- Les textes AFFICHÉS sont réécrits dans le front (source unique :
+  `frontend/src/domain/calcul/corrections.ts`, testé sur toutes les valeurs des
+  générateurs). Le texte PARLÉ suit le texte affiché : les anciens gabarits de
+  `parle_maths.py` sont supprimés, seule la passe générique reste (signes en
+  lettres, une phrase par ligne).
+- `data/voix-corrections-v2.json` : les ~1 500 textes affichés qui ont changé
+  (sans voix tant que les sons ne sont pas régénérés). Écrit par le front :
+  `VOIX_WRITE_V2=1 npx vitest run src/lib/voix/couverture.test.ts
+  src/domain/calcul/corrections.test.ts` (écrit aussi
+  `data/exemples-corrections-v2.json`, 3 valeurs par style). Ajouté au catalogue
+  UNIQUEMENT si `KERSKOL_PAROLE_V2` est défini.
+- `styles_corrections_v2.py --ecrire` : classe ces textes par style et écrit
+  `data/cles_corrections_v2.txt` (toutes les clés, génération complète) et
+  `data/cles_pilote_pourquoi_v2.txt` (une correction réelle par style, écoute
+  pilote). `--tableau` : exemple affiché / dit par style.
+- Le garde-fou de couverture voix du front tolère ces textes (et eux seuls)
+  tant qu'ils sont dans la liste : la vider après génération + déploiement.

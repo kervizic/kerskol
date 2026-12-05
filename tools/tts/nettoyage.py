@@ -41,6 +41,15 @@ def nettoyer(t: str) -> str:
     return t.strip()
 
 
+def nettoyer_parle(t: str) -> str:
+    """Nettoyage d'un texte PARLE multi-lignes (parole V2 : une etape par ligne,
+    synthetisees a part et separees par un silence). Ligne par ligne ; un texte
+    sans saut de ligne donne EXACTEMENT nettoyer(t) (prod inchangee)."""
+    if "\n" not in (t or ""):
+        return nettoyer(t)
+    return "\n".join(x for x in (nettoyer(l) for l in t.split("\n")) if x)
+
+
 def clip_id(texte_nettoye: str, voice: str = VOICE_VERSION) -> str:
     """Identite physique d'un clip : hash du texte nettoye + version de voix."""
     h = hashlib.sha1(f"{voice}\x1f{texte_nettoye}".encode("utf-8")).hexdigest()

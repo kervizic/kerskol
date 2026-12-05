@@ -23,6 +23,15 @@ import { buildFraction } from "./fractions";
 import { buildDecimal } from "./decimaux";
 import { buildGrandeurs } from "./grandeurs";
 import { enLettresFr } from "../diagnostic/lettres";
+import {
+  correctionTable, correctionCombienDeFois, correctionCommutativite, correctionTableDizaines,
+  correctionMulFacteur, correctionDouble, correctionMoitie, correctionDoublePresque, correctionPlusGrand,
+  correctionPassage10, correctionTermeManquant, correctionDizainesEntieres, correctionProcheDizaine,
+  correctionOrdreGrandeur, correctionComplementCible, correctionComplementRang, correctionDivisionExacte,
+  correctionDivisionReste, correctionAdditionPosee, correctionSoustractionPosee, correctionMultiplicationPosee,
+  correctionEcrire, correctionDecomposer, correctionValeurChiffre, correctionCompterRangs, correctionComparer,
+  correctionRanger, correctionEncadrer, correctionVoisin, correctionBond, correctionDroite,
+} from "./corrections";
 import { buildFrancaisConjugaison, buildFrancaisDictee, buildFrancaisPasseCompose, buildFrancaisPasseSimple, buildFrancaisImperatif, buildFrancaisGrammaire, buildFrancaisLexique, buildMaitresse } from "../francais/generator";
 import { buildGeometrie } from "../geometrie/geometrie";
 import type { GeoFigure, GeoFormat, GeoInteract } from "../geometrie/geometrie";
@@ -678,30 +687,7 @@ function round10(n: number): number {
 }
 
 // ------------------------- Corrections expliquees -------------------------
-// Strategie de correction des tables (champ correction_strategie du seed).
-function correctionTable(table: number, f: number): string {
-  const p = table * f;
-  switch (table) {
-    case 2:
-      return `Le double de ${f}, c'est ${f} + ${f} = ${p}.`;
-    case 3:
-      return `3 fois ${f} = 2 fois ${f} plus une fois ${f} : ${2 * f} + ${f} = ${p}.`;
-    case 4:
-      return `4 fois ${f}, c'est le double du double : ${f}, puis ${2 * f}, puis ${p}.`;
-    case 5:
-      return `5 fois ${f}, c'est la moitie de 10 fois ${f} : ${10 * f} ÷ 2 = ${p}.`;
-    case 6:
-      return `6 fois ${f} = 2 fois (3 fois ${f}) : 3 × ${f} = ${3 * f}, puis ${3 * f} + ${3 * f} = ${p}.`;
-    case 7:
-      return `7 fois ${f} = 5 fois ${f} plus 2 fois ${f} : ${5 * f} + ${2 * f} = ${p}.`;
-    case 8:
-      return `8 fois ${f} = 2 fois (4 fois ${f}) : 4 × ${f} = ${4 * f}, puis ${4 * f} + ${4 * f} = ${p}.`;
-    case 9:
-      return `9 fois ${f} = 10 fois ${f} moins une fois ${f} : ${10 * f} − ${f} = ${p}.`;
-    default:
-      return `${table} × ${f} = ${p}.`;
-  }
-}
+// Strategie de correction des tables : voir corrections.ts (correctionTable).
 
 // ------------------------------- Generateur -------------------------------
 // Place la (les) case(s) de reponse DANS l'operation : « 2 + 5 = [q] »,
@@ -875,7 +861,7 @@ function buildExercise(
           prompt: `${a} × ${f}`,
           answer,
           verif: { op: "mul", a, b: f },
-          correction: `${a} × ${f} = ${table} × ${f} × 10 = ${table * f} × 10 = ${answer}.`,
+          correction: correctionTableDizaines(table, f, "ligne"),
         };
       }
       const b = f * 10;
@@ -885,7 +871,7 @@ function buildExercise(
         prompt: `${table} × ${b}`,
         answer,
         verif: { op: "mul", a: table, b },
-        correction: `${table} × ${b} = ${table} × ${f} × 10 = ${table * f} × 10 = ${answer}.`,
+        correction: correctionTableDizaines(table, f, "colonne"),
       };
     }
 
@@ -906,7 +892,7 @@ function buildExercise(
           prompt: `Combien de fois ${table} dans ${product} ?`,
           answer: f,
           verif: { op: "div", a: product, b: table },
-          correction: `${table} × ${f} = ${product}, donc il y a ${f} fois ${table} dans ${product}. ${correctionTable(table, f)}`,
+          correction: correctionCombienDeFois(table, f),
         };
       }
       if (variante === "commutativite") {
@@ -915,7 +901,7 @@ function buildExercise(
           prompt: `${f} × … = ${product}`,
           answer: table,
           verif: { op: "div", a: product, b: f },
-          correction: `${f} × ${table} = ${table} × ${f} = ${product} (l'ordre ne change pas le resultat).`,
+          correction: correctionCommutativite(table, f),
         };
       }
       return {
@@ -958,7 +944,7 @@ function buildExercise(
       prompt: `Le double de ${n}`,
       answer,
       verif: { op: "add", a: n, b: n },
-      correction: `Le double de ${n}, c'est ${n} + ${n} = ${answer}.`,
+      correction: correctionDouble(n),
       supportData:
         base.support === "rectangle" ? { kind: "rectangle", rows: 2, cols: n } : undefined,
     };
@@ -978,10 +964,10 @@ function buildExercise(
     const answer = n / 2;
     return {
       ...base,
-      prompt: `La moitie de ${n}`,
+      prompt: `La moitié de ${n}`,
       answer,
       verif: { op: "div", a: n, b: 2 },
-      correction: `La moitie de ${n}, c'est ${n} partage en deux : ${answer} + ${answer} = ${n}.`,
+      correction: correctionMoitie(n),
       supportData:
         base.support === "rectangle" ? { kind: "rectangle", rows: 2, cols: answer } : undefined,
     };
@@ -1000,7 +986,7 @@ function buildExercise(
         prompt: `${n} + … = ${cible}`,
         answer,
         verif: { op: "sub", a: cible, b: n },
-        correction: complementCorrection(n, cible, answer),
+        correction: correctionComplementCible(n, cible),
         // Terme manquant : on montre le depart (n) et la cible, le bond reste
         // A TROUVER (arc non etiquete) -> la reponse n'est jamais affichee.
         supportData:
@@ -1024,13 +1010,12 @@ function buildExercise(
     const n = rangeInt(rng, asRange(p.n, { min: 41, max: 98 }));
     const target = Math.floor(n / step) * step + step;
     const answer = target - n;
-    const rang = step === 1000 ? "millier" : step === 100 ? "centaine" : "dizaine";
     return {
       ...base,
       prompt: `Il manque combien à ${n} pour faire ${target} ?`,
       answer,
       verif: { op: "sub", a: target, b: n },
-      correction: `On vise ${target} (${rangMasculin(rang) ? "le" : "la"} ${rang} juste au-dessus de ${n}). ${target} − ${n} = ${answer}.`,
+      correction: correctionComplementRang(n, target, step),
       supportData:
         base.support === "droite"
           ? {
@@ -1060,7 +1045,7 @@ function buildExercise(
         prompt: `${dividend} ÷ ${divisor}`,
         answer: quotient,
         verif: { op: "div", a: dividend, b: divisor },
-        correction: `${divisor} × ${quotient} = ${dividend}, donc ${dividend} ÷ ${divisor} = ${quotient}.`,
+        correction: correctionDivisionExacte(dividend, divisor),
         supportData:
           base.support === "rectangle"
             ? { kind: "rectangle", rows: divisor, cols: quotient }
@@ -1079,7 +1064,6 @@ function buildExercise(
     }
     const quotient = Math.floor(dividend / divisor);
     const reste = dividend % divisor;
-    const produit = divisor * quotient;
     return {
       ...base,
       prompt: `${dividend} ÷ ${divisor} = … reste …`,
@@ -1087,7 +1071,7 @@ function buildExercise(
       reste,
       fields: 2,
       verif: { op: "div", a: dividend, b: divisor },
-      correction: `Le plus grand multiple de ${divisor} sous ${dividend} est ${produit} (${divisor} × ${quotient}). Il reste ${dividend} − ${produit} = ${reste}.`,
+      correction: correctionDivisionReste(dividend, divisor),
     };
   }
 
@@ -1097,12 +1081,7 @@ function buildExercise(
     const facteur = facteurs ? pick(rng, facteurs) : Number(p.facteur ?? 10);
     const a = rangeInt(rng, asRange(p.a, { min: 2, max: 9 }));
     const answer = a * facteur;
-    let correction: string;
-    if (facteur === 10) correction = `${a} × 10 : on ajoute un zéro, ça fait ${answer}.`;
-    else if (facteur === 100) correction = `${a} × 100 : on ajoute deux zéros, ça fait ${answer}.`;
-    else if (facteur === 20) correction = `${a} × 20 = ${a} × 10 × 2 = ${a * 10} × 2 = ${answer}.`;
-    else if (facteur === 50) correction = `${a} × 50 = ${a} × 100 ÷ 2 = ${a * 100} ÷ 2 = ${answer}.`;
-    else correction = `${a} × ${facteur} = ${answer}.`;
+    const correction = correctionMulFacteur(a, facteur);
     return {
       ...base,
       prompt: `${a} × ${facteur}`,
@@ -1144,7 +1123,7 @@ function buildExercise(
         prompt: gauche ? `${connu} + … = ${somme}` : `… + ${connu} = ${somme}`,
         answer,
         verif: { op: "sub", a: somme, b: connu },
-        correction: `On cherche ce qu'il faut ajouter a ${connu} pour faire ${somme} : ${somme} − ${connu} = ${answer}.`,
+        correction: correctionTermeManquant(connu, somme, gauche),
       };
     }
 
@@ -1161,10 +1140,10 @@ function buildExercise(
       const signe = op === "add" ? "+" : "−";
       return {
         ...base,
-        prompt: `Ordre de grandeur : ${a} ${signe} ${b} (arrondis a la dizaine)`,
+        prompt: `Ordre de grandeur : ${a} ${signe} ${b} (arrondis à la dizaine)`,
         answer,
         verif: { op: op === "add" ? "add" : "sub", a: ra, b: rb },
-        correction: `${a} ≈ ${ra} et ${b} ≈ ${rb}. ${ra} ${signe} ${rb} = ${answer}.`,
+        correction: correctionOrdreGrandeur(a, b, op === "add"),
       };
     }
 
@@ -1184,7 +1163,7 @@ function buildExercise(
         prompt: `${a} ${signe} ${b}`,
         answer,
         verif: { op: op === "add" ? "add" : "sub", a, b },
-        correction: `${b} est un nombre de dizaines : on ${op === "add" ? "ajoute" : "enlève"} ${b / 10} dizaines à ${a}, ça fait ${answer}.`,
+        correction: correctionDizainesEntieres(a, b, op === "add"),
       };
     }
 
@@ -1193,10 +1172,7 @@ function buildExercise(
       const ajout = pick(rng, (numList(p.ajouts) as number[]) || [9, 19, -9]);
       const answer = a + ajout;
       const abs = Math.abs(ajout);
-      let correction: string;
-      if (ajout === 9) correction = `${a} + 9 = ${a} + 10 − 1 = ${a + 10} − 1 = ${answer}.`;
-      else if (ajout === 19) correction = `${a} + 19 = ${a} + 20 − 1 = ${a + 20} − 1 = ${answer}.`;
-      else correction = `${a} − 9 = ${a} − 10 + 1 = ${a - 10} + 1 = ${answer}.`;
+      const correction = correctionProcheDizaine(a, ajout);
       const signe = ajout < 0 ? "−" : "+";
       return {
         ...base,
@@ -1215,14 +1191,12 @@ function buildExercise(
         b = rangeInt(rng, asRange(p.b, { min: 13, max: 89 }));
       }
       const answer = a + b;
-      const ua = a % 10;
-      const ub = b % 10;
       return {
         ...base,
         prompt: `${a} + ${b}`,
         answer,
         verif: { op: "add", a, b },
-        correction: `Unites : ${ua} + ${ub} = ${ua + ub} (je pose ${(ua + ub) % 10}, je retiens 1). Puis les dizaines. Total : ${answer}.`,
+        correction: correctionAdditionPosee([a, b]),
       };
     }
 
@@ -1231,9 +1205,7 @@ function buildExercise(
       const presque = rng() < 0.5;
       const b = presque ? a + 1 : a;
       const answer = a + b;
-      const correction = presque
-        ? `${a} + ${b}, c'est presque un double : ${a} + ${a} = ${2 * a}, puis + 1 = ${answer}.`
-        : `${a} + ${a}, c'est un double : ${answer}.`;
+      const correction = correctionDoublePresque(a, b);
       return { ...base, prompt: `${a} + ${b}`, answer, verif: { op: "add", a, b }, correction };
     }
 
@@ -1244,14 +1216,12 @@ function buildExercise(
         b = rangeInt(rng, asRange(p.b, { min: 3, max: 9 }));
       }
       const answer = a + b;
-      const pour10 = 10 - a;
-      const reste = b - pour10;
       return {
         ...base,
         prompt: `${a} + ${b}`,
         answer,
         verif: { op: "add", a, b },
-        correction: `On passe par 10 : ${a} + ${pour10} = 10, il reste ${reste} à ajouter, puis 10 + ${reste} = ${answer}.`,
+        correction: correctionPassage10(a, b),
       };
     }
 
@@ -1274,7 +1244,7 @@ function buildExercise(
       prompt: `${a} + ${b}`,
       answer,
       verif: { op: "add", a, b },
-      correction: `Je pars du plus grand (${Math.max(a, b)}) et j'ajoute ${Math.min(a, b)}, ça fait ${answer}.`,
+      correction: correctionPlusGrand(a, b),
       // Depart au plus grand, un bond « +petit » ; l'arrivee (le resultat)
       // n'est pas etiquetee.
       supportData:
@@ -1424,10 +1394,10 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
     const n = intBetween(rng, Math.max(min, 1), max);
     return {
       ...base,
-      prompt: `Quel nombre s'ecrit « ${enLettres(n)} » ?`,
+      prompt: `Quel nombre s'écrit « ${enLettres(n)} » ?`,
       answer: n,
       verif: { op: "val", a: n, b: 0 },
-      correction: `« ${enLettres(n)} » s'ecrit ${n}.`,
+      correction: correctionEcrire(n, enLettres(n)),
     };
   }
 
@@ -1436,13 +1406,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
     const ranks = (numList(p.ranks) as unknown as ("m" | "c" | "d" | "u")[]) || ["m", "c", "d", "u"];
     const span = Math.pow(10, ranks.length);
     const n = intBetween(rng, Math.max(min, ranks.length === 4 ? 1000 : 100), Math.min(max, span - 1));
-    const labels: Record<string, string> = { m: "milliers", c: "centaines", d: "dizaines", u: "unites" };
-    const detail = ranks
-      .map((rk, i) => {
-        const place = Math.pow(10, ranks.length - 1 - i);
-        return `${Math.floor(n / place) % 10} ${labels[rk]}`;
-      })
-      .join(", ");
+    const labels: Record<string, string> = { m: "milliers", c: "centaines", d: "dizaines", u: "unités" };
     return {
       ...base,
       saisie: "chiffres",
@@ -1450,7 +1414,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `Décompose le nombre ${n} par rang.`,
       answer: n,
       verif: { op: "val", a: n, b: 0 },
-      correction: `${n} = ${detail}.`,
+      correction: correctionDecomposer(n, ranks.length),
     };
   }
 
@@ -1458,7 +1422,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
   if (type === "valeur_chiffre") {
     const n = intBetween(rng, 1000, Math.min(max, 9999));
     const places = [1000, 100, 10, 1];
-    const noms: Record<number, string> = { 1000: "milliers", 100: "centaines", 10: "dizaines", 1: "unites" };
+    const noms: Record<number, string> = { 1000: "milliers", 100: "centaines", 10: "dizaines", 1: "unités" };
     const place = pick(rng, places);
     const chiffre = Math.floor(n / place) % 10;
     const answer = chiffre * place;
@@ -1467,7 +1431,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `Dans ${n}, quelle est la valeur du chiffre des ${noms[place]} ?`,
       answer,
       verif: { op: "mul", a: chiffre, b: place },
-      correction: `Le chiffre des ${noms[place]} est ${chiffre} : sa valeur est ${chiffre} × ${place} = ${answer}.`,
+      correction: correctionValeurChiffre(n, place),
     };
   }
 
@@ -1482,7 +1446,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `Combien de ${nom} entières y a-t-il dans ${n} ?`,
       answer,
       verif: { op: "div", a: n, b: diviseur },
-      correction: `${n} ÷ ${diviseur} = ${answer} (il y a ${answer} ${nom} entieres).`,
+      correction: correctionCompterRangs(n, diviseur),
     };
   }
 
@@ -1496,14 +1460,13 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
     else if (r < 0.6) b = Math.max(0, Math.min(max, a + pick(rng, [-100, -10, -1, 1, 10, 100])));
     else b = intBetween(rng, min, max);
     const answer = a < b ? 0 : a === b ? 1 : 2;
-    const signe = answer === 0 ? "<" : answer === 1 ? "=" : ">";
     return {
       ...base,
       saisie: "compare",
       prompt: "Place le bon signe entre ces deux nombres.",
       answer,
       verif: { op: "cmp", a, b },
-      correction: `${a} ${signe} ${b}.`,
+      correction: correctionComparer(a, b),
     };
   }
 
@@ -1520,7 +1483,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `${rangMasculin(nom) ? "Quel est le" : "Quelle est la"} ${nom} juste en dessous de ${n} ?`,
       answer: inf,
       verif: { op: "sub", a: n, b: reste },
-      correction: `${n} est entre ${inf} et ${inf + pas}. ${rangMasculin(nom) ? "Le" : "La"} ${nom} juste en dessous est ${inf}.`,
+      correction: correctionEncadrer(n, pas),
     };
   }
 
@@ -1539,7 +1502,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `Parmi ${list.join(", ")}, quel est le plus grand ?`,
       answer,
       verif: { op: "val", a: answer, b: 0 },
-      correction: `Parmi ${list.join(", ")}, le plus grand est ${answer}.`,
+      correction: correctionRanger(list),
     };
   }
 
@@ -1553,7 +1516,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `Quel nombre vient juste ${apres ? "après" : "avant"} ${n} ?`,
       answer,
       verif: apres ? { op: "add", a: n, b: 1 } : { op: "sub", a: n, b: 1 },
-      correction: `Juste ${apres ? "apres" : "avant"} ${n}, c'est ${answer}.`,
+      correction: correctionVoisin(n, apres),
     };
   }
 
@@ -1572,7 +1535,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: `${n} ${plus ? "+" : "−"} ${pas}`,
       answer,
       verif: plus ? { op: "add", a: n, b: pas } : { op: "sub", a: n, b: pas },
-      correction: `${n} ${plus ? "+" : "−"} ${pas} = ${answer}.`,
+      correction: correctionBond(n, pas, plus),
     };
   }
 
@@ -1590,7 +1553,7 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       prompt: "Quel nombre est indiqué par la flèche ?",
       answer: at,
       verif: { op: "val", a: at, b: 0 },
-      correction: `La fleche est a ${at} (de ${from} a ${to}, pas de ${step}).`,
+      correction: correctionDroite(from, step, at),
     };
   }
 
@@ -1598,10 +1561,10 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
   const n = intBetween(rng, 0, max);
   return {
     ...base,
-    prompt: `Quel nombre s'ecrit « ${enLettres(n)} » ?`,
+    prompt: `Quel nombre s'écrit « ${enLettres(n)} » ?`,
     answer: n,
     verif: { op: "val", a: n, b: 0 },
-    correction: `« ${enLettres(n)} » s'ecrit ${n}.`,
+    correction: correctionEcrire(n, enLettres(n)),
   };
 }
 
@@ -1628,7 +1591,7 @@ function buildPotence(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise {
     prompt: `Pose et calcule la division : ${dividende} ÷ ${diviseur}`,
     answer: quotient,
     verif: { op: "div", a: dividende, b: diviseur },
-    correction: `${dividende} ÷ ${diviseur} = ${quotient} et il reste ${reste}.`,
+    correction: correctionDivisionReste(dividende, diviseur),
   };
 }
 
@@ -1676,7 +1639,7 @@ function buildPose(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise {
       prompt: `Pose et calcule : ${terms.join(" + ")}`,
       answer,
       verif,
-      correction: correctionAdditionPosee(terms, answer),
+      correction: correctionAdditionPosee(terms),
     };
   }
 
@@ -1702,7 +1665,7 @@ function buildPose(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise {
       prompt: `Pose et calcule : ${a} − ${b}`,
       answer,
       verif: { op: "sub", a, b },
-      correction: correctionSoustractionPosee(a, b, answer),
+      correction: correctionSoustractionPosee(a, b),
     };
   }
 
@@ -1718,64 +1681,13 @@ function buildPose(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise {
     prompt: `Pose et calcule : ${a} × ${b}`,
     answer,
     verif: { op: "mul", a, b },
-    correction: correctionMultiplicationPosee(a, b, answer),
+    correction: correctionMultiplicationPosee(a, b),
   };
 }
 
-// Corrections colonne par colonne (retenues mises en evidence).
-function correctionAdditionPosee(terms: number[], answer: number): string {
-  const noms = ["unites", "dizaines", "centaines", "milliers", "dix-milliers"];
-  const maxLen = Math.max(...terms.map((t) => String(t).length));
-  const parts: string[] = [];
-  let carry = 0;
-  for (let col = 0; col < maxLen; col++) {
-    const place = Math.pow(10, col);
-    const chiffres = terms.map((t) => Math.floor(t / place) % 10);
-    const somme = chiffres.reduce((s, d) => s + d, 0) + carry;
-    const pose = somme % 10;
-    const ret = Math.floor(somme / 10);
-    const detailCarry = carry > 0 ? ` (+ ${carry} retenue)` : "";
-    parts.push(
-      `${noms[col]} : ${chiffres.join(" + ")}${detailCarry} = ${somme}, je pose ${pose}${ret > 0 ? `, je retiens ${ret}` : ""}`
-    );
-    carry = ret;
-  }
-  if (carry > 0) parts.push(`il reste ${carry} a poser a gauche`);
-  return `${parts.join(" ; ")}. Total : ${answer}.`;
-}
-
-function correctionSoustractionPosee(a: number, b: number, answer: number): string {
-  return `Je soustrais colonne par colonne en partant des unites, avec emprunt si le chiffre du haut est plus petit. ${a} − ${b} = ${answer}.`;
-}
-
-function correctionMultiplicationPosee(a: number, b: number, answer: number): string {
-  const noms = ["unites", "dizaines", "centaines"];
-  const parts: string[] = [];
-  let carry = 0;
-  const da = digitsOf(a).reverse();
-  for (let i = 0; i < da.length; i++) {
-    const prod = da[i] * b + carry;
-    const pose = prod % 10;
-    const ret = Math.floor(prod / 10);
-    parts.push(
-      `${b} × ${da[i]} (${noms[i]})${carry > 0 ? ` + ${carry}` : ""} = ${prod}, je pose ${pose}${ret > 0 ? `, je retiens ${ret}` : ""}`
-    );
-    carry = ret;
-  }
-  if (carry > 0) parts.push(`je pose la retenue ${carry}`);
-  return `${parts.join(" ; ")}. Resultat : ${answer}.`;
-}
+// Corrections colonne par colonne : voir corrections.ts.
 
 function evenIn(rng: Rng, r: Range): number {
   const n = intBetween(rng, r.min, r.max);
   return n % 2 === 0 ? n : Math.min(n + 1, r.max % 2 === 0 ? r.max : r.max - 1);
-}
-
-function complementCorrection(n: number, cible: number, answer: number): string {
-  if (cible === 10) return `${n} pour aller a 10 : ${n} + ${answer} = 10.`;
-  if (cible === 100) {
-    if (n % 10 === 0) return `${n} et ${answer} font 100 (ce sont des dizaines entieres).`;
-    return `${n} + ${answer} = 100 : on complete d'abord a la dizaine, puis a 100.`;
-  }
-  return `${n} + ${answer} = ${cible} : on complete a ${cible}.`;
 }

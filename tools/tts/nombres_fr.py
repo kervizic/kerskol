@@ -67,6 +67,24 @@ def nombre_en_lettres(n: int) -> str:
     return mille if r == 0 else f"{mille} {_trois_chiffres(r)}"
 
 
+def grand_nombre_en_lettres(n: int) -> str:
+    """0..999 999 en toutes lettres. Sert au texte PRONONCE des corrections dont
+    le moteur lit mal les milliers ecrits en chiffres (« 7348 » dit « sept cent
+    trente-quarante-huit », ASR whisper + wav2vec2 du 05/12) et a l'ASR.
+    NE PAS utiliser dans toks() (parite stricte avec toks.ts : 0..10000)."""
+    if n < 0 or n > 999_999:
+        raise ValueError(f"hors plage 0..999999 : {n}")
+    if n < 1000:
+        return _trois_chiffres(n)
+    m, r = divmod(n, 1000)
+    # multiplicateur de « mille » : « quatre-vingt mille », « deux cent mille »
+    mot = _trois_chiffres(m)
+    if mot.endswith(("vingts", "cents")):
+        mot = mot[:-1]
+    mille = "mille" if m == 1 else f"{mot} mille"
+    return mille if r == 0 else f"{mille} {_trois_chiffres(r)}"
+
+
 # --- cles logiques (identiques cote front) --------------------------------- #
 def cle_nombre(n: int) -> str:
     return f"num:{n}"

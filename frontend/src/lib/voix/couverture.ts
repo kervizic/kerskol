@@ -6,7 +6,7 @@
 
 import { generateExercise, type ExCalcul, type Forme, type Support } from "../../domain/calcul/generator";
 import { correctionEnCles, enonceEnCles, fragmentsDeCorrection } from "./verbalize";
-import { sequenceJouable, type VoixManifest } from "./manifest";
+import { clipPourTexte, sequenceJouable, type VoixManifest } from "./manifest";
 import { nettoyer } from "./nettoyage";
 import { textesLus, MESSAGES_STATIQUES, type ChampKind } from "./textesExercice";
 
@@ -100,7 +100,8 @@ export function lisibiliteTexte(
     if (sequenceJouable(manifest, cles)) return { lisible: true, voie: "brique", cleTexte: cle };
   }
   // prose entiere (lecture la plus naturelle) : prioritaire des qu'elle existe.
-  if (textIndex.has(cle)) return { lisible: true, voie: "prose", cleTexte: cle };
+  if (textIndex.has(cle) || clipPourTexte(manifest, texte) !== null)
+    return { lisible: true, voie: "prose", cleTexte: cle };
   // correction / phrase (lecon) : a defaut de clip entier, assemblage de briques
   // (fragments + nombres + operateurs). Tout-ou-rien : jamais de lecture partielle.
   if (kind === "correction" || kind === "phrase") {
@@ -133,6 +134,7 @@ export interface CouvertureResult {
   // dedupes par cle, avec le texte a prononcer. Ne contient QUE les fragments qui
   // debloquent reellement une correction (aucun autre element manquant).
   fragmentsAGenerer: { cle: string; texte: string }[];
+  correctionsEnBriques: { texte: string; matiere: string }[];
 }
 
 function bump(b: BucketStat, champ: keyof BucketStat) { b[champ]++; }
@@ -176,6 +178,7 @@ export function mesurerCouverture(
   const proseAvecChiffres = new Set<string>();
   const briquesManquantes = new Set<string>();
   const fragmentsAGenerer = new Map<string, string>(); // frag:cle -> texte
+  const correctionsEnBriques = new Map<string, string>(); // texte nettoye -> matiere
   let nbExercices = 0;
 
   const traiter = (matiere: string, kind: ChampKind, texte: string) => {
@@ -190,6 +193,9 @@ export function mesurerCouverture(
     bump(mat, "total"); bump(kd, "total"); bump(global, "total");
 
     const { lisible, voie } = lisibiliteTexte(texte, kind, manifest, textIndex);
+    // Correction lue par ASSEMBLAGE de briques (pas de clip entier) : candidate
+    // a un clip prose (parole V2), qui sera alors prioritaire a la lecture.
+    if (lisible && voie === "brique" && kind === "correction") correctionsEnBriques.set(cle, matiere);
     if (lisible) {
       bump(mat, "lisibles"); bump(kd, "lisibles"); bump(global, "lisibles");
       return;
@@ -251,6 +257,7 @@ export function mesurerCouverture(
     proseAvecChiffres: [...proseAvecChiffres].sort(),
     briquesManquantes: [...briquesManquantes].sort(),
     fragmentsAGenerer: [...fragmentsAGenerer.entries()].sort().map(([cle, texte]) => ({ cle, texte })),
+    correctionsEnBriques: [...correctionsEnBriques.entries()].sort().map(([texte, matiere]) => ({ texte, matiere })),
   };
 }
 

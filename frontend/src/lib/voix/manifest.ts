@@ -93,6 +93,15 @@ import { nettoyer } from "./nettoyage";
 
 const idxCache = new WeakMap<VoixManifest, Map<string, string>>();
 
+// Texte nettoye SANS espace de milliers (« 1 000 m » -> « 1000 m »). Deux textes
+// affiches qui ne different que par cet espace ont le MEME texte prononce, donc
+// le MEME clip (un seul cid), mais clips[cid].text n'en garde qu'un (05/12 :
+// 3 corrections « 1 000 » muettes). Sert de 2e cle de recherche, jamais de 1re :
+// une correspondance exacte reste toujours prioritaire.
+export function cleSansEspaceMilliers(cle: string): string {
+  return cle.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, "$1");
+}
+
 function indexTextes(manifest: VoixManifest): Map<string, string> {
   let idx = idxCache.get(manifest);
   if (idx) return idx;
@@ -101,14 +110,28 @@ function indexTextes(manifest: VoixManifest): Map<string, string> {
     const cle = nettoyer(info.text);
     if (cle && !idx.has(cle)) idx.set(cle, id);
   }
+  // 2e passe : cles sans espace de milliers (n'ecrase jamais une cle exacte)
+  for (const [cle, id] of [...idx]) {
+    const souple = cleSansEspaceMilliers(cle);
+    if (!idx.has(souple)) idx.set(souple, id);
+  }
   idxCache.set(manifest, idx);
   return idx;
+}
+
+// Clip prose (cid) pour un texte affiche : texte exact, sinon meme texte sans
+// espace de milliers ; null si aucun.
+export function clipPourTexte(manifest: VoixManifest | null, texte: string): string | null {
+  if (!manifest) return null;
+  const idx = indexTextes(manifest);
+  const cle = nettoyer(texte);
+  return idx.get(cle) ?? idx.get(cleSansEspaceMilliers(cle)) ?? null;
 }
 
 // URL du clip prose pour un texte affiche, ou null si aucun clip ne correspond.
 export function urlPourTexte(manifest: VoixManifest | null, texte: string): string | null {
   if (!manifest) return null;
-  const id = indexTextes(manifest).get(nettoyer(texte));
+  const id = clipPourTexte(manifest, texte);
   return id ? `${AUDIO_BASE}/${manifest.voice}/${id}.mp3` : null;
 }
 

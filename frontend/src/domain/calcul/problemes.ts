@@ -23,6 +23,10 @@
 
 import { commenceParVoyelle, elide } from "../francais/elision";
 import { intBetween, pick, shuffle, type Rng } from "./rng";
+import {
+  correctionProblemeAddSub, correctionProblemeMultDiv, correctionComposer, correctionRendre, correctionComparer,
+  correctionDeuxEtapes, correctionMesureProduit, correctionMesureAjoutRetrait, correctionConversion,
+} from "./corrections";
 import type {
   BarCell,
   BarModel,
@@ -384,9 +388,7 @@ function buildAddSub(
     verif = { op: "add", a, b };
     v.n1 = a; v.n2 = b;
     barres = toutParties(cell(answer, false), [cell(a, true), cell(b, true)]);
-    correction = type === "ajout"
-      ? `J'ajoute : ${fmt(a)} + ${fmt(b)} = ${fmt(answer)}.`
-      : `Je réunis les deux quantités : ${fmt(a)} + ${fmt(b)} = ${fmt(answer)}.`;
+    correction = correctionProblemeAddSub(type, a, b, fmt);
   } else if (type === "retrait") {
     const a = intBetween(rng, Math.max(4, Math.floor(mag * 0.4)), mag);
     const b = intBetween(rng, 1, Math.max(1, a - 1));
@@ -394,7 +396,7 @@ function buildAddSub(
     verif = { op: "sub", a, b };
     v.n1 = a; v.n2 = b;
     barres = toutParties(cell(a, true), [cell(answer, false), cell(b, true)]);
-    correction = `Je retire : ${fmt(a)} − ${fmt(b)} = ${fmt(answer)}.`;
+    correction = correctionProblemeAddSub(type, a, b, fmt);
   } else if (type === "de_plus") {
     const a = intBetween(rng, lo, mag);
     const b = intBetween(rng, 1, Math.max(1, Math.floor(mag * 0.5)));
@@ -402,7 +404,7 @@ function buildAddSub(
     verif = { op: "add", a, b };
     v.n1 = a; v.n2 = b;
     barres = comparaison(cell(answer, false), cell(a, true), cell(b, true));
-    correction = `Quand il y a de plus, j'ajoute. ${fmt(a)} + ${fmt(b)} = ${fmt(answer)}.`;
+    correction = correctionProblemeAddSub(type, a, b, fmt);
   } else if (type === "de_moins") {
     const a = intBetween(rng, Math.max(4, Math.floor(mag * 0.4)), mag);
     const b = intBetween(rng, 1, Math.max(1, Math.min(a - 1, Math.floor(mag * 0.5))));
@@ -410,7 +412,7 @@ function buildAddSub(
     verif = { op: "sub", a, b };
     v.n1 = a; v.n2 = b;
     barres = comparaison(cell(a, true), cell(answer, false), cell(b, true));
-    correction = `Quand il y a de moins, je retire. ${fmt(a)} − ${fmt(b)} = ${fmt(answer)}.`;
+    correction = correctionProblemeAddSub(type, a, b, fmt);
   } else if (type === "etat_recu") {
     // avant + recu = total ; on cherche avant = total - recu.
     const total = intBetween(rng, Math.max(6, Math.floor(mag * 0.5)), mag);
@@ -419,7 +421,7 @@ function buildAddSub(
     verif = { op: "sub", a: total, b: recu };
     v.n1 = total; v.n2 = recu;
     barres = toutParties(cell(total, true), [cell(answer, false), cell(recu, true)]);
-    correction = `avant + ${fmt(recu)} = ${fmt(total)}, donc avant = ${fmt(total)} − ${fmt(recu)} = ${fmt(answer)}.`;
+    correction = correctionProblemeAddSub("etat_recu", total, recu, fmt);
   } else {
     // etat_don : avant = reste + donne.
     const reste = intBetween(rng, 1, Math.max(2, Math.floor(mag * 0.6)));
@@ -428,7 +430,7 @@ function buildAddSub(
     verif = { op: "add", a: reste, b: donne };
     v.n1 = reste; v.n2 = donne;
     barres = toutParties(cell(answer, false), [cell(reste, true), cell(donne, true)]);
-    correction = `au début = reste + donné : ${fmt(reste)} + ${fmt(donne)} = ${fmt(answer)}.`;
+    correction = correctionProblemeAddSub("etat_don", reste, donne, fmt);
   }
 
   return {
@@ -471,7 +473,7 @@ function buildMultDiv(
       cell(answer, false),
       Array.from({ length: Math.min(n, 10) }, () => cell(per, true))
     );
-    correction = `${fmt(n)} groupes de ${fmt(per)}, c'est ${fmt(n)} × ${fmt(per)} = ${fmt(answer)}.`;
+    correction = correctionProblemeMultDiv("groupement", n, per, fmt);
   } else if (type === "partage") {
     const divisor = pick(rng, tables);
     const quotient = intBetween(rng, 2, qmax);
@@ -483,7 +485,7 @@ function buildMultDiv(
       cell(total, true),
       Array.from({ length: Math.min(divisor, 10) }, () => cell(quotient, false))
     );
-    correction = `Je partage ${fmt(total)} en ${fmt(divisor)} parts égales : ${fmt(total)} ÷ ${fmt(divisor)} = ${fmt(quotient)}.`;
+    correction = correctionProblemeMultDiv("partage", total, divisor, fmt);
   } else if (type === "quotition") {
     // Division SENS GROUPEMENT : on connait le contenu d'un paquet (per) et le
     // total ; la reponse est le NOMBRE de paquets. Division exacte (reste 0).
@@ -497,7 +499,7 @@ function buildMultDiv(
       cell(total, true),
       Array.from({ length: Math.min(groups, 10) }, () => cell(per, false))
     );
-    correction = `Je cherche combien de paquets de ${fmt(per)} dans ${fmt(total)} : ${fmt(total)} ÷ ${fmt(per)} = ${fmt(groups)} paquets.`;
+    correction = correctionProblemeMultDiv("quotition", total, per, fmt);
   } else {
     // fois_plus
     const a = intBetween(rng, 2, Math.min(10, qmax));
@@ -509,7 +511,7 @@ function buildMultDiv(
       cell(answer, false),
       Array.from({ length: Math.min(times, 10) }, () => cell(a, true))
     );
-    correction = `${fmt(times)} fois plus que ${fmt(a)} : ${fmt(a)} × ${fmt(times)} = ${fmt(answer)}.`;
+    correction = correctionProblemeMultDiv("fois_plus", a, times, fmt);
   }
 
   return {
@@ -561,7 +563,7 @@ function buildMonnaie(
       prompt: renderGabarit(rng, comp, type, v),
       answer: target,
       verif: { op: "val", a: target, b: 0 },
-      correction: `Il faut composer exactement ${euro(target)}. ${decomposeHint(target)}`,
+      correction: correctionComposer(target, euro),
     };
   }
 
@@ -582,7 +584,7 @@ function buildMonnaie(
       answer: rendu,
       verif: { op: "sub", a: paid, b: price },
       barres,
-      correction: `On paie ${fmt(paid)} € pour ${fmt(price)} €. On rend ${fmt(paid)} − ${fmt(price)} = ${fmt(rendu)} €.`,
+      correction: correctionRendre(paid, price, fmt),
     };
   }
 
@@ -591,7 +593,6 @@ function buildMonnaie(
   let y = intBetween(rng, 2, Math.max(4, mag));
   if (rng() < 0.2) y = x; // parfois egaux
   const answer = x < y ? 0 : x === y ? 1 : 2;
-  const signe = answer === 0 ? "<" : answer === 1 ? "=" : ">";
   v.px = `${fmt(x)} €`;
   v.py = `${fmt(y)} €`;
   return {
@@ -600,7 +601,7 @@ function buildMonnaie(
     prompt: renderGabarit(rng, comp, type, v),
     answer,
     verif: { op: "cmp", a: x, b: y },
-    correction: `${fmt(x)} € ${signe} ${fmt(y)} €.`,
+    correction: correctionComparer(x, y, "€"),
   };
 }
 
@@ -610,19 +611,6 @@ function roundPaid(price: number): number {
     if (b > price) return b;
   }
   return Math.ceil(price / 100) * 100 + 100;
-}
-// Decomposition gloutonne pour la correction (aide a composer).
-function decomposeHint(target: number): string {
-  const units = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10];
-  let rest = target;
-  const parts: string[] = [];
-  for (const u of units) {
-    while (rest >= u) {
-      parts.push(euro(u));
-      rest -= u;
-    }
-  }
-  return parts.length > 0 ? `Par exemple : ${parts.join(" + ")}.` : "";
 }
 
 // --------------------------- DEUX_ETAPES ----------------------------------
@@ -662,7 +650,7 @@ function buildDeuxEtapes(
       cell(r1, false, `${fmt(n)}×${fmt(per)}`),
       Array.from({ length: Math.min(n, 10) }, () => cell(per, true))
     );
-    correction = `D'abord ${fmt(n)} × ${fmt(per)} = ${fmt(r1)}. Ensuite ${fmt(r1)} ${op2 === "add" ? "+" : "−"} ${fmt(c)} = ${fmt(answer)}.`;
+    correction = correctionDeuxEtapes(type, n, per, c, fmt);
   } else if (type === "mul_rsub") {
     // Rendu sur plusieurs articles : n articles a p € payes avec c € ->
     // rendu = c - n×p (euros entiers, rendu >= 0).
@@ -677,7 +665,7 @@ function buildDeuxEtapes(
       cell(r1, true, `${fmt(n)}×${fmt(per)}`),
       cell(answer, false),
     ]);
-    correction = `D'abord le prix : ${fmt(n)} × ${fmt(per)} = ${fmt(r1)} €. On rend ${fmt(c)} − ${fmt(r1)} = ${fmt(answer)} €.`;
+    correction = correctionDeuxEtapes("mul_rsub", n, per, c, fmt);
   } else if (type === "add_rsub") {
     // « Il reste combien » apres deux achats : avec c €, on depense a € puis
     // b € -> reste = c - (a + b) (euros entiers, reste >= 0).
@@ -696,7 +684,7 @@ function buildDeuxEtapes(
       cell(b, true, `${fmt(b)} €`),
       cell(answer, false),
     ]);
-    correction = `D'abord le total dépensé : ${fmt(a)} + ${fmt(b)} = ${fmt(r1)} €. Il reste ${fmt(c)} − ${fmt(r1)} = ${fmt(answer)} €.`;
+    correction = correctionDeuxEtapes("add_rsub", a, b, c, fmt);
   } else if (type === "add_div") {
     const divisor = pick(rng, tables);
     const quotient = intBetween(rng, 2, Number(p.qmax ?? 10));
@@ -709,7 +697,7 @@ function buildDeuxEtapes(
     verif = { op: "add", a, b, op2: "div", c };
     v.n1 = a; v.n2 = b;
     barres = toutParties(cell(r1, false), [cell(a, true), cell(b, true)]);
-    correction = `D'abord ${fmt(a)} + ${fmt(b)} = ${fmt(r1)}. Ensuite ${fmt(r1)} ÷ ${fmt(c)} = ${fmt(answer)}.`;
+    correction = correctionDeuxEtapes("add_div", a, b, c, fmt);
   } else {
     // add_sub : (a + b) - c
     const a = intBetween(rng, 2, mag);
@@ -720,7 +708,7 @@ function buildDeuxEtapes(
     verif = { op: "add", a, b, op2: "sub", c };
     v.n1 = a; v.n2 = b;
     barres = toutParties(cell(r1, false), [cell(a, true), cell(b, true)]);
-    correction = `D'abord ${fmt(a)} + ${fmt(b)} = ${fmt(r1)}. Ensuite ${fmt(r1)} − ${fmt(c)} = ${fmt(answer)}.`;
+    correction = correctionDeuxEtapes("add_sub", a, b, c, fmt);
   }
 
   // Le texte lit `c` via cFrom : on l'attache a v sans l'exposer comme reponse.
@@ -798,7 +786,7 @@ function genererMesure(rng: Rng, grandeur: Grandeur, structure: string, hero: st
     return {
       structure, v, answer,
       verif: { op: "mul", a: n, b: per },
-      correction: `Je multiplie : ${fmt(n)} × ${fmt(per)} = ${fmt(answer)} ${unite}.`,
+      correction: correctionMesureProduit(n, per, unite, fmt),
       pieges: [{ answer: n + per, type: "MAUVAISE_OP" }],
     };
   }
@@ -811,7 +799,7 @@ function genererMesure(rng: Rng, grandeur: Grandeur, structure: string, hero: st
     return {
       structure, v, answer,
       verif: { op: "val", a: answer, b: 0 },
-      correction: `${c.conv}, donc ${fmt(n)} ${c.grand} = ${fmt(n)} × ${fmt(c.facteur)} = ${fmt(answer)} ${c.petit}.`,
+      correction: correctionConversion(n, c.grand, c.petit, c.facteur, fmt),
       pieges: [
         { answer: n, type: "OUBLI_CONVERSION" },
         { answer: n * c.faux, type: "MAUVAISE_UNITE" },
@@ -832,7 +820,7 @@ function genererMesure(rng: Rng, grandeur: Grandeur, structure: string, hero: st
     return {
       structure, v, answer,
       verif: { op: "sub", a, b },
-      correction: `${c.conv}, donc ${fmt(g)} ${c.grand} = ${fmt(a)} ${c.petit}. Puis ${fmt(a)} − ${fmt(b)} = ${fmt(answer)} ${c.petit}.`,
+      correction: correctionMesureAjoutRetrait(g, c.grand, c.petit, c.facteur, b, false, fmt),
       pieges: [{ answer: a + b, type: "MAUVAISE_OP" }],
     };
   }
@@ -841,7 +829,7 @@ function genererMesure(rng: Rng, grandeur: Grandeur, structure: string, hero: st
   return {
     structure, v, answer,
     verif: { op: "add", a, b },
-    correction: `${c.conv}, donc ${fmt(g)} ${c.grand} = ${fmt(a)} ${c.petit}. Puis ${fmt(a)} + ${fmt(b)} = ${fmt(answer)} ${c.petit}.`,
+    correction: correctionMesureAjoutRetrait(g, c.grand, c.petit, c.facteur, b, true, fmt),
     pieges: [
       { answer: g + b, type: "OUBLI_CONVERSION" },
       { answer: a - b, type: "MAUVAISE_OP" },
