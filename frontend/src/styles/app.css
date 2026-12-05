@@ -1235,3 +1235,8 @@ button.kk-don__picto-row { cursor: pointer; }
 }
 .kk-public__footer { padding: 0 var(--kk-gutter) var(--kk-space-4); }
 .kk-public__footer .kk-legal { margin-top: 0; }
+
+/* --------------------- Etat vide du kit (audit final B4) ------------------ */
+.kk-empty { max-width: 40ch; margin: 0 auto; }
+.kk-empty__title { margin: 0; font-weight: 700; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--kk-text); }
+.kk-empty__text { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: pretty; }

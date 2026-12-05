@@ -14,7 +14,7 @@ import { ScrollText, Clock } from "lucide-react";
 import Parcours from "../components/Parcours";
 import Frise from "../components/Frise";
 import { ParcoursListe } from "../components/ParcoursListe";
-import { KkButton, Page } from "@/components/kit";
+import { EmptyState, KkButton, Page, ScreenHeader } from "@/components/kit";
 import {
   PARCOURS_HISTOIRE,
   itemsParcoursTousQm,
@@ -166,7 +166,24 @@ export function Histoire({ profil, onExit }: { profil: Profil; onExit: () => voi
   if (voirFrise) {
     return (
       <Page width="reading">
-        <Frise cartes={cartesPlacees} titre="Ma frise du temps" onContinuer={() => setVoirFrise(false)} />
+        <ScreenHeader
+          onBack={() => setVoirFrise(false)}
+          backLabel="Retour aux chapitres"
+          title="Ma frise du temps"
+          subtitle={cartesPlacees.length > 0 ? "Tes cartes, de la plus ancienne à la plus récente." : undefined}
+        />
+        {cartesPlacees.length === 0 ? (
+          <EmptyState
+            title="Ta frise est encore vide"
+            actionLabel="Choisir un chapitre"
+            actionIcon={ScrollText}
+            onAction={() => setVoirFrise(false)}
+          >
+            Fais un chapitre d'Histoire pour gagner tes premières cartes&nbsp;!
+          </EmptyState>
+        ) : (
+          <Frise cartes={cartesPlacees} />
+        )}
       </Page>
     );
   }

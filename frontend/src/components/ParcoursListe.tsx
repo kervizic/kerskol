@@ -5,8 +5,7 @@
 import { typoAffichage } from "@/lib/typo";
 import type { ReactNode } from "react";
 import { Check, ChevronRight, type LucideIcon } from "lucide-react";
-import { CardGrid, Page, ScreenHeader } from "@/components/kit";
-import { Mascotte } from "./Mascotte";
+import { CardGrid, EmptyState, Page, ScreenHeader } from "@/components/kit";
 
 export interface ChapitreResume {
   cle: string;
@@ -84,10 +83,9 @@ export function ParcoursListe<C extends ChapitreResume>({
       />
       {actions}
       {chapitres.length === 0 ? (
-        <div className="kk-parcours-vide">
-          <Mascotte expression="lecture" taille={112} decorative />
-          <p>Il n'y a pas encore de chapitre ici. Reviens plus tard&nbsp;!</p>
-        </div>
+        <EmptyState>
+          Il n'y a pas encore de chapitre ici. Reviens plus tard&nbsp;!
+        </EmptyState>
       ) : (
         groupes.map((g) => (
           <section key={g.theme || "tous"} className="kk-parcours-groupe" aria-label={g.theme || undefined}>

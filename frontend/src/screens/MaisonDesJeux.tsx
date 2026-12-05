@@ -306,6 +306,7 @@ export function MaisonDesJeux({ profil, onExit }: { profil: Profil; onExit: () =
           {compteur}
         </header>
         <main className="kk-container kk-jeux-plateau" style={{ maxWidth: 520 }}>
+          <h1 className="sr-only">Relie les fruits</h1>
           <RelieLesFruits grille={grille} profil={profil} onTermine={(r) => void onTermine(r)} />
         </main>
       </div>

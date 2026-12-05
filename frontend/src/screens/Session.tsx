@@ -2086,6 +2086,7 @@ export function Session({
       </header>
 
       <main className="kk-seance__main">
+        <h1 className="sr-only">Séance d'exercices</h1>
         {ex.saisie === "dictee" ? (
           <DicteeDetective
             key={ex.key}

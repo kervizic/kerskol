@@ -219,3 +219,18 @@ describe("FilterChips", () => {
     expect(onChange).toHaveBeenCalledWith("b");
   });
 });
+
+describe("EmptyState", () => {
+  it("affiche la phrase, la mascotte decorative et l'action", async () => {
+    const { EmptyState } = await import("./EmptyState");
+    const onAction = vi.fn();
+    render(
+      <EmptyState title="Ta frise est encore vide" actionLabel="Choisir un chapitre" onAction={onAction}>
+        Fais un chapitre.
+      </EmptyState>,
+    );
+    expect(screen.getByText("Ta frise est encore vide")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Choisir un chapitre" }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+  });
+});

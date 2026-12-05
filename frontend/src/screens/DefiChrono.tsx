@@ -389,6 +389,7 @@ export function DefiChrono({
       </header>
 
       <main className="kk-seance__main">
+        <h1 className="sr-only">Défi chrono</h1>
         {paused ? (
           <div className="kk-seance-end kk-defi-pause">
             <Mascotte expression="fatiguee" taille={112} className="kk-mascotte--centre" decorative />
