@@ -193,3 +193,53 @@ Correction de prononciation = graphie phonétique dans `texte_lu` **uniquement**
 texte affiché, à consigner ici.
 
 - (aucune pour l'instant)
+
+## 12. Corrections de maths « pourquoi » : fabrication des sons (03/12)
+
+Branche `voix-parole-v2-pilote`. 1 518 clips (liste `tools/tts/data/cles_corrections_v2.txt`),
+voix `c1s33-v1`, une étape par phrase + 0,55 s de silence, règle V2 activée par
+`KERSKOL_PAROLE_V2`. Ordre : les 70 clés du pilote (1 par style), puis le reste.
+Les phrases qui reviennent (« On double. », « Unités. »…) sont fabriquées une
+seule fois puis réutilisées (cache `C:\kerskol-tts\sortie_corrections_v2\phrases_cache`) :
+4 410 phrases uniques pour 8 108 phrases dites.
+
+**Étape 1 - génération** (depuis le Mac ; le compte ssh de manu-win ne peut pas
+lancer de process qui survit au ssh, d'où la boucle côté Mac, qui relance seule
+si la connexion tombe ; le Mac doit rester allumé et en ligne) :
+```
+nohup bash tools/tts/gen_corrections_v2.sh >/dev/null 2>&1 &   # lancer / relancer (refuse si déjà en cours)
+bash tools/tts/gen_corrections_v2.sh --etat                     # avancement : fait N/1518, cadence, fin estimée
+```
+Journaux : `~/Library/Logs/kerskol_gen_corrections_v2.log` (Mac),
+`C:\kerskol-tts\gen_corrections_v2.log` (clip par clip), sons dans
+`C:\kerskol-tts\sortie_corrections_v2\c1s33-v1\`. Reprenable à tout moment
+(clips déjà faits sautés).
+
+**Étape 2 - contrôle puis mise en prod** (`tools/tts/apres_corrections_v2.sh`,
+s'arrête à la première erreur, reprenable) :
+```
+nohup bash tools/tts/apres_corrections_v2.sh >/dev/null 2>&1 &                # ASR + nouvelles graines + liste des refus, RIEN en prod
+nohup bash tools/tts/apres_corrections_v2.sh --deployer >/dev/null 2>&1 &     # idem PUIS fusion main, sons, front, vérifs
+```
+1. contrôle ASR de tous les clips (whisper small, CPU, `venv_asr`, lots de 150) ;
+2. clips refusés : nouvelle graine (4321, 2025, 777 ; 3 essais max) ;
+3. liste finale des refus : `tools/tts/data/cles_corrections_v2_refusees.txt` ;
+4. avec `--deployer` seulement : fusion dans main (tests front avant push),
+   `deploy_lot.py` (mp3 avant manifest, Tailscale), `backup.sh` + `deploy.sh`,
+   `verif_fichiers`, manifests local = VPS = servi, `version.json`, puis liste de
+   tolérance « sans voix » du garde-fou réduite aux seuls refus. S'il reste des
+   refus, `--deployer` s'arrête sauf avec `--malgre-refus`.
+
+Journal : `~/Library/Logs/kerskol_apres_corrections_v2.log`.
+
+**Milliers en lettres (option A, 05/12).** Le moteur saute souvent « mille »
+quand il lit un nombre écrit en chiffres (7348 dit « sept cent trente-quarante-huit »).
+Pour TOUTES les corrections V2, `parle_maths.parler_v2` écrit donc les nombres
+de 1 000 à 999 999 en lettres dans le texte PRONONCÉ (l'écran ne change pas ;
+sans nombre ≥ 1000 le texte, donc le son, est strictement inchangé). 344
+corrections concernées (liste informative `tools/tts/data/cles_milliers_option_a.txt`).
+Tests : `test_parle_maths.TestOptionAMilliers`.
+Deux textes affichés qui ne diffèrent que par l'espace des milliers (« 1 000 m » /
+« 1000 m ») ont le même texte prononcé, donc UN seul clip ; le front
+(`manifest.ts`, `clipPourTexte`) retrouve ce clip en ignorant cet espace si le
+texte exact est absent (sinon 3 corrections restaient muettes).

@@ -16,6 +16,9 @@
 
 import { intBetween, pick, shuffle, type Rng } from "./rng";
 import type { Base, ExCalcul, GeneratedExercise, QcmOption } from "./generator";
+import {
+  correctionFractionNommer, correctionFractionColorier, correctionFractionComparer1, correctionFractionQuantite,
+} from "./corrections";
 
 type Shape = "disque" | "rectangle" | "bande";
 const SHAPES: Shape[] = ["disque", "rectangle", "bande"];
@@ -71,7 +74,7 @@ export function buildFraction(src: ExCalcul, rng: Rng, base: Base): GeneratedExe
     const num = intBetween(rng, 1, den - 1);
     const shape = pick(rng, SHAPES);
     const code = fracCode(num, den);
-    const correction = `La figure est partagée en ${den} parts égales, ${num} ${num > 1 ? "sont" : "est"} coloriée${num > 1 ? "s" : ""} : c'est ${num}/${den}.`;
+    const correction = correctionFractionNommer(num, den);
     if (base.niveau <= 1) {
       return {
         ...base,
@@ -107,7 +110,7 @@ export function buildFraction(src: ExCalcul, rng: Rng, base: Base): GeneratedExe
       prompt: `Colorie ${num}/${den} de la figure (touche les parts).`,
       answer: num,
       verif: { op: "val", a: num, b: 0 },
-      correction: `${num}/${den} : on colorie ${num} part${num > 1 ? "s" : ""} sur ${den}.`,
+      correction: correctionFractionColorier(num, den),
     };
   }
 
@@ -116,7 +119,6 @@ export function buildFraction(src: ExCalcul, rng: Rng, base: Base): GeneratedExe
     const den = pick(rng, dens);
     const num = intBetween(rng, 1, den + 2); // parfois > 1
     const answer = num < den ? 0 : num === den ? 1 : 2;
-    const mot = answer === 0 ? "plus petite que 1" : answer === 1 ? "égale à 1" : "plus grande que 1";
     return {
       ...base,
       saisie: "compare",
@@ -124,7 +126,7 @@ export function buildFraction(src: ExCalcul, rng: Rng, base: Base): GeneratedExe
       prompt: `Compare la fraction ${num}/${den} à 1.`,
       answer,
       verif: { op: "cmp", a: num, b: den },
-      correction: `1 = ${den}/${den}. Comme ${num} ${answer === 0 ? "<" : answer === 1 ? "=" : ">"} ${den}, ${num}/${den} est ${mot}.`,
+      correction: correctionFractionComparer1(num, den),
     };
   }
 
@@ -260,7 +262,7 @@ export function buildFraction(src: ExCalcul, rng: Rng, base: Base): GeneratedExe
         prompt: `Combien font ${ARTICLE_DE[den] ?? `1/${den} de`} ${quantite} ? [q]`,
         answer: k,
         verif: { op: "div", a: quantite, b: den },
-        correction: `${ARTICLE_DE[den] ?? `1/${den} de`} ${quantite}, c'est ${quantite} ÷ ${den} = ${k}.`,
+        correction: correctionFractionQuantite(ARTICLE_DE[den] ?? `1/${den} de`, den, quantite),
       };
     }
     const answer = num * k;
@@ -282,6 +284,6 @@ export function buildFraction(src: ExCalcul, rng: Rng, base: Base): GeneratedExe
     prompt: `Combien font ${ARTICLE_DE[den] ?? `1/${den} de`} ${quantite} ? [q]`,
     answer: k,
     verif: { op: "div", a: quantite, b: den },
-    correction: `${ARTICLE_DE[den] ?? `1/${den} de`} ${quantite}, c'est ${quantite} ÷ ${den} = ${k}.`,
+    correction: correctionFractionQuantite(ARTICLE_DE[den] ?? `1/${den} de`, den, quantite),
   };
 }
