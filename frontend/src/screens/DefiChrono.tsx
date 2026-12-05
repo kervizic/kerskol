@@ -20,6 +20,7 @@ import {
   type DefiResult,
   type ReponseInsert,
 } from "../lib/api";
+import { CLASSE_ENONCE, classeEnonce } from "../lib/enonce";
 import { enqueueReponse } from "../lib/reponseQueue";
 import {
   buildDefiExercise,
@@ -463,7 +464,7 @@ function PromptView({ prompt, val }: { prompt: string; val: string }) {
   if (prompt.includes("[q]") || prompt.includes("[r]")) {
     const parts = prompt.split(/(\[q\]|\[r\])/).filter((p) => p !== "");
     return (
-      <div className="kk-enonce kk-eq" aria-live="polite">
+      <div className={`${CLASSE_ENONCE} kk-eq`} aria-live="polite">
         {parts.map((p, i) =>
           p === "[q]" || p === "[r]" ? (
             <span key={i} className="kk-answer__box kk-eq__box kk-answer__box--active">{val || "?"}</span>
@@ -476,7 +477,7 @@ function PromptView({ prompt, val }: { prompt: string; val: string }) {
   }
   return (
     <>
-      <div className="kk-enonce" aria-live="polite">{prompt}</div>
+      <div className={classeEnonce(prompt)} aria-live="polite">{prompt}</div>
       <div className="kk-answer">
         <span className="kk-answer__box kk-answer__box--active">{val || "?"}</span>
       </div>

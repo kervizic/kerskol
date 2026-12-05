@@ -16,6 +16,7 @@ import { Check } from "lucide-react";
 import type { DonRender, DonTable, DonBars, DonPicto } from "../domain/donnees/donnees";
 import { imagePourSymbole } from "../domain/images";
 import { comparerDonnees } from "../domain/donnees/donnees";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   item: DonRender;
@@ -310,7 +311,7 @@ export default function Donnees({ item, onSoumettre, onContinuer }: Props) {
 
   return (
     <div className="kk-stack kk-geo kk-don">
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {/* Representation */}
       {fig.kind === "table" && (

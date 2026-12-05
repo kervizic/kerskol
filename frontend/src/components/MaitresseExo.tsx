@@ -25,6 +25,7 @@ import {
 } from "../domain/francais/maitresse";
 import { diagnostiquerMot } from "../domain/diagnostic/maitresse";
 import { makeRng, hashSeed, pick, chance, shuffle } from "../domain/calcul/rng";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 export interface MaitresseSubmit {
   op: "mmots" | "mtrou" | "mdictee";
@@ -114,7 +115,7 @@ function buildPlan(bank: MaitresseListe[], competence: string, niveau: number, e
 // Rend une phrase a trou : les tokens, le trou (null) affiche par des tirets.
 function PhraseTrou({ tokens }: { tokens: (string | null)[] }) {
   return (
-    <p className="kk-lead" style={{ textAlign: "center", lineHeight: 2 }}>
+    <p className="kk-lecture__p" style={{ textAlign: "center", lineHeight: 2 }}>
       {tokens.map((t, i) => (
         <span key={i}>
           {t === null ? <span className="kk-maitresse__trou" aria-label="mot caché">______</span> : t}{" "}
@@ -240,7 +241,7 @@ export default function MaitresseExo({ bank, competence, niveau, exKey, indice, 
         </div>
       )}
 
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>{consigne}</p>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{consigne}</p>
 
       {/* Indice (niveaux 1 et 2). */}
       {indice && !res && (

@@ -24,6 +24,7 @@ import {
 } from "../domain/francais/dictee";
 import { choisirTexteDictee, type ContexteDictee } from "../domain/francais/selection-dictee";
 import { messageErreur, messageFausseAlerte, messageBilan } from "../domain/diagnostic/dictee";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   niveau: number;
@@ -149,7 +150,7 @@ export default function DicteeDetective({ niveau, bank, ctx, onSoumettre, onCont
 
   return (
     <div className="kk-stack kk-dictee">
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>
         <Search size={18} aria-hidden="true" />{" "}
         {annonce
           ? `Trouve ${texte.nbErreurs > 1 ? `les ${texte.nbErreurs} mots piégés` : "le mot piégé"}`

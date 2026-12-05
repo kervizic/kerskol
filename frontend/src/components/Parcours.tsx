@@ -16,6 +16,7 @@ import type { ParcoursChapitre, FriseCarte } from "../domain/histoire/parcours";
 import type { QmScene } from "../domain/qm/types";
 import QuestionnerLeMonde from "./QuestionnerLeMonde";
 import Frise from "./Frise";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 type Verdict = { correct: boolean } | null;
 
@@ -140,7 +141,7 @@ function JeRetiensView({
 
   return (
     <div className="kk-stack">
-      <p className="kk-lead" style={{ textAlign: "center", margin: 0 }}>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: 0 }}>
         <ScrollText size={18} aria-hidden="true" /> Complète le résumé avec les bons mots.
       </p>
       <div className="kk-support" style={{ lineHeight: 2 }}>

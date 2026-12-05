@@ -23,6 +23,7 @@ import type {
 } from "../domain/geometrie/geometrie";
 import { canonCells, comparerGeometrie, simulerProgramme, SOLIDES_3D } from "../domain/geometrie/geometrie";
 import { illustrationPourCle } from "../domain/images";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   item: GeoRender;
@@ -831,7 +832,7 @@ export default function Geometrie({ item, onSoumettre, onContinuer }: Props) {
 
   return (
     <div className="kk-stack kk-geo">
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {/* Illustration libre de droit (objet du quotidien) : purement pedagogique,
           elle montre l'OBJET nomme dans la consigne, jamais le nom du solide

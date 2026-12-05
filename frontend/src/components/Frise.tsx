@@ -14,6 +14,7 @@ import { Fragment, useState } from "react";
 import { Check, Plus } from "lucide-react";
 import type { FriseCarte, Periode } from "../domain/histoire/parcours";
 import { FriseIcone } from "./FriseIcone";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   // Cartes deja placees. Le parent les fournit TRIEES chronologiquement.
@@ -173,7 +174,7 @@ export default function Frise({ cartes, aPlacer, onPlacer, onContinuer, titre }:
           correctement posee). */}
       {placement && !res && aPlacer && (
         <div className="kk-stack" style={{ alignItems: "center" }}>
-          <p className="kk-lead" style={{ textAlign: "center", margin: 0 }}>
+          <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: 0 }}>
             Place cette carte au bon endroit sur ta frise :
           </p>
           <div className="kk-frise__aplacer"

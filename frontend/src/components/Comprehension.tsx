@@ -18,6 +18,7 @@ import { Check, Lightbulb } from "lucide-react";
 import type { CompRender } from "../domain/francais/comprehension";
 import { comparerComprehension, SEP_ORDRE } from "../domain/francais/comprehension";
 import RemiseEnOrdre from "./RemiseEnOrdre";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   item: CompRender;
@@ -205,7 +206,7 @@ export default function Comprehension({ item, indice, onSoumettre, onContinuer }
       )}
 
       {/* Question (consigne). */}
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {/* Indice (niveaux 1 et 2 uniquement) : aide SANS donner la reponse. */}
       {indice && !res && (

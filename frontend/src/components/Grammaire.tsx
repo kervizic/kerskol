@@ -14,6 +14,7 @@ import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import type { GramRender } from "../domain/francais/grammaire";
 import { comparerGrammaire } from "../domain/francais/grammaire";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   item: GramRender;
@@ -66,7 +67,7 @@ export default function Grammaire({ item, onSoumettre, onContinuer }: Props) {
 
   return (
     <div className="kk-stack kk-grammaire">
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>
         {item.consigne}
       </p>
 

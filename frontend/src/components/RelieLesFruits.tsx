@@ -25,6 +25,7 @@ import { IMAGES } from "../domain/images";
 import { SpeakerButton } from "./SpeakerButton";
 import { useVoix } from "../lib/voix/useVoix";
 import type { Profil } from "../lib/types";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 const CONSIGNE = "Relie les fruits pareils ! Remplis toutes les cases.";
 
@@ -182,7 +183,7 @@ export function RelieLesFruits({ grille, profil, onTermine }: Props) {
   return (
     <div className="kk-relie">
       <div className="kk-relie__consigne">
-        <p className="kk-lead" style={{ margin: 0 }}>{CONSIGNE}</p>
+        <p className={CLASSE_ENONCE_PHRASE} style={{ margin: 0 }}>{CONSIGNE}</p>
         <SpeakerButton
           onClick={() => voix.direEnonce(CONSIGNE)}
           disponible={voix.disponible}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { typoAffichage } from "../lib/typo";
+import { CLASSE_ENONCE, classeEnonce } from "../lib/enonce";
 import { Check, Clock, Grid3x3, Info, Keyboard, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
 import { IconButton, IconToolbar, KkButton } from "@/components/kit";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -592,7 +593,7 @@ function EquationView({
     return (
       <>
         {illusImg}
-        <div className="kk-enonce" aria-live="polite">
+        <div className={classeEnonce(prompt)} aria-live="polite">
           {prompt}
         </div>
       </>
@@ -602,7 +603,7 @@ function EquationView({
   return (
     <>
     {illusImg}
-    <div className="kk-enonce kk-eq" aria-live="polite">
+    <div className={`${CLASSE_ENONCE} kk-eq`} aria-live="polite">
       {parts.map((p, i) => {
         if (p === "[q]" || p === "[r]") {
           const slot: 1 | 2 = p === "[r]" ? 2 : 1;
@@ -2168,7 +2169,7 @@ export function Session({
           />
         ) : ex.saisie === "potence" && ex.potenceData ? (
           <>
-            <div className="kk-enonce" aria-live="polite">{typoAffichage(ex.prompt)}</div>
+            <div className={classeEnonce(ex.prompt)} aria-live="polite">{typoAffichage(ex.prompt)}</div>
             <PotenceView
               data={ex.potenceData}
               f1={f1}

@@ -17,6 +17,7 @@ import type { QmRender, QmScene, QmSceneEl } from "../domain/qm/types";
 import { comparerQm } from "../domain/qm/types";
 import { illustrationPourCle } from "../domain/images";
 import RemiseEnOrdre from "./RemiseEnOrdre";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 interface Props {
   item: QmRender;
@@ -170,7 +171,7 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
 
   return (
     <div className="kk-stack kk-geo kk-qm">
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {illus && (
         <img

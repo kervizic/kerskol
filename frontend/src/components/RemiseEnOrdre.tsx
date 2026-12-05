@@ -34,6 +34,7 @@ import { LayoutGroup, motion } from "motion/react";
 import { spring } from "@/lib/springs";
 import { SpeakerButton } from "./SpeakerButton";
 import { pictoImageSrc, pictoPourEtiquette } from "../domain/pictos";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 // Picto d'une etiquette : emoji systeme ou image Fluent (decoratif : le texte
 // de l'etiquette porte le sens, d'ou aria-hidden / alt vide).
@@ -348,7 +349,7 @@ export default function RemiseEnOrdre({
     <LayoutGroup>
     <div className={`kk-stack kk-ord kk-ord--${variante}`} data-demo={demo ? "1" : undefined}>
       <div className="kk-ord__consigne">
-        <p className="kk-lead" style={{ textAlign: "center", margin: 0 }}>
+        <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: 0 }}>
           {consigne}
         </p>
         {voix?.disponible && (

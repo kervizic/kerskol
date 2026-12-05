@@ -24,6 +24,7 @@ import {
 } from "../domain/francais/ecriture";
 import { normaliserMot } from "../domain/francais/dictee";
 import RemiseEnOrdre from "./RemiseEnOrdre";
+import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
 
 export interface EcrRender {
   cle: string;
@@ -138,7 +139,7 @@ export default function Ecriture({ item, indice, onSoumettre, onContinuer }: Pro
   return (
     <div className="kk-stack kk-lecture">
       {/* Consigne. */}
-      <p className="kk-lead" style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
+      <p className={CLASSE_ENONCE_PHRASE} style={{ textAlign: "center", margin: "0 auto" }}>{item.consigne}</p>
 
       {/* COPIE : le modèle à recopier (masquable en copie différée). */}
       {item.format === "copie" && item.modele && (
