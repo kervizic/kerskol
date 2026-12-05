@@ -9,6 +9,10 @@
 let ctx: AudioContext | null = null;
 let seq = 0; // jeton d'invalidation (coupe une séquence en cours)
 const bufferCache = new Map<string, AudioBuffer>();
+// Sources programmees de la sequence en cours : stopSequence() les ARRETE
+// vraiment (avant, seul le jeton changeait et la fin d'un enonce de maths
+// pouvait se superposer a l'exercice suivant).
+let sources: AudioBufferSourceNode[] = [];
 
 function getCtx(): AudioContext | null {
   try {
@@ -26,6 +30,22 @@ function getCtx(): AudioContext | null {
 
 export function webAudioDisponible(): boolean {
   return getCtx() != null;
+}
+
+// Deverrouillage iOS : a appeler DANS un geste. Reprend le contexte et joue un
+// tampon muet d'un echantillon (technique standard, aucun fichier son).
+export function deverrouillerWebAudio(): void {
+  const c = getCtx();
+  if (!c) return;
+  try {
+    const buf = c.createBuffer(1, 1, 22050);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.connect(c.destination);
+    src.start(0);
+  } catch {
+    /* ignore */
+  }
 }
 
 async function charger(url: string): Promise<AudioBuffer | null> {
@@ -47,6 +67,14 @@ async function charger(url: string): Promise<AudioBuffer | null> {
 
 export function stopSequence(): void {
   seq++;
+  for (const s of sources) {
+    try {
+      s.stop();
+    } catch {
+      /* deja arretee */
+    }
+  }
+  sources = [];
 }
 
 // Joue des briques bout à bout (gap 0), fondu de `fadeMs` sur chaque. Les buffers
@@ -75,10 +103,12 @@ export async function jouerBriques(urls: string[], fadeMs = 8): Promise<void> {
     g.gain.linearRampToValueAtTime(0, t + d);
     src.connect(g).connect(c.destination);
     src.start(t);
+    sources.push(src);
     t += d; // gap 0 : la brique suivante démarre à la fin de celle-ci
     fin.push(t);
   }
   const total = (fin[fin.length - 1] ?? c.currentTime) - c.currentTime;
   await new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, total * 1000)));
   if (monSeq !== seq) return;
+  sources = [];
 }

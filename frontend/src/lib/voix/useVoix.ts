@@ -20,8 +20,18 @@ import { correctionEnCles, enonceEnCles } from "./verbalize";
 import { signalerBriquesManquantes } from "./journal";
 import { lectureAutoDeProfil, shouldAutoPlay, shouldPlayManual } from "./autoplay";
 import { effectiveLectureAuto, getStoredLectureAuto, setStoredLectureAuto } from "./lectureAutoLocale";
-import { markUserActivated, playItems, playUrls, precharger, scheduleTick, stop } from "./player";
-import { jouerBriques, stopSequence, webAudioDisponible } from "./audioEngine";
+import {
+  isUserActivated,
+  markUserActivated,
+  playItems,
+  playUrls,
+  precharger,
+  scheduleTick,
+  stop,
+  surGesteUtilisateur,
+  type PlayItem,
+} from "./player";
+import { deverrouillerWebAudio, jouerBriques, stopSequence, webAudioDisponible } from "./audioEngine";
 
 // Rappels de surlignage karaoke (indices relatifs a la phrase du clip).
 export interface KaraokeCallbacks {
@@ -34,6 +44,7 @@ const GAP_NOMBRE = 110; // enchainement serre pour les nombres/operateurs
 const GAP_PHRASE = 500; // entre deux phrases de dictee (lecture simple)
 const GAP_DICTEE = 1500; // entre phrases en MODE dictee (temps d'ecrire)
 const GAP_PARAGRAPHE = 1000;
+const GAP_SUITE = 600; // entre la consigne et chaque mot/phrase a classer
 
 export interface Voix {
   disponible: boolean;
@@ -47,6 +58,16 @@ export interface Voix {
   // prose entier : consigne, indice, phrase, message...). Ne joue RIEN si aucun
   // audio ne correspond (jamais de faux son).
   direTexte: (texte: string, opts?: { auto?: boolean }) => void;
+  // Lit plusieurs textes affiches A LA SUITE, dans l'ordre de l'ecran (consigne,
+  // puis chaque mot/phrase a classer, puis l'explication). Chaque morceau sans
+  // son existant est SAUTE (et note dans le journal), jamais de faux son. Une
+  // liste d'un seul texte se lit exactement comme direTexte (maths inchangees).
+  direSuite: (textes: string[], opts?: { auto?: boolean }) => void;
+  // true si un clip PROSE existe pour ce texte exact (petit haut-parleur par item).
+  proseJouable: (texte: string) => boolean;
+  // Lit le clip PROSE de ce texte exact (explication, mot a classer), sinon RIEN
+  // (jamais les seuls nombres en briques). Retourne true si un son existe.
+  direProse: (texte: string, opts?: { auto?: boolean }) => boolean;
   // Lit une CORRECTION de maths : clip prose entier s'il existe (le plus naturel),
   // sinon assemblage de briques (fragments + nombres + operateurs), sinon RIEN.
   // Jamais de lecture partielle. Retourne true si quelque chose a ete lu.
@@ -66,7 +87,8 @@ export interface Voix {
 
 export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } | null): Voix {
   const [manifest, setManifest] = useState<VoixManifest | null>(null);
-  const activeRef = useRef(false);
+  // Lecture auto refusee faute de geste (iPhone) : rejouee au PREMIER geste.
+  const enAttenteRef = useRef<(() => void) | null>(null);
 
   // Reglage parent = defaut ; surcharge enfant locale par profil = prime.
   const profilId = profil?.id ?? null;
@@ -89,8 +111,28 @@ export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } |
     };
   }, []);
 
-  // coupe la voix au demontage du composant qui detient le hook
-  useEffect(() => () => stop(), []);
+  // coupe VRAIMENT la voix au demontage (sortie de seance) : clips entiers ET
+  // briques Web Audio deja programmees.
+  useEffect(
+    () => () => {
+      enAttenteRef.current = null;
+      stop();
+      stopSequence();
+    },
+    []
+  );
+
+  // Premier geste de l'enfant (n'importe ou) : la lecture auto qui attendait
+  // part tout de suite, DANS le geste (condition de Safari iOS).
+  useEffect(
+    () =>
+      surGesteUtilisateur(() => {
+        const f = enAttenteRef.current;
+        enAttenteRef.current = null;
+        if (f) f();
+      }),
+    []
+  );
 
   // alignement au mot (karaoke) : chargement paresseux une fois.
   const alnRef = useRef<Alignement | null>(null);
@@ -103,14 +145,15 @@ export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } |
   const disponible = Boolean(manifest && Object.keys(manifest.keys).length > 0);
 
   const activer = useCallback(() => {
-    activeRef.current = true;
     markUserActivated();
     webAudioDisponible(); // cree/relance l'AudioContext sur le geste (iOS)
+    deverrouillerWebAudio();
   }, []);
 
   const couper = useCallback(() => {
+    enAttenteRef.current = null;
     stop(); // clips entiers (HTMLAudio) + minuteries karaoke
-    stopSequence(); // briques (Web Audio)
+    stopSequence(); // briques (Web Audio) : sources arretees pour de bon
   }, []);
 
   // Bascule enfant : applique tout de suite, memorise pour ce profil ; couper
@@ -119,22 +162,35 @@ export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } |
     const next = !lectureAuto;
     if (profilId) setStoredLectureAuto(profilId, next);
     setSurcharge(next);
-    if (!next) stop();
+    if (!next) {
+      enAttenteRef.current = null;
+      stop();
+      stopSequence();
+    }
   }, [lectureAuto, profilId]);
 
   // Joue une liste d'URL (briques assemblees en Web Audio, ou 1 clip prose en
   // HTMLAudio), en respectant la bascule auto et le geste iOS. Ne joue rien si la
   // liste est vide (jamais de faux son).
   const jouerUrls = useCallback(
-    (urls: string[], opts: { auto?: boolean; gapMs?: number; brique?: boolean }) => {
-      const hasClips = urls.length > 0;
-      const ok = opts.auto
-        ? shouldAutoPlay(lectureAuto, activeRef.current, hasClips)
-        : shouldPlayManual(hasClips);
-      if (!ok) return;
+    (urls: string[], opts: { auto?: boolean; gapMs?: number; brique?: boolean; items?: PlayItem[] }) => {
+      const hasClips = urls.length > 0 || (opts.items?.length ?? 0) > 0;
+      const activee = isUserActivated();
+      const ok = opts.auto ? shouldAutoPlay(lectureAuto, activee, hasClips) : shouldPlayManual(hasClips);
+      if (!ok) {
+        // Auto voulue mais aucun geste encore (iPhone) : on la garde pour le 1er
+        // geste. Toute nouvelle demande remplace la precedente.
+        if (opts.auto && lectureAuto && hasClips && !activee) {
+          enAttenteRef.current = () => jouerUrls(urls, opts);
+        }
+        return;
+      }
+      enAttenteRef.current = null;
       if (!opts.auto) activer();
       stop();
-      if (opts.brique && urls.length > 1 && webAudioDisponible()) void jouerBriques(urls);
+      stopSequence();
+      if (opts.items) void playItems(opts.items);
+      else if (opts.brique && urls.length > 1 && webAudioDisponible()) void jouerBriques(urls);
       else void playUrls(urls, opts.gapMs ?? GAP_NOMBRE);
     },
     [lectureAuto, activer]
@@ -165,6 +221,55 @@ export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } |
       }
       const url = urlPourTexte(manifest, texte);
       if (url) jouerUrls([url], { auto: opts?.auto, brique: false });
+    },
+    [manifest, jouerUrls]
+  );
+
+  const direSuite = useCallback(
+    (textes: string[], opts?: { auto?: boolean }) => {
+      const liste = textes.filter((t) => t && t.trim());
+      if (liste.length === 0) return;
+      if (liste.length === 1) {
+        direTexte(liste[0], opts);
+        return;
+      }
+      const items: PlayItem[] = [];
+      const sansSon: string[] = [];
+      liste.forEach((t, i) => {
+        const url = urlPourTexte(manifest, t);
+        if (url) {
+          items.push({ url, gapAfterMs: GAP_SUITE });
+          return;
+        }
+        // Consigne sans clip entier : meme repli qu'aujourd'hui (briques).
+        if (i === 0) {
+          const cles = enonceEnCles(t);
+          if (sequenceJouable(manifest, cles)) {
+            const us = urlsPourCles(manifest, cles);
+            us.forEach((u, j) => items.push({ url: u, gapAfterMs: j < us.length - 1 ? GAP_NOMBRE : GAP_SUITE }));
+            return;
+          }
+        }
+        sansSon.push(`texte:${t}`);
+      });
+      if (sansSon.length > 0 && manifest) signalerBriquesManquantes(sansSon);
+      if (items.length > 0) items[items.length - 1] = { ...items[items.length - 1], gapAfterMs: 0 };
+      jouerUrls([], { auto: opts?.auto, items });
+    },
+    [manifest, jouerUrls, direTexte]
+  );
+
+  const proseJouable = useCallback((texte: string) => texteProseJouable(manifest, texte), [manifest]);
+
+  const direProse = useCallback(
+    (texte: string, opts?: { auto?: boolean }): boolean => {
+      const url = urlPourTexte(manifest, texte);
+      if (!url) {
+        if (manifest && texte.trim()) signalerBriquesManquantes([`texte:${texte}`]);
+        return false;
+      }
+      jouerUrls([url], { auto: opts?.auto, brique: false });
+      return true;
     },
     [manifest, jouerUrls]
   );
@@ -230,7 +335,7 @@ export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } |
 
       const hasClips = phrases.length > 0;
       const ok = opts?.auto
-        ? shouldAutoPlay(lectureAuto, activeRef.current, hasClips)
+        ? shouldAutoPlay(lectureAuto, isUserActivated(), hasClips)
         : shouldPlayManual(hasClips);
       if (!ok) return;
       if (!opts?.auto) activer();
@@ -280,7 +385,7 @@ export function useVoix(profil: { id?: string; lecture_auto?: boolean | null } |
   }, [manifest]);
 
   return useMemo(
-    () => ({ disponible, lectureAutoActive: lectureAuto, basculerLectureAuto, activer, couper, direCles, direEnonce, direTexte, direCorrection, correctionJouable, enonceJouable, texteJouable, direDictee }),
-    [disponible, lectureAuto, basculerLectureAuto, activer, couper, direCles, direEnonce, direTexte, direCorrection, correctionJouable, enonceJouable, texteJouable, direDictee]
+    () => ({ disponible, lectureAutoActive: lectureAuto, basculerLectureAuto, activer, couper, direCles, direEnonce, direTexte, direSuite, proseJouable, direProse, direCorrection, correctionJouable, enonceJouable, texteJouable, direDictee }),
+    [disponible, lectureAuto, basculerLectureAuto, activer, couper, direCles, direEnonce, direTexte, direSuite, proseJouable, direProse, direCorrection, correctionJouable, enonceJouable, texteJouable, direDictee]
   );
 }

@@ -5,6 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ErrorBoundary } from "@/components/kit/ErrorBoundary";
 import { App } from "./App";
 import { syncDarkClass, watchSystemScheme } from "./theme/mode";
+import { installerDeverrouillageAudio } from "./lib/voix/player";
+import { deverrouillerWebAudio } from "./lib/voix/audioEngine";
 
 // Tokens du theme (police Andika auto-hebergee incluse) : importe via Vite ->
 // empreinte de contenu, cache long propre. Puis styles de l'app.
@@ -19,6 +21,11 @@ import "./styles/app.css";
 // en direct quand l'OS change de mode (mode auto).
 syncDarkClass();
 watchSystemScheme();
+
+// Voix : le PREMIER toucher/clic de l'enfant, ou qu'il soit (village, seance de
+// Vivre ensemble...), deverrouille l'audio sur iPhone. Avant, seuls le clavier
+// de calcul et le haut-parleur le faisaient.
+installerDeverrouillageAudio(deverrouillerWebAudio);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

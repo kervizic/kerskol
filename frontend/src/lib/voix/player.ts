@@ -36,6 +36,69 @@ export function markUserActivated(): void {
   activated = true;
 }
 
+// ---- Deverrouillage audio au PREMIER geste (iPhone / Safari) ----------------
+// Safari refuse play() hors d'un geste tant que la page n'a jamais joue de son
+// sur un geste. Avant, seuls les claviers de calcul et le haut-parleur
+// « activaient » la voix : en Vivre ensemble / Questionner le monde, la lecture
+// auto restait muette jusqu'a un appui sur « Relire ». Desormais : n'importe quel
+// toucher/clic/touche, ou que ce soit dans l'app, deverrouille l'audio, et les
+// abonnes (useVoix) rejouent DANS CE GESTE la lecture auto qui attendait.
+
+// WAV muet de 1 echantillon (en-tete standard) : sert seulement a « amorcer »
+// l'element audio dans le geste. Aucun contenu sonore.
+function wavMuet(): string {
+  const b = [
+    0x52, 0x49, 0x46, 0x46, 0x25, 0, 0, 0, 0x57, 0x41, 0x56, 0x45, // RIFF....WAVE
+    0x66, 0x6d, 0x74, 0x20, 16, 0, 0, 0, 1, 0, 1, 0, // fmt , PCM, mono
+    0x40, 0x1f, 0, 0, 0x40, 0x1f, 0, 0, 1, 0, 8, 0, // 8000 Hz, 8 bits
+    0x64, 0x61, 0x74, 0x61, 1, 0, 0, 0, 0x80, // data, 1 echantillon (silence)
+  ];
+  return "data:audio/wav;base64," + btoa(String.fromCharCode(...b));
+}
+
+const abonnesGeste = new Set<() => void>();
+let amorce = false;
+
+// Abonnement : appele a CHAQUE geste (synchrone, dans le geste). Renvoie le
+// desabonnement.
+export function surGesteUtilisateur(fn: () => void): () => void {
+  abonnesGeste.add(fn);
+  return () => abonnesGeste.delete(fn);
+}
+
+// A appeler dans un gestionnaire de geste. Idempotent pour l'amorce.
+export function deverrouillerAudio(amorcerWebAudio?: () => void): void {
+  activated = true;
+  if (!amorce) {
+    amorce = true;
+    try {
+      const a = new Audio(wavMuet());
+      a.volume = 0;
+      const p = a.play();
+      if (p && typeof p.catch === "function") p.catch(() => { amorce = false; });
+    } catch {
+      amorce = false;
+    }
+    amorcerWebAudio?.();
+  }
+  for (const fn of Array.from(abonnesGeste)) {
+    try {
+      fn();
+    } catch {
+      /* un abonne en erreur ne bloque pas les autres */
+    }
+  }
+}
+
+let installe = false;
+// Ecoute globale (phase de capture) installee une fois au demarrage de l'app.
+export function installerDeverrouillageAudio(amorcerWebAudio?: () => void): void {
+  if (installe || typeof document === "undefined") return;
+  installe = true;
+  const h = () => deverrouillerAudio(amorcerWebAudio);
+  for (const ev of ["touchend", "click", "keydown"]) document.addEventListener(ev, h, { capture: true });
+}
+
 export function isUserActivated(): boolean {
   return activated;
 }
