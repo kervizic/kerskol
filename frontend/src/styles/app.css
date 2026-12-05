@@ -288,13 +288,40 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 @media (min-width: 640px) and (min-height: 900px) {
   .kk-seance__main { justify-content: safe center; padding-bottom: 12vh; }
 }
-.kk-enonce { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 700; text-align: center; letter-spacing: 0.01em; color: var(--kk-text); margin: 8px 0; text-wrap: balance; }
+/* HIERARCHIE DE LECTURE (correctif « réponses disproportionnées », 05/12) :
+   l'ENONCE est toujours le texte le plus visible de l'exercice, les CHOIX sont
+   plus petits (graisse normale), « Valider » a une taille de bouton normale.
+   UN SEUL systeme pour tous les types d'exercice (seance, defi, parcours) :
+     --kk-enonce-calcul-fs  expression courte (« 7 × 3 = ? ») : tres grand ;
+     --kk-enonce-fs         consigne ou probleme redige (.kk-enonce--phrase) ;
+     --kk-choix-fs          reponses a toucher : toujours sous --kk-enonce-fs.
+   Le choix calcul / phrase est fait par classeEnonce() (src/lib/enonce.ts). */
+:root {
+  --kk-enonce-calcul-fs: clamp(2.2rem, 9vw, 3.4rem);
+  --kk-enonce-fs: clamp(1.375rem, 0.95rem + 1.9vw, 1.875rem);  /* 22 px (390) -> 30 px (iPad, ordinateur) */
+  --kk-enonce-lh: 1.35;
+  --kk-choix-fs: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);   /* 17 px (390) -> 20 px */
+  --kk-choix-lh: 1.3;
+}
+.kk-enonce { font-size: var(--kk-enonce-calcul-fs); font-weight: 700; text-align: center; letter-spacing: 0.01em; color: var(--kk-text); margin: 8px 0; text-wrap: balance; }
+.kk-enonce--phrase {
+  font-size: var(--kk-enonce-fs); line-height: var(--kk-enonce-lh); letter-spacing: 0;
+  max-width: 34ch; margin-inline: auto; overflow-wrap: break-word;
+}
 .kk-seance__hint {
   display: flex; align-items: center; justify-content: center; gap: var(--kk-space-2);
   color: var(--kk-text-2); text-align: center; font-size: var(--fs-body); line-height: var(--lh-body);
 }
 .kk-seance__hint svg { width: 1.1em; height: 1.1em; flex: none; }
 .kk-seance__validate { display: flex; justify-content: center; }
+/* « Valider » des exercices (seance, defi, parcours) : bouton principal de
+   taille normale (19 px gras = seuil « grand texte » du fond accent, 52 px de
+   haut), plus le grand appel a l'action de 76 px qui ecrasait l'enonce.
+   Desactive : contour plein discret (plus de grands pointilles). */
+.kk-seance__main .kk-btn--big, .kk-parcours-page .kk-btn--big {
+  font-size: 1.1875rem; padding: 10px 28px; min-height: 52px;
+}
+.kk-seance__main .kk-btn[disabled], .kk-parcours-page .kk-btn[disabled] { border-style: solid; }
 .kk-answer { display: flex; gap: 12px; justify-content: center; align-items: center; }
 .kk-answer__box {
   min-width: 96px; min-height: 72px; padding: 8px 18px; font-size: 2.4rem; font-weight: 700;
@@ -402,9 +429,25 @@ p.kk-lead { color: var(--kk-text-2); max-width: 52ch; }
 .kk-compare__sign--active { background: var(--kk-accent); color: var(--kk-on-accent); border-color: transparent; }
 
 /* ---- QCM (lecture, ranger) ---- */
-.kk-qcm { display: grid; gap: 12px; max-width: 420px; margin: 10px auto; width: 100%; }
-.kk-qcm__opt { font-size: 1.3rem; min-height: 60px; text-transform: none; }
-.kk-qcm__opt--active { background: var(--kk-accent); color: var(--kk-on-accent); border-color: transparent; }
+.kk-qcm { display: grid; gap: 10px; max-width: 420px; margin: 4px auto; width: 100%; }
+/* Choix : plus petits que l'enonce, graisse normale, carte basse (cible >= 48 px),
+   longues reponses sur plusieurs lignes sans deborder. */
+.kk-qcm__opt {
+  font-size: var(--kk-choix-fs); line-height: var(--kk-choix-lh); font-weight: 400;
+  min-height: 52px; padding: 10px 16px; text-transform: none;
+  white-space: normal; text-align: center; overflow-wrap: anywhere; text-wrap: pretty;
+}
+/* Choisi : contour epais + fond teinte, texte principal (l'accent plein n'est
+   lisible que sous du GROS texte gras, voir tokens.css). Meme rendu une fois
+   l'exercice corrige (bouton desactive). */
+.kk-btn.kk-qcm__opt--active, .kk-btn.kk-qcm__opt--active[disabled] {
+  background: color-mix(in srgb, var(--kk-accent) 20%, var(--kk-surface));
+  color: var(--kk-text); border-color: var(--kk-accent); border-style: solid;
+  box-shadow: inset 0 0 0 2px var(--kk-accent);
+}
+:root.dark .kk-btn.kk-qcm__opt--active, :root.dark .kk-btn.kk-qcm__opt--active[disabled] {
+  background: color-mix(in srgb, var(--kk-accent) 24%, var(--kk-surface));
+}
 
 /* ---- Conjugaison : phrase a completer (nouveau format) ---- */
 .kk-conj { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 6px 0; text-align: center; }
@@ -692,7 +735,7 @@ button.kk-don__picto-row { cursor: pointer; }
 }
 .kk-qm__triitem { font-size: 1.1rem; font-weight: 600; flex: 1 1 40%; min-width: 120px; }
 .kk-qm__tribins { display: flex; gap: 8px; flex-wrap: wrap; }
-.kk-qm__binbtn { min-height: 44px; font-size: 1rem; text-transform: none; }
+.kk-qm__binbtn { min-height: 48px; font-size: 1rem; font-weight: 400; text-transform: none; }
 
 /* Comprendre un texte (phase 5) : bloc de lecture SILENCIEUSE + mots cliquables. */
 .kk-lecture { gap: 12px; }
@@ -1364,7 +1407,7 @@ li[data-etat="en-cours"] > .kk-etapes__num { background: var(--kk-accent); color
   .kk-seance__main { max-width: 760px; }
   .kk-pad { max-width: 560px; }
   .kk-pad > .kk-pad__key, .kk-pad > button { min-height: 96px; font-size: 2.6rem; }
-  .kk-enonce { font-size: 4rem; }
+  :root { --kk-enonce-calcul-fs: 4rem; }
 }
 
 /* Fins d'ecran (fin de seance, fin de defi, fin de partie) : mascotte a
