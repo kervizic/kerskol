@@ -25,12 +25,12 @@
 #   5. fusion de la branche dans main (tests front complets avant push) ;
 #   6. deploy_lot.py (mode remplacement, mp3 AVANT manifest, Tailscale
 #      uniquement) sur les cles ACCEPTEES ;
-#   7. backup.sh puis deploy.sh (build du front) sur le VPS ;
-#   8. verif_fichiers (manifest checkout + dist), 3 manifests identiques
-#      (local = checkout VPS = servi), version.json = HEAD ;
-#   9. liste de tolerance « sans voix » du garde-fou (voix-corrections-v2.json)
+#   7. liste de tolerance « sans voix » du garde-fou (voix-corrections-v2.json)
 #      reduite aux seules cles refusees (vide s'il n'y en a pas), tests voix,
-#      commit + push main.
+#      commit + push main (AVANT le build : version.json = HEAD final) ;
+#   8. backup.sh puis deploy.sh (build du front) sur le VPS ;
+#   9. verif_fichiers (manifest checkout + dist), 3 manifests identiques
+#      (local = checkout VPS = servi), version.json = HEAD.
 #   Avec des cles refusees, --deployer s'arrete sauf si --malgre-refus est
 #   aussi donne (ces corrections resteraient alors sans voix en prod).
 set -euo pipefail
@@ -168,25 +168,7 @@ log "deploy_lot (remplacement, mp3 avant manifest) sur $(echo "$DEPLOY_KEYS" | t
 WIN_OUT="$OUT_WIN" DEPLOY_KEYS="$DEPLOY_KEYS" SKIP_ASR=1 python3 tools/tts/deploy_lot.py || die "deploy_lot"
 git push -q origin main || die "push main apres deploy_lot"
 
-# ---------------------------------------------------------------- 7. front
-HEAD_SHA="$(git rev-parse HEAD)"
-vps "cd /opt/kerskol && ./deploy/backup.sh" > "$TMP/backup.txt" 2>&1 || { tail -5 "$TMP/backup.txt"; die "backup.sh (deploy annule)"; }
-vps "cd /opt/kerskol && ./deploy/deploy.sh" > "$TMP/deploy.txt" 2>&1 || { tail -20 "$TMP/deploy.txt"; die "deploy.sh"; }
-log "deploy.sh OK"
-
-# ---------------------------------------------------------------- 8. verifications
-vps "cd /opt/kerskol && python3 tools/tts/verif_fichiers.py --manifest frontend/public/voix/manifest.json --audio-dir /opt/kerskol/audio --quiet && python3 tools/tts/verif_fichiers.py --manifest frontend/dist/voix/manifest.json --audio-dir /opt/kerskol/audio --quiet" \
-  || die "verif_fichiers : mp3 manquant(s) sur le VPS"
-H_LOCAL="$(shasum frontend/public/voix/manifest.json | cut -d' ' -f1)"
-H_VPS="$(vps "sha1sum /opt/kerskol/frontend/public/voix/manifest.json" | cut -d' ' -f1)"
-H_SERVI="$(curl -s --max-time 20 "https://kerskol.fr/voix/manifest.json?t=$(date +%s)" | shasum | cut -d' ' -f1)"
-log "manifests : local=$H_LOCAL checkout_vps=$H_VPS servi=$H_SERVI"
-[ "$H_LOCAL" = "$H_VPS" ] && [ "$H_VPS" = "$H_SERVI" ] || die "manifests divergents"
-VJ="$(curl -s --max-time 20 "https://kerskol.fr/version.json?t=$(date +%s)")"
-echo "$VJ" | grep -q "${HEAD_SHA:0:7}" || die "version.json ne correspond pas a HEAD (${HEAD_SHA:0:7}) : $VJ"
-log "version.json = HEAD (${HEAD_SHA:0:7})"
-
-# ---------------------------------------------------------------- 9. tolerance « sans voix »
+# ---------------------------------------------------------------- 7. tolerance « sans voix »
 python3 - "$TOLERANCE" "$REFUS" <<'EOF'
 import json, sys
 sys.path.insert(0, "tools/tts")
@@ -199,7 +181,29 @@ print(f"tolerance : {len(tol)} -> {len(reste)} texte(s)")
 EOF
 (cd frontend && npx vitest run src/lib/voix/ > "$TMP/vitest_voix.txt" 2>&1) || die "garde-fou voix en echec apres vidage ($TMP/vitest_voix.txt) : NE PAS committer, verifier le manifest"
 git add "$TOLERANCE"
-git commit -q -m "chore(voix): corrections pourquoi deployees, liste de tolerance sans voix videe" || die "commit tolerance"
-git push -q origin main || die "push main (tolerance)"
+if ! git diff --cached --quiet; then
+  git commit -q -m "chore(voix): corrections pourquoi deployees, tolerance sans voix reduite aux $NB_REFUS refus" || die "commit tolerance"
+  git push -q origin main || die "push main (tolerance)"
+fi
+# AVANT deploy.sh (05/12) : le front construit = ce HEAD, donc version.json = HEAD
+
+# ---------------------------------------------------------------- 8. front
+HEAD_SHA="$(git rev-parse HEAD)"
+vps "cd /opt/kerskol && ./deploy/backup.sh" > "$TMP/backup.txt" 2>&1 || { tail -5 "$TMP/backup.txt"; die "backup.sh (deploy annule)"; }
+vps "cd /opt/kerskol && ./deploy/deploy.sh" > "$TMP/deploy.txt" 2>&1 || { tail -20 "$TMP/deploy.txt"; die "deploy.sh"; }
+log "deploy.sh OK"
+
+# ---------------------------------------------------------------- 9. verifications
+vps "cd /opt/kerskol && python3 tools/tts/verif_fichiers.py --manifest frontend/public/voix/manifest.json --audio-dir /opt/kerskol/audio --quiet && python3 tools/tts/verif_fichiers.py --manifest frontend/dist/voix/manifest.json --audio-dir /opt/kerskol/audio --quiet" \
+  || die "verif_fichiers : mp3 manquant(s) sur le VPS"
+H_LOCAL="$(shasum frontend/public/voix/manifest.json | cut -d' ' -f1)"
+H_VPS="$(vps "sha1sum /opt/kerskol/frontend/public/voix/manifest.json" | cut -d' ' -f1)"
+H_SERVI="$(curl -s --max-time 20 "https://kerskol.fr/voix/manifest.json?t=$(date +%s)" | shasum | cut -d' ' -f1)"
+log "manifests : local=$H_LOCAL checkout_vps=$H_VPS servi=$H_SERVI"
+[ "$H_LOCAL" = "$H_VPS" ] && [ "$H_VPS" = "$H_SERVI" ] || die "manifests divergents"
+VJ="$(curl -s --max-time 20 "https://kerskol.fr/version.json?t=$(date +%s)")"
+echo "$VJ" | grep -q "${HEAD_SHA:0:7}" || die "version.json ne correspond pas a HEAD (${HEAD_SHA:0:7}) : $VJ"
+log "version.json = HEAD (${HEAD_SHA:0:7})"
+
 log "HEAD $(git log -1 --oneline)"
 log "=== apres_corrections_v2 : TERMINE (en prod) ==="

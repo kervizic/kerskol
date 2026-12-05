@@ -330,7 +330,11 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
     avancement = out_dir / "avancement.txt"
 
     def _deja(c) -> bool:
-        cid = manifest["keys"].get(c["key"])
+        # cid du texte prononce ACTUEL (05/12) : un texte change (milliers en
+        # lettres) n'est pas « deja fait » meme si l'ancien mp3 de la cle existe.
+        cid = clip_id(nettoyer_parle(c.get("spoken") or c["text"]), voice)
+        if manifest["keys"].get(c["key"]) not in (None, cid):
+            return False
         m = vdir / f"{cid}.mp3" if cid else None
         return bool(cid and cid in manifest["clips"] and m.exists() and m.stat().st_size > 400)
 
