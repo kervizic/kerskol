@@ -75,19 +75,19 @@ export const INDICES: Record<string, string> = {
 
   // --- Calcul mental --------------------------------------------------------
   "MA.CM.ADDITION":
-    "Tu peux passer par un nombre rond, comme dix ou vingt, pour aller plus vite.",
+    "Va d'abord jusqu'à dix. Pour huit plus cinq : huit plus deux font dix, puis encore trois.",
   "MA.CM.COMPL_SUP":
-    "Demande-toi combien il manque pour arriver jusqu'au nombre.",
+    "Avance par bonds : d'abord jusqu'à la dizaine suivante, puis de dix en dix. Additionne tes bonds.",
   "MA.CM.DIV_RESTE":
-    "Cherche combien de fois le petit nombre entre dans le grand. Ce qui dépasse, c'est le reste.",
+    "Fais des paquets avec le petit nombre. Récite sa table sans dépasser le grand nombre. Ce qui reste à la fin, trop petit pour faire un paquet, c'est le reste.",
   "MA.CM.DIV10_100":
-    "Diviser par 10, c'est chercher combien il y a de dizaines entières. Diviser par 100, c'est chercher combien il y a de centaines entières.",
+    "Imagine que le nombre est une somme en euros. Tu la changes en billets de 10 euros. Combien de billets ? C'est la réponse. Pour diviser par 100, prends des billets de 100 euros.",
   "MA.CM.DOUBLES":
     "Le double, c'est deux fois le même nombre. Tu l'ajoutes avec lui-même.",
   "MA.CM.MOITIES":
-    "La moitié, c'est partager le nombre en deux parts égales.",
+    "Coupe le nombre en dizaines et en unités. Prends la moitié de chaque morceau, puis remets-les ensemble.",
   "MA.CM.SOMMES_DIFF":
-    "Tu peux passer par un nombre rond pour calculer plus facilement.",
+    "Ajoute d'abord les dizaines, puis les unités. Pour neuf, ajoute dix, puis enlève un.",
 
   // --- Geometrie (indices aux niveaux 1 et 2 seulement) ---------------------
   "MA.GEO.FIGURES":
@@ -107,7 +107,7 @@ export const INDICES: Record<string, string> = {
   "MA.REPERE.DEPLACEMENTS":
     "Avance une case à la fois. Vers la droite, tu changes de colonne. Vers le haut, tu changes de ligne et tu montes.",
   "MA.REPERE.PLAN":
-    "Place-toi à côté de l'objet. Ce qui est de ton côté de la main qui écrit est à droite, l'autre côté est à gauche.",
+    "Lève ta main droite. Sur le plan, ce qui est du côté de cette main est à droite. L'autre côté est à gauche.",
   "MA.REPERE.PROGRAMMER":
     "Lis les cartes une par une, dans l'ordre. Fais avancer le robot case par case. Quand il tourne à droite ou à gauche, il change de direction avant de repartir.",
 
@@ -155,19 +155,19 @@ export const INDICES: Record<string, string> = {
   "MA.PB.MESURES":
     "Pense à tout mettre dans la même unité avant de calculer.",
   "MA.PB.MONNAIE":
-    "Compte d'abord les grosses pièces, puis ajoute les petites.",
+    "Pour payer, commence par le plus gros billet possible. Pour rendre la monnaie, avance depuis le prix jusqu'à la somme donnée.",
   "MA.PB.MULT_DIV":
     "Demande-toi si on partage en parts égales ou si on groupe par paquets.",
 
   // --- Calcul pose ----------------------------------------------------------
   "MA.POSE.ADDITION":
-    "Commence par les unités, à droite. Quand tu dépasses neuf, tu poses une retenue.",
+    "Commence par les unités, à droite. Si ça fait dix ou plus, écris les unités en bas et retiens la dizaine dans la colonne d'à côté.",
   "MA.POSE.SOUSTRACTION":
-    "Commence par les unités, à droite. Si le chiffre du haut est trop petit, tu empruntes une dizaine à côté.",
+    "Commence par les unités, à droite. Si le chiffre du haut est trop petit, échange 1 dizaine contre 10 unités.",
   "MA.POSE.MULTIPLICATION":
     "Commence par les unités, à droite, et n'oublie pas les retenues.",
   "MA.POSE.DIVISION":
-    "Cherche combien de fois le diviseur tient dans le nombre. Tu écris le résultat dans la case du quotient, à droite. Ce qui reste va dans la case du reste, en bas. Le reste est toujours plus petit que le diviseur.",
+    "Fais des paquets avec le petit nombre. Le nombre de paquets va à droite. Ce qui reste va en bas, et il doit être plus petit que la taille d'un paquet.",
   "MA.DEC.DROITE":
     "La droite est partagée en dix petits pas entre deux nombres entiers. Chaque pas, c'est un dixième. Compte les pas depuis l'entier de gauche pour trouver le chiffre après la virgule.",
   "MA.DEC.RANGER":
@@ -215,7 +215,7 @@ export const INDICES: Record<string, string> = {
   "QM.ESPACE.FRANCE":
     "Nous habitons en France. Sa capitale est Paris, et la Seine traverse Paris.",
   "QM.ESPACE.CARDINAUX":
-    "Le soleil se lève à l'est et se couche à l'ouest. Sur une carte, le nord est en haut.",
+    "Le soleil se lève à l'est et se couche à l'ouest. Sur la plupart des cartes, le nord est en haut.",
   "QM.ESPACE.PAYSAGES":
     "La ville a des immeubles, la campagne des champs, la montagne de hauts sommets, le littoral le bord de la mer.",
 
