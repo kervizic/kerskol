@@ -134,7 +134,7 @@ export const BANQUE_REPUBLIQUE: QmItem[] = [
     consigne: "Comment devient-on maire d'une commune ?",
     options: ["on est élu par un vote", "on est le plus grand", "on paie pour l'être"],
     attendu: "on est élu par un vote",
-    explication: "Le maire est élu grâce à un vote, lors des élections de la commune." },
+    explication: "Les habitants de la commune votent pour choisir une équipe. Ensuite, cette équipe choisit le maire. Le maire est donc choisi par un vote, pas parce qu'il est grand ou riche." },
   { cle: "emc-rep-com-n4-a", competence: "EMC.REPUBLIQUE.COMMUNE", niveau: 4, format: "texte",
     consigne: "La personne qui dirige la commune s'appelle le... Écris le mot (maire).",
     attendu: "maire",

@@ -913,7 +913,7 @@ export const BANQUE_GRAMMAIRE: GramItem[] = [
   { cle: "ce1asv-n1-il", competence: "FR.GRAM.CE1_ACCORD_SV", niveau: 1, format: "qcm",
     consigne: "Choisis le verbe qui va avec le sujet.", phrase: "Il … au ballon.",
     options: ["joue", "jouent"], attendu: "joue",
-    explication: "Il est tout seul : le verbe finit par e. Il joue." },
+    explication: "Il, c'est une seule personne. Avec il, on écrit il joue. Ent, c'est pour ils, quand ils sont plusieurs. Donc joue." },
   { cle: "ce1asv-n1-ils", competence: "FR.GRAM.CE1_ACCORD_SV", niveau: 1, format: "qcm",
     consigne: "Choisis le verbe qui va avec le sujet.", phrase: "Ils … une pomme.",
     options: ["mangent", "mange"], attendu: "mangent",
