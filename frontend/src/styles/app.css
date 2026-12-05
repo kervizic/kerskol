@@ -1240,3 +1240,16 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-empty { max-width: 40ch; margin: 0 auto; }
 .kk-empty__title { margin: 0; font-weight: 700; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--kk-text); }
 .kk-empty__text { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: pretty; }
+
+/* -------------- Code enfant « Relier ce compte » (audit final A4) --------- */
+.kk-code__label { font-weight: 700; font-size: var(--fs-subtitle); line-height: var(--lh-subtitle); color: var(--kk-text); }
+.kk-code__input {
+  font-size: 2rem; letter-spacing: 0.5rem; text-align: center; font-variant-numeric: tabular-nums;
+  max-width: 180px; margin: 0 auto; padding-left: calc(0.5rem + 12px);
+}
+.kk-code__input::placeholder { color: var(--kk-text-2); opacity: 0.6; letter-spacing: 0.5rem; }
+.kk-code__aide { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--kk-text-2); font-size: var(--fs-body); }
+.kk-code__points { display: inline-flex; gap: 8px; }
+.kk-code__point { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--kk-border-strong, var(--kk-text-2)); }
+.kk-code__point--plein { background: var(--kk-accent); border-color: var(--kk-accent); }
+@media (prefers-reduced-motion: no-preference) { .kk-code__point { transition: background-color 120ms ease, border-color 120ms ease; } }

@@ -205,24 +205,37 @@ export function LinkCode({
 
           {!termine ? (
             <>
+              <label htmlFor="kk-code-enfant" className="kk-code__label">
+                Le code à 3 chiffres
+              </label>
               <input
-                className="kk-input"
+                id="kk-code-enfant"
+                className="kk-input kk-code__input"
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 pattern="[0-9]*"
                 maxLength={3}
-                aria-label="Code à 3 chiffres"
+                placeholder="···"
+                aria-describedby="kk-code-aide"
                 value={code}
                 disabled={busy}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 3))}
-                style={{
-                  fontSize: "2rem",
-                  letterSpacing: "0.5rem",
-                  textAlign: "center",
-                  maxWidth: 180,
-                  margin: "0 auto",
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void valider();
                 }}
               />
+              <p id="kk-code-aide" className="kk-code__aide" aria-live="polite">
+                <span className="kk-code__points" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className={i < code.length ? "kk-code__point kk-code__point--plein" : "kk-code__point"} />
+                  ))}
+                </span>
+                {code.length === 0
+                  ? "Par exemple : 427"
+                  : code.length < 3
+                    ? `Encore ${3 - code.length} chiffre${3 - code.length > 1 ? "s" : ""}`
+                    : "C'est bon, tu peux valider."}
+              </p>
               <KkButton variant="accent" block loading={busy} onClick={() => void valider()} disabled={busy || code.length !== 3}>
                 Valider
               </KkButton>
