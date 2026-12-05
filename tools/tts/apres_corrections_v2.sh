@@ -180,7 +180,7 @@ open(sys.argv[1], "w", encoding="utf-8").write(json.dumps(reste, ensure_ascii=Fa
 print(f"tolerance : {len(tol)} -> {len(reste)} texte(s)")
 EOF
 (cd frontend && npx vitest run src/lib/voix/ > "$TMP/vitest_voix.txt" 2>&1) || die "garde-fou voix en echec apres vidage ($TMP/vitest_voix.txt) : NE PAS committer, verifier le manifest"
-git add "$TOLERANCE"
+git add -f "$TOLERANCE"   # tools/tts/data/ est ignore par .gitignore (arret du 05/12 ici)
 if ! git diff --cached --quiet; then
   git commit -q -m "chore(voix): corrections pourquoi deployees, tolerance sans voix reduite aux $NB_REFUS refus" || die "commit tolerance"
   git push -q origin main || die "push main (tolerance)"
