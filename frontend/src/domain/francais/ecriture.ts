@@ -178,7 +178,7 @@ export const BANQUE_ECRITURE: EcrItem[] = [
     explication: "Super ! Majuscule au début, point à la fin : Nina lit un beau livre." },
   { cle: "ecr-copie-n3-c", competence: "FR.ECR.COPIE", niveau: 3, format: "copie",
     consigne: "Recopie cette phrase. N'oublie pas la majuscule et le point.", attendu: "Les oiseaux chantent le matin.", modele: "Les oiseaux chantent le matin.",
-    explication: "Bravo ! Les oiseaux chantent le matin. Tu as bien recopié." },
+    explication: "Les commence la phrase : majuscule. Chantent finit par e, n, t qu'on n'entend pas. Et un point à la fin." },
   { cle: "ecr-copie-n4-a", competence: "FR.ECR.COPIE", niveau: 4, format: "copie", differe: true,
     consigne: "Regarde bien le passage, puis cache-le et recopie-le de mémoire.", attendu: "Le petit chat joue. Il court dans le jardin. Puis il dort au soleil.", modele: "Le petit chat joue. Il court dans le jardin. Puis il dort au soleil.",
     explication: "Bravo ! Trois phrases, chacune avec une majuscule et un point. Regarder puis écrire, c'est un vrai entraînement de champion." },
@@ -291,6 +291,32 @@ export const BANQUE_ECRITURE: EcrItem[] = [
 ];
 
 export const COMPETENCES_ECRITURE = ["FR.ECR.COPIE", "FR.ECR.GUIDEE", "FR.ECR.COPIE_CM1", "FR.ECR.GUIDEE_CM1"] as const;
+
+// ==========================================================================
+// EXPLICATION APRES UNE ERREUR (textes v3, lot 1). Les explications de la
+// banque sont ecrites pour une REUSSITE (« Bravo ! ... Tu as bien recopie. ») ;
+// le meme texte etait affiche et lu apres une ERREUR (bug signale par la
+// relecture du 05/12). Apres une erreur, on retire la felicitation du debut et
+// on remplace les phrases qui supposent la reussite. Le texte de reussite (et
+// son son) ne change pas.
+// ==========================================================================
+const FELICITATION_DEBUT = /^(Bravo|Super|Très bien|Bien joué) ! /;
+const PHRASES_DE_REUSSITE: [RegExp, string][] = [
+  [/ Tu as regardé chaque lettre dans l'ordre\./, " Regarde chaque lettre dans l'ordre."],
+  [/^Tu as recopié les trois mots : /, "Il fallait recopier les trois mots : "],
+  [/ Tu as bien recopié\./, ""],
+  [/^Tu as gardé les trois phrases dans ta tête\./, "Il fallait garder les trois phrases dans ta tête."],
+  [/ Trois étiquettes bien rangées\./, " Il fallait ranger les trois étiquettes."],
+  [/ Regarder puis écrire, c'est un vrai entraînement de champion\./, ""],
+  [/^Ta phrase commence par/, "Une phrase commence par"],
+];
+
+/** Explication a montrer (et lire) apres une ERREUR : sans felicitation. */
+export function explicationApresErreur(explication: string): string {
+  let t = explication.replace(FELICITATION_DEBUT, "");
+  for (const [re, par] of PHRASES_DE_REUSSITE) t = t.replace(re, par);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
 
 export function itemsEcrDe(competence: string, niveau: number): EcrItem[] {
   return BANQUE_ECRITURE.filter((i) => i.competence === competence && i.niveau === niveau);

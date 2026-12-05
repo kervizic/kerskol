@@ -8,6 +8,7 @@
 import { describe, it, expect } from "vitest";
 import {
   BANQUE_ECRITURE,
+  explicationApresErreur,
   COMPETENCES_ECRITURE,
   itemsEcrDe,
   itemEcrParCle,
@@ -169,5 +170,21 @@ describe("générateur d'écriture", () => {
     const a = generateExercise(source("FR.ECR.GUIDEE", 4), 777);
     const b = generateExercise(source("FR.ECR.GUIDEE", 4), 777);
     expect(a.ecr!.cle).toBe(b.ecr!.cle);
+  });
+});
+
+// Textes v3, lot 1 : apres une ERREUR, l'explication ne felicite plus et ne dit
+// plus « tu as bien recopie » (bug : meme texte apres une erreur).
+describe("explication apres une erreur (ecriture)", () => {
+  it("aucune felicitation ni phrase de reussite, et le modele reste dit", () => {
+    for (const item of BANQUE_ECRITURE) {
+      const t = explicationApresErreur(item.explication);
+      expect(t, item.cle).not.toMatch(/Bravo|Super|Très bien|Bien joué|Tu as (bien )?recopié|Tu as gardé|Tu as regardé|bien rangées|Ta phrase|champion/);
+      expect(t.length, item.cle).toBeGreaterThan(10);
+      expect(t.charAt(0), item.cle).toBe(t.charAt(0).toUpperCase());
+    }
+    expect(explicationApresErreur("Bravo ! Le mot était jardin. Tu as regardé chaque lettre dans l'ordre.")).toBe("Le mot était jardin. Regarde chaque lettre dans l'ordre.");
+    const n3c = BANQUE_ECRITURE.find((i) => i.cle === "ecr-copie-n3-c")!;
+    expect(n3c.explication).toBe("Les commence la phrase : majuscule. Chantent finit par e, n, t qu'on n'entend pas. Et un point à la fin.");
   });
 });

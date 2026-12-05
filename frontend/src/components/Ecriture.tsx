@@ -18,6 +18,7 @@ import { IMAGES } from "../domain/images";
 import {
   comparerEcriture,
   diagnostiquerCopie,
+  explicationApresErreur,
   VERBES_LIBRE,
   type EcrFormat,
   type EcrCheck,
@@ -79,8 +80,10 @@ export default function Ecriture({ item, indice, onSoumettre, onContinuer }: Pro
   const [res, setRes] = useState<{ correct: boolean } | null>(null);
   const [erreurReseau, setErreurReseau] = useState(false);
   const [montrerIndice, setMontrerIndice] = useState(false);
-  // Explication lue a voix haute quand la correction apparait (son existant).
-  useLectureCorrection(Boolean(res), item.explication);
+  // Explication lue a voix haute quand la correction apparait. Apres une
+  // ERREUR : sans « Bravo ! » ni « tu as bien recopie » (textes v3, lot 1).
+  const explication = res && !res.correct ? explicationApresErreur(item.explication) : item.explication;
+  useLectureCorrection(Boolean(res), explication);
 
   const img = item.image ? IMAGES[item.image] : undefined;
 
@@ -134,6 +137,7 @@ export default function Ecriture({ item, indice, onSoumettre, onContinuer }: Pro
         separateur=" "
         variante="ligne"
         explication={item.explication}
+        explicationErreur={explicationApresErreur(item.explication)}
         onSoumettre={(rep) => onSoumettre(item.cle, rep)}
         onContinuer={onContinuer}
       />
@@ -260,7 +264,7 @@ export default function Ecriture({ item, indice, onSoumettre, onContinuer }: Pro
             {res.correct ? <Check size={22} aria-hidden="true" /> : null}{" "}
             {res.correct ? "Bravo ! C'est tout bon." : messageWrong}
           </span>
-          <p className="kk-geo__expl" aria-live="polite" style={{ margin: "8px 0" }}>{item.explication}</p>
+          <p className="kk-geo__expl" aria-live="polite" style={{ margin: "8px 0" }}>{explication}</p>
           {item.format === "libre" && item.exemple && (
             <p className="kk-muted" style={{ margin: "0 0 8px" }}>Exemple de phrase : {item.exemple}</p>
           )}
