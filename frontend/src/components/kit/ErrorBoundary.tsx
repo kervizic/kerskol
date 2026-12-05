@@ -11,6 +11,7 @@ import type { ErrorInfo, ReactNode } from "react";
 import { ErrorBoundary as ReactErrorBoundary, type FallbackProps } from "react-error-boundary";
 import { RotateCcw, House } from "lucide-react";
 import { Mascotte } from "../Mascotte";
+import type { ExpressionMascotte } from "@/domain/mascotte";
 import { KkButton } from "./Button";
 
 export interface ErrorBoundaryProps {
@@ -52,20 +53,49 @@ export function ErrorBoundary({ children, resetKey, onHome, onError }: ErrorBoun
 
 export function ErrorScreen({ onRetry, onHome }: { onRetry: () => void; onHome: () => void }) {
   return (
-    <main className="kk-error-screen" role="alert" aria-live="assertive">
-      <Mascotte expression="encourage" taille={128} decorative />
-      <h1 className="kk-screen-title">Oups, un petit souci</h1>
-      <p className="kk-error-screen__text">
-        Cet écran n’a pas pu s’afficher. Ce n’est pas de ta faute ! On peut réessayer, ou revenir à l’accueil.
-      </p>
-      <div className="kk-error-screen__actions">
-        <KkButton variant="accent" size="big" block icon={RotateCcw} onClick={onRetry}>
-          Réessayer
-        </KkButton>
-        <KkButton variant="secondary" block icon={House} onClick={onHome}>
-          Retour à l’accueil
-        </KkButton>
-      </div>
+    <MessageScreen
+      alert
+      title="Oups, un petit souci"
+      actions={
+        <>
+          <KkButton variant="accent" size="big" block icon={RotateCcw} onClick={onRetry}>
+            Réessayer
+          </KkButton>
+          <KkButton variant="secondary" block icon={House} onClick={onHome}>
+            Retour à l’accueil
+          </KkButton>
+        </>
+      }
+    >
+      Cet écran n’a pas pu s’afficher. Ce n’est pas de ta faute ! On peut réessayer, ou revenir à l’accueil.
+    </MessageScreen>
+  );
+}
+
+export interface MessageScreenProps {
+  title: ReactNode;
+  children?: ReactNode;
+  /** Boutons (KkButton block), empiles sous le texte. */
+  actions?: ReactNode;
+  expression?: ExpressionMascotte;
+  /** Message d'erreur : annonce immediate aux lecteurs d'ecran. */
+  alert?: boolean;
+}
+
+/** Ecran plein de message (erreur, inscription fermee, e-mail a confirmer,
+ *  espace reserve) : meme mascotte, meme ton, meme mise en page partout
+ *  (audit final B5 : plus d'ecran « ancien style »). */
+export function MessageScreen({ title, children, actions, expression = "encourage", alert }: MessageScreenProps) {
+  return (
+    <main
+      className="kk-error-screen"
+      role={alert ? "alert" : undefined}
+      aria-live={alert ? "assertive" : undefined}
+    >
+      <Mascotte expression={expression} taille={128} decorative />
+      <h1 className="kk-screen-title">{title}</h1>
+      {children && <p className="kk-error-screen__text">{children}</p>}
+      {actions && <div className="kk-error-screen__actions">{actions}</div>}
     </main>
   );
 }

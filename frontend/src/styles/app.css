@@ -1269,3 +1269,9 @@ button.kk-don__picto-row { cursor: pointer; }
 .kk-code__point { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--kk-border-strong, var(--kk-text-2)); }
 .kk-code__point--plein { background: var(--kk-accent); border-color: var(--kk-accent); }
 @media (prefers-reduced-motion: no-preference) { .kk-code__point { transition: background-color 120ms ease, border-color 120ms ease; } }
+
+/* Chargement (audit final C7) : apparition douce apres le delai. */
+@media (prefers-reduced-motion: no-preference) {
+  .kk-loading { animation: kk-loading-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes kk-loading-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}

@@ -1,17 +1,29 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Mascotte } from "./Mascotte";
 import { Check, Info } from "lucide-react";
 
 export function Spinner() {
   return <div className="kk-spinner" role="status" aria-label="Chargement" />;
 }
 
-export function Loading({ label = "Un instant…" }: { label?: string }) {
+/** Ecran de chargement (audit final C7) : rien pendant 300 ms (pas de
+ *  clignotement quand tout est deja la), puis l'hermine qui attend + rond. */
+export function Loading({ label = "Un instant…", delaiMs = 300 }: { label?: string; delaiMs?: number }) {
+  const [visible, setVisible] = useState(delaiMs <= 0);
+  useEffect(() => {
+    if (delaiMs <= 0) return;
+    const t = window.setTimeout(() => setVisible(true), delaiMs);
+    return () => window.clearTimeout(t);
+  }, [delaiMs]);
   return (
-    <div className="kk-page kk-center">
-      <div className="kk-stack" style={{ textAlign: "center" }}>
-        <Spinner />
-        <p className="kk-muted">{label}</p>
-      </div>
+    <div className="kk-page kk-center" aria-busy="true">
+      {visible && (
+        <div className="kk-stack kk-loading" style={{ textAlign: "center", alignItems: "center" }}>
+          <Mascotte expression="reflechit" taille={112} decorative />
+          <Spinner />
+          <p className="kk-muted">{label}</p>
+        </div>
+      )}
     </div>
   );
 }

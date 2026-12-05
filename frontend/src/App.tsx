@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ErrorBoundary } from "./components/kit/ErrorBoundary";
-import { Loading, Feedback } from "./components/ui";
+import { ErrorBoundary, MessageScreen } from "./components/kit/ErrorBoundary";
+import { KkButton } from "./components/kit/Button";
+import { House, LogOut, RotateCcw } from "lucide-react";
+import { Loading } from "./components/ui";
 import { PublicHome } from "./screens/PublicHome";
 import { CreateProfile } from "./screens/CreateProfile";
 import { WhoPlays } from "./screens/WhoPlays";
@@ -207,14 +209,17 @@ export function App() {
     if (!ready) return <Loading />;
     if (error) {
       return (
-        <div className="kk-page kk-center">
-          <div className="kk-container" style={{ maxWidth: 480 }}>
-            <Feedback kind="error">Une erreur est survenue au chargement.</Feedback>
-            <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => void bootstrap()}>
+        <MessageScreen
+          alert
+          title="Oups, le chargement n’a pas marché"
+          actions={
+            <KkButton variant="accent" size="big" block icon={RotateCcw} onClick={() => void bootstrap()}>
               Réessayer
-            </button>
-          </div>
-        </div>
+            </KkButton>
+          }
+        >
+          Vérifie que l’appareil est bien connecté à internet, puis réessaie.
+        </MessageScreen>
       );
     }
     if (!authed) return <PublicHome />;
@@ -232,40 +237,34 @@ export function App() {
     // Inscriptions fermees jusqu'au lancement public.
     if (mode === "inscriptions_fermees") {
       return (
-        <div className="kk-page kk-center">
-          <div className="kk-container" style={{ maxWidth: 480, textAlign: "center" }}>
-            <h1>Les inscriptions ne sont pas encore ouvertes</h1>
-            <p className="kk-muted">
-              Kerskol n'est pas encore ouvert au public. Revenez bientôt&nbsp;!
-            </p>
-            <button
-              className="kk-btn kk-btn--accent kk-btn--block"
-              onClick={() => void handleFoyerDeleted()}
-            >
+        <MessageScreen
+          expression="coucou"
+          title="Les inscriptions ne sont pas encore ouvertes"
+          actions={
+            <KkButton variant="secondary" block icon={LogOut} onClick={() => void handleFoyerDeleted()}>
               Se déconnecter
-            </button>
-          </div>
-        </div>
+            </KkButton>
+          }
+        >
+          Kerskol n'est pas encore ouvert au public. Revenez bientôt&nbsp;!
+        </MessageScreen>
       );
     }
 
     // Email non confirme : la validation du lien enfant est impossible.
     if (mode === "email_non_confirme") {
       return (
-        <div className="kk-page kk-center">
-          <div className="kk-container" style={{ maxWidth: 480, textAlign: "center" }}>
-            <h1>Confirme ton adresse e-mail</h1>
-            <p className="kk-muted">
-              Confirme d'abord ton adresse e-mail, puis reconnecte-toi pour continuer.
-            </p>
-            <button
-              className="kk-btn kk-btn--accent kk-btn--block"
-              onClick={() => void handleFoyerDeleted()}
-            >
+        <MessageScreen
+          expression="reflechit"
+          title="Confirme ton adresse e-mail"
+          actions={
+            <KkButton variant="secondary" block icon={LogOut} onClick={() => void handleFoyerDeleted()}>
               Se déconnecter
-            </button>
-          </div>
-        </div>
+            </KkButton>
+          }
+        >
+          Confirme d'abord ton adresse e-mail, puis reconnecte-toi pour continuer.
+        </MessageScreen>
       );
     }
 
@@ -276,20 +275,17 @@ export function App() {
       const prof = profils[0];
       if (path === "/reglages") {
         return (
-          <div className="kk-page kk-center">
-            <div className="kk-container" style={{ maxWidth: 480, textAlign: "center" }}>
-              <h1>Espace parent</h1>
-              <p className="kk-muted">
-                Cet espace est réservé aux parents. Demande à un parent de gérer les réglages.
-              </p>
-              <button
-                className="kk-btn kk-btn--accent kk-btn--block"
-                onClick={() => navigate(prof ? villageRoute(prof.id) : "/")}
-              >
+          <MessageScreen
+            expression="coucou"
+            title="Espace parent"
+            actions={
+              <KkButton variant="accent" size="big" block icon={House} onClick={() => navigate(prof ? villageRoute(prof.id) : "/")}>
                 Retour à mon village
-              </button>
-            </div>
-          </div>
+              </KkButton>
+            }
+          >
+            Cet espace est réservé aux parents. Demande à un parent de gérer les réglages.
+          </MessageScreen>
         );
       }
       const m = path.match(CHILD_RE);

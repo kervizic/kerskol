@@ -234,3 +234,30 @@ describe("EmptyState", () => {
     expect(onAction).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("MessageScreen et Loading", () => {
+  it("MessageScreen : h1, texte et actions, role alert si erreur", async () => {
+    const { MessageScreen } = await import("./ErrorBoundary");
+    render(
+      <MessageScreen alert title="Oups, le chargement n’a pas marché" actions={<button>Réessayer</button>}>
+        Vérifie la connexion.
+      </MessageScreen>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Oups, le chargement n’a pas marché" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Réessayer" })).toBeInTheDocument();
+  });
+
+  it("Loading n'apparait qu'apres 300 ms (pas de clignotement)", async () => {
+    vi.useFakeTimers();
+    const { Loading } = await import("../ui");
+    const { act } = await import("@testing-library/react");
+    render(<Loading />);
+    expect(screen.queryByText("Un instant…")).not.toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(320);
+    });
+    expect(screen.getByText("Un instant…")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+});
