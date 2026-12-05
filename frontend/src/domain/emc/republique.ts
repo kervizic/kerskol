@@ -10,7 +10,7 @@
 // OFFICIELLES du programme. Ton bienveillant, jamais militant. Le SERVEUR
 // (verif_qm, op 'qm') reste seul juge via la cle.
 
-import { type QmItem, ordre, tri } from "../qm/types";
+import { type QmItem, ordre, tri, triLibelles } from "../qm/types";
 
 export const BANQUE_REPUBLIQUE: QmItem[] = [
   // =======================================================================
@@ -74,8 +74,8 @@ export const BANQUE_REPUBLIQUE: QmItem[] = [
     attendu: "Liberté, Égalité, Fraternité",
     explication: "La devise, c'est la petite phrase de la France : Liberté, Égalité, Fraternité. On la lit sur les mairies." },
   { cle: "emc-rep-sym-n2-b", competence: "EMC.REPUBLIQUE.SYMBOLES", niveau: 2, format: "tri",
-    consigne: "Classe : est-ce un symbole de la République, ou non ?",
-    ...tri(["symbole de la République", "pas un symbole"], [
+    consigne: "Est-ce un symbole de la République ? Réponds oui ou non pour chacun.",
+    ...triLibelles([["symbole de la République", "oui"], ["pas un symbole", "non"]], [
       ["le drapeau bleu blanc rouge", "symbole de la République"],
       ["Marianne", "symbole de la République"],
       ["la Marseillaise", "symbole de la République"],
@@ -117,8 +117,8 @@ export const BANQUE_REPUBLIQUE: QmItem[] = [
     attendu: "un village ou une ville",
     explication: "Une commune est un village ou une ville. Chaque commune a un maire et une mairie." },
   { cle: "emc-rep-com-n2-b", competence: "EMC.REPUBLIQUE.COMMUNE", niveau: 2, format: "tri",
-    consigne: "Classe : qui s'en occupe dans la commune, le maire, ou pas le maire ?",
-    ...tri(["le maire s'en occupe", "pas le maire"], [
+    consigne: "Qui s'en occupe : le maire, ou quelqu'un d'autre ? Classe chaque chose.",
+    ...triLibelles([["le maire s'en occupe", "le maire"], ["pas le maire", "quelqu'un d'autre"]], [
       ["construire une nouvelle école", "le maire s'en occupe"],
       ["organiser la fête du village", "le maire s'en occupe"],
       ["choisir tes vêtements", "pas le maire"],

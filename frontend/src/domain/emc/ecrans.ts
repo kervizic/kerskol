@@ -11,7 +11,7 @@
 // utiliser et a demander a un adulte en cas de doute. Le SERVEUR (verif_qm, op
 // 'qm') reste seul juge via la cle.
 
-import { type QmItem, tri } from "../qm/types";
+import { type QmItem, tri, triLibelles } from "../qm/types";
 
 export const BANQUE_ECRANS: QmItem[] = [
   // =======================================================================
@@ -71,8 +71,8 @@ export const BANQUE_ECRANS: QmItem[] = [
     options: ["non, c'est un secret", "oui, à tout le monde"], attendu: "non, c'est un secret",
     explication: "Un mot de passe reste secret. On le garde pour soi, comme la clé de la maison." },
   { cle: "emc-ecr-don-n2-a", competence: "EMC.ECRANS.DONNEES", niveau: 2, format: "tri",
-    consigne: "Classe : est-ce qu'on peut donner cette information sur Internet, ou pas ?",
-    ...tri(["on garde pour soi", "on peut dire"], [
+    consigne: "Cette information, on la garde pour soi, ou on peut la dire sur Internet ?",
+    ...triLibelles([["on garde pour soi", "on la garde pour soi"], ["on peut dire", "on peut la dire"]], [
       ["mon adresse", "on garde pour soi"],
       ["mon mot de passe", "on garde pour soi"],
       ["mon dessin animé préféré", "on peut dire"],
@@ -120,8 +120,8 @@ export const BANQUE_ECRANS: QmItem[] = [
     attendu: "je reste poli et je préviens un adulte",
     explication: "On ne participe pas aux insultes : on reste poli et on prévient un adulte si ça continue." },
   { cle: "emc-ecr-pol-n2-b", competence: "EMC.ECRANS.POLITESSE", niveau: 2, format: "tri",
-    consigne: "Classe chaque message : poli, ou pas poli ?",
-    ...tri(["message poli", "pas poli"], [
+    consigne: "Ce message est-il poli ou impoli ? Classe chaque message.",
+    ...triLibelles([["message poli", "poli"], ["pas poli", "impoli"]], [
       ["bonjour, tu veux jouer avec moi ?", "message poli"],
       ["merci beaucoup pour ton aide", "message poli"],
       ["tu es nul, va-t'en", "pas poli"],

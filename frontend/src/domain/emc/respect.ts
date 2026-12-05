@@ -13,7 +13,7 @@
 // en parle a un adulte de confiance. Le SERVEUR (verif_qm, op 'qm') reste seul
 // juge via la cle.
 
-import { type QmItem, ordre, tri } from "../qm/types";
+import { type QmItem, ordre, tri, triLibelles } from "../qm/types";
 
 export const BANQUE_RESPECT: QmItem[] = [
   // =======================================================================
@@ -33,8 +33,8 @@ export const BANQUE_RESPECT: QmItem[] = [
     attendu: "lire un livre tranquillement",
     explication: "Lire sans bruit laisse les autres finir. C'est une belle idée pour patienter." },
   { cle: "emc-res-reg-n2-b", competence: "EMC.RESPECT.REGLES", niveau: 2, format: "tri",
-    consigne: "Classe chaque action : on le fait en classe, ou on ne le fait pas ?",
-    ...tri(["on le fait", "on ne le fait pas"], [
+    consigne: "En classe, est-ce à faire ou à éviter ? Classe chaque action.",
+    ...triLibelles([["on le fait", "à faire"], ["on ne le fait pas", "à éviter"]], [
       ["ranger son matériel", "on le fait"],
       ["écouter la maîtresse", "on le fait"],
       ["se moquer d'un camarade", "on ne le fait pas"],
@@ -77,14 +77,14 @@ export const BANQUE_RESPECT: QmItem[] = [
     attendu: "Tu me prêtes ta gomme, s'il te plaît ?",
     explication: "On demande gentiment avec « s'il te plaît ». C'est plus agréable que d'exiger." },
   { cle: "emc-res-pol-n2-b", competence: "EMC.RESPECT.POLITESSE", niveau: 2, format: "tri",
-    consigne: "Classe chaque mot : mot poli, ou pas poli ?",
-    ...tri(["mot poli", "pas poli"], [
+    consigne: "Ce mot est-il poli ou impoli ? Classe chaque mot.",
+    ...triLibelles([["mot poli", "poli"], ["pas poli", "impoli"]], [
       ["merci", "mot poli"],
       ["s'il te plaît", "mot poli"],
       ["pardon", "mot poli"],
       ["tais-toi", "pas poli"],
     ]),
-    explication: "Merci, s'il te plaît et pardon sont des mots polis. « Tais-toi » fait de la peine." },
+    explication: "Merci, s'il te plaît et pardon sont des mots polis : ils font plaisir. Tais-toi fait de la peine. Donc tais-toi est impoli." },
   { cle: "emc-res-pol-n3-a", competence: "EMC.RESPECT.POLITESSE", niveau: 3, format: "qcm",
     consigne: "Sans le vouloir, tu bouscules quelqu'un dans la cour. Que dis-tu ?",
     options: ["pardon", "c'est pas moi", "tant pis pour toi"], attendu: "pardon",
@@ -119,7 +119,7 @@ export const BANQUE_RESPECT: QmItem[] = [
     attendu: "je choisis un jeu qu'on peut faire ensemble",
     explication: "On trouve un jeu pour tout le monde : chacun a sa place dans le groupe." },
   { cle: "emc-res-dif-n2-b", competence: "EMC.RESPECT.DIFFERENCES", niveau: 2, format: "tri",
-    consigne: "Qui peut faire ces métiers ? Classe chaque phrase.",
+    consigne: "Vrai ou faux ? Classe chaque phrase sur les métiers.",
     ...tri(["vrai", "faux"], [
       ["une fille peut être pompière", "vrai"],
       ["un garçon peut être infirmier", "vrai"],
