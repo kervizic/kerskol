@@ -231,3 +231,11 @@ nohup bash tools/tts/apres_corrections_v2.sh --deployer >/dev/null 2>&1 &     # 
    refus, `--deployer` s'arrête sauf avec `--malgre-refus`.
 
 Journal : `~/Library/Logs/kerskol_apres_corrections_v2.log`.
+
+**Milliers en lettres (option A, 05/12).** Le moteur saute souvent « mille »
+quand il lit un nombre écrit en chiffres (7348 dit « sept cent trente-quarante-huit »).
+Pour TOUTES les corrections V2, `parle_maths.parler_v2` écrit donc les nombres
+de 1 000 à 999 999 en lettres dans le texte PRONONCÉ (l'écran ne change pas ;
+sans nombre ≥ 1000 le texte, donc le son, est strictement inchangé). 344
+corrections concernées (liste informative `tools/tts/data/cles_milliers_option_a.txt`).
+Tests : `test_parle_maths.TestOptionAMilliers`.

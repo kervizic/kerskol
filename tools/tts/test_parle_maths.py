@@ -199,12 +199,67 @@ class TestMilliersEnLettres(unittest.TestCase):
                          "Neuf mille deux cents et 26,50 euros, 1,2345 et 999.")
         self.assertEqual(m("Donc 510 plusse 595 égale 1105."), "Donc 510 plusse 595 égale mille cent cinq.")
 
-    def test_liste_fermee(self):
-        from parle_maths import cles_milliers_en_lettres
+    def test_toutes_les_cles_txt(self):
         t = "Donc 9697 moins 5084 égale 4613."
-        self.assertIn("4613", parler_v2("txt:hors_liste", "enonce", t))
-        k = sorted(cles_milliers_en_lettres())[0]
-        self.assertNotIn("4613", parler_v2(k, "enonce", t))
+        self.assertNotIn("4613", parler_v2("txt:quelconque", "enonce", t))
+        self.assertIn("quatre mille six cent treize", parler_v2("txt:quelconque", "enonce", t))
+        # hors corrections (num:, op:...) : jamais touche
+        self.assertEqual(parler_v2("num:24", "nombre", "vingt-quatre"), "vinte-quatre")
+
+
+def _grands_nombres(texte: str) -> list[int]:
+    return [int(n) for n in _nombres_affiches(texte) if int(n) >= 1000]
+
+
+class TestOptionAMilliers(unittest.TestCase):
+    """Option A (05/12) : toute correction V2 avec un nombre >= 1000 le dit en
+    lettres ; l'ecran ne change pas ; ce que l'oreille doit entendre non plus."""
+
+    @classmethod
+    def setUpClass(cls):
+        os.environ["KERSKOL_PAROLE_V2"] = str(_DATA / "cles_corrections_v2.txt")
+        try:
+            cls.cles = [l.strip() for l in (_DATA / "cles_corrections_v2.txt").read_text(
+                encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+            ks = set(cls.cles)
+            cls.v2 = {c["key"]: c for c in construire() if c["key"] in ks}
+        finally:
+            del os.environ["KERSKOL_PAROLE_V2"]
+        cls.prod = {c["key"]: c for c in _CLIPS}
+
+    def test_toutes_les_cles_presentes(self):
+        self.assertEqual(len(self.v2), len(self.cles))
+
+    def test_aucun_millier_en_chiffres_et_mille_dit(self):
+        touchees = 0
+        for k in self.cles:
+            c = self.v2[k]
+            grands = _grands_nombres(c["text"])
+            dit = c["spoken"]
+            self.assertIsNone(re.search(r"\d{4}|\d[ \u00a0\u202f.]\d{3}\b", dit), f"{k} : {dit!r}")
+            if grands:
+                touchees += 1
+                # un « mille » par nombre >= 1000 de l'ecran (1000 seul compris)
+                self.assertGreaterEqual(len(re.findall(r"\bmille\b", dit, re.I)), len(grands), f"{k} : {dit!r}")
+        self.assertGreater(touchees, 300)
+
+    def test_ecran_inchange(self):
+        for k in self.cles:
+            self.assertEqual(cle_texte(self.v2[k]["text"]), k)
+
+    def test_meme_resultat_a_l_oreille(self):
+        """Les mots attendus (normalisation ASR : chiffres -> lettres) sont
+        identiques avec ou sans la regle : rien n'est perdu ni change."""
+        from asr_parole_v2 import normaliser
+        from parle_maths import milliers_en_lettres
+        for k in self.cles:
+            dit = self.v2[k]["spoken"]
+            avant = texte_parle(self.v2[k]["text"]) if concerne(self.v2[k]["text"]) \
+                else respeller(k, self.v2[k]["cat"], self.v2[k]["text"])
+            self.assertEqual(milliers_en_lettres(avant), dit)
+            self.assertEqual(normaliser(avant), normaliser(dit), k)
+            if not _grands_nombres(self.v2[k]["text"]):
+                self.assertEqual(avant, dit, f"{k} : clip < 1000 modifie")
 
 
 if __name__ == "__main__":

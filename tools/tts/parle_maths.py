@@ -311,24 +311,16 @@ def milliers_en_lettres(t: str) -> str:
     return _RE_MILLIERS.sub(_mot, t)
 
 
-def cles_milliers_en_lettres() -> set[str]:
-    """Cles dont le texte prononce ecrit les milliers en lettres
-    (data/cles_milliers_en_lettres.txt). Liste fermee : l'appliquer a toutes les
-    cles changerait l'identite (hash du texte) de clips deja valides."""
-    from pathlib import Path
-    f = Path(__file__).resolve().parent / "data" / "cles_milliers_en_lettres.txt"
-    if not f.exists():
-        return set()
-    return {l.strip() for l in f.read_text(encoding="utf-8").splitlines()
-            if l.strip() and not l.lstrip().startswith("#")}
-
-
 def parler_v2(key: str, cat: str, text: str) -> str:
-    """Texte prononce V2 d'une cle PILOTE : parole maths si concernee, sinon prod."""
+    """Texte prononce V2 d'une cle PILOTE : parole maths si concernee, sinon prod.
+
+    Option A (decision du 05/12) : pour TOUTES les corrections V2 (cles txt:),
+    les nombres de 1000 a 999 999 sont dits en lettres. Sans nombre >= 1000 le
+    texte est strictement inchange (meme hash, clip deja valide conserve)."""
     from respelling import respeller
-    if key.startswith("txt:") and concerne(text):
-        t = texte_parle(text)
-        return milliers_en_lettres(t) if key in cles_milliers_en_lettres() else t
+    if key.startswith("txt:"):
+        t = texte_parle(text) if concerne(text) else respeller(key, cat, text)
+        return milliers_en_lettres(t)
     return respeller(key, cat, text)
 
 
