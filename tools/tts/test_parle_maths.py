@@ -184,5 +184,28 @@ class ProdInchangee(unittest.TestCase):
         self.assertIn("Tom a 3 billes", texte_parle("Tom a 3 billes + 2 billes = 5 billes."))
 
 
+class TestMilliersEnLettres(unittest.TestCase):
+    def test_grand_nombre(self):
+        from nombres_fr import grand_nombre_en_lettres as g
+        self.assertEqual(g(7348), "sept mille trois cent quarante-huit")
+        self.assertEqual(g(9200), "neuf mille deux cents")
+        self.assertEqual(g(14781), "quatorze mille sept cent quatre-vingt-un")
+        self.assertEqual(g(80000), "quatre-vingt mille")
+        self.assertEqual(g(200000), "deux cent mille")
+
+    def test_texte(self):
+        from parle_maths import milliers_en_lettres as m
+        self.assertEqual(m("9200 et 26,50 euros, 1,2345 et 999."),
+                         "Neuf mille deux cents et 26,50 euros, 1,2345 et 999.")
+        self.assertEqual(m("Donc 510 plusse 595 égale 1105."), "Donc 510 plusse 595 égale mille cent cinq.")
+
+    def test_liste_fermee(self):
+        from parle_maths import cles_milliers_en_lettres
+        t = "Donc 9697 moins 5084 égale 4613."
+        self.assertIn("4613", parler_v2("txt:hors_liste", "enonce", t))
+        k = sorted(cles_milliers_en_lettres())[0]
+        self.assertNotIn("4613", parler_v2(k, "enonce", t))
+
+
 if __name__ == "__main__":
     unittest.main()

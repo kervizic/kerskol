@@ -74,5 +74,15 @@ class TestOrdreCles(unittest.TestCase):
             self.assertEqual(G.lire_cles(f"{p},{t}"), ["txt:b", "txt:d", "txt:a", "txt:c"])
 
 
+class TestDureeAttendue(unittest.TestCase):
+    def test_prod_un_bloc_inchange(self):
+        self.assertAlmostEqual(G.duree_attendue("x" * 203, 20.3), 10.0)
+
+    def test_v2_cout_par_ligne(self):
+        # 2 lignes de 10 car : 21 car / 16,8 + 2 x 1,65
+        t = "a" * 10 + "\n" + "b" * 10
+        self.assertAlmostEqual(G.duree_attendue(t, 20.3), 21 / G.DEBIT_V2 + 2 * G.COUT_LIGNE_V2)
+
+
 if __name__ == "__main__":
     unittest.main()

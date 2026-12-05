@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import re
 
-from nombres_fr import nombre_en_lettres
+from nombres_fr import grand_nombre_en_lettres, nombre_en_lettres
 from respelling import PLUS_PRONONCE
 
 P = PLUS_PRONONCE
@@ -295,11 +295,40 @@ def concerne(texte: str) -> bool:
     return bool(_RE_CONCERNE.search(texte))
 
 
+_RE_MILLIERS = re.compile(r"(?<![\d,.])(\d{4,6})(?!\d|,\d)")
+
+
+def milliers_en_lettres(t: str) -> str:
+    """Nombres de 1000 a 999 999 ecrits en lettres (« 7348 » -> « sept mille
+    trois cent quarante-huit »). Le moteur saute souvent « mille » quand il lit
+    des chiffres (05/12 : 31 corrections refusees apres 4 graines, confirme par
+    deux ASR differents : 9200 dit « neuf cent vingt », 7348 « sept cent
+    trente-quarante-huit »)."""
+    def _mot(m: re.Match) -> str:
+        mot = grand_nombre_en_lettres(int(m.group(1)))
+        debut = m.start() == 0 or m.string[m.start() - 1] == "\n"
+        return mot[0].upper() + mot[1:] if debut else mot
+    return _RE_MILLIERS.sub(_mot, t)
+
+
+def cles_milliers_en_lettres() -> set[str]:
+    """Cles dont le texte prononce ecrit les milliers en lettres
+    (data/cles_milliers_en_lettres.txt). Liste fermee : l'appliquer a toutes les
+    cles changerait l'identite (hash du texte) de clips deja valides."""
+    from pathlib import Path
+    f = Path(__file__).resolve().parent / "data" / "cles_milliers_en_lettres.txt"
+    if not f.exists():
+        return set()
+    return {l.strip() for l in f.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.lstrip().startswith("#")}
+
+
 def parler_v2(key: str, cat: str, text: str) -> str:
     """Texte prononce V2 d'une cle PILOTE : parole maths si concernee, sinon prod."""
     from respelling import respeller
     if key.startswith("txt:") and concerne(text):
-        return texte_parle(text)
+        t = texte_parle(text)
+        return milliers_en_lettres(t) if key in cles_milliers_en_lettres() else t
     return respeller(key, cat, text)
 
 

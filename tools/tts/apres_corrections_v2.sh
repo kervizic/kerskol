@@ -16,6 +16,7 @@
 #   1. garde-fous : branche, depot propre, generation finie (fait N/N), aucune
 #      generation en cours ;
 #   2. ASR whisper small CPU (venv_asr) sur tous les clips, par lots de 150 ;
+#      refus : 2e avis whisper medium (GPU), « mille » doit etre entendu (05/12) ;
 #   3. clips refuses : nouvelle graine (4321, puis 2025, puis 777 : 3 essais
 #      max, SANS le cache de phrases), re-ASR des seuls clips regeneres ;
 #   4. liste finale des cles refusees : tools/tts/data/cles_corrections_v2_refusees.txt
@@ -68,7 +69,8 @@ die() { log "ERREUR : $1"; log "=== apres_corrections_v2 : ARRET ==="; exit 1; }
 win() { ssh "${WIN_OPTS[@]}" "$WIN" "$1"; }
 vps() { ssh "${VPS_OPTS[@]}" "$VPS" "$1"; }
 ENV_GEN="set HF_HOME=C:\\Audiobooks\\hf-cache&& set HF_HUB_OFFLINE=1&& set TRANSFORMERS_OFFLINE=1&& set KERSKOL_MIGRATIONS=C:\\kerskol-tts\\migrations&& set KERSKOL_PAROLE_V2=$CODE_WIN\\data\\cles_corrections_v2.txt&& set PYTHONIOENCODING=utf-8"
-ENV_ASR="set HF_HOME=C:\\Audiobooks\\hf-cache&& set HF_HUB_OFFLINE=1&& set PYTHONIOENCODING=utf-8"
+# 2e avis whisper medium sur GPU (05/12) : cuBLAS/cuDNN pris dans le torch du venv de generation
+ENV_ASR="set PATH=C:\\Audiobooks\\venv\\Lib\\site-packages\\torch\\lib;%PATH%&& set KERSKOL_ASR_AVIS2_DEVICE=cuda&& set HF_HOME=C:\\Audiobooks\\hf-cache&& set HF_HUB_OFFLINE=1&& set PYTHONIOENCODING=utf-8"
 
 log "=== apres_corrections_v2 (deployer=$DEPLOYER) ==="
 
@@ -82,14 +84,14 @@ AV="$(win "Get-Content $OUT_WIN\\avancement.txt" | tr -d '\r')" || die "avanceme
 [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ] || die "generation pas finie : $AV (relancer gen_corrections_v2.sh)"
 log "generation : $AV"
 # code ASR a jour (reprenable par lots) + liste de cles de la branche
-scp -q "${WIN_OPTS[@]}" tools/tts/asr_parole_v2.py tools/tts/toks.py "$WIN:$CODE_WIN_FWD/" || die "copie du code ASR"
+scp -q "${WIN_OPTS[@]}" tools/tts/asr_parole_v2.py tools/tts/toks.py tools/tts/nombres_fr.py "$WIN:$CODE_WIN_FWD/" || die "copie du code ASR"
 scp -q "${WIN_OPTS[@]}" "$KEYS" "$WIN:$CODE_WIN_FWD/data/" || die "copie des cles"
 
 # ---------------------------------------------------------------- 2. ASR
 asr_tout() {  # ASR par lots jusqu'a « restants 0 »
   local fin
   for _ in $(seq 1 40); do
-    win "cmd /c \"cd /d $CODE_WIN && $ENV_ASR&& C:\\Audiobooks\\venv_asr\\Scripts\\python.exe -u asr_parole_v2.py --out $OUT_WIN --keys-file data\\cles_corrections_v2.txt --max $LOT >> C:\\kerskol-tts\\asr_corrections_v2.log 2>&1\"" \
+    win "cmd /c \"cd /d $CODE_WIN && $ENV_ASR&& C:\\Audiobooks\\venv_asr\\Scripts\\python.exe -u asr_parole_v2.py --out $OUT_WIN --keys-file data\\cles_corrections_v2.txt --max $LOT --avis2 medium >> C:\\kerskol-tts\\asr_corrections_v2.log 2>&1\"" \
       || die "ASR en echec (voir C:\\kerskol-tts\\asr_corrections_v2.log)"
     fin="$(win "Get-Content C:\\kerskol-tts\\asr_corrections_v2.log -Tail 1" | tr -d '\r')"
     log "ASR : $fin"
@@ -131,7 +133,7 @@ done
 } > "$REFUS"
 NB_REFUS="$(grep -vc '^#' "$REFUS" || true)"
 log "cles refusees : $NB_REFUS (liste : $REFUS)"
-git add "$REFUS"
+git add -f "$REFUS"   # tools/tts/data/ est ignore par .gitignore (arret du 04/12 ici)
 if ! git diff --cached --quiet; then
   git commit -q -m "chore(voix): corrections pourquoi, $NB_REFUS cle(s) refusee(s) par l'ASR" || die "commit liste refus"
   git push -q origin "$BRANCHE" || die "push $BRANCHE"

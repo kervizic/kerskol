@@ -1,0 +1,33 @@
+# Corrections « pourquoi » dont le texte PRONONCE ecrit les milliers en lettres
+# (parle_maths.milliers_en_lettres). Refus ASR du 04/12 : le moteur sautait « mille »
+# en lisant les chiffres (confirme par whisper medium + wav2vec2 le 05/12).
+txt:f7231acfaf6f73b0
+txt:7b5c173f14a39bf3
+txt:4a02ef6a5ddb76d1
+txt:cdd85e89e96a3970
+txt:727a7fde16f303b4
+txt:8020ad4cd3522885
+txt:1ca93470a49b3c9d
+txt:d49f42b1a81f2901
+txt:9eafc65882de25ea
+txt:a5f68aeb39fb6083
+txt:9150eb6afbd1776a
+txt:c22f994b4e40ceee
+txt:02bcfa136611eb63
+txt:d33e6277cb352b02
+txt:aadca0bb50cfe12a
+txt:4cd874bbd5b372c7
+txt:10ae0c4f833efad5
+txt:9a38610264edb360
+txt:b94842bb7aa97406
+txt:d142db433fa163be
+txt:6a57ac69d485d0a8
+txt:02e49e3605c60d4e
+txt:7223c72fa4dc69bb
+txt:24e90f949cefb897
+txt:4ed167da4fd9da15
+txt:24e155ce4ba8eee7
+txt:6fd33edb8e8ea24c
+txt:0b1fc1423ab290ef
+txt:330a7610e444e70f
+txt:a22b456d06d4aa73

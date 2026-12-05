@@ -60,6 +60,13 @@ from respelling import CLIPS_FIGES                    # noqa: E402
 
 SEUIL_COURT = 15          # caracteres : en-deca, duree peu fiable
 PAUSE_ETAPE = 0.55        # s de silence entre deux etapes (parole V2 multi-lignes)
+# Duree attendue d'un texte V2 multi-lignes, mesuree le 05/12 sur les 1 518
+# corrections « pourquoi » (moindres carres) : 16,8 car/s + 1,65 s par ligne
+# (chaque ligne est synthetisee a part : silences d'attaque/fin + PAUSE_ETAPE).
+# L'ancienne regle (20,3 car/s + 0,55 s par pause) sous-estimait de ~1,75x :
+# 1 110 SUSPECT pour 1 518 clips sans defaut ; avec celle-ci, 0 hors [0,5 ; 1,7].
+DEBIT_V2 = 16.8           # car/s
+COUT_LIGNE_V2 = 1.65      # s par ligne
 SEEDS = [1234, 4321, 2025, 777, 9999]
 BITRATE = "64k"
 
@@ -101,6 +108,13 @@ def _wait_for_gpu(thresh: int = 25, interval: float = 5.0, cap_s: float = 1800.0
                 _log(f"GPU occupe ({u}%) par un autre process : attente (aucun kill)...")
                 annonce = True
         time.sleep(interval)
+
+
+def duree_attendue(texte: str, sig_per_sec: float) -> float:
+    """Duree attendue (s) : regle prod (un bloc) ou V2 (une etape par ligne)."""
+    if "\n" in texte:
+        return len(texte) / DEBIT_V2 + COUT_LIGNE_V2 * (texte.count("\n") + 1)
+    return len(texte) / sig_per_sec
 
 
 def _bornes_suspect(n_signes: int, att: float, cat: str = "") -> tuple[float, float]:
@@ -338,7 +352,7 @@ def generer(out_dir: Path, pilot: bool, only: set[str] | None, force: bool = Fal
         if not force and mp3.exists() and mp3.stat().st_size > 400 and cid in manifest["clips"]:
             continue
 
-        att = len(texte) / core.SIG_PER_SEC + PAUSE_ETAPE * texte.count("\n")
+        att = duree_attendue(texte, core.SIG_PER_SEC)
         lo, hi = _bornes_suspect(len(texte), att, cat)
 
         if wait_gpu:
