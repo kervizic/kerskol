@@ -49,7 +49,8 @@ cd "$REPO"
 LOG=~/Library/Logs/kerskol_apres_corrections_v2.log
 exec > >(tee -a "$LOG") 2>&1
 
-BRANCHE="voix-parole-v2-pilote"
+# branche de travail (05/12 : KERSKOL_BRANCHE_V2=voix-une-feminin pour l'accord « une »)
+BRANCHE="${KERSKOL_BRANCHE_V2:-voix-parole-v2-pilote}"
 WIN="manu-win"
 WIN_OPTS=(-o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=10)
 CODE_WIN='C:\kerskol-tts\corr_v2_code_20261203'

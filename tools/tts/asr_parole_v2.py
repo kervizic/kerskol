@@ -37,7 +37,7 @@ import json
 import re
 from pathlib import Path
 
-from nombres_fr import grand_nombre_en_lettres
+from nombres_fr import NOMS_FEMININS, grand_nombre_en_lettres
 from toks import toks
 
 SIGNES = ["égale", "fois", "moins", "divisé", "plus", "grand", "petit", "proche", "mille"]  # mille : 05/12
@@ -88,10 +88,28 @@ def wer(r: list[str], h: list[str]) -> float:
     return d[m] / n
 
 
+_FEM = "|".join(sorted(NOMS_FEMININS, key=len, reverse=True))
+# « une » ecrit dans l'attendu devant un nom feminin (05/12)
+_RE_UNE_ATTENDU = re.compile(rf"\b(?:une) (?:{_FEM})\b", re.I)
+# « un » ENTENDU (en lettres) devant un nom feminin : le defaut signale par Manu
+# (« un centaine »). Un chiffre transcrit (« 1 centaine ») reste ambigu : accepte.
+_RE_UN_ENTENDU = re.compile(rf"\b(?:un) (?:{_FEM})\b", re.I)
+
+
+def masculin_entendu(attendu: str, entendu: str) -> int:
+    """Nombre de « un + nom feminin » entendus la ou l'attendu dit « une »."""
+    if not _RE_UNE_ATTENDU.search(attendu):
+        return 0
+    return len(_RE_UN_ENTENDU.findall(entendu))
+
+
 def verdict(attendu: str, entendu: str) -> dict:
     a, h = normaliser(attendu), normaliser(entendu)
     w = wer(a, h)
     manque = {s: a.count(s) - h.count(s) for s in SIGNES if a.count(s) > h.count(s)}
+    mal = masculin_entendu(attendu, entendu)
+    if mal:
+        manque["une"] = mal   # 05/12 : « une » doit etre entendu, pas « un »
     fin = a[-3:]
     complet = len(h) >= len(fin) and h[-len(fin):] == fin if fin else True
     return {"wer": round(w, 3), "signes_manquants": manque, "complet": complet,

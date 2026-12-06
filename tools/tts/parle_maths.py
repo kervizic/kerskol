@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import re
 
-from nombres_fr import grand_nombre_en_lettres, nombre_en_lettres
+from nombres_fr import NOMS_FEMININS, au_feminin, grand_nombre_en_lettres, nombre_en_lettres
 from respelling import PLUS_PRONONCE
 
 P = PLUS_PRONONCE
@@ -311,16 +311,44 @@ def milliers_en_lettres(t: str) -> str:
     return _RE_MILLIERS.sub(_mot, t)
 
 
+_FEM_ALT = "|".join(sorted(NOMS_FEMININS, key=len, reverse=True))
+# chiffres : « 1 centaine », « 21 unités » (pas « 1,5 heure », pas « D1 et »)
+_RE_FEM_CHIFFRES = re.compile(rf"(?<![\w,.])(\d{{1,6}}) (?=(?:{_FEM_ALT})\b)")
+# deja en lettres (milliers_en_lettres) : « deux mille un unités »
+_RE_FEM_LETTRES = re.compile(
+    rf"\b(mille|cent|vingt|trente|quarante|cinquante|soixante|quatre-vingt)( et |-| )un (?=(?:{_FEM_ALT})\b)")
+
+
+def feminins(t: str) -> str:
+    """Accord au feminin dans le texte PARLE (05/12, retour de Manu : « Un
+    centaine... une centaine ! »). « 1 centaine » -> « une centaine »,
+    « 21 unités » -> « vingt et une unités », « 1 fois 7 » -> « une fois 7 »,
+    « deux mille un unités » -> « deux mille une unités ». Les nombres qui ne
+    finissent pas par « un » (11, 71, 91, 111...) et les noms masculins
+    (euro, mètre, kilo, litre, millier, jour...) restent tels quels. Le texte
+    AFFICHE ne change pas."""
+    def _chiffres(m: re.Match) -> str:
+        n = int(m.group(1))
+        mot = au_feminin(grand_nombre_en_lettres(n))
+        if not mot.endswith("une"):
+            return m.group(0)
+        debut = m.start() == 0 or m.string[m.start() - 1] == "\n"
+        return (mot[0].upper() + mot[1:] if debut else mot) + " "
+    t = _RE_FEM_CHIFFRES.sub(_chiffres, t)
+    return _RE_FEM_LETTRES.sub(lambda m: f"{m.group(1)}{m.group(2)}une ", t)
+
+
 def parler_v2(key: str, cat: str, text: str) -> str:
     """Texte prononce V2 d'une cle PILOTE : parole maths si concernee, sinon prod.
 
     Option A (decision du 05/12) : pour TOUTES les corrections V2 (cles txt:),
     les nombres de 1000 a 999 999 sont dits en lettres. Sans nombre >= 1000 le
-    texte est strictement inchange (meme hash, clip deja valide conserve)."""
+    texte est strictement inchange (meme hash, clip deja valide conserve).
+    05/12 : « un » accorde au feminin devant un nom feminin (feminins)."""
     from respelling import respeller
     if key.startswith("txt:"):
         t = texte_parle(text) if concerne(text) else respeller(key, cat, text)
-        return milliers_en_lettres(t)
+        return feminins(milliers_en_lettres(t))
     return respeller(key, cat, text)
 
 

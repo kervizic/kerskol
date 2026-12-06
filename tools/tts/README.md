@@ -109,3 +109,16 @@ par Manu le 03/12).
   pilote). `--tableau` : exemple affiché / dit par style.
 - Le garde-fou de couverture voix du front tolère ces textes (et eux seuls)
   tant qu'ils sont dans la liste : la vider après génération + déploiement.
+
+### Accord « une » devant un nom féminin (05/12, branche `voix-une-feminin`)
+
+Retour de Manu : « 7 milliers, 1 centaine » était dit « un centaine ».
+`parle_maths.feminins` (appliqué par `parler_v2` après `milliers_en_lettres`,
+texte PARLÉ seulement) : un nombre qui finit par « un » (1, 21, 31, 61, 81, 101,
+1001… jamais 11, 71, 91) devant un nom de `nombres_fr.NOMS_FEMININS` se dit
+« une », « vingt et une », « cent une », « deux mille une ». « 1 euro », « 1 mètre »,
+« 1 kilo », « 1 litre », « 1 millier », « 1 jour » restent masculins.
+Contrôle ASR : « un » entendu en lettres devant un nom féminin = refus (`une` dans
+`signes_manquants`). Textes source des 1 518 corrections :
+`data/corrections-v2-textes.json` (séparés de la liste de tolérance du front,
+vidée au déploiement). `apres_corrections_v2.sh` : `KERSKOL_BRANCHE_V2=<branche>`.

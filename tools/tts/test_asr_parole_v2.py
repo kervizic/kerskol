@@ -20,6 +20,17 @@ class TestVerdict(unittest.TestCase):
         self.assertTrue(verdict(a, "Donc 6286 plus 9158 égale 15 444.")["ok"])
         self.assertFalse(verdict(a, "Donc 686 plus 9158 égale 1544.")["ok"])
 
+    def test_une_feminin(self):
+        a = "C'est 7 milliers, une centaine, une dizaine et 8 unités."
+        self.assertTrue(verdict(a, "C'est 7 milliers, une centaine, une dizaine et 8 unités.")["ok"])
+        self.assertTrue(verdict(a, "C'est 7 milliers, 1 centaine, 1 dizaine et 8 unités.")["ok"])  # ambigu
+        v = verdict(a, "C'est 7 milliers, un centaine, une dizaine et 8 unités.")
+        self.assertFalse(v["ok"])
+        self.assertEqual(v["signes_manquants"], {"une": 1})
+        self.assertFalse(verdict("Ça fait vingt et une unités.", "Ça fait vingt et un unités.")["ok"])
+        # sans « une » attendu : regle inactive
+        self.assertTrue(verdict("Il a un euro.", "Il a un euro.")["ok"])
+
     def test_mille_saute_refuse(self):
         self.assertFalse(verdict("Donc 7348 est égal à 7348.", "Donc 738 est égal à 738.")["ok"])
 
