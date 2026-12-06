@@ -16,7 +16,7 @@
 // etapes). Consignes redigees POUR L'ORAL, avec un exemple concret. Contenus
 // originaux et scientifiquement exacts.
 
-import { type QmItem, ordre, tri } from "./types";
+import { type QmItem, ordre, tri, triLibelles } from "./types";
 
 export const BANQUE_VIVANT: QmItem[] = [
   // =======================================================================
@@ -139,8 +139,8 @@ export const BANQUE_VIVANT: QmItem[] = [
     options: ["la lumière", "le noir", "le froid"], attendu: "la lumière",
     explication: "La plante a besoin de lumière. C'est le soleil qui l'aide à grandir." },
   { cle: "qm-viv-pla-n2-a", competence: "QM.VIVANT.PLANTES", niveau: 2, format: "tri",
-    consigne: "Classe : de quoi la plante a besoin, ou pas besoin, pour vivre.",
-    ...tri(["besoin", "pas besoin"], [["l'eau", "besoin"], ["la lumière", "besoin"], ["le chocolat", "pas besoin"], ["la télévision", "pas besoin"]]),
+    consigne: "La plante en a-t-elle besoin pour vivre ? Réponds oui ou non pour chaque chose.",
+    ...triLibelles([["besoin", "oui"], ["pas besoin", "non"]], [["l'eau", "besoin"], ["la lumière", "besoin"], ["le chocolat", "pas besoin"], ["la télévision", "pas besoin"]]),
     explication: "La plante a besoin d'eau et de lumière. Elle n'a pas besoin de chocolat ni de télévision." },
   { cle: "qm-viv-pla-n2-b", competence: "QM.VIVANT.PLANTES", niveau: 2, format: "qcm",
     consigne: "Par où la plante boit-elle l'eau de la terre ?",
@@ -151,8 +151,8 @@ export const BANQUE_VIVANT: QmItem[] = [
     options: ["elle se fane", "elle grandit mieux", "elle vole"], attendu: "elle se fane",
     explication: "Sans eau ni lumière, la plante se fane : ses feuilles tombent doucement. Elle a besoin des deux pour bien pousser." },
   { cle: "qm-viv-pla-n3-b", competence: "QM.VIVANT.PLANTES", niveau: 3, format: "tri",
-    consigne: "Classe : de quoi une plante a besoin, ou pas besoin.",
-    ...tri(["besoin", "pas besoin"], [["l'air", "besoin"], ["la terre", "besoin"], ["la neige", "pas besoin"], ["la musique", "pas besoin"]]),
+    consigne: "La plante en a-t-elle besoin pour vivre ? Réponds oui ou non pour chaque chose.",
+    ...triLibelles([["besoin", "oui"], ["pas besoin", "non"]], [["l'air", "besoin"], ["la terre", "besoin"], ["la neige", "pas besoin"], ["la musique", "pas besoin"]]),
     explication: "La plante a besoin d'air et de terre. Elle n'a pas besoin de neige ni de musique." },
   { cle: "qm-viv-pla-n4-a", competence: "QM.VIVANT.PLANTES", niveau: 4, format: "texte",
     consigne: "Une plante fabrique sa nourriture grâce à la lumière du... Écris le mot.",
@@ -187,9 +187,9 @@ export const BANQUE_VIVANT: QmItem[] = [
     options: ["les muscles", "les ongles", "les dents"], attendu: "les muscles",
     explication: "Les muscles se contractent et tirent sur les os pour te faire bouger." },
   { cle: "qm-viv-cor-n3-b", competence: "QM.VIVANT.CORPS", niveau: 3, format: "qcm",
-    consigne: "L'endroit où l'os se plie, comme le coude ou le genou, s'appelle...",
+    consigne: "L'endroit où le bras ou la jambe se plie, comme le coude ou le genou, s'appelle...",
     options: ["une articulation", "un cheveu", "une narine"], attendu: "une articulation",
-    explication: "Le coude et le genou sont des articulations : c'est là que les os se plient." },
+    explication: "Un os ne se plie pas : il est dur. Ton bras se plie au coude, là où deux os se rejoignent. Cet endroit s'appelle une articulation. Le genou aussi est une articulation." },
   { cle: "qm-viv-cor-n4-a", competence: "QM.VIVANT.CORPS", niveau: 4, format: "texte",
     consigne: "Le sens qui te sert à sentir les odeurs avec ton nez s'appelle l'... Écris le mot.",
     attendu: "odorat",
@@ -211,8 +211,8 @@ export const BANQUE_VIVANT: QmItem[] = [
     options: ["de dormir", "de courir", "de manger"], attendu: "de dormir",
     explication: "La nuit, ton corps a besoin de dormir pour se reposer et grandir." },
   { cle: "qm-viv-hyg-n2-a", competence: "QM.VIVANT.HYGIENE", niveau: 2, format: "tri",
-    consigne: "Classe chaque habitude : bonne ou pas bonne pour la santé.",
-    ...tri(["bon pour la santé", "pas bon pour la santé"], [["manger des légumes", "bon pour la santé"], ["faire du sport", "bon pour la santé"], ["manger trop de bonbons", "pas bon pour la santé"], ["rester toujours assis", "pas bon pour la santé"]]),
+    consigne: "Cette habitude est-elle bonne ou mauvaise pour la santé ? Classe chaque habitude.",
+    ...triLibelles([["bon pour la santé", "bonne pour la santé"], ["pas bon pour la santé", "mauvaise pour la santé"]], [["manger des légumes", "bon pour la santé"], ["faire du sport", "bon pour la santé"], ["manger trop de bonbons", "pas bon pour la santé"], ["rester toujours assis", "pas bon pour la santé"]]),
     explication: "Manger des légumes et bouger sont bons pour la santé. Trop de bonbons et rester assis ne le sont pas." },
   { cle: "qm-viv-hyg-n2-b", competence: "QM.VIVANT.HYGIENE", niveau: 2, format: "qcm",
     consigne: "Combien de fois par jour faut-il se brosser les dents ?",
@@ -223,8 +223,8 @@ export const BANQUE_VIVANT: QmItem[] = [
     options: ["bouger son corps", "regarder la télé toute la journée", "sauter les repas"], attendu: "bouger son corps",
     explication: "Bouger chaque jour, comme marcher ou jouer dehors, garde ton corps en forme." },
   { cle: "qm-viv-hyg-n3-b", competence: "QM.VIVANT.HYGIENE", niveau: 3, format: "tri",
-    consigne: "Classe chaque habitude : bonne ou pas bonne pour la santé.",
-    ...tri(["bon pour la santé", "pas bon pour la santé"], [["boire de l'eau", "bon pour la santé"], ["dormir assez", "bon pour la santé"], ["manger très salé", "pas bon pour la santé"], ["se coucher très tard", "pas bon pour la santé"]]),
+    consigne: "Cette habitude est-elle bonne ou mauvaise pour la santé ? Classe chaque habitude.",
+    ...triLibelles([["bon pour la santé", "bonne pour la santé"], ["pas bon pour la santé", "mauvaise pour la santé"]], [["boire de l'eau", "bon pour la santé"], ["dormir assez", "bon pour la santé"], ["manger très salé", "pas bon pour la santé"], ["se coucher très tard", "pas bon pour la santé"]]),
     explication: "Boire de l'eau et bien dormir aident ton corps. Manger trop salé ou se coucher très tard le fatiguent." },
   { cle: "qm-viv-hyg-n4-a", competence: "QM.VIVANT.HYGIENE", niveau: 4, format: "texte",
     consigne: "Un repas équilibré contient des fruits et des... Écris le mot.",

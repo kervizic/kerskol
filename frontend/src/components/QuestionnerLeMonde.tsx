@@ -14,7 +14,7 @@
 import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import type { QmRender, QmScene, QmSceneEl } from "../domain/qm/types";
-import { comparerQm } from "../domain/qm/types";
+import { comparerQm, libelleBin } from "../domain/qm/types";
 import { illustrationPourCle } from "../domain/images";
 import RemiseEnOrdre from "./RemiseEnOrdre";
 import { CLASSE_ENONCE_PHRASE } from "@/lib/enonce";
@@ -267,13 +267,13 @@ export default function QuestionnerLeMonde({ item, onSoumettre, onContinuer }: P
                       <button key={j} type="button" className={`kk-btn kk-qm__binbtn${classeChoix(etat)}`}
                         disabled={Boolean(res)} aria-pressed={choisi}
                         onClick={() => setClasse((c) => ({ ...c, [o]: b }))}>
-                        <span>{b}</span>
+                        <span>{libelleBin(item.binsLibelles, b)}</span>
                         <MarqueChoix etat={etat} compact />
                       </button>
                     );
                   })}
                 </span>
-                {res && !juste && attenduDe(o) && <CetaitLigne attendu={attenduDe(o)} />}
+                {res && !juste && attenduDe(o) && <CetaitLigne attendu={libelleBin(item.binsLibelles, attenduDe(o))} />}
               </div>
             );
           })}

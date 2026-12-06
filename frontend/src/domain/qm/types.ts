@@ -75,6 +75,11 @@ export interface QmItem {
   consigne: string; // instruction (redigee pour l'oral)
   options?: string[]; // qcm : propositions ; ordre : etapes ; tri : items a classer
   bins?: string[]; // tri : categories (ex. ["solide","liquide","gaz"])
+  // tri : libelle AFFICHE d'une categorie quand il differe de son identifiant.
+  // L'identifiant (bins, attendu) est la valeur ENVOYEE au serveur et stockee
+  // en base (public.qm_item.attendu) : il ne change jamais. Ex. textes v3 :
+  // { "mot poli": "poli", "pas poli": "impoli" }.
+  binsLibelles?: Record<string, string>;
   attendu: string; // reponse attendue (comparee normalisee)
   explication: string; // correction courte et valorisante, avec un exemple
   figure?: QmFigure; // scene SVG (format clic)
@@ -83,7 +88,7 @@ export interface QmItem {
 // Donnees de RENDU (ce que l'exercice porte et que <QuestionnerLeMonde> affiche).
 export type QmRender = Pick<
   QmItem,
-  "cle" | "format" | "consigne" | "options" | "bins" | "attendu" | "explication" | "figure"
+  "cle" | "format" | "consigne" | "options" | "bins" | "binsLibelles" | "attendu" | "explication" | "figure"
 >;
 
 // --------------------------------------------------------------------------
@@ -96,6 +101,34 @@ export type QmRender = Pick<
 export function normQmStruct(s: string): string {
   return (s ?? "").toLowerCase().replace(/\s+/g, "");
 }
+/** Libelle affiche d'une categorie de tri (l'identifiant s'il n'y en a pas). */
+export function libelleBin(binsLibelles: Record<string, string> | undefined, id: string): string {
+  return binsLibelles?.[id] ?? id;
+}
+
+/** Reponse de tri ramenee aux IDENTIFIANTS stables : « merci=poli » devient
+ *  « merci=mot poli ». L'ancien libelle (= l'identifiant) et le nouveau sont
+ *  donc tous deux reconnus cote front. */
+export function canonTri(saisie: string, binsLibelles: Record<string, string> | undefined): string {
+  if (!binsLibelles) return saisie;
+  const parLibelle = new Map(Object.entries(binsLibelles).map(([id, lib]) => [normQmStruct(lib), id]));
+  return (saisie ?? "")
+    .split(";")
+    .map((p) => {
+      const k = p.indexOf("=");
+      if (k < 0) return p;
+      const cat = p.slice(k + 1);
+      return `${p.slice(0, k)}=${parLibelle.get(normQmStruct(cat)) ?? cat}`;
+    })
+    .join(";");
+}
+
+/** Juge d'un item (mode demo + feedback local), miroir du serveur. */
+export function estJusteItemQm(item: Pick<QmItem, "format" | "attendu" | "binsLibelles">, saisie: string): boolean {
+  const s = item.format === "tri" ? canonTri(saisie, item.binsLibelles) : saisie;
+  return comparerQm(item.format, s, item.attendu);
+}
+
 export function comparerQm(format: QmFormat, saisie: string, attendu: string): boolean {
   if (format === "qcm") return normaliser(saisie) === normaliser(attendu);
   if (format === "ordre" || format === "tri") return normQmStruct(saisie) === normQmStruct(attendu);
@@ -112,6 +145,16 @@ export function comparerQm(format: QmFormat, saisie: string, attendu: string): b
 // melange a l'affichage). options = correct (la banque garde le bon ordre lisible).
 export function ordre(correct: string[]): { options: string[]; attendu: string } {
   return { options: correct.slice(), attendu: correct.join(">") };
+}
+
+// « tri » avec libelles affiches differents des identifiants (textes v3) :
+// bins = [identifiant, libelle] ; les paires utilisent l'IDENTIFIANT, donc
+// l'attendu (et la base) ne change pas.
+export function triLibelles(
+  bins: Array<[string, string]>,
+  pairs: Array<[string, string]>,
+): { options: string[]; bins: string[]; binsLibelles: Record<string, string>; attendu: string } {
+  return { ...tri(bins.map((b) => b[0]), pairs), binsLibelles: Object.fromEntries(bins) };
 }
 
 // « tri » : chaque paire [item, categorie]. options = items (dans l'ordre donne),

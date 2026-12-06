@@ -4,7 +4,7 @@
 
 import { pick, type Rng } from "../calcul/rng";
 import type { Base, GeneratedExercise, ExCalcul } from "../calcul/generator";
-import { type QmItem, comparerQm } from "./types";
+import { type QmItem, estJusteItemQm } from "./types";
 import { BANQUE_VIVANT, COMPETENCES_VIVANT } from "./vivant";
 import { BANQUE_MATIERE, COMPETENCES_MATIERE } from "./matiere";
 import { BANQUE_OBJETS, COMPETENCES_OBJETS } from "./objets";
@@ -40,7 +40,7 @@ export function itemsQmDe(competence: string, niveau: number): QmItem[] {
 export function estJusteQm(cle: string, saisie: string): boolean {
   const item = BANQUE_QM.find((i) => i.cle === cle);
   if (!item) return false;
-  return comparerQm(item.format, saisie, item.attendu);
+  return estJusteItemQm(item, saisie);
 }
 
 // Recupere un item par sa cle (utilise par le composant d'exercice).
@@ -87,6 +87,7 @@ export function buildQm(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise 
       consigne: item.consigne,
       options: item.options,
       bins: item.bins,
+      binsLibelles: item.binsLibelles,
       attendu: item.attendu,
       explication: item.explication,
       figure: item.figure,

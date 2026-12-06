@@ -1,0 +1,23 @@
+# Textes v3 lot 1 + sons manquants refuses par l'ASR apres 3 nouvelles graines.
+# Genere par apres_textes_v3_lot1.sh le 2026-12-06 06:43. Detail : C:\kerskol-tts\sortie_textes_v3_lot1\asr_parole_v2.json
+txt:195138e5b3050353
+txt:b64fdbf233557dcc
+txt:777938e321928e4c
+txt:799ea84392987d5a
+txt:4032fd93a97448ab
+txt:5ed4a54581ae93d1
+txt:54b93518fb3bc9b7
+txt:69e984599a89aea8
+txt:35102ced5495c47d
+txt:dd62ebfa625559cc
+txt:e92f60b3124bf2cc
+txt:feba65c738f866b2
+txt:17655fd0dc35aea5
+txt:31e68524c4a18b4c
+txt:afbc90da6880492e
+txt:cba691c4679ed29b
+txt:7e58788fee790304
+txt:c7f1f93b6b256ad4
+txt:40c40a794060142d
+txt:56a139e15d71e660
+txt:96345add74ffd6d4

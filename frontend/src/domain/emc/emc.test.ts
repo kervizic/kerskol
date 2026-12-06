@@ -19,6 +19,8 @@ import { COMPETENCES_EMOTIONS } from "./emotions";
 import { COMPETENCES_REPUBLIQUE } from "./republique";
 import { COMPETENCES_ECRANS } from "./ecrans";
 import { COMPETENCES_EMC_CM1 } from "./cm1";
+import { BANQUE_QM } from "../qm";
+import { canonTri, libelleBin } from "../qm/types";
 
 describe("banque EMC — Respecter les autres et les regles", () => {
   it("32 items (4 competences x 4 niveaux x 2)", () => {
@@ -198,5 +200,36 @@ describe("spot-check croise CM1 front <-> SQL", () => {
     // Les items sur le fait d'etre embete renvoient a un adulte de confiance.
     expect(itemEmcParCle("emc-coo-n3-b")!.attendu).toContain("adulte de confiance");
     expect(itemEmcParCle("emc-pru-n3-b")!.attendu).toContain("adulte de confiance");
+  });
+});
+
+// Textes v3, lot 1 : libelles de tri affiches (« poli / impoli ») distincts des
+// IDENTIFIANTS envoyes au serveur et stockes en base (« mot poli / pas poli ») :
+// la base ne change pas, et l'ancien comme le nouveau libelle sont reconnus.
+describe("tri : libelles affiches et identifiants stables (textes v3)", () => {
+  const CLES = ["emc-res-reg-n2-b", "emc-res-pol-n2-b", "emc-emo-cal-n2-b", "emc-rep-sym-n2-b",
+    "emc-rep-com-n2-b", "emc-ecr-don-n2-a", "emc-ecr-pol-n2-b", "qm-viv-pla-n2-a", "qm-viv-pla-n3-b",
+    "qm-viv-hyg-n2-a", "qm-viv-hyg-n3-b"];
+  const tous = [...BANQUE_EMC, ...BANQUE_QM];
+  it("chaque libelle correspond a une categorie, et l'attendu n'utilise que les identifiants", () => {
+    for (const cle of CLES) {
+      const it0 = tous.find((i) => i.cle === cle)!;
+      expect(it0, cle).toBeTruthy();
+      expect(Object.keys(it0.binsLibelles ?? {}).sort(), cle).toEqual([...(it0.bins ?? [])].sort());
+      for (const p of it0.attendu.split(";")) expect(it0.bins, cle).toContain(p.split("=")[1]);
+    }
+  });
+  it("poli / impoli : attendu en base inchange, ancien et nouveau libelle reconnus", () => {
+    const pol = BANQUE_EMC.find((i) => i.cle === "emc-res-pol-n2-b")!;
+    expect(pol.attendu).toBe("merci=mot poli;s'il te plaît=mot poli;pardon=mot poli;tais-toi=pas poli");
+    expect(pol.consigne).toBe("Ce mot est-il poli ou impoli ? Classe chaque mot.");
+    expect(pol.bins!.map((b) => libelleBin(pol.binsLibelles, b))).toEqual(["poli", "impoli"]);
+    expect(estJusteEmc(pol.cle, "merci=mot poli;s'il te plaît=mot poli;pardon=mot poli;tais-toi=pas poli")).toBe(true);
+    expect(estJusteEmc(pol.cle, "merci=poli;s'il te plaît=poli;pardon=poli;tais-toi=impoli")).toBe(true);
+    expect(estJusteEmc(pol.cle, "merci=poli;s'il te plaît=poli;pardon=impoli;tais-toi=impoli")).toBe(false);
+    expect(canonTri("merci=poli;tais-toi=impoli", pol.binsLibelles)).toBe("merci=mot poli;tais-toi=pas poli");
+  });
+  it("aucune consigne de tri CE2 en « X, ou pas X »", () => {
+    for (const cle of CLES) expect(tous.find((i) => i.cle === cle)!.consigne, cle).not.toMatch(/ou pas|, ou non \?|pas poli|pas besoin|pas bonne/);
   });
 });

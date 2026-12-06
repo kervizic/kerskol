@@ -9,7 +9,7 @@
 // ont le droit d'exister, on apprend juste a les reconnaitre et a bien reagir.
 // Le SERVEUR (verif_qm, op 'qm') reste seul juge via la cle.
 
-import { type QmItem, ordre, tri } from "../qm/types";
+import { type QmItem, ordre, tri, triLibelles } from "../qm/types";
 
 export const BANQUE_EMOTIONS: QmItem[] = [
   // =======================================================================
@@ -69,8 +69,8 @@ export const BANQUE_EMOTIONS: QmItem[] = [
     attendu: "je lui dis calmement que ça m'embête",
     explication: "On peut dire calmement ce qui nous dérange. Les mots règlent mieux les choses que les coups." },
   { cle: "emc-emo-cal-n2-b", competence: "EMC.EMOTIONS.CALME", niveau: 2, format: "tri",
-    consigne: "Classe chaque réaction : elle calme, ou elle ne calme pas ?",
-    ...tri(["ça calme", "ça ne calme pas"], [
+    consigne: "Est-ce que ça aide à se calmer ? Classe chaque réaction : ça calme, ou ça énerve.",
+    ...triLibelles([["ça calme", "ça calme"], ["ça ne calme pas", "ça énerve"]], [
       ["respirer lentement", "ça calme"],
       ["demander un câlin", "ça calme"],
       ["tout casser", "ça ne calme pas"],

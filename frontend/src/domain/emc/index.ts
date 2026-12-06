@@ -21,7 +21,7 @@
 
 import { pick, type Rng } from "../calcul/rng";
 import type { Base, GeneratedExercise, ExCalcul } from "../calcul/generator";
-import { type QmItem, comparerQm } from "../qm/types";
+import { type QmItem, estJusteItemQm } from "../qm/types";
 import { BANQUE_RESPECT, COMPETENCES_RESPECT } from "./respect";
 import { BANQUE_EMOTIONS, COMPETENCES_EMOTIONS } from "./emotions";
 import { BANQUE_REPUBLIQUE, COMPETENCES_REPUBLIQUE } from "./republique";
@@ -56,7 +56,7 @@ export function itemsEmcDe(competence: string, niveau: number): QmItem[] {
 export function estJusteEmc(cle: string, saisie: string): boolean {
   const item = BANQUE_EMC.find((i) => i.cle === cle);
   if (!item) return false;
-  return comparerQm(item.format, saisie, item.attendu);
+  return estJusteItemQm(item, saisie);
 }
 
 // Recupere un item par sa cle.
@@ -102,6 +102,7 @@ export function buildEmc(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
       consigne: item.consigne,
       options: item.options,
       bins: item.bins,
+      binsLibelles: item.binsLibelles,
       attendu: item.attendu,
       explication: item.explication,
       figure: item.figure,

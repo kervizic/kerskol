@@ -1028,10 +1028,10 @@ export const BANQUE_GEOMETRIE: GeoItem[] = [
 
   // MA.GEO.SYMETRIE : complétion par symétrie plus grande (N4, remontée)
   { cle: "geo-sym-n4-c", competence: "MA.GEO.SYMETRIE", niveau: 4, format: "grille", interact: "color",
-    consigne: "Colorie les cases du haut pour compléter la figure par symétrie sur le trait du milieu.",
+    consigne: "Colorie les cases du haut pour compléter la figure par symétrie sur le trait.",
     attendu: canonCells(["A5", "B6", "C5", "D6", "E5"]),
     figure: grid({ cols: 5, rows: 6, axis: { dir: "h", at: 4 }, fill: ["A4", "B3", "C4", "D3", "E4"] }),
-    explication: "On plie sur le trait du milieu : chaque case du bas a sa jumelle en haut, à la même distance. On colorie A5, B6, C5, D6 et E5." },
+    explication: "On plie sur le trait : chaque case du bas a sa jumelle en haut, à la même distance du trait. Donc on colorie A5, B6, C5, D6 et E5." },
 
   // =======================================================================
   // PARTIE 2 — regle graduee, compas, patrons de cube.
@@ -1171,12 +1171,12 @@ export const BANQUE_GEOMETRIE: GeoItem[] = [
   { cle: "geo-aire-n4-a", competence: "MA.GEO.AIRE", niveau: 4, format: "texte",
     consigne: "Compte tous les carreaux coloriés pour trouver l'aire, en carreaux.",
     attendu: "14",
-    explication: "Il y a 12 carreaux dans le grand rectangle, et 2 carreaux de plus en bas : 12 et 2 font 14.",
+    explication: "Le grand rectangle a 3 lignes de 4 carreaux : 4 et 4 et 4 font 12. Au-dessus, il y a 2 carreaux de plus. 12 et 2 font 14. Donc l'aire est de 14 carreaux.",
     figure: grid({ cols: 6, rows: 5, fill: ["B2", "C2", "D2", "E2", "B3", "C3", "D3", "E3", "B4", "C4", "D4", "E4", "C5", "D5"] }) },
   { cle: "geo-aire-n4-b", competence: "MA.GEO.AIRE", niveau: 4, format: "texte",
     consigne: "Compte tous les carreaux coloriés pour trouver l'aire, en carreaux.",
     attendu: "13",
-    explication: "Il y a 12 carreaux dans le rectangle, et 1 carreau de plus en bas : 12 et 1 font 13.",
+    explication: "Le rectangle a 3 lignes de 4 carreaux : 4 et 4 et 4 font 12. Au-dessus, il y a 1 carreau de plus. 12 et 1 font 13. Donc l'aire est de 13 carreaux.",
     figure: grid({ cols: 6, rows: 5, fill: ["B2", "C2", "D2", "E2", "B3", "C3", "D3", "E3", "B4", "C4", "D4", "E4", "C5"] }) },
 
   // =======================================================================
@@ -1206,17 +1206,17 @@ export const BANQUE_GEOMETRIE: GeoItem[] = [
     attendu: "B",
     explication: "L'angle obtus est au sommet B : il est bien ouvert, plus grand qu'un angle droit.",
     figure: shapes(
-      { kind: "segment", pts: [[15, 75], [40, 45]] }, { kind: "segment", pts: [[40, 45], [85, 75]] },
+      { kind: "segment", pts: [[15, 75], [50, 55]] }, { kind: "segment", pts: [[50, 55], [85, 75]] },
       { kind: "segment", pts: [[85, 75], [15, 75]] },
-      dot(15, 75, { name: "A", label: "A" }), dot(40, 45, { name: "B", label: "B" }), dot(85, 75, { name: "C", label: "C" })) },
+      dot(15, 75, { name: "A", label: "A" }), dot(50, 55, { name: "B", label: "B" }), dot(85, 75, { name: "C", label: "C" })) },
   { cle: "geo-ang-n2-type-obtus", competence: "MA.GEO.ANGLES", niveau: 2, format: "qcm",
     consigne: "Regarde l'angle au sommet B. Est-il aigu, droit ou obtus ?",
     options: ["obtus", "droit", "aigu"], attendu: "obtus",
     explication: "L'angle au sommet B est plus ouvert qu'un angle droit : c'est un angle obtus.",
     figure: shapes(
-      { kind: "segment", pts: [[15, 75], [40, 45]] }, { kind: "segment", pts: [[40, 45], [85, 75]] },
+      { kind: "segment", pts: [[15, 75], [50, 55]] }, { kind: "segment", pts: [[50, 55], [85, 75]] },
       { kind: "segment", pts: [[85, 75], [15, 75]] },
-      dot(15, 75, { name: "A", label: "A" }), dot(40, 45, { name: "B", label: "B" }), dot(85, 75, { name: "C", label: "C" })) },
+      dot(15, 75, { name: "A", label: "A" }), dot(50, 55, { name: "B", label: "B" }), dot(85, 75, { name: "C", label: "C" })) },
   { cle: "geo-ang-n3-droit", competence: "MA.GEO.ANGLES", niveau: 3, format: "clic",
     consigne: "Clique sur le sommet où l'angle est droit.",
     attendu: "C",

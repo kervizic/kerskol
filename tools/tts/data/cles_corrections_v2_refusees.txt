@@ -1,2 +1,2 @@
 # Corrections « pourquoi » refusees par l'ASR apres 3 nouvelles graines.
-# Genere par apres_corrections_v2.sh le 2026-12-05 21:13. Detail : C:\kerskol-tts\sortie_corrections_v2\asr_parole_v2.json
+# Genere par apres_corrections_v2.sh le 2026-12-06 01:21. Detail : C:\kerskol-tts\sortie_corrections_v2\asr_parole_v2.json

@@ -73,6 +73,9 @@ export interface RemiseEnOrdreProps {
   // une phrase a remettre. Le serveur reste SEUL JUGE : on ne change que le rendu.
   separateur?: string;
   explication: string; // correction valorisante (sert aussi d'indice au 2e/3e echec)
+  // Variante sans felicitation, montree et lue apres une ERREUR (indice et
+  // correction). Absente : l'explication sert dans tous les cas.
+  explicationErreur?: string;
   variante?: "cases" | "ligne";
   support?: ReactNode; // contenu affiche au-dessus des cases (ex : texte a lire)
   voix?: VoixOrdre | null;
@@ -113,6 +116,7 @@ export default function RemiseEnOrdre({
   labels,
   separateur = ">",
   explication,
+  explicationErreur,
   variante = "cases",
   support,
   voix,
@@ -230,7 +234,7 @@ export default function RemiseEnOrdre({
         setPlacement(labels.slice());
         setVerrou(Array(n).fill(true));
         setSolutionMontree(true);
-        setIndice(explication);
+        setIndice(explicationErreur ?? explication);
         setRes({ correct: false });
         return;
       }
@@ -244,7 +248,7 @@ export default function RemiseEnOrdre({
       setIndice(
         nouvelEssai >= 2
           ? `Commence par le début : ${labels[0]}`
-          : explication || "Regarde bien ce qui se passe en premier.",
+          : explicationErreur || explication || "Regarde bien ce qui se passe en premier.",
       );
       if (voix?.disponible && voix.jouable) voix.relire();
     } catch {
@@ -252,10 +256,11 @@ export default function RemiseEnOrdre({
     } finally {
       setBusy(false);
     }
-  }, [peutValider, placement, separateur, onSoumettre, n, essais, ordreCorrect, labels, explication, voix]);
+  }, [peutValider, placement, separateur, onSoumettre, n, essais, ordreCorrect, labels, explication, explicationErreur, voix]);
 
   // Explication lue a voix haute quand la correction apparait (son existant).
-  useLectureCorrection(Boolean(res), explication);
+  const explicationFinale = res && !res.correct && explicationErreur ? explicationErreur : explication;
+  useLectureCorrection(Boolean(res), explicationFinale);
 
   // Phrase relue a la reussite : « D'abord X, ensuite Y, enfin Z. »
   const relecture = useMemo(() => {
@@ -452,7 +457,7 @@ export default function RemiseEnOrdre({
             </p>
           )}
           <p className="kk-geo__expl" aria-live="polite" style={{ margin: "8px 0" }}>
-            {explication}
+            {explicationFinale}
           </p>
           <button className="kk-btn kk-btn--accent kk-btn--block" onClick={() => onContinuer(res.correct)}>
             Continuer
