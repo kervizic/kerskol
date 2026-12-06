@@ -19,9 +19,11 @@ set -uo pipefail
 WIN="manu-win"
 OPTS=(-o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=10)
 LOG=~/Library/Logs/kerskol_gen_textes_v3_lot1.log
-CODE_WIN='C:\kerskol-tts\textes_v3_lot1_code'
-CODE_WIN_FWD='C:/kerskol-tts/textes_v3_lot1_code'
+CODE_WIN='C:\kerskol-tts\textes_v3_code_20261206'
+CODE_WIN_FWD='C:/kerskol-tts/textes_v3_code_20261206'
 AVANCEMENT='C:\kerskol-tts\sortie_textes_v3_lot1\avancement.txt'
+CACHE_SRC='C:\kerskol-tts\sortie_corrections_v2\phrases_cache'   # autre lot : LECTURE seule
+CACHE_WIN='C:\kerskol-tts\sortie_textes_v3_lot1\phrases_cache'    # notre copie
 MAX_ESSAIS=30
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
@@ -38,6 +40,10 @@ if [ "${1:-}" = "--preparer" ]; then
   ssh "${OPTS[@]}" "$WIN" "New-Item -ItemType Directory -Force -Path $CODE_WIN\\data | Out-Null" || { echo "manu-win injoignable"; exit 1; }
   scp -q "${OPTS[@]}" tools/tts/*.py tools/tts/gen_textes_v3_lot1.cmd "$WIN:$CODE_WIN_FWD/" || exit 1
   scp -q "${OPTS[@]}" tools/tts/data/*.json tools/tts/data/*.txt "$WIN:$CODE_WIN_FWD/data/" || exit 1
+  # Copie (lecture seule de la source) du cache de phrases V2 : les phrases deja
+  # synthetisees sont reprises, et le cache de l'autre lot n'est jamais modifie.
+  # robocopy : codes de sortie < 8 = succes ; /XC /XN /XO = n'ecrase rien chez nous.
+  ssh "${OPTS[@]}" "$WIN" "robocopy $CACHE_SRC $CACHE_WIN /E /XC /XN /XO /R:1 /W:1 /NFL /NDL /NJH /NP | Out-Null; if (\$LASTEXITCODE -ge 8) { 'ECHEC robocopy ' + \$LASTEXITCODE } else { 'cache copie : ' + (Get-ChildItem $CACHE_WIN -File).Count + ' fichiers' }" | tr -d '\r'
   echo "code copie dans $CODE_WIN (cles : $(grep -vc '^#' tools/tts/data/cles_v3_lot1_tout.txt))"
   exit 0
 fi

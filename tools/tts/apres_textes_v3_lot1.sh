@@ -39,10 +39,10 @@ exec > >(tee -a "$LOG") 2>&1
 BRANCHE="textes-v3-lot1"
 WIN="manu-win"
 WIN_OPTS=(-o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=10)
-CODE_WIN='C:\kerskol-tts\textes_v3_lot1_code'
+CODE_WIN='C:\kerskol-tts\textes_v3_code_20261206'
 OUT_WIN='C:\kerskol-tts\sortie_textes_v3_lot1'
 OUT_WIN_FWD='C:/kerskol-tts/sortie_textes_v3_lot1'
-CODE_WIN_FWD='C:/kerskol-tts/textes_v3_lot1_code'
+CODE_WIN_FWD='C:/kerskol-tts/textes_v3_code_20261206'
 KEYS="tools/tts/data/cles_v3_lot1_tout.txt"
 REFUS="tools/tts/data/cles_textes_v3_lot1_refusees.txt"
 TOLERANCE="tools/tts/data/voix-corrections-v2.json"
@@ -64,7 +64,7 @@ log "=== apres_textes_v3_lot1 (deployer=$DEPLOYER) ==="
 # ---------------------------------------------------------------- 1. garde-fous
 [ "$(git branch --show-current)" = "$BRANCHE" ] || die "pas sur la branche $BRANCHE"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "depot non propre"
-git pull -q --rebase origin "$BRANCHE" || die "git pull $BRANCHE"
+git pull -q --ff-only origin "$BRANCHE" || die "git pull $BRANCHE"
 if pgrep -f "gen_textes_v3_lot1.sh" > /dev/null; then die "generation encore en cours (gen_textes_v3_lot1.sh)"; fi
 AV="$(win "Get-Content $OUT_WIN\\avancement.txt" | tr -d '\r')" || die "avancement illisible sur manu-win"
 [[ "$AV" =~ fait\ ([0-9]+)/([0-9]+) ]] || die "avancement illisible : $AV"
