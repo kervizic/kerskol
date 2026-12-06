@@ -9106,5 +9106,2623 @@
     "cat": "enonce",
     "matiere": "MA",
     "kind": "correction"
+  },
+  {
+    "texte": "Cette information, on la garde pour soi, ou on peut la dire sur Internet ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Ce message est-il poli ou impoli ? Classe chaque message.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Est-ce que ça aide à se calmer ? Classe chaque réaction : ça calme, ou ça énerve.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Qui s'en occupe : le maire, ou quelqu'un d'autre ? Classe chaque chose.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Les habitants de la commune votent pour choisir une équipe. Ensuite, cette équipe choisit le maire. Le maire est donc choisi par un vote, pas parce qu'il est grand ou riche.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Est-ce un symbole de la République ? Réponds oui ou non pour chacun.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Vrai ou faux ? Classe chaque phrase sur les métiers.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Ce mot est-il poli ou impoli ? Classe chaque mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Merci, s'il te plaît et pardon sont des mots polis : ils font plaisir. Tais-toi fait de la peine. Donc tais-toi est impoli.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "En classe, est-ce à faire ou à éviter ? Classe chaque action.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Recopier un mot, c'est regarder chaque lettre. Le mot était chat.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le mot était jardin. Regarde chaque lettre dans l'ordre.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le mot école prend un accent sur le premier e : é.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Il fallait recopier les trois mots : le petit chat.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Mon école, avec l'accent sur le é.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Une belle fleur, chaque mot bien écrit.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Majuscule au début, point à la fin : Nina lit un beau livre.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Une phrase commence par une majuscule et finit par un point.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Les commence la phrase : majuscule. Chantent finit par e, n, t qu'on n'entend pas. Et un point à la fin.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Trois phrases, chacune avec une majuscule et un point.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Il fallait garder les trois phrases dans ta tête. Léa lit une belle histoire.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La phrase est : Le chat dort. Elle commence par une majuscule et finit par un point.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Nina aime les fleurs. Le nom Nina commence la phrase.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le soleil brille. Il fallait ranger les trois étiquettes.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le chat boit du lait. C'est le mot qui a du sens dans la phrase.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "L'oiseau vole dans le ciel. Le mot vole va très bien ici.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Nina plante une fleur dans le jardin. On ne plante pas une brouette ni une pelle.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Au passé composé : J'ai mangé une pomme. On utilise ai et le verbe en é.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Une petite fleur devient des petites fleurs au pluriel.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Au passé composé : Tu as chanté une chanson. On utilise as et chanté.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Au pluriel : les chats noirs. On ajoute un s à chaque mot.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Une phrase avec une majuscule, un point, et les mots chat et jardin. Par exemple : Le chat joue dans le jardin.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Une phrase commence par une majuscule et finit par un point. Par exemple : Ce matin, le petit chien court vers son ami.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Une phrase avec une majuscule, un point, et les mots fleur et soleil. Par exemple : La fleur aime le soleil.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le texte dit : il voiture le facteur Jacquot. Voiturer, c'est promener dans une voiture. Donc l'âne promène le facteur Jacquot.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Aujourd'hui a une apostrophe entre le d et le h. On entend le d, mais pas le h. Donc aujourd'hui.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Lune et livre commencent par l. On regarde la lettre d'après : i dans livre, u dans lune. i vient avant u. Mardi commence par m. Donc lune se range entre livre et mardi.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La carotte, le poireau et le chou sont des...",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La carotte, le poireau et le chou sont des légumes.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "la carotte, le poireau et le chou",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "phrase",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La carotte, le chou et le poireau sont des légumes. La poire est un fruit, c'est l'intrus.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "carotte chou poire poireau",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "phrase",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Va d'abord jusqu'à dix. Pour huit plus cinq : huit plus deux font dix, puis encore trois.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 9 en 2 et 7. 8 + 2 = 10. 10 + 7 = 17. Donc 8 + 9 = 17.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 7, il manque 3 pour faire 10. Je coupe 7 en 3 et 4. 7 + 3 = 10. 10 + 4 = 14. Donc 7 + 7 = 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 9, il manque 1 pour faire 10. Je coupe 9 en 1 et 8. 9 + 1 = 10. 10 + 8 = 18. Donc 9 + 9 = 18.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 6, il manque 4 pour faire 10. Je coupe 8 en 4 et 4. 6 + 4 = 10. 10 + 4 = 14. Donc 6 + 8 = 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 8 en 2 et 6. 8 + 2 = 10. 10 + 6 = 16. Donc 8 + 8 = 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 4 en 2 et 2. 8 + 2 = 10. 10 + 2 = 12. Donc 8 + 4 = 12.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 3 en 2 et 1. 8 + 2 = 10. 10 + 1 = 11. Donc 8 + 3 = 11.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 9, il manque 1 pour faire 10. Je coupe 5 en 1 et 4. 9 + 1 = 10. 10 + 4 = 14. Donc 9 + 5 = 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 6, il manque 4 pour faire 10. Je coupe 9 en 4 et 5. 6 + 4 = 10. 10 + 5 = 15. Donc 6 + 9 = 15.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 6, il manque 4 pour faire 10. Je coupe 7 en 4 et 3. 6 + 4 = 10. 10 + 3 = 13. Donc 6 + 7 = 13.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 7, il manque 3 pour faire 10. Je coupe 9 en 3 et 6. 7 + 3 = 10. 10 + 6 = 16. Donc 7 + 9 = 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 5 en 2 et 3. 8 + 2 = 10. 10 + 3 = 13. Donc 8 + 5 = 13.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 2 doigts sont levés. Il reste 8 doigts baissés. Donc 2 + 8 = 10 : il manque 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avance par bonds : d'abord jusqu'à la dizaine suivante, puis de dix en dix. Additionne tes bonds.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 4 doigts sont levés. Il reste 6 doigts baissés. Donc 4 + 6 = 10 : il manque 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 8 doigts sont levés. Il reste 2 doigts baissés. Donc 8 + 2 = 10 : il manque 2.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 5 doigts sont levés. Il reste 5 doigts baissés. Donc 5 + 5 = 10 : il manque 5.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 9 doigts sont levés. Il reste 1 doigt baissé. Donc 9 + 1 = 10 : il manque 1.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 6 doigts sont levés. Il reste 4 doigts baissés. Donc 6 + 4 = 10 : il manque 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pense à tes 10 doigts. 7 doigts sont levés. Il reste 3 doigts baissés. Donc 7 + 3 = 10 : il manque 3.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Fais des paquets avec le petit nombre. Récite sa table sans dépasser le grand nombre. Ce qui reste à la fin, trop petit pour faire un paquet, c'est le reste.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 910 €, combien de billets de 100 € ? 910, c'est 9 centaines et 10 unités. 9 centaines, ça fait 9 billets de 100 €. Il reste 10 € : pas assez pour un billet de plus. Donc 910 ÷ 100 = 9, et il reste 10.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 817 €, combien de billets de 10 € ? 817, c'est 81 dizaines et 7 unités. 81 dizaines, ça fait 81 billets de 10 €. Il reste 7 € : pas assez pour un billet de plus. Donc 817 ÷ 10 = 81, et il reste 7.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 311 €, combien de billets de 100 € ? 311, c'est 3 centaines et 11 unités. 3 centaines, ça fait 3 billets de 100 €. Il reste 11 € : pas assez pour un billet de plus. Donc 311 ÷ 100 = 3, et il reste 11.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 977 €, combien de billets de 10 € ? 977, c'est 97 dizaines et 7 unités. 97 dizaines, ça fait 97 billets de 10 €. Il reste 7 € : pas assez pour un billet de plus. Donc 977 ÷ 10 = 97, et il reste 7.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 645 €, combien de billets de 10 € ? 645, c'est 64 dizaines et 5 unités. 64 dizaines, ça fait 64 billets de 10 €. Il reste 5 € : pas assez pour un billet de plus. Donc 645 ÷ 10 = 64, et il reste 5.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 931 €, combien de billets de 100 € ? 931, c'est 9 centaines et 31 unités. 9 centaines, ça fait 9 billets de 100 €. Il reste 31 € : pas assez pour un billet de plus. Donc 931 ÷ 100 = 9, et il reste 31.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 66 €, combien de billets de 10 € ? 66, c'est 6 dizaines et 6 unités. 6 dizaines, ça fait 6 billets de 10 €. Il reste 6 € : pas assez pour un billet de plus. Donc 66 ÷ 10 = 6, et il reste 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 49 €, combien de billets de 10 € ? 49, c'est 4 dizaines et 9 unités. 4 dizaines, ça fait 4 billets de 10 €. Il reste 9 € : pas assez pour un billet de plus. Donc 49 ÷ 10 = 4, et il reste 9.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 40 €, on ne peut pas faire un billet de 100 € : 40 est plus petit que 100. Donc 40 ÷ 100 = 0, et il reste 40.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 47 €, on ne peut pas faire un billet de 100 € : 47 est plus petit que 100. Donc 47 ÷ 100 = 0, et il reste 47.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 62 €, combien de billets de 10 € ? 62, c'est 6 dizaines et 2 unités. 6 dizaines, ça fait 6 billets de 10 €. Il reste 2 € : pas assez pour un billet de plus. Donc 62 ÷ 10 = 6, et il reste 2.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 19 €, on ne peut pas faire un billet de 100 € : 19 est plus petit que 100. Donc 19 ÷ 100 = 0, et il reste 19.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 2, c'est 2 + 2. 2 + 2 = 4. Donc le double de 2, c'est 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 4, c'est 4 + 4. 4 + 4 = 8. Donc le double de 4, c'est 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 5, c'est 5 + 5. 5 + 5 = 10. Donc le double de 5, c'est 10.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 9, c'est 9 + 9. 9 + 9 = 18. Donc le double de 9, c'est 18.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 6, c'est 6 + 6. 6 + 6 = 12. Donc le double de 6, c'est 12.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 3, c'est 3 + 3. 3 + 3 = 6. Donc le double de 3, c'est 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 10, c'est 10 + 10. 10 + 10 = 20. Donc le double de 10, c'est 20.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 8, c'est 8 + 8. 8 + 8 = 16. Donc le double de 8, c'est 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 7, c'est 7 + 7. 7 + 7 = 14. Donc le double de 7, c'est 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 11, c'est 11 + 11. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 1, c'est 2. 20 + 2 = 22. Donc le double de 11, c'est 22.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 18, c'est 18 + 18. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 8, c'est 16. 20 + 16 = 36. Donc le double de 18, c'est 36.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 15, c'est 15 + 15. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 5, c'est 10. 20 + 10 = 30. Donc le double de 15, c'est 30.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 20, c'est 20 + 20. 20 + 20 = 40. Donc le double de 20, c'est 40.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 14, c'est 14 + 14. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 4, c'est 8. 20 + 8 = 28. Donc le double de 14, c'est 28.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 13, c'est 13 + 13. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 3, c'est 6. 20 + 6 = 26. Donc le double de 13, c'est 26.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 12, c'est 12 + 12. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 2, c'est 4. 20 + 4 = 24. Donc le double de 12, c'est 24.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 16, c'est 16 + 16. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 6, c'est 12. 20 + 12 = 32. Donc le double de 16, c'est 32.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 17, c'est 17 + 17. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 7, c'est 14. 20 + 14 = 34. Donc le double de 17, c'est 34.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 50, c'est 50 + 50. 50 + 50 = 100. Donc le double de 50, c'est 100.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 30, c'est 30 + 30. 30 + 30 = 60. Donc le double de 30, c'est 60.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 100, c'est 100 + 100. 100 + 100 = 200. Donc le double de 100, c'est 200.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 25, c'est 25 + 25. On double les dizaines : le double de 20, c'est 40. On double les unités : le double de 5, c'est 10. 40 + 10 = 50. Donc le double de 25, c'est 50.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 60, c'est 60 + 60. 60 + 60 = 120. Donc le double de 60, c'est 120.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 40, c'est 40 + 40. 40 + 40 = 80. Donc le double de 40, c'est 80.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le double de 19, c'est 19 + 19. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 9, c'est 18. 20 + 18 = 38. Donc le double de 19, c'est 38.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 6, c'est partager 6 en 2 parts égales, comme 6 bonbons pour 2 enfants. Chacun en a 3, car 3 + 3 = 6. Donc la moitié de 6, c'est 3.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Coupe le nombre en dizaines et en unités. Prends la moitié de chaque morceau, puis remets-les ensemble.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 8, c'est partager 8 en 2 parts égales, comme 8 bonbons pour 2 enfants. Chacun en a 4, car 4 + 4 = 8. Donc la moitié de 8, c'est 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 10, c'est partager 10 en 2 parts égales, comme 10 bonbons pour 2 enfants. Chacun en a 5, car 5 + 5 = 10. Donc la moitié de 10, c'est 5.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 18, c'est partager 18 en 2 parts égales, comme 18 bonbons pour 2 enfants. Chacun en a 9, car 9 + 9 = 18. Donc la moitié de 18, c'est 9.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 12, c'est partager 12 en 2 parts égales, comme 12 bonbons pour 2 enfants. Chacun en a 6, car 6 + 6 = 12. Donc la moitié de 12, c'est 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 20, c'est partager 20 en 2 parts égales, comme 20 bonbons pour 2 enfants. Chacun en a 10, car 10 + 10 = 20. Donc la moitié de 20, c'est 10.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 16, c'est partager 16 en 2 parts égales, comme 16 bonbons pour 2 enfants. Chacun en a 8, car 8 + 8 = 16. Donc la moitié de 16, c'est 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La moitié de 14, c'est partager 14 en 2 parts égales, comme 14 bonbons pour 2 enfants. Chacun en a 7, car 7 + 7 = 14. Donc la moitié de 14, c'est 7.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "24, c'est 20 et 4. La moitié de 20, c'est 10. La moitié de 4, c'est 2. 10 + 2 = 12. Donc la moitié de 24, c'est 12.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "36, c'est 30 et 6. La moitié de 30, c'est 15. La moitié de 6, c'est 3. 15 + 3 = 18. Donc la moitié de 36, c'est 18.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "30, c'est 20 et 10. La moitié de 20, c'est 10. La moitié de 10, c'est 5. 10 + 5 = 15. Donc la moitié de 30, c'est 15.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "32, c'est 30 et 2. La moitié de 30, c'est 15. La moitié de 2, c'est 1. 15 + 1 = 16. Donc la moitié de 32, c'est 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "40, c'est 4 dizaines. La moitié de 4 dizaines, c'est 2 dizaines. 2 dizaines, ça s'écrit 20. Donc la moitié de 40, c'est 20.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "28, c'est 20 et 8. La moitié de 20, c'est 10. La moitié de 8, c'est 4. 10 + 4 = 14. Donc la moitié de 28, c'est 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "26, c'est 20 et 6. La moitié de 20, c'est 10. La moitié de 6, c'est 3. 10 + 3 = 13. Donc la moitié de 26, c'est 13.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "34, c'est 30 et 4. La moitié de 30, c'est 15. La moitié de 4, c'est 2. 15 + 2 = 17. Donc la moitié de 34, c'est 17.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "22, c'est 20 et 2. La moitié de 20, c'est 10. La moitié de 2, c'est 1. 10 + 1 = 11. Donc la moitié de 22, c'est 11.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "60, c'est 6 dizaines. La moitié de 6 dizaines, c'est 3 dizaines. 3 dizaines, ça s'écrit 30. Donc la moitié de 60, c'est 30.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "50, c'est 40 et 10. La moitié de 40, c'est 20. La moitié de 10, c'est 5. 20 + 5 = 25. Donc la moitié de 50, c'est 25.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "100, c'est 10 dizaines. La moitié de 10 dizaines, c'est 5 dizaines. 5 dizaines, ça s'écrit 50. Donc la moitié de 100, c'est 50.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "38, c'est 30 et 8. La moitié de 30, c'est 15. La moitié de 8, c'est 4. 15 + 4 = 19. Donc la moitié de 38, c'est 19.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Ajoute d'abord les dizaines, puis les unités. Pour neuf, ajoute dix, puis enlève un.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Colorie les cases du haut pour compléter la figure par symétrie sur le trait.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On plie sur le trait : chaque case du bas a sa jumelle en haut, à la même distance du trait. Donc on colorie A5, B6, C5, D6 et E5.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 6905 € en billets de 10 €. 6 milliers, c'est 600 billets. 9 centaines, c'est 90 billets. 0 dizaine, c'est 0 billet. 600 + 90 + 0 = 690. Il reste 5 € : pas assez pour un billet de plus. Donc dans 6905, il y a 690 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 7004 € en billets de 10 €. 7 milliers, c'est 700 billets. 0 centaine, c'est 0 billet. 0 dizaine, c'est 0 billet. 700 + 0 + 0 = 700. Il reste 4 € : pas assez pour un billet de plus. Donc dans 7004, il y a 700 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 6646 € en billets de 10 €. 6 milliers, c'est 600 billets. 6 centaines, c'est 60 billets. 4 dizaines, c'est 4 billets. 600 + 60 + 4 = 664. Il reste 6 € : pas assez pour un billet de plus. Donc dans 6646, il y a 664 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 4962 € en billets de 10 €. 4 milliers, c'est 400 billets. 9 centaines, c'est 90 billets. 6 dizaines, c'est 6 billets. 400 + 90 + 6 = 496. Il reste 2 € : pas assez pour un billet de plus. Donc dans 4962, il y a 496 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 4435 € en billets de 100 €. 4 milliers, c'est 40 billets. 4 centaines, c'est encore 4 billets. 40 + 4 = 44. Il reste 35 € : pas assez pour un billet de plus. Donc dans 4435, il y a 44 centaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 3430 € en billets de 10 €. 3 milliers, c'est 300 billets. 4 centaines, c'est 40 billets. 3 dizaines, c'est 3 billets. 300 + 40 + 3 = 343. Il ne reste rien. Donc dans 3430, il y a 343 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 9022 € en billets de 10 €. 9 milliers, c'est 900 billets. 0 centaine, c'est 0 billet. 2 dizaines, c'est 2 billets. 900 + 0 + 2 = 902. Il reste 2 € : pas assez pour un billet de plus. Donc dans 9022, il y a 902 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 3893 € en billets de 100 €. 3 milliers, c'est 30 billets. 8 centaines, c'est encore 8 billets. 30 + 8 = 38. Il reste 93 € : pas assez pour un billet de plus. Donc dans 3893, il y a 38 centaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 1307 € en billets de 10 €. 1 millier, c'est 100 billets. 3 centaines, c'est 30 billets. 0 dizaine, c'est 0 billet. 100 + 30 + 0 = 130. Il reste 7 € : pas assez pour un billet de plus. Donc dans 1307, il y a 130 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 8874 € en billets de 10 €. 8 milliers, c'est 800 billets. 8 centaines, c'est 80 billets. 7 dizaines, c'est 7 billets. 800 + 80 + 7 = 887. Il reste 4 € : pas assez pour un billet de plus. Donc dans 8874, il y a 887 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 4791 € en billets de 100 €. 4 milliers, c'est 40 billets. 7 centaines, c'est encore 7 billets. 40 + 7 = 47. Il reste 91 € : pas assez pour un billet de plus. Donc dans 4791, il y a 47 centaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 6523 € en billets de 10 €. 6 milliers, c'est 600 billets. 5 centaines, c'est 50 billets. 2 dizaines, c'est 2 billets. 600 + 50 + 2 = 652. Il reste 3 € : pas assez pour un billet de plus. Donc dans 6523, il y a 652 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 9577 € en billets de 10 €. 9 milliers, c'est 900 billets. 5 centaines, c'est 50 billets. 7 dizaines, c'est 7 billets. 900 + 50 + 7 = 957. Il reste 7 € : pas assez pour un billet de plus. Donc dans 9577, il y a 957 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 3748 € en billets de 100 €. 3 milliers, c'est 30 billets. 7 centaines, c'est encore 7 billets. 30 + 7 = 37. Il reste 48 € : pas assez pour un billet de plus. Donc dans 3748, il y a 37 centaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 1238 € en billets de 100 €. 1 millier, c'est 10 billets. 2 centaines, c'est encore 2 billets. 10 + 2 = 12. Il reste 38 € : pas assez pour un billet de plus. Donc dans 1238, il y a 12 centaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On change 6624 € en billets de 10 €. 6 milliers, c'est 600 billets. 6 centaines, c'est 60 billets. 2 dizaines, c'est 2 billets. 600 + 60 + 2 = 662. Il reste 4 € : pas assez pour un billet de plus. Donc dans 6624, il y a 662 dizaines.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Pour payer, commence par le plus gros billet possible. Pour rendre la monnaie, avance depuis le prix jusqu'à la somme donnée.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Commence par les unités, à droite. Si ça fait dix ou plus, écris les unités en bas et retiens la dizaine dans la colonne d'à côté.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Commence par les unités, à droite. Si le chiffre du haut est trop petit, échange 1 dizaine contre 10 unités.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Lève ta main droite. Sur le plan, ce qui est du côté de cette main est à droite. L'autre côté est à gauche.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 2 en 2 jusqu'à 12 : 2, 4, 6, 8, 10, 12. On a compté 6 fois. Donc il y a 6 fois 2 dans 12.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 2 en 2 jusqu'à 8 : 2, 4, 6, 8. On a compté 4 fois. Donc il y a 4 fois 2 dans 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "20, c'est dans la table de 2 : 2 × 10 = 20. Donc il y a 10 fois 2 dans 20.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 2 en 2 jusqu'à 2 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 2 dans 2.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "16, c'est dans la table de 2 : 2 × 8 = 16. Donc il y a 8 fois 2 dans 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "14, c'est dans la table de 2 : 2 × 7 = 14. Donc il y a 7 fois 2 dans 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 2 en 2 jusqu'à 4 : 2, 4. On a compté 2 fois. Donc il y a 2 fois 2 dans 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 3 en 3 jusqu'à 18 : 3, 6, 9, 12, 15, 18. On a compté 6 fois. Donc il y a 6 fois 3 dans 18.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 3 en 3 jusqu'à 12 : 3, 6, 9, 12. On a compté 4 fois. Donc il y a 4 fois 3 dans 12.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "30, c'est dans la table de 3 : 3 × 10 = 30. Donc il y a 10 fois 3 dans 30.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 3 en 3 jusqu'à 3 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 3 dans 3.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "24, c'est dans la table de 3 : 3 × 8 = 24. Donc il y a 8 fois 3 dans 24.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "21, c'est dans la table de 3 : 3 × 7 = 21. Donc il y a 7 fois 3 dans 21.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 3 en 3 jusqu'à 6 : 3, 6. On a compté 2 fois. Donc il y a 2 fois 3 dans 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 4 en 4 jusqu'à 24 : 4, 8, 12, 16, 20, 24. On a compté 6 fois. Donc il y a 6 fois 4 dans 24.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 4 en 4 jusqu'à 16 : 4, 8, 12, 16. On a compté 4 fois. Donc il y a 4 fois 4 dans 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "40, c'est dans la table de 4 : 4 × 10 = 40. Donc il y a 10 fois 4 dans 40.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 4 en 4 jusqu'à 4 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 4 dans 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "32, c'est dans la table de 4 : 4 × 8 = 32. Donc il y a 8 fois 4 dans 32.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "28, c'est dans la table de 4 : 4 × 7 = 28. Donc il y a 7 fois 4 dans 28.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 4 en 4 jusqu'à 8 : 4, 8. On a compté 2 fois. Donc il y a 2 fois 4 dans 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 5 en 5 jusqu'à 30 : 5, 10, 15, 20, 25, 30. On a compté 6 fois. Donc il y a 6 fois 5 dans 30.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 5 en 5 jusqu'à 20 : 5, 10, 15, 20. On a compté 4 fois. Donc il y a 4 fois 5 dans 20.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "50, c'est dans la table de 5 : 5 × 10 = 50. Donc il y a 10 fois 5 dans 50.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 5 en 5 jusqu'à 5 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 5 dans 5.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "40, c'est dans la table de 5 : 5 × 8 = 40. Donc il y a 8 fois 5 dans 40.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "35, c'est dans la table de 5 : 5 × 7 = 35. Donc il y a 7 fois 5 dans 35.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 5 en 5 jusqu'à 10 : 5, 10. On a compté 2 fois. Donc il y a 2 fois 5 dans 10.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 6 en 6 jusqu'à 36 : 6, 12, 18, 24, 30, 36. On a compté 6 fois. Donc il y a 6 fois 6 dans 36.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 6 en 6 jusqu'à 24 : 6, 12, 18, 24. On a compté 4 fois. Donc il y a 4 fois 6 dans 24.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "60, c'est dans la table de 6 : 6 × 10 = 60. Donc il y a 10 fois 6 dans 60.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 6 en 6 jusqu'à 6 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 6 dans 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "48, c'est dans la table de 6 : 6 × 8 = 48. Donc il y a 8 fois 6 dans 48.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "42, c'est dans la table de 6 : 6 × 7 = 42. Donc il y a 7 fois 6 dans 42.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 6 en 6 jusqu'à 12 : 6, 12. On a compté 2 fois. Donc il y a 2 fois 6 dans 12.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 7 en 7 jusqu'à 42 : 7, 14, 21, 28, 35, 42. On a compté 6 fois. Donc il y a 6 fois 7 dans 42.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 7 en 7 jusqu'à 28 : 7, 14, 21, 28. On a compté 4 fois. Donc il y a 4 fois 7 dans 28.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "70, c'est dans la table de 7 : 7 × 10 = 70. Donc il y a 10 fois 7 dans 70.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 7 en 7 jusqu'à 7 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 7 dans 7.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "56, c'est dans la table de 7 : 7 × 8 = 56. Donc il y a 8 fois 7 dans 56.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "49, c'est dans la table de 7 : 7 × 7 = 49. Donc il y a 7 fois 7 dans 49.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 7 en 7 jusqu'à 14 : 7, 14. On a compté 2 fois. Donc il y a 2 fois 7 dans 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 8 en 8 jusqu'à 48 : 8, 16, 24, 32, 40, 48. On a compté 6 fois. Donc il y a 6 fois 8 dans 48.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 8 en 8 jusqu'à 32 : 8, 16, 24, 32. On a compté 4 fois. Donc il y a 4 fois 8 dans 32.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "80, c'est dans la table de 8 : 8 × 10 = 80. Donc il y a 10 fois 8 dans 80.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 8 en 8 jusqu'à 8 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 8 dans 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "64, c'est dans la table de 8 : 8 × 8 = 64. Donc il y a 8 fois 8 dans 64.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "56, c'est dans la table de 8 : 8 × 7 = 56. Donc il y a 7 fois 8 dans 56.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 8 en 8 jusqu'à 16 : 8, 16. On a compté 2 fois. Donc il y a 2 fois 8 dans 16.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 9 en 9 jusqu'à 54 : 9, 18, 27, 36, 45, 54. On a compté 6 fois. Donc il y a 6 fois 9 dans 54.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 9 en 9 jusqu'à 36 : 9, 18, 27, 36. On a compté 4 fois. Donc il y a 4 fois 9 dans 36.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "90, c'est dans la table de 9 : 9 × 10 = 90. Donc il y a 10 fois 9 dans 90.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 9 en 9 jusqu'à 9 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 9 dans 9.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "72, c'est dans la table de 9 : 9 × 8 = 72. Donc il y a 8 fois 9 dans 72.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "63, c'est dans la table de 9 : 9 × 7 = 63. Donc il y a 7 fois 9 dans 63.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "On compte de 9 en 9 jusqu'à 18 : 9, 18. On a compté 2 fois. Donc il y a 2 fois 9 dans 18.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Le soleil se lève à l'est et se couche à l'ouest. Sur la plupart des cartes, le nord est en haut.",
+    "cat": "indice",
+    "matiere": "QM",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Sur presque toutes les cartes, où se trouve le nord ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Sur presque toutes les cartes, le nord est en haut. C'est une habitude des cartes. Pour être sûr, on cherche la petite flèche avec la lettre N.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "L'endroit où le bras ou la jambe se plie, comme le coude ou le genou, s'appelle...",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Un os ne se plie pas : il est dur. Ton bras se plie au coude, là où deux os se rejoignent. Cet endroit s'appelle une articulation. Le genou aussi est une articulation.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Cette habitude est-elle bonne ou mauvaise pour la santé ? Classe chaque habitude.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "La plante en a-t-elle besoin pour vivre ? Réponds oui ou non pour chaque chose.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "enonce",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Ce n'est pas ça, voici comment trouver",
+    "cat": "message",
+    "matiere": "*",
+    "kind": "message",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 80 €, combien de billets de 10 € ? 80, c'est 8 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 8 billets. Donc 80 ÷ 10 = 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Imagine que le nombre est une somme en euros. Tu la changes en billets de 10 euros. Combien de billets ? C'est la réponse. Pour diviser par 100, prends des billets de 100 euros.",
+    "cat": "indice",
+    "matiere": "MA",
+    "kind": "indice",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 60 €, combien de billets de 10 € ? 60, c'est 6 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 6 billets. Donc 60 ÷ 10 = 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 70 €, combien de billets de 10 € ? 70, c'est 7 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 7 billets. Donc 70 ÷ 10 = 7.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 50 €, combien de billets de 10 € ? 50, c'est 5 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 5 billets. Donc 50 ÷ 10 = 5.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 40 €, combien de billets de 10 € ? 40, c'est 4 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 4 billets. Donc 40 ÷ 10 = 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 30 €, combien de billets de 10 € ? 30, c'est 3 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 3 billets. Donc 30 ÷ 10 = 3.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 20 €, combien de billets de 10 € ? 20, c'est 2 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 2 billets. Donc 20 ÷ 10 = 2.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 90 €, combien de billets de 10 € ? 90, c'est 9 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 9 billets. Donc 90 ÷ 10 = 9.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 400 €, combien de billets de 10 € ? 400, c'est 40 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 40 billets. Donc 400 ÷ 10 = 40.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 190 €, combien de billets de 10 € ? 190, c'est 19 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 19 billets. Donc 190 ÷ 10 = 19.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 100 €, combien de billets de 10 € ? 100, c'est 10 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 10 billets. Donc 100 ÷ 10 = 10.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 900 €, combien de billets de 10 € ? 900, c'est 90 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 90 billets. Donc 900 ÷ 10 = 90.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 530 €, combien de billets de 10 € ? 530, c'est 53 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 53 billets. Donc 530 ÷ 10 = 53.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 270 €, combien de billets de 10 € ? 270, c'est 27 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 27 billets. Donc 270 ÷ 10 = 27.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 980 €, combien de billets de 10 € ? 980, c'est 98 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 98 billets. Donc 980 ÷ 10 = 98.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 570 €, combien de billets de 10 € ? 570, c'est 57 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 57 billets. Donc 570 ÷ 10 = 57.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 630 €, combien de billets de 10 € ? 630, c'est 63 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 63 billets. Donc 630 ÷ 10 = 63.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 540 €, combien de billets de 10 € ? 540, c'est 54 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 54 billets. Donc 540 ÷ 10 = 54.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 800 €, combien de billets de 10 € ? 800, c'est 80 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 80 billets. Donc 800 ÷ 10 = 80.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 840 €, combien de billets de 10 € ? 840, c'est 84 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 84 billets. Donc 840 ÷ 10 = 84.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 690 €, combien de billets de 10 € ? 690, c'est 69 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 69 billets. Donc 690 ÷ 10 = 69.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 510 €, combien de billets de 10 € ? 510, c'est 51 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 51 billets. Donc 510 ÷ 10 = 51.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 2000 €, combien de billets de 100 € ? 2000, c'est 20 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 20 billets. Donc 2000 ÷ 100 = 20.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 1500 €, combien de billets de 100 € ? 1500, c'est 15 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 15 billets. Donc 1500 ÷ 100 = 15.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 1900 €, combien de billets de 100 € ? 1900, c'est 19 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 19 billets. Donc 1900 ÷ 100 = 19.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 1700 €, combien de billets de 100 € ? 1700, c'est 17 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 17 billets. Donc 1700 ÷ 100 = 17.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 600 €, combien de billets de 100 € ? 600, c'est 6 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 6 billets. Donc 600 ÷ 100 = 6.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 400 €, combien de billets de 100 € ? 400, c'est 4 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 4 billets. Donc 400 ÷ 100 = 4.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 700 €, combien de billets de 100 € ? 700, c'est 7 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 7 billets. Donc 700 ÷ 100 = 7.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 1400 €, combien de billets de 100 € ? 1400, c'est 14 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 14 billets. Donc 1400 ÷ 100 = 14.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 1800 €, combien de billets de 100 € ? 1800, c'est 18 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 18 billets. Donc 1800 ÷ 100 = 18.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 800 €, combien de billets de 100 € ? 800, c'est 8 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 8 billets. Donc 800 ÷ 100 = 8.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 750 €, combien de billets de 10 € ? 750, c'est 75 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 75 billets. Donc 750 ÷ 10 = 75.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 760 €, combien de billets de 10 € ? 760, c'est 76 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 76 billets. Donc 760 ÷ 10 = 76.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 730 €, combien de billets de 10 € ? 730, c'est 73 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 73 billets. Donc 730 ÷ 10 = 73.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 590 €, combien de billets de 10 € ? 590, c'est 59 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 59 billets. Donc 590 ÷ 10 = 59.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 5500 €, combien de billets de 100 € ? 5500, c'est 55 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 55 billets. Donc 5500 ÷ 100 = 55.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 470 €, combien de billets de 10 € ? 470, c'est 47 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 47 billets. Donc 470 ÷ 10 = 47.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 920 €, combien de billets de 10 € ? 920, c'est 92 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 92 billets. Donc 920 ÷ 10 = 92.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 5000 €, combien de billets de 100 € ? 5000, c'est 50 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 50 billets. Donc 5000 ÷ 100 = 50.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 300 €, combien de billets de 10 € ? 300, c'est 30 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 30 billets. Donc 300 ÷ 10 = 30.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 5700 €, combien de billets de 100 € ? 5700, c'est 57 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 57 billets. Donc 5700 ÷ 100 = 57.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 720 €, combien de billets de 10 € ? 720, c'est 72 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 72 billets. Donc 720 ÷ 10 = 72.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 960 €, combien de billets de 10 € ? 960, c'est 96 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 96 billets. Donc 960 ÷ 10 = 96.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 4900 €, combien de billets de 100 € ? 4900, c'est 49 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 49 billets. Donc 4900 ÷ 100 = 49.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "Avec 2900 €, combien de billets de 100 € ? 2900, c'est 29 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 29 billets. Donc 2900 ÷ 100 = 29.",
+    "cat": "enonce",
+    "matiere": "MA",
+    "kind": "correction",
+    "lot": "v3-lot1"
+  },
+  {
+    "texte": "compter jusqu'à 10",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "le 14 juillet",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "le 1er avril",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "le 25 décembre",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Clique dans le texte sur les petites bêtes que le chat retourne chasser à la fin.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Clique sur l'animal qui boit à la fontaine.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Clique sur le meuble tout en haut duquel le chat s'était perché.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Clique sur le mot qui dit qui arrive chez Sophie.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "C'est le cerf qui boit à la fontaine. Le mot cerf nomme l'animal.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Ce sont ses amies qui arrivaient en voiture. Le mot amies nomme les personnes qui arrivent.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le chat était juché tout en haut de la bibliothèque. Le mot bibliothèque nomme le meuble.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le chat retourne aux souris, ses petites bêtes préférées à chasser. Le mot souris les nomme.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "À la fin, qu'a compris le petit grillon ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "À quoi compare-t-on le poil bien brossé du cheval ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "À quoi ressemble le petit chien avec ses gants blancs, d'après le texte ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Combien de petites filles a Mme de Fleurville ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Comment le poète s'occupe-t-il de son cheval ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Comment s'appelle la princesse ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Comment s'appelle le chat de Léa ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Comment s'appelle le chef des chiens de la troupe ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, qu'est-ce qu'un hareng saur ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, qu'est-ce qu'un herbage ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, qu'est-ce qu'un nourrisson ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, qu'est-ce qu'une fourmi ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire affligé ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire dédaigneux ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire embaumée ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire juché ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire la légende ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire le tapage ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans ce texte, que veut dire menue ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans le poème, jaser veut dire...",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans le poème, le mot luit veut dire...",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans le texte, japper veut dire...",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dans le texte, menue veut dire...",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "La mouche croit que c'est elle qui a fait avancer le coche. Est-ce vraiment elle ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Où Toby-Chien regarde-t-il ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Où va le petit enfant au début du poème ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Pourquoi l'âne s'arrête-t-il parfois de marcher ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Pourquoi la petite fille marche-t-elle tout doucement ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Pourquoi la vieille reine cache-t-elle un pois sous les matelas ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Pourquoi le pêcheur ne respire-t-il plus ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Pourquoi les petites filles s'assoient-elles enfin sur les chaises ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Pourquoi Sophie pleure-t-elle ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Qu'est-ce que tu verses dans le moule ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Qu'y a-t-il posé par terre, au pied du mur ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Que fait le printemps pour les fleurs pendant que tout dort ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Que montre d'abord le roi Loc à Abeille ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Que ressent Catherine pour le petit agneau Bichette ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Que va faire l'abeille en redescendant du ciel ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Que veut le prince au début de l'histoire ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Que vient-il de se passer ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Quel âge a Camille ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Quel nom Catherine donne-t-elle au petit agneau ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Sur quoi les grenouilles se posent-elles ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Affligé veut dire triste, peiné. Le prince est triste de ne pas avoir trouvé de vraie princesse.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Avec ses petites mitaines blanches, le chiot a l'air déguisé en petit gendarme. C'est une image rigolote.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "C'est une épreuve : une vraie princesse a la peau si fine qu'elle sentira le pois, même sous les matelas.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Capi est le chef des chiens : c'est lui qui transmet les ordres de Vitalis.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Dédaigneux veut dire qui fait le difficile. Le héron trouve que rien n'est assez bien pour lui.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Elle l'appelle Bichette. C'est une petite femelle agneau, toute mignonne.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Elle le caresse et le porte dans ses bras : elle l'aime très fort, avec tendresse.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Elle marche sans bruit pour écouter les fleurs sans leur faire peur. Elles la croient partie.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Elles ont tant dansé qu'elles sont fatiguées : elles s'assoient pour se reposer. Quelle belle fête !",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Embaumée veut dire remplie d'un bon parfum. La robe sent encore bon la rose.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Ici, la légende, c'est le petit texte écrit sous une image pour expliquer ce qu'on voit.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Il brosse, peigne et caresse son cheval : il s'en occupe avec beaucoup de soin et de douceur.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Japper, c'est pousser de petits aboiements. Capi dit l'heure en jappant.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Jaser, c'est bavarder gaiement, comme le font les oiseaux.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Juché veut dire perché, placé très haut. Le chat s'était mis tout en haut du meuble.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "L'abeille redescend pour fabriquer son miel avec les fleurs.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "L'âne s'arrête car il sent un chardon, une plante qu'il aime manger. Il est gourmand !",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "La maîtresse ferme la classe et les enfants sont partis : la classe est finie.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "La mouche se vante, mais ce sont les chevaux qui ont tiré le coche. Elle n'a rien fait de vrai.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "La princesse s'appelle Florine, car elle est aussi jolie qu'une fleur.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le grillon comprend qu'il est heureux d'être tranquille dans son herbe. Chacun peut être content de sa vie.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le pêcheur reste immobile et retient son souffle pour ne pas faire fuir le bel oiseau posé tout près de lui.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le poème le dit : le petit enfant s'en allait à l'école.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le poète brosse son cheval jusqu'à ce que le poil brille comme une cerise. Il en prend bien soin.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le roi Loc fait ouvrir un coffre plein de pierres précieuses qui brillent de mille couleurs.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le soleil a fait fondre les yeux de la poupée. Sophie est très triste que sa poupée soit abîmée.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le tapage, c'est un grand bruit, ici un grand bruit joyeux. Les filles rient et sautent très fort.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte dit qu'il lève le nez vers la vitre. Il regarde le paysage qui défile.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte dit qu'il y a par terre un hareng saur. C'est un poisson séché pour le garder longtemps.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte dit qu'on verse la pâte dans le moule.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte dit que Camille a huit ans. Elle a un an de plus que sa sœur Madeleine.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte dit que le chat s'appelle Mistigri.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte le dit : il voulait épouser une princesse véritable, c'est-à-dire une vraie princesse.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Les grenouilles se posent sur les larges feuilles du nénuphar, une fleur plate qui flotte sur l'eau.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Luire, c'est briller doucement. La lune brille au-dessus des bois.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Menue veut dire toute fine. La tige de la citrouille est très fine pour un si gros fruit.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Menue veut dire toute petite et mince. Elle semblait presque flotter.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Mme de Fleurville a deux petites filles : Camille et Madeleine.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "On comprend qu'il s'occupe des fleurs en secret, pendant la nuit, avec beaucoup de soin.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Un hareng saur est un poisson séché et fumé pour le garder longtemps.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Un herbage est un pré où pousse l'herbe pour les animaux. Le pays de Clopinet est tout vert.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Un nourrisson est un tout petit qui boit encore du lait. Ici, c'est un bébé chien.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Une fourmi est un tout petit insecte qui vit en groupe et travaille beaucoup.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Comment s'appelle le long sommeil du hérisson ?",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "La fiancée n'est pas venue. Écris en un seul mot quand, d'après le paon, aura lieu son mariage.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Quel objet Capi sort-il de la poche du gilet pour donner l'heure ? Écris le mot.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Qui balance les berceaux nuit et jour ? Écris le mot : les douces mains des...",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "consigne",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Capi sort une montre en argent et regarde le cadran pour donner l'heure.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Ce sont les femmes qui balancent les berceaux, de leurs douces mains, nuit et jour.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le paon se dit que son mariage sera pour demain. Il garde espoir, toujours aussi fier et beau.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "Le texte dit : on appelle ce long sommeil l'hibernation. C'est le mot à retrouver, comme on cherche une information dans un documentaire.",
+    "cat": "enonce",
+    "matiere": "FR",
+    "kind": "explication (correction)",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "1 heure",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "10",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "10 heures",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "10 kg",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "12",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "2 kg",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "24 heures",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "30",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "5",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "5 kg",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
+  },
+  {
+    "texte": "7",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "item à classer / choix",
+    "lot": "sons-manquants"
   }
 ]

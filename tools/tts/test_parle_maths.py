@@ -28,7 +28,9 @@ from respelling import respeller
 
 _DATA = Path(__file__).resolve().parent / "data"
 _CLIPS = construire()
-_V2 = corrections_v2()
+# Les textes ajoutes par lot (champ « lot », ex. textes_v3_lot1.py --fusionner-source)
+# ne sont pas des corrections « pourquoi » V2 : hors perimetre de ces tests.
+_V2 = [e for e in corrections_v2() if not e.get("lot")]
 _CORRECTIONS = [e["texte"] for e in _V2 if e.get("kind") == "correction"]
 _EXEMPLES = json.loads((_DATA / "exemples-corrections-v2.json").read_text(encoding="utf-8"))
 _LISTE_NOIRE = re.compile(r"\b(unites|Unites|[Rr]esultat|moitie|entieres?|fleche|s'ecrit|apres|epaisseur|piece)\b")
