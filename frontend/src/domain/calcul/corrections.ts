@@ -146,7 +146,7 @@ export function correctionDouble(n: number, nf: (x: number) => string = ID): str
   const d = 2 * n;
   const debut = `Le double de ${nf(n)}, c'est ${nf(n)} + ${nf(n)}.`;
   const donc = `Donc le double de ${nf(n)}, c'est ${nf(d)}.`;
-  if (n < 10 || n % 10 === 0) return `${debut} ${nf(n)} + ${nf(n)} = ${nf(d)}. ${donc}`;
+  if (n < 10 || n % 10 === 0) return `Le double de ${nf(n)}, c'est 2 fois ${nf(n)} : ${nf(n)} + ${nf(n)} = ${nf(d)}. ${donc}`;
   const D = n - (n % 10);
   const U = n % 10;
   return [
@@ -180,7 +180,7 @@ export function correctionMoitie(n: number): string {
 export function correctionDoublePresque(a: number, b: number): string {
   const ans = a + b;
   if (a === b)
-    return `${a} + ${a}, c'est le double de ${a}. Le double de ${a}, c'est ${2 * a}. Donc ${a} + ${a} = ${ans}.`;
+    return `${a} + ${a}, c'est le double de ${a}, qui fait ${2 * a}. Donc ${a} + ${a} = ${ans}.`;
   const [p, g] = a < b ? [a, b] : [b, a];
   if (g !== p + 1) return correctionPlusGrand(a, b);
   return `${a} + ${b}, c'est presque un double, car ${g}, c'est ${p} + 1. Le double de ${p}, c'est ${2 * p}. Puis on ajoute 1 : ${2 * p} + 1 = ${ans}. Donc ${a} + ${b} = ${ans}.`;
@@ -192,7 +192,7 @@ export function correctionPlusGrand(a: number, b: number): string {
   const M = Math.max(a, b);
   const m = Math.min(a, b);
   const ans = a + b;
-  return `Je pars du plus grand nombre, ${M}, car il reste moins à compter. J'avance de ${m} : ${M} + ${m} = ${ans}. Donc ${a} + ${b} = ${ans}.`;
+  return `Je pars du plus grand nombre, ${M}, car il reste moins à compter. J'avance de ${m} : j'arrive à ${ans}. Donc ${a} + ${b} = ${ans}.`;
 }
 
 /** Passage par 10 (a + b avec a + b > 10). */
@@ -294,7 +294,12 @@ export function correctionComplementCible(n: number, cible: number): string {
       const k = n / pas;
       return `${n}, c'est ${rang(k, r)}, et ${cible}, c'est ${rang(10, r)}. Il manque ${rang(10 - k, r)}, c'est ${a}. ${donc}`;
     }
-    return [`On cherche ce qui manque pour aller de ${n} à ${cible}.`, ...sautsComplement(n, cible, pas), donc].join(" ");
+    const intro = `On cherche ce qui manque pour aller de ${n} à ${cible}.`;
+    // un seul saut (93 -> 100, 950 -> 1000) : on finit la dizaine / centaine,
+    // au lieu de redire « de 93 a 100, il manque 7 » juste apres l'intro.
+    if (Math.ceil(n / pas) * pas >= cible)
+      return `${intro} Il suffit de finir la ${pas === 100 ? "centaine" : "dizaine"} : ${n % pas} + ${a} = ${pas}. ${donc}`;
+    return [intro, ...sautsComplement(n, cible, pas), donc].join(" ");
   }
   return `On cherche ce qui manque pour aller de ${n} à ${cible}. ${cible} − ${n} = ${a}. ${donc}`;
 }
@@ -465,12 +470,12 @@ export function correctionEcrire(n: number, lettres: string): string {
 
 /** Decomposer par rang. */
 export function correctionDecomposer(n: number, nbRangs: number): string {
-  const places: string[] = [];
-  for (let r = nbRangs - 1; r >= 0; r--) {
-    const c = Math.floor(n / Math.pow(10, r)) % 10;
-    places.push(r === nbRangs - 1 ? `le ${c} est aux ${nomRang(r)}` : `le ${c} aux ${nomRang(r)}`);
-  }
-  return `Chaque chiffre a sa place. Dans ${n}, ${places.join(", ")}. Donc ${n}, c'est ${decompositionRangs(n, nbRangs)}.`;
+  // L'ordre des rangs (le POURQUOI), puis la decomposition une seule fois
+  // (06/12 : plus de « le 5 est aux milliers... Donc 5 milliers » redit).
+  const noms: string[] = [];
+  for (let r = nbRangs - 1; r >= 0; r--) noms.push(`les ${nomRang(r)}`);
+  const ordre = `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;
+  return `Chaque chiffre a sa place : de gauche à droite, ${ordre}. Donc ${n}, c'est ${decompositionRangs(n, nbRangs)}.`;
 }
 
 /** Valeur du chiffre d'un rang (place = 1, 10, 100, 1000). */
@@ -478,9 +483,12 @@ export function correctionValeurChiffre(n: number, place: number): string {
   const r = Math.round(Math.log10(place));
   const c = Math.floor(n / place) % 10;
   const val = c * place;
-  if (r === 0)
-    return `Dans ${n}, le chiffre des unités est ${c}. Il vaut ${rang(c, 0)}. Donc sa valeur est ${val}.`;
-  return `Dans ${n}, le chiffre des ${nomRang(r)} est ${c}. Il vaut ${rang(c, r)}. ${cap(rang(c, r))}, c'est ${val}. Donc sa valeur est ${val}.`;
+  // Sans redondance (06/12, « Dans 7405 il y a de la redondance à fond ») : une
+  // seule etape, et seulement quand elle apprend quelque chose (« 5 dizaines,
+  // c'est 50 ») ; unites et chiffre 0 : le chiffre EST la valeur.
+  const debut = `Dans ${n}, le chiffre des ${nomRang(r)} est ${c}`;
+  if (r === 0 || c === 0) return `${debut}. Donc sa valeur est ${val}.`;
+  return `${debut} : ${rang(c, r)}, c'est ${val}. Donc sa valeur est ${val}.`;
 }
 
 /** Nombre de dizaines / centaines dans n (textes v3, lot 1) : on change la
@@ -496,14 +504,14 @@ export function correctionCompterRangs(n: number, diviseur: number): string {
     const c = Math.floor(n / 10 ** k) % 10;
     rangs.push([k, c, c * 10 ** (k - r)]);
   }
+  // Un rang a 0 ne donne aucun billet : on ne le dit pas (06/12, « 0 dizaine,
+  // c'est 0 billet » etait une etape vide). Le premier rang n'est jamais 0.
+  const utiles = rangs.filter(([, c], i) => i === 0 || c > 0);
   const parts = [`On change ${n} € en billets de ${diviseur} €.`];
-  if (rangs.length === 1) parts.push(`${cap(rang(rangs[0][1], r))}, c'est ${qte(q, "billet")}.`);
-  else {
-    rangs.forEach(([k, c, b], i) =>
-      parts.push(`${cap(rang(c, k))}, c'est ${i > 0 && r === 2 && c > 0 ? "encore " : ""}${qte(b, "billet")}.`),
-    );
-    parts.push(`${rangs.map((x) => x[2]).join(" + ")} = ${q}.`);
-  }
+  utiles.forEach(([k, c, b], i) =>
+    parts.push(`${cap(rang(c, k))}, c'est ${i > 0 && r === 2 ? "encore " : ""}${qte(b, "billet")}.`),
+  );
+  if (utiles.length > 1) parts.push(`${utiles.map((x) => x[2]).join(" + ")} = ${q}.`);
   parts.push(reste > 0 ? `Il reste ${reste} € : pas assez pour un billet de plus.` : "Il ne reste rien.");
   parts.push(`Donc dans ${n}, il y a ${rang(q, r)}.`);
   return parts.join(" ");
@@ -621,7 +629,7 @@ function u(n: number, unit: Unite): string {
 /** Grande unite -> petite unite (x grand = ? petit). */
 export function correctionConversion(x: number, from: Unite, to: Unite, f: number, nf: (n: number) => string = ID): string {
   const ans = x * f;
-  if (x === 1) return `1 ${u(1, from)}, c'est ${nf(f)} ${u(f, to)}. Donc 1 ${u(1, from)} = ${nf(f)} ${u(f, to)}.`;
+  if (x === 1) return `Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 ${u(1, from)} = ${nf(f)} ${u(f, to)}.`;
   return `1 ${u(1, from)} = ${nf(f)} ${u(f, to)}. ${x} ${u(x, from)}, c'est ${x} fois ${nf(f)} ${u(f, to)}. ${x} × ${nf(f)} = ${nf(ans)}. Donc ${x} ${u(x, from)} = ${nf(ans)} ${u(ans, to)}.`;
 }
 
@@ -698,25 +706,35 @@ export function correctionDuree(sH: number, sM: number, eH: number, eM: number):
   const dur = eH * 60 + eM - (sH * 60 + sM);
   const S = fmtHeure(sH, sM);
   const E = fmtHeure(eH, eM);
-  const segs: { txt: string; min: number }[] = [];
-  if (eH === sH) {
-    segs.push({ txt: `De ${S} à ${E}, il y a ${eM - sM} min.`, min: eM - sM });
-  } else {
-    let h0 = sH;
-    if (sM > 0) {
-      h0 = sH + 1;
-      segs.push({ txt: `De ${S} à ${h0} h, il y a ${60 - sM} min.`, min: 60 - sM });
-    }
-    const H = eH - h0;
-    if (H > 0)
-      segs.push({ txt: `De ${h0} h à ${eH} h, il y a ${H} h, c'est ${H * 60} min.`, min: H * 60 });
-    if (eM > 0) segs.push({ txt: `De ${eH} h à ${E}, il y a ${eM} min.`, min: eM });
+  // Un seul morceau (06/12, sans redondance) : on ne dit plus « On compte le
+  // temps de S a E. De S a E, il y a ... » ; on dit d'ou vient le nombre.
+  if (eH === sH)
+    return sM === 0
+      ? `De ${S} à ${E}, on part de l'heure pile, 0 min, et on arrive à ${eM} min. Donc il s'écoule ${dur} min.`
+      : `De ${S} à ${E}, on compte les minutes : ${eM} − ${sM} = ${dur}. Donc il s'écoule ${dur} min.`;
+  if (eM === 0 && (sM === 0 || eH === sH + 1)) {
+    if (sM > 0)
+      return `De ${S} à ${E}, il faut ${dur} min pour finir l'heure, car ${sM} + ${dur} = 60. Donc il s'écoule ${dur} min.`;
+    const H = eH - sH;
+    return H === 1
+      ? `De ${S} à ${E}, il y a 1 h, et 1 h = 60 min. Donc il s'écoule 60 min.`
+      : `De ${S} à ${E}, il y a ${H} h, et 1 h = 60 min. ${H} × 60 = ${dur}. Donc il s'écoule ${dur} min.`;
   }
+  // Plusieurs morceaux : on passe par les heures pile.
+  const segs: { txt: string; min: number }[] = [];
+  let h0 = sH;
+  if (sM > 0) {
+    h0 = sH + 1;
+    segs.push({ txt: `De ${S} à ${h0} h, il y a ${60 - sM} min.`, min: 60 - sM });
+  }
+  const H = eH - h0;
+  if (H > 0) segs.push({ txt: `De ${h0} h à ${eH} h, il y a ${H} h, c'est ${H * 60} min.`, min: H * 60 });
+  if (eM > 0) segs.push({ txt: `De ${eH} h à ${E}, il y a ${eM} min.`, min: eM });
   const parts = [
-    segs.length > 1 ? `On avance de ${S} à ${E}, en passant par les heures pile.` : `On compte le temps de ${S} à ${E}.`,
+    `On avance de ${S} à ${E}, en passant par les heures pile.`,
     ...segs.map((s) => s.txt),
+    `${segs.map((s) => s.min).join(" + ")} = ${dur}.`,
   ];
-  if (segs.length > 1) parts.push(`${segs.map((s) => s.min).join(" + ")} = ${dur}.`);
   parts.push(dur >= 60 ? `Donc il s'écoule ${dur} min, c'est-à-dire ${fmtDuree(dur)}.` : `Donc il s'écoule ${dur} min.`);
   return parts.join(" ");
 }
@@ -780,7 +798,7 @@ export function correctionFractionColorier(num: number, den: number): string {
 }
 export function correctionFractionComparer1(num: number, den: number): string {
   const tout = `${den}/${den}, c'est toutes les parts : ça fait 1.`;
-  if (num === den) return `${tout} Donc ${num}/${den} = 1.`;
+  if (num === den) return `${den}/${den}, c'est toutes les parts : on a toute la figure. Donc ${num}/${den} = 1.`;
   if (num < den) return `${tout} ${num}/${den}, c'est seulement ${qte(num, "part")} sur ${den}. Donc ${num}/${den} < 1.`;
   return `${tout} ${num}/${den}, c'est ${num} parts : plus que les ${den} parts du tout. Donc ${num}/${den} > 1.`;
 }

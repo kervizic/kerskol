@@ -122,3 +122,19 @@ Contrôle ASR : « un » entendu en lettres devant un nom féminin = refus (`une
 `signes_manquants`). Textes source des 1 518 corrections :
 `data/corrections-v2-textes.json` (séparés de la liste de tolérance du front,
 vidée au déploiement). `apres_corrections_v2.sh` : `KERSKOL_BRANCHE_V2=<branche>`.
+
+### Corrections sans redondance (06/12, branche `corrections-sans-redondance`)
+
+Retour de Manu : « Dans 7405 il y a de la redondance à fond ». Gabarits de
+`corrections.ts` réécrits pour ne plus dire deux fois la même chose (« Il vaut
+0 dizaine. 0 dizaine, c'est 0. », « 0 dizaine, c'est 0 billet », « Donc » qui
+recopie la phrase d'avant...), test anti-redondance dans `corrections.test.ts`.
+- Textes changés : `VOIX_WRITE_SR=1 npx vitest run src/lib/voix/sansRedondance.test.ts`
+  (ajoute le lot `sans-redondance` à `data/voix-corrections-v2.json`), puis
+  `python3 sans_redondance.py --ecrire` (ajoute à `corrections-v2-textes.json`,
+  rien n'est retiré, et écrit `data/cles_sans_redondance.txt`).
+- Sons : `nohup bash tools/tts/chaine_sans_redondance.sh >/dev/null 2>&1 & disown`
+  (génération + ASR + graines, sortie `C:\kerskol-tts\sortie_sans_redondance`,
+  état : `bash tools/tts/chaine_sans_redondance.sh --etat`). Rien en ligne.
+- Mise en ligne : `WIN_OUT='C:\kerskol-tts\sortie_sans_redondance' DEPLOY_KEYS=<clés
+  non refusées> python3 tools/tts/deploy_lot.py`, puis tolérance réduite aux refus.

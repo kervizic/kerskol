@@ -156,7 +156,7 @@ describe("corrections « pourquoi » : exemples", () => {
     expect(C.correctionDivisionExacte(450, 10)).toBe("Avec 450 €, combien de billets de 10 € ? 450, c'est 45 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 45 billets. Donc 450 ÷ 10 = 45.");
     expect(C.correctionDivisionExacte(1200, 100)).toBe("Avec 1200 €, combien de billets de 100 € ? 1200, c'est 12 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 12 billets. Donc 1200 ÷ 100 = 12.");
     expect(C.correctionCompterRangs(4435, 100)).toBe("On change 4435 € en billets de 100 €. 4 milliers, c'est 40 billets. 4 centaines, c'est encore 4 billets. 40 + 4 = 44. Il reste 35 € : pas assez pour un billet de plus. Donc dans 4435, il y a 44 centaines.");
-    expect(C.correctionCompterRangs(1307, 10)).toBe("On change 1307 € en billets de 10 €. 1 millier, c'est 100 billets. 3 centaines, c'est 30 billets. 0 dizaine, c'est 0 billet. 100 + 30 + 0 = 130. Il reste 7 € : pas assez pour un billet de plus. Donc dans 1307, il y a 130 dizaines.");
+    expect(C.correctionCompterRangs(1307, 10)).toBe("On change 1307 € en billets de 10 €. 1 millier, c'est 100 billets. 3 centaines, c'est 30 billets. 100 + 30 = 130. Il reste 7 € : pas assez pour un billet de plus. Donc dans 1307, il y a 130 dizaines.");
     expect(C.correctionCompterRangs(100, 100)).toBe("On change 100 € en billets de 100 €. 1 centaine, c'est 1 billet. Il ne reste rien. Donc dans 100, il y a 1 centaine.");
     expect(C.correctionDivisionReste(435, 100)).toBe("Avec 435 €, combien de billets de 100 € ? 435, c'est 4 centaines et 35 unités. 4 centaines, ça fait 4 billets de 100 €. Il reste 35 € : pas assez pour un billet de plus. Donc 435 ÷ 100 = 4, et il reste 35.");
     expect(C.correctionDivisionReste(987, 10)).toBe("Avec 987 €, combien de billets de 10 € ? 987, c'est 98 dizaines et 7 unités. 98 dizaines, ça fait 98 billets de 10 €. Il reste 7 € : pas assez pour un billet de plus. Donc 987 ÷ 10 = 98, et il reste 7.");
@@ -170,7 +170,7 @@ describe("corrections « pourquoi » : exemples", () => {
     expect(C.correctionCombienDeFois(3, 6)).toBe("On compte de 3 en 3 jusqu'à 18 : 3, 6, 9, 12, 15, 18. On a compté 6 fois. Donc il y a 6 fois 3 dans 18.");
     expect(C.correctionCombienDeFois(9, 10)).toBe("90, c'est dans la table de 9 : 9 × 10 = 90. Donc il y a 10 fois 9 dans 90.");
     expect(C.correctionDouble(37)).toBe("Le double de 37, c'est 37 + 37. On double les dizaines : le double de 30, c'est 60. On double les unités : le double de 7, c'est 14. 60 + 14 = 74. Donc le double de 37, c'est 74.");
-    expect(C.correctionDouble(7)).toBe("Le double de 7, c'est 7 + 7. 7 + 7 = 14. Donc le double de 7, c'est 14.");
+    expect(C.correctionDouble(7)).toBe("Le double de 7, c'est 2 fois 7 : 7 + 7 = 14. Donc le double de 7, c'est 14.");
     expect(C.correctionMoitie(14)).toBe("La moitié de 14, c'est partager 14 en 2 parts égales, comme 14 bonbons pour 2 enfants. Chacun en a 7, car 7 + 7 = 14. Donc la moitié de 14, c'est 7.");
     expect(C.correctionMoitie(34)).toBe("34, c'est 30 et 4. La moitié de 30, c'est 15. La moitié de 4, c'est 2. 15 + 2 = 17. Donc la moitié de 34, c'est 17.");
     expect(C.correctionPassage10(8, 9)).toBe("Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 9 en 2 et 7. 8 + 2 = 10. 10 + 7 = 17. Donc 8 + 9 = 17.");
@@ -183,6 +183,51 @@ describe("corrections « pourquoi » : exemples", () => {
   });
   it("monnaie : on donne pour payer (plus « On paie 100 € pour 85 € »)", () => {
     expect(C.correctionRendre(100, 85)).toBe("On donne 100 € pour payer 85 €. On rend ce qui a été donné en trop : 100 − 85 = 15. Donc on rend 15 €.");
+  });
+  it("sans redondance (06/12, « Dans 7405 il y a de la redondance à fond »)", () => {
+    expect(C.correctionValeurChiffre(7405, 10)).toBe("Dans 7405, le chiffre des dizaines est 0. Donc sa valeur est 0.");
+    expect(C.correctionValeurChiffre(4049, 1)).toBe("Dans 4049, le chiffre des unités est 9. Donc sa valeur est 9.");
+    expect(C.correctionValeurChiffre(7458, 10)).toBe("Dans 7458, le chiffre des dizaines est 5 : 5 dizaines, c'est 50. Donc sa valeur est 50.");
+    expect(C.correctionValeurChiffre(7358, 100)).toBe("Dans 7358, le chiffre des centaines est 3 : 3 centaines, c'est 300. Donc sa valeur est 300.");
+    expect(C.correctionDecomposer(5066, 4)).toBe("Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 5066, c'est 5 milliers, 0 centaine, 6 dizaines et 6 unités.");
+    expect(C.correctionCompterRangs(4049, 100)).toBe("On change 4049 € en billets de 100 €. 4 milliers, c'est 40 billets. Il reste 49 € : pas assez pour un billet de plus. Donc dans 4049, il y a 40 centaines.");
+    expect(C.correctionComplementCible(93, 100)).toBe("On cherche ce qui manque pour aller de 93 à 100. Il suffit de finir la dizaine : 3 + 7 = 10. Donc 93 + 7 = 100.");
+    expect(C.correctionDuree(3, 20, 4, 0)).toBe("De 3 h 20 à 4 h, il faut 40 min pour finir l'heure, car 20 + 40 = 60. Donc il s'écoule 40 min.");
+    expect(C.correctionConversion(1, "m", "cm", 100)).toBe("Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 m = 100 cm.");
+  });
+  it("aucune phrase ne redit la precedente (« X, c'est X », « Il vaut ... » + meme chose, « Donc » recopie)", () => {
+    const textes: string[] = [];
+    for (let n = 1000; n <= 9999; n += 7) for (const p of [1, 10, 100, 1000]) textes.push(C.correctionValeurChiffre(n, p));
+    for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) textes.push(C.correctionPlusGrand(a, b));
+    // presque doubles : le generateur ne produit que a + a et a + (a + 1)
+    for (let a = 1; a <= 10; a++) textes.push(C.correctionDoublePresque(a, a), C.correctionDoublePresque(a, a + 1));
+    for (let n = 1; n <= 99; n++) textes.push(C.correctionDouble(n), C.correctionComplementCible(n, 100));
+    for (let n = 10; n <= 990; n += 10) textes.push(C.correctionComplementCible(n, 1000));
+    for (let n = 100; n <= 9999; n += 13) textes.push(C.correctionCompterRangs(n, 10), C.correctionCompterRangs(n, 100), C.correctionDecomposer(n, String(n).length));
+    for (let sH = 7; sH <= 18; sH++) for (const sM of [0, 15, 30, 45]) for (let d = 15; d <= 180; d += 15) {
+      const e = sH * 60 + sM + d;
+      textes.push(C.correctionDuree(sH, sM, Math.floor(e / 60), e % 60));
+    }
+    for (let den = 2; den <= 10; den++) textes.push(C.correctionFractionComparer1(den, den));
+    textes.push(C.correctionConversion(1, "h", "min", 60), C.correctionConversion(1, { s: "semaine", p: "semaines" }, { s: "jour", p: "jours" }, 7));
+    for (const t of textes) {
+      expect(t, t).not.toMatch(/Il vaut/);
+      // « 0 dizaine, c'est 0 », « 0 dizaine, c'est 0 billet » : etape vide
+      expect(t, t).not.toMatch(/(?<![\d ])0 (unité|dizaine|centaine|millier), c'est 0\b/);
+      // « X, c'est X » (meme nombre des deux cotes)
+      expect(t, t).not.toMatch(/(?<![\d ])(\d+) \S+, c'est \1(?![\d ])/);
+      const phrases = t.split(/(?<=\.) /);
+      for (let i = 1; i < phrases.length; i++) {
+        expect(phrases[i], t).not.toBe(phrases[i - 1]);
+        // « Donc » qui recopie le calcul de la phrase d'avant
+        if (phrases[i].startsWith("Donc ")) {
+          const eq = /(\d[\d +−×÷]*= \d+)\.$/.exec(phrases[i]);
+          if (eq) expect(phrases[i - 1].endsWith(`${eq[1]}.`), t).toBe(false);
+        }
+      }
+      // une meme idee dite 2 fois d'affilee : « De A à B, ... » repete
+      expect(t, t).not.toMatch(/ (?:de|De) (\d+(?: h(?: \d+)?)?) à (\d+(?: h(?: \d+)?)?)[.,].* De \1 à \2,/);
+    }
   });
   it("soustraction posee : echange a travers un zero", () => {
     expect(C.correctionSoustractionPosee(5003, 7)).toContain("Il n'y a pas de dizaine en haut : j'échange 1 millier contre 10 centaines, puis 1 centaine contre 10 dizaines, puis 1 dizaine contre 10 unités.");
