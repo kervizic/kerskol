@@ -45325,6 +45325,1972 @@
       "spoken": "Pour un quart, on partage la figure en 4 parts égales et on en prend 1.\nDonc on colorie une part sur 4.",
       "ms": 8310,
       "cat": "enonce"
+    },
+    "b2c17e1ceaae3355": {
+      "text": "Cette information, on la garde pour soi, ou on peut la dire sur Internet ?",
+      "ms": 4880,
+      "cat": "enonce"
+    },
+    "b4ad3f42bf967916": {
+      "text": "Ce message est-il poli ou impoli ? Classe chaque message.",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "1ec796c0df262ebd": {
+      "text": "Est-ce que ça aide à se calmer ? Classe chaque réaction : ça calme, ou ça énerve.",
+      "ms": 5520,
+      "cat": "enonce"
+    },
+    "75fa05c4799ae64d": {
+      "text": "Qui s'en occupe : le maire, ou quelqu'un d'autre ? Classe chaque chose.",
+      "ms": 4720,
+      "cat": "enonce"
+    },
+    "0c7e5542b43fdfcf": {
+      "text": "Les habitants de la commune votent pour choisir une équipe. Ensuite, cette équipe choisit le maire. Le maire est donc choisi par un vote, pas parce qu'il est grand ou riche.",
+      "ms": 9760,
+      "cat": "enonce"
+    },
+    "50c4de198670492e": {
+      "text": "Est-ce un symbole de la République ? Réponds oui ou non pour chacun.",
+      "ms": 4400,
+      "cat": "enonce"
+    },
+    "db435689ed5ff5b0": {
+      "text": "Vrai ou faux ? Classe chaque phrase sur les métiers.",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "d318007e586f4242": {
+      "text": "Ce mot est-il poli ou impoli ? Classe chaque mot.",
+      "ms": 4000,
+      "cat": "enonce"
+    },
+    "85ebece9984a166c": {
+      "text": "Merci, s'il te plaît et pardon sont des mots polis : ils font plaisir. Tais-toi fait de la peine. Donc tais-toi est impoli.",
+      "ms": 8320,
+      "cat": "enonce"
+    },
+    "a503cb5500505cd0": {
+      "text": "En classe, est-ce à faire ou à éviter ? Classe chaque action.",
+      "ms": 4400,
+      "cat": "enonce"
+    },
+    "fe4c95f4963512d1": {
+      "text": "Recopier un mot, c'est regarder chaque lettre. Le mot était chat.",
+      "ms": 5040,
+      "cat": "enonce"
+    },
+    "4f0dd29990e32c23": {
+      "text": "Le mot était jardin. Regarde chaque lettre dans l'ordre.",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "0b6f011d5ae80baf": {
+      "text": "Le mot école prend un accent sur le premier e : é.",
+      "ms": 3840,
+      "cat": "enonce"
+    },
+    "27edd1ce171929f8": {
+      "text": "Il fallait recopier les trois mots : le petit chat.",
+      "ms": 4320,
+      "cat": "enonce"
+    },
+    "8ed05c1043a8e48d": {
+      "text": "Une belle fleur, chaque mot bien écrit.",
+      "ms": 3120,
+      "cat": "enonce"
+    },
+    "a07318bb1f546b5c": {
+      "text": "Majuscule au début, point à la fin : Nina lit un beau livre.",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "a9ae36fada5cd1f9": {
+      "text": "Une phrase commence par une majuscule et finit par un point.",
+      "ms": 4160,
+      "cat": "enonce"
+    },
+    "6001e4c8d38862e2": {
+      "text": "Trois phrases, chacune avec une majuscule et un point.",
+      "ms": 4000,
+      "cat": "enonce"
+    },
+    "177bcff6a9bbdcc9": {
+      "text": "Il fallait garder les trois phrases dans ta tête. Léa lit une belle histoire.",
+      "ms": 5840,
+      "cat": "enonce"
+    },
+    "ad2fe9bfaa55021a": {
+      "text": "La phrase est : Le chat dort. Elle commence par une majuscule et finit par un point.",
+      "ms": 6560,
+      "cat": "enonce"
+    },
+    "0c37c073b623346a": {
+      "text": "Nina aime les fleurs. Le nom Nina commence la phrase.",
+      "ms": 5120,
+      "cat": "enonce"
+    },
+    "53f1956d9dc70910": {
+      "text": "Le soleil brille. Il fallait ranger les trois étiquettes.",
+      "ms": 3840,
+      "cat": "enonce"
+    },
+    "cac2878f121c6e2a": {
+      "text": "Le chat boit du lait. C'est le mot qui a du sens dans la phrase.",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "21582a1e217b7ed2": {
+      "text": "L'oiseau vole dans le ciel. Le mot vole va très bien ici.",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "30783a980c9fc208": {
+      "text": "Nina plante une fleur dans le jardin. On ne plante pas une brouette ni une pelle.",
+      "ms": 5840,
+      "cat": "enonce"
+    },
+    "77e7da4f301cef75": {
+      "text": "Une petite fleur devient des petites fleurs au pluriel.",
+      "ms": 3760,
+      "cat": "enonce"
+    },
+    "ae691082ccdc909a": {
+      "text": "Au pluriel : les chats noirs. On ajoute un s à chaque mot.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "ae43e4e9d993c367": {
+      "text": "Une phrase avec une majuscule, un point, et les mots chat et jardin. Par exemple : Le chat joue dans le jardin.",
+      "ms": 7920,
+      "cat": "enonce"
+    },
+    "b2bc3191e8a4a078": {
+      "text": "Une phrase commence par une majuscule et finit par un point. Par exemple : Ce matin, le petit chien court vers son ami.",
+      "ms": 8400,
+      "cat": "enonce"
+    },
+    "d02f560ce5588805": {
+      "text": "Une phrase avec une majuscule, un point, et les mots fleur et soleil. Par exemple : La fleur aime le soleil.",
+      "ms": 9120,
+      "cat": "enonce"
+    },
+    "cd677ddff9b60c99": {
+      "text": "Le texte dit : il voiture le facteur Jacquot. Voiturer, c'est promener dans une voiture. Donc l'âne promène le facteur Jacquot.",
+      "ms": 9280,
+      "cat": "enonce"
+    },
+    "13621ab8a6660787": {
+      "text": "Aujourd'hui a une apostrophe entre le d et le h. On entend le d, mais pas le h. Donc aujourd'hui.",
+      "ms": 8880,
+      "cat": "enonce"
+    },
+    "7fb01890a808ac23": {
+      "text": "Lune et livre commencent par l. On regarde la lettre d'après : i dans livre, u dans lune. i vient avant u. Mardi commence par m. Donc lune se range entre livre et mardi.",
+      "ms": 12320,
+      "cat": "enonce"
+    },
+    "2ad7add98e81097b": {
+      "text": "La carotte, le poireau et le chou sont des...",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "7552e42f8e4b66a5": {
+      "text": "La carotte, le poireau et le chou sont des légumes.",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "95852f46eb938638": {
+      "text": "la carotte, le poireau et le chou",
+      "ms": 3760,
+      "cat": "enonce"
+    },
+    "09e7e973fe290cdd": {
+      "text": "La carotte, le chou et le poireau sont des légumes. La poire est un fruit, c'est l'intrus.",
+      "ms": 6880,
+      "cat": "enonce"
+    },
+    "a287b007d7357631": {
+      "text": "carotte chou poire poireau",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "7978fe4404fb349a": {
+      "text": "Va d'abord jusqu'à dix. Pour huit plus cinq : huit plus deux font dix, puis encore trois.",
+      "ms": 5520,
+      "cat": "indice"
+    },
+    "609f7e7d93ceaed1": {
+      "text": "Fais des paquets avec le petit nombre. Récite sa table sans dépasser le grand nombre. Ce qui reste à la fin, trop petit pour faire un paquet, c'est le reste.",
+      "ms": 10000,
+      "cat": "indice"
+    },
+    "3b65e83afe812b1a": {
+      "text": "Coupe le nombre en dizaines et en unités. Prends la moitié de chaque morceau, puis remets-les ensemble.",
+      "ms": 6240,
+      "cat": "indice"
+    },
+    "9d5afcc0f641b9f1": {
+      "text": "Ajoute d'abord les dizaines, puis les unités. Pour neuf, ajoute dix, puis enlève un.",
+      "ms": 6000,
+      "cat": "indice"
+    },
+    "bd714d59f73d4a3c": {
+      "text": "Colorie les cases du haut pour compléter la figure par symétrie sur le trait.",
+      "ms": 4320,
+      "cat": "enonce"
+    },
+    "133bb12e04da168f": {
+      "text": "Pour payer, commence par le plus gros billet possible. Pour rendre la monnaie, avance depuis le prix jusqu'à la somme donnée.",
+      "ms": 7920,
+      "cat": "indice"
+    },
+    "1cdbfe83ffde0716": {
+      "text": "Commence par les unités, à droite. Si ça fait dix ou plus, écris les unités en bas et retiens la dizaine dans la colonne d'à côté.",
+      "ms": 9280,
+      "cat": "indice"
+    },
+    "25fff5729d857818": {
+      "text": "Commence par les unités, à droite. Si le chiffre du haut est trop petit, échange 1 dizaine contre 10 unités.",
+      "spoken": "Commence par les unités, à droite. Si le chiffre du haut est trop petit, échange une dizaine contre 10 unités.",
+      "ms": 7760,
+      "cat": "indice"
+    },
+    "fa6a71d4e054d8f6": {
+      "text": "Lève ta main droite. Sur le plan, ce qui est du côté de cette main est à droite. L'autre côté est à gauche.",
+      "ms": 8160,
+      "cat": "indice"
+    },
+    "66880eb18194da12": {
+      "text": "Le soleil se lève à l'est et se couche à l'ouest. Sur la plupart des cartes, le nord est en haut.",
+      "ms": 6000,
+      "cat": "indice"
+    },
+    "795acb11cf044da5": {
+      "text": "Sur presque toutes les cartes, où se trouve le nord ?",
+      "ms": 3360,
+      "cat": "enonce"
+    },
+    "24e220273402dd0a": {
+      "text": "Sur presque toutes les cartes, le nord est en haut. C'est une habitude des cartes. Pour être sûr, on cherche la petite flèche avec la lettre N.",
+      "ms": 9040,
+      "cat": "enonce"
+    },
+    "484d7536d99e80f9": {
+      "text": "L'endroit où le bras ou la jambe se plie, comme le coude ou le genou, s'appelle...",
+      "ms": 5680,
+      "cat": "enonce"
+    },
+    "da52ba71ab44f20c": {
+      "text": "Un os ne se plie pas : il est dur. Ton bras se plie au coude, là où deux os se rejoignent. Cet endroit s'appelle une articulation. Le genou aussi est une articulation.",
+      "ms": 11120,
+      "cat": "enonce"
+    },
+    "dc41e521fbb5dc4a": {
+      "text": "Cette habitude est-elle bonne ou mauvaise pour la santé ? Classe chaque habitude.",
+      "ms": 5120,
+      "cat": "enonce"
+    },
+    "2395dd880169aa0f": {
+      "text": "La plante en a-t-elle besoin pour vivre ? Réponds oui ou non pour chaque chose.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "6d33788c8eefe0a0": {
+      "text": "Ce n'est pas ça, voici comment trouver",
+      "ms": 2720,
+      "cat": "message"
+    },
+    "0782759abd2c848d": {
+      "text": "Imagine que le nombre est une somme en euros. Tu la changes en billets de 10 euros. Combien de billets ? C'est la réponse. Pour diviser par 100, prends des billets de 100 euros.",
+      "ms": 11360,
+      "cat": "indice"
+    },
+    "95d364c77563ec8f": {
+      "text": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 9 en 2 et 7. 8 + 2 = 10. 10 + 7 = 17. Donc 8 + 9 = 17.",
+      "spoken": "Je passe par 10.\nÀ 8, il manque 2 pour faire 10.\nJe coupe 9 en 2 et 7.\n8 plusse 2 égale 10.\n10 plusse 7 égale 17.\nDonc 8 plusse 9 égale 17.",
+      "ms": 18510,
+      "cat": "enonce"
+    },
+    "0666075d2acd442c": {
+      "text": "Je passe par 10. À 7, il manque 3 pour faire 10. Je coupe 7 en 3 et 4. 7 + 3 = 10. 10 + 4 = 14. Donc 7 + 7 = 14.",
+      "spoken": "Je passe par 10.\nÀ 7, il manque 3 pour faire 10.\nJe coupe 7 en 3 et 4.\n7 plusse 3 égale 10.\n10 plusse 4 égale 14.\nDonc 7 plusse 7 égale 14.",
+      "ms": 18590,
+      "cat": "enonce"
+    },
+    "ff96becf7e76300c": {
+      "text": "Je passe par 10. À 9, il manque 1 pour faire 10. Je coupe 9 en 1 et 8. 9 + 1 = 10. 10 + 8 = 18. Donc 9 + 9 = 18.",
+      "spoken": "Je passe par 10.\nÀ 9, il manque 1 pour faire 10.\nJe coupe 9 en 1 et 8.\n9 plusse 1 égale 10.\n10 plusse 8 égale 18.\nDonc 9 plusse 9 égale 18.",
+      "ms": 19950,
+      "cat": "enonce"
+    },
+    "227718eee1e55a60": {
+      "text": "Je passe par 10. À 6, il manque 4 pour faire 10. Je coupe 8 en 4 et 4. 6 + 4 = 10. 10 + 4 = 14. Donc 6 + 8 = 14.",
+      "spoken": "Je passe par 10.\nÀ 6, il manque 4 pour faire 10.\nJe coupe 8 en 4 et 4.\n6 plusse 4 égale 10.\n10 plusse 4 égale 14.\nDonc 6 plusse 8 égale 14.",
+      "ms": 19150,
+      "cat": "enonce"
+    },
+    "136d048affe8b71e": {
+      "text": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 8 en 2 et 6. 8 + 2 = 10. 10 + 6 = 16. Donc 8 + 8 = 16.",
+      "spoken": "Je passe par 10.\nÀ 8, il manque 2 pour faire 10.\nJe coupe 8 en 2 et 6.\n8 plusse 2 égale 10.\n10 plusse 6 égale 16.\nDonc 8 plusse 8 égale 16.",
+      "ms": 18750,
+      "cat": "enonce"
+    },
+    "f60c16f3dabaef7e": {
+      "text": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 4 en 2 et 2. 8 + 2 = 10. 10 + 2 = 12. Donc 8 + 4 = 12.",
+      "spoken": "Je passe par 10.\nÀ 8, il manque 2 pour faire 10.\nJe coupe 4 en 2 et 2.\n8 plusse 2 égale 10.\n10 plusse 2 égale 12.\nDonc 8 plusse 4 égale 12.",
+      "ms": 18190,
+      "cat": "enonce"
+    },
+    "9ec26e5f6d19a480": {
+      "text": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 3 en 2 et 1. 8 + 2 = 10. 10 + 1 = 11. Donc 8 + 3 = 11.",
+      "spoken": "Je passe par 10.\nÀ 8, il manque 2 pour faire 10.\nJe coupe 3 en 2 et 1.\n8 plusse 2 égale 10.\n10 plusse 1 égale 11.\nDonc 8 plusse 3 égale 11.",
+      "ms": 18030,
+      "cat": "enonce"
+    },
+    "2388a08a598bccb1": {
+      "text": "Je passe par 10. À 9, il manque 1 pour faire 10. Je coupe 5 en 1 et 4. 9 + 1 = 10. 10 + 4 = 14. Donc 9 + 5 = 14.",
+      "spoken": "Je passe par 10.\nÀ 9, il manque 1 pour faire 10.\nJe coupe 5 en 1 et 4.\n9 plusse 1 égale 10.\n10 plusse 4 égale 14.\nDonc 9 plusse 5 égale 14.",
+      "ms": 19230,
+      "cat": "enonce"
+    },
+    "749480097e29355c": {
+      "text": "Je passe par 10. À 6, il manque 4 pour faire 10. Je coupe 9 en 4 et 5. 6 + 4 = 10. 10 + 5 = 15. Donc 6 + 9 = 15.",
+      "spoken": "Je passe par 10.\nÀ 6, il manque 4 pour faire 10.\nJe coupe 9 en 4 et 5.\n6 plusse 4 égale 10.\n10 plusse 5 égale 15.\nDonc 6 plusse 9 égale 15.",
+      "ms": 18510,
+      "cat": "enonce"
+    },
+    "6963fb86c8a7bdcf": {
+      "text": "Je passe par 10. À 6, il manque 4 pour faire 10. Je coupe 7 en 4 et 3. 6 + 4 = 10. 10 + 3 = 13. Donc 6 + 7 = 13.",
+      "spoken": "Je passe par 10.\nÀ 6, il manque 4 pour faire 10.\nJe coupe 7 en 4 et 3.\n6 plusse 4 égale 10.\n10 plusse 3 égale 13.\nDonc 6 plusse 7 égale 13.",
+      "ms": 17550,
+      "cat": "enonce"
+    },
+    "106e691b65568a61": {
+      "text": "Je passe par 10. À 7, il manque 3 pour faire 10. Je coupe 9 en 3 et 6. 7 + 3 = 10. 10 + 6 = 16. Donc 7 + 9 = 16.",
+      "spoken": "Je passe par 10.\nÀ 7, il manque 3 pour faire 10.\nJe coupe 9 en 3 et 6.\n7 plusse 3 égale 10.\n10 plusse 6 égale 16.\nDonc 7 plusse 9 égale 16.",
+      "ms": 19070,
+      "cat": "enonce"
+    },
+    "168524f40f40e181": {
+      "text": "Je passe par 10. À 8, il manque 2 pour faire 10. Je coupe 5 en 2 et 3. 8 + 2 = 10. 10 + 3 = 13. Donc 8 + 5 = 13.",
+      "spoken": "Je passe par 10.\nÀ 8, il manque 2 pour faire 10.\nJe coupe 5 en 2 et 3.\n8 plusse 2 égale 10.\n10 plusse 3 égale 13.\nDonc 8 plusse 5 égale 13.",
+      "ms": 18190,
+      "cat": "enonce"
+    },
+    "6b1ff02bf37576a4": {
+      "text": "Pense à tes 10 doigts. 2 doigts sont levés. Il reste 8 doigts baissés. Donc 2 + 8 = 10 : il manque 8.",
+      "spoken": "Pense à tes 10 doigts.\n2 doigts sont levés.\nIl reste 8 doigts baissés.\nDonc 2 plusse 8 égale 10.\nIl manque 8.",
+      "ms": 13000,
+      "cat": "enonce"
+    },
+    "b3553d4537766f28": {
+      "text": "Pense à tes 10 doigts. 4 doigts sont levés. Il reste 6 doigts baissés. Donc 4 + 6 = 10 : il manque 6.",
+      "spoken": "Pense à tes 10 doigts.\n4 doigts sont levés.\nIl reste 6 doigts baissés.\nDonc 4 plusse 6 égale 10.\nIl manque 6.",
+      "ms": 13400,
+      "cat": "enonce"
+    },
+    "313d8d51c83d8593": {
+      "text": "Pense à tes 10 doigts. 8 doigts sont levés. Il reste 2 doigts baissés. Donc 8 + 2 = 10 : il manque 2.",
+      "spoken": "Pense à tes 10 doigts.\n8 doigts sont levés.\nIl reste 2 doigts baissés.\nDonc 8 plusse 2 égale 10.\nIl manque 2.",
+      "ms": 12840,
+      "cat": "enonce"
+    },
+    "34ba8d2a81580181": {
+      "text": "Pense à tes 10 doigts. 5 doigts sont levés. Il reste 5 doigts baissés. Donc 5 + 5 = 10 : il manque 5.",
+      "spoken": "Pense à tes 10 doigts.\n5 doigts sont levés.\nIl reste 5 doigts baissés.\nDonc 5 plusse 5 égale 10.\nIl manque 5.",
+      "ms": 12680,
+      "cat": "enonce"
+    },
+    "8ed567f60108095c": {
+      "text": "Pense à tes 10 doigts. 9 doigts sont levés. Il reste 1 doigt baissé. Donc 9 + 1 = 10 : il manque 1.",
+      "spoken": "Pense à tes 10 doigts.\n9 doigts sont levés.\nIl reste 1 doigt baissé.\nDonc 9 plusse 1 égale 10.\nIl manque 1.",
+      "ms": 13080,
+      "cat": "enonce"
+    },
+    "44fde6de77abbd29": {
+      "text": "Pense à tes 10 doigts. 6 doigts sont levés. Il reste 4 doigts baissés. Donc 6 + 4 = 10 : il manque 4.",
+      "spoken": "Pense à tes 10 doigts.\n6 doigts sont levés.\nIl reste 4 doigts baissés.\nDonc 6 plusse 4 égale 10.\nIl manque 4.",
+      "ms": 12680,
+      "cat": "enonce"
+    },
+    "d46bbf2174c1ec50": {
+      "text": "Pense à tes 10 doigts. 7 doigts sont levés. Il reste 3 doigts baissés. Donc 7 + 3 = 10 : il manque 3.",
+      "spoken": "Pense à tes 10 doigts.\n7 doigts sont levés.\nIl reste 3 doigts baissés.\nDonc 7 plusse 3 égale 10.\nIl manque 3.",
+      "ms": 13160,
+      "cat": "enonce"
+    },
+    "41b3bbb682f80fae": {
+      "text": "Avec 910 €, combien de billets de 100 € ? 910, c'est 9 centaines et 10 unités. 9 centaines, ça fait 9 billets de 100 €. Il reste 10 € : pas assez pour un billet de plus. Donc 910 ÷ 100 = 9, et il reste 10.",
+      "spoken": "Avec 910 euros, combien de billets de 100 euros ?\n910, c'est 9 centaines et 10 unités.\n9 centaines.\nÇa fait 9 billets de 100 euros.\nIl reste 10 euros.\nPas assez pour un billet de plus.\nDonc 910 divisé par 100 égale 9, et il reste 10.",
+      "ms": 22420,
+      "cat": "enonce"
+    },
+    "884546278a9d604f": {
+      "text": "Avec 817 €, combien de billets de 10 € ? 817, c'est 81 dizaines et 7 unités. 81 dizaines, ça fait 81 billets de 10 €. Il reste 7 € : pas assez pour un billet de plus. Donc 817 ÷ 10 = 81, et il reste 7.",
+      "spoken": "Avec 817 euros, combien de billets de 10 euros ?\n817, c'est quatre-vingt-une dizaines et 7 unités.\nQuatre-vingt-une dizaines.\nÇa fait 81 billets de 10 euros.\nIl reste 7 euros.\nPas assez pour un billet de plus.\nDonc 817 divisé par 10 égale 81, et il reste 7.",
+      "ms": 25860,
+      "cat": "enonce"
+    },
+    "81630fb0fd352c73": {
+      "text": "Avec 311 €, combien de billets de 100 € ? 311, c'est 3 centaines et 11 unités. 3 centaines, ça fait 3 billets de 100 €. Il reste 11 € : pas assez pour un billet de plus. Donc 311 ÷ 100 = 3, et il reste 11.",
+      "spoken": "Avec 311 euros, combien de billets de 100 euros ?\n311, c'est 3 centaines et 11 unités.\n3 centaines.\nÇa fait 3 billets de 100 euros.\nIl reste 11 euros.\nPas assez pour un billet de plus.\nDonc 311 divisé par 100 égale 3, et il reste 11.",
+      "ms": 24420,
+      "cat": "enonce"
+    },
+    "00322f15a0e15715": {
+      "text": "Avec 977 €, combien de billets de 10 € ? 977, c'est 97 dizaines et 7 unités. 97 dizaines, ça fait 97 billets de 10 €. Il reste 7 € : pas assez pour un billet de plus. Donc 977 ÷ 10 = 97, et il reste 7.",
+      "spoken": "Avec 977 euros, combien de billets de 10 euros ?\n977, c'est 97 dizaines et 7 unités.\n97 dizaines.\nÇa fait 97 billets de 10 euros.\nIl reste 7 euros.\nPas assez pour un billet de plus.\nDonc 977 divisé par 10 égale 97, et il reste 7.",
+      "ms": 27700,
+      "cat": "enonce"
+    },
+    "c788890d6e23248d": {
+      "text": "Avec 645 €, combien de billets de 10 € ? 645, c'est 64 dizaines et 5 unités. 64 dizaines, ça fait 64 billets de 10 €. Il reste 5 € : pas assez pour un billet de plus. Donc 645 ÷ 10 = 64, et il reste 5.",
+      "spoken": "Avec 645 euros, combien de billets de 10 euros ?\n645, c'est 64 dizaines et 5 unités.\n64 dizaines.\nÇa fait 64 billets de 10 euros.\nIl reste 5 euros.\nPas assez pour un billet de plus.\nDonc 645 divisé par 10 égale 64, et il reste 5.",
+      "ms": 26180,
+      "cat": "enonce"
+    },
+    "efe6580362da17ff": {
+      "text": "Avec 931 €, combien de billets de 100 € ? 931, c'est 9 centaines et 31 unités. 9 centaines, ça fait 9 billets de 100 €. Il reste 31 € : pas assez pour un billet de plus. Donc 931 ÷ 100 = 9, et il reste 31.",
+      "spoken": "Avec 931 euros, combien de billets de 100 euros ?\n931, c'est 9 centaines et trente et une unités.\n9 centaines.\nÇa fait 9 billets de 100 euros.\nIl reste 31 euros.\nPas assez pour un billet de plus.\nDonc 931 divisé par 100 égale 9, et il reste 31.",
+      "ms": 25140,
+      "cat": "enonce"
+    },
+    "48616ab7f8ba7bab": {
+      "text": "Avec 66 €, combien de billets de 10 € ? 66, c'est 6 dizaines et 6 unités. 6 dizaines, ça fait 6 billets de 10 €. Il reste 6 € : pas assez pour un billet de plus. Donc 66 ÷ 10 = 6, et il reste 6.",
+      "spoken": "Avec 66 euros, combien de billets de 10 euros ?\n66, c'est 6 dizaines et 6 unités.\n6 dizaines.\nÇa fait 6 billets de 10 euros.\nIl reste 6 euros.\nPas assez pour un billet de plus.\nDonc 66 divisé par 10 égale 6, et il reste 6.",
+      "ms": 23540,
+      "cat": "enonce"
+    },
+    "c7d881c7f9f659a8": {
+      "text": "Avec 49 €, combien de billets de 10 € ? 49, c'est 4 dizaines et 9 unités. 4 dizaines, ça fait 4 billets de 10 €. Il reste 9 € : pas assez pour un billet de plus. Donc 49 ÷ 10 = 4, et il reste 9.",
+      "spoken": "Avec 49 euros, combien de billets de 10 euros ?\n49, c'est 4 dizaines et 9 unités.\n4 dizaines.\nÇa fait 4 billets de 10 euros.\nIl reste 9 euros.\nPas assez pour un billet de plus.\nDonc 49 divisé par 10 égale 4, et il reste 9.",
+      "ms": 24020,
+      "cat": "enonce"
+    },
+    "85651c4fa35f2873": {
+      "text": "Avec 40 €, on ne peut pas faire un billet de 100 € : 40 est plus petit que 100. Donc 40 ÷ 100 = 0, et il reste 40.",
+      "spoken": "Avec 40 euros, on ne peut pas faire un billet de 100 euros.\n40 est plus petit que 100.\nDonc 40 divisé par 100 égale 0, et il reste 40.",
+      "ms": 12700,
+      "cat": "enonce"
+    },
+    "851a3bf0c1edcfba": {
+      "text": "Avec 47 €, on ne peut pas faire un billet de 100 € : 47 est plus petit que 100. Donc 47 ÷ 100 = 0, et il reste 47.",
+      "spoken": "Avec 47 euros, on ne peut pas faire un billet de 100 euros.\n47 est plus petit que 100.\nDonc 47 divisé par 100 égale 0, et il reste 47.",
+      "ms": 12700,
+      "cat": "enonce"
+    },
+    "48772df3a86babc4": {
+      "text": "Avec 62 €, combien de billets de 10 € ? 62, c'est 6 dizaines et 2 unités. 6 dizaines, ça fait 6 billets de 10 €. Il reste 2 € : pas assez pour un billet de plus. Donc 62 ÷ 10 = 6, et il reste 2.",
+      "spoken": "Avec 62 euros, combien de billets de 10 euros ?\n62, c'est 6 dizaines et 2 unités.\n6 dizaines.\nÇa fait 6 billets de 10 euros.\nIl reste 2 euros.\nPas assez pour un billet de plus.\nDonc 62 divisé par 10 égale 6, et il reste 2.",
+      "ms": 23300,
+      "cat": "enonce"
+    },
+    "1b6596cb3eb05017": {
+      "text": "Avec 19 €, on ne peut pas faire un billet de 100 € : 19 est plus petit que 100. Donc 19 ÷ 100 = 0, et il reste 19.",
+      "spoken": "Avec 19 euros, on ne peut pas faire un billet de 100 euros.\n19 est plus petit que 100.\nDonc 19 divisé par 100 égale 0, et il reste 19.",
+      "ms": 12220,
+      "cat": "enonce"
+    },
+    "d3c6f77c039f4485": {
+      "text": "Le double de 2, c'est 2 + 2. 2 + 2 = 4. Donc le double de 2, c'est 4.",
+      "spoken": "Le double de 2, c'est 2 plusse 2.\n2 plusse 2 égale 4.\nDonc le double de 2, c'est 4.",
+      "ms": 8940,
+      "cat": "enonce"
+    },
+    "d277caa9229308f9": {
+      "text": "Le double de 4, c'est 4 + 4. 4 + 4 = 8. Donc le double de 4, c'est 8.",
+      "spoken": "Le double de 4, c'est 4 plusse 4.\n4 plusse 4 égale 8.\nDonc le double de 4, c'est 8.",
+      "ms": 8620,
+      "cat": "enonce"
+    },
+    "7ecda9094831c60e": {
+      "text": "Le double de 5, c'est 5 + 5. 5 + 5 = 10. Donc le double de 5, c'est 10.",
+      "spoken": "Le double de 5, c'est 5 plusse 5.\n5 plusse 5 égale 10.\nDonc le double de 5, c'est 10.",
+      "ms": 10140,
+      "cat": "enonce"
+    },
+    "b65c63e46b9e840d": {
+      "text": "Le double de 9, c'est 9 + 9. 9 + 9 = 18. Donc le double de 9, c'est 18.",
+      "spoken": "Le double de 9, c'est 9 plusse 9.\n9 plusse 9 égale 18.\nDonc le double de 9, c'est 18.",
+      "ms": 9260,
+      "cat": "enonce"
+    },
+    "3820b33820fc28e9": {
+      "text": "Le double de 6, c'est 6 + 6. 6 + 6 = 12. Donc le double de 6, c'est 12.",
+      "spoken": "Le double de 6, c'est 6 plusse 6.\n6 plusse 6 égale 12.\nDonc le double de 6, c'est 12.",
+      "ms": 9500,
+      "cat": "enonce"
+    },
+    "1f8319d4778c844e": {
+      "text": "Le double de 3, c'est 3 + 3. 3 + 3 = 6. Donc le double de 3, c'est 6.",
+      "spoken": "Le double de 3, c'est 3 plusse 3.\n3 plusse 3 égale 6.\nDonc le double de 3, c'est 6.",
+      "ms": 8940,
+      "cat": "enonce"
+    },
+    "8ac5b5208f85f48f": {
+      "text": "Le double de 10, c'est 10 + 10. 10 + 10 = 20. Donc le double de 10, c'est 20.",
+      "spoken": "Le double de 10, c'est 10 plusse 10.\n10 plusse 10 égale 20.\nDonc le double de 10, c'est 20.",
+      "ms": 8300,
+      "cat": "enonce"
+    },
+    "66cad9746454d72c": {
+      "text": "Le double de 8, c'est 8 + 8. 8 + 8 = 16. Donc le double de 8, c'est 16.",
+      "spoken": "Le double de 8, c'est 8 plusse 8.\n8 plusse 8 égale 16.\nDonc le double de 8, c'est 16.",
+      "ms": 8540,
+      "cat": "enonce"
+    },
+    "a5d5d56b274be82b": {
+      "text": "Le double de 7, c'est 7 + 7. 7 + 7 = 14. Donc le double de 7, c'est 14.",
+      "spoken": "Le double de 7, c'est 7 plusse 7.\n7 plusse 7 égale 14.\nDonc le double de 7, c'est 14.",
+      "ms": 9820,
+      "cat": "enonce"
+    },
+    "c5ee7ac60162afca": {
+      "text": "Le double de 11, c'est 11 + 11. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 1, c'est 2. 20 + 2 = 22. Donc le double de 11, c'est 22.",
+      "spoken": "Le double de 11, c'est 11 plusse 11.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 1, c'est 2.\n20 plusse 2 égale 22.\nDonc le double de 11, c'est 22.",
+      "ms": 19300,
+      "cat": "enonce"
+    },
+    "fb1235d5bd813291": {
+      "text": "Le double de 18, c'est 18 + 18. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 8, c'est 16. 20 + 16 = 36. Donc le double de 18, c'est 36.",
+      "spoken": "Le double de 18, c'est 18 plusse 18.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 8, c'est 16.\n20 plusse 16 égale 36.\nDonc le double de 18, c'est 36.",
+      "ms": 20420,
+      "cat": "enonce"
+    },
+    "5427abb75e8eef5b": {
+      "text": "Le double de 15, c'est 15 + 15. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 5, c'est 10. 20 + 10 = 30. Donc le double de 15, c'est 30.",
+      "spoken": "Le double de 15, c'est 15 plusse 15.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 5, c'est 10.\n20 plusse 10 égale 30.\nDonc le double de 15, c'est 30.",
+      "ms": 19380,
+      "cat": "enonce"
+    },
+    "4934bd1c5a40140c": {
+      "text": "Le double de 20, c'est 20 + 20. 20 + 20 = 40. Donc le double de 20, c'est 40.",
+      "spoken": "Le double de 20, c'est 20 plusse 20.\n20 plusse 20 égale 40.\nDonc le double de 20, c'est 40.",
+      "ms": 8860,
+      "cat": "enonce"
+    },
+    "24af5b437d2bf7d2": {
+      "text": "Le double de 14, c'est 14 + 14. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 4, c'est 8. 20 + 8 = 28. Donc le double de 14, c'est 28.",
+      "spoken": "Le double de 14, c'est 14 plusse 14.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 4, c'est 8.\n20 plusse 8 égale 28.\nDonc le double de 14, c'est 28.",
+      "ms": 20340,
+      "cat": "enonce"
+    },
+    "5bfc7c9ddf736f56": {
+      "text": "Le double de 13, c'est 13 + 13. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 3, c'est 6. 20 + 6 = 26. Donc le double de 13, c'est 26.",
+      "spoken": "Le double de 13, c'est 13 plusse 13.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 3, c'est 6.\n20 plusse 6 égale 26.\nDonc le double de 13, c'est 26.",
+      "ms": 19860,
+      "cat": "enonce"
+    },
+    "24786c4cb6f52b3c": {
+      "text": "Le double de 12, c'est 12 + 12. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 2, c'est 4. 20 + 4 = 24. Donc le double de 12, c'est 24.",
+      "spoken": "Le double de 12, c'est 12 plusse 12.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 2, c'est 4.\n20 plusse 4 égale 24.\nDonc le double de 12, c'est 24.",
+      "ms": 20100,
+      "cat": "enonce"
+    },
+    "72901db7c5d069ab": {
+      "text": "Le double de 16, c'est 16 + 16. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 6, c'est 12. 20 + 12 = 32. Donc le double de 16, c'est 32.",
+      "spoken": "Le double de 16, c'est 16 plusse 16.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 6, c'est 12.\n20 plusse 12 égale 32.\nDonc le double de 16, c'est 32.",
+      "ms": 20020,
+      "cat": "enonce"
+    },
+    "167ffb76ce35351c": {
+      "text": "Le double de 17, c'est 17 + 17. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 7, c'est 14. 20 + 14 = 34. Donc le double de 17, c'est 34.",
+      "spoken": "Le double de 17, c'est 17 plusse 17.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 7, c'est 14.\n20 plusse 14 égale 34.\nDonc le double de 17, c'est 34.",
+      "ms": 19620,
+      "cat": "enonce"
+    },
+    "f21e498976b66b06": {
+      "text": "Le double de 50, c'est 50 + 50. 50 + 50 = 100. Donc le double de 50, c'est 100.",
+      "spoken": "Le double de 50, c'est 50 plusse 50.\n50 plusse 50 égale 100.\nDonc le double de 50, c'est 100.",
+      "ms": 10140,
+      "cat": "enonce"
+    },
+    "9cfa0c0d6e336b91": {
+      "text": "Le double de 30, c'est 30 + 30. 30 + 30 = 60. Donc le double de 30, c'est 60.",
+      "spoken": "Le double de 30, c'est 30 plusse 30.\n30 plusse 30 égale 60.\nDonc le double de 30, c'est 60.",
+      "ms": 10300,
+      "cat": "enonce"
+    },
+    "4f5eb8f93ebd002a": {
+      "text": "Le double de 100, c'est 100 + 100. 100 + 100 = 200. Donc le double de 100, c'est 200.",
+      "spoken": "Le double de 100, c'est 100 plusse 100.\n100 plusse 100 égale 200.\nDonc le double de 100, c'est 200.",
+      "ms": 9580,
+      "cat": "enonce"
+    },
+    "d2738db462d3aabb": {
+      "text": "Le double de 25, c'est 25 + 25. On double les dizaines : le double de 20, c'est 40. On double les unités : le double de 5, c'est 10. 40 + 10 = 50. Donc le double de 25, c'est 50.",
+      "spoken": "Le double de 25, c'est 25 plusse 25.\nOn double les dizaines.\nLe double de 20, c'est 40.\nOn double les unités.\nLe double de 5, c'est 10.\n40 plusse 10 égale 50.\nDonc le double de 25, c'est 50.",
+      "ms": 21060,
+      "cat": "enonce"
+    },
+    "34fb1339d68d5637": {
+      "text": "Le double de 60, c'est 60 + 60. 60 + 60 = 120. Donc le double de 60, c'est 120.",
+      "spoken": "Le double de 60, c'est 60 plusse 60.\n60 plusse 60 égale 120.\nDonc le double de 60, c'est 120.",
+      "ms": 10620,
+      "cat": "enonce"
+    },
+    "1e583015373a9da7": {
+      "text": "Le double de 40, c'est 40 + 40. 40 + 40 = 80. Donc le double de 40, c'est 80.",
+      "spoken": "Le double de 40, c'est 40 plusse 40.\n40 plusse 40 égale 80.\nDonc le double de 40, c'est 80.",
+      "ms": 9820,
+      "cat": "enonce"
+    },
+    "f7df8d2e2511e4b1": {
+      "text": "Le double de 19, c'est 19 + 19. On double les dizaines : le double de 10, c'est 20. On double les unités : le double de 9, c'est 18. 20 + 18 = 38. Donc le double de 19, c'est 38.",
+      "spoken": "Le double de 19, c'est 19 plusse 19.\nOn double les dizaines.\nLe double de 10, c'est 20.\nOn double les unités.\nLe double de 9, c'est 18.\n20 plusse 18 égale 38.\nDonc le double de 19, c'est 38.",
+      "ms": 19940,
+      "cat": "enonce"
+    },
+    "e311ff053a159aea": {
+      "text": "La moitié de 6, c'est partager 6 en 2 parts égales, comme 6 bonbons pour 2 enfants. Chacun en a 3, car 3 + 3 = 6. Donc la moitié de 6, c'est 3.",
+      "spoken": "La moitié de 6, c'est partager 6 en 2 parts égales, comme 6 bonbons pour 2 enfants.\nChacun en a 3, car 3 plusse 3 égale 6.\nDonc la moitié de 6, c'est 3.",
+      "ms": 13820,
+      "cat": "enonce"
+    },
+    "6067a52b717d9c34": {
+      "text": "La moitié de 8, c'est partager 8 en 2 parts égales, comme 8 bonbons pour 2 enfants. Chacun en a 4, car 4 + 4 = 8. Donc la moitié de 8, c'est 4.",
+      "spoken": "La moitié de 8, c'est partager 8 en 2 parts égales, comme 8 bonbons pour 2 enfants.\nChacun en a 4, car 4 plusse 4 égale 8.\nDonc la moitié de 8, c'est 4.",
+      "ms": 14140,
+      "cat": "enonce"
+    },
+    "99ca7ad5e3082512": {
+      "text": "La moitié de 10, c'est partager 10 en 2 parts égales, comme 10 bonbons pour 2 enfants. Chacun en a 5, car 5 + 5 = 10. Donc la moitié de 10, c'est 5.",
+      "spoken": "La moitié de 10, c'est partager 10 en 2 parts égales, comme 10 bonbons pour 2 enfants.\nChacun en a 5, car 5 plusse 5 égale 10.\nDonc la moitié de 10, c'est 5.",
+      "ms": 14300,
+      "cat": "enonce"
+    },
+    "f0433c7e258cca4f": {
+      "text": "La moitié de 18, c'est partager 18 en 2 parts égales, comme 18 bonbons pour 2 enfants. Chacun en a 9, car 9 + 9 = 18. Donc la moitié de 18, c'est 9.",
+      "spoken": "La moitié de 18, c'est partager 18 en 2 parts égales, comme 18 bonbons pour 2 enfants.\nChacun en a 9, car 9 plusse 9 égale 18.\nDonc la moitié de 18, c'est 9.",
+      "ms": 15500,
+      "cat": "enonce"
+    },
+    "38601f92d833e8ae": {
+      "text": "La moitié de 12, c'est partager 12 en 2 parts égales, comme 12 bonbons pour 2 enfants. Chacun en a 6, car 6 + 6 = 12. Donc la moitié de 12, c'est 6.",
+      "spoken": "La moitié de 12, c'est partager 12 en 2 parts égales, comme 12 bonbons pour 2 enfants.\nChacun en a 6, car 6 plusse 6 égale 12.\nDonc la moitié de 12, c'est 6.",
+      "ms": 14220,
+      "cat": "enonce"
+    },
+    "42528fc10584f1a2": {
+      "text": "La moitié de 20, c'est partager 20 en 2 parts égales, comme 20 bonbons pour 2 enfants. Chacun en a 10, car 10 + 10 = 20. Donc la moitié de 20, c'est 10.",
+      "spoken": "La moitié de 20, c'est partager 20 en 2 parts égales, comme 20 bonbons pour 2 enfants.\nChacun en a 10, car 10 plusse 10 égale 20.\nDonc la moitié de 20, c'est 10.",
+      "ms": 13580,
+      "cat": "enonce"
+    },
+    "309d0a1a7fe99d75": {
+      "text": "La moitié de 16, c'est partager 16 en 2 parts égales, comme 16 bonbons pour 2 enfants. Chacun en a 8, car 8 + 8 = 16. Donc la moitié de 16, c'est 8.",
+      "spoken": "La moitié de 16, c'est partager 16 en 2 parts égales, comme 16 bonbons pour 2 enfants.\nChacun en a 8, car 8 plusse 8 égale 16.\nDonc la moitié de 16, c'est 8.",
+      "ms": 13980,
+      "cat": "enonce"
+    },
+    "6a314d4f0bba1c62": {
+      "text": "La moitié de 14, c'est partager 14 en 2 parts égales, comme 14 bonbons pour 2 enfants. Chacun en a 7, car 7 + 7 = 14. Donc la moitié de 14, c'est 7.",
+      "spoken": "La moitié de 14, c'est partager 14 en 2 parts égales, comme 14 bonbons pour 2 enfants.\nChacun en a 7, car 7 plusse 7 égale 14.\nDonc la moitié de 14, c'est 7.",
+      "ms": 15340,
+      "cat": "enonce"
+    },
+    "c4c2945bcb999879": {
+      "text": "24, c'est 20 et 4. La moitié de 20, c'est 10. La moitié de 4, c'est 2. 10 + 2 = 12. Donc la moitié de 24, c'est 12.",
+      "spoken": "24, c'est 20 et 4.\nLa moitié de 20, c'est 10.\nLa moitié de 4, c'est 2.\n10 plusse 2 égale 12.\nDonc la moitié de 24, c'est 12.",
+      "ms": 14120,
+      "cat": "enonce"
+    },
+    "1b6c02c9cae17461": {
+      "text": "36, c'est 30 et 6. La moitié de 30, c'est 15. La moitié de 6, c'est 3. 15 + 3 = 18. Donc la moitié de 36, c'est 18.",
+      "spoken": "36, c'est 30 et 6.\nLa moitié de 30, c'est 15.\nLa moitié de 6, c'est 3.\n15 plusse 3 égale 18.\nDonc la moitié de 36, c'est 18.",
+      "ms": 15800,
+      "cat": "enonce"
+    },
+    "b42c18496163b6a6": {
+      "text": "30, c'est 20 et 10. La moitié de 20, c'est 10. La moitié de 10, c'est 5. 10 + 5 = 15. Donc la moitié de 30, c'est 15.",
+      "spoken": "30, c'est 20 et 10.\nLa moitié de 20, c'est 10.\nLa moitié de 10, c'est 5.\n10 plusse 5 égale 15.\nDonc la moitié de 30, c'est 15.",
+      "ms": 14120,
+      "cat": "enonce"
+    },
+    "dd7030a966295bbe": {
+      "text": "32, c'est 30 et 2. La moitié de 30, c'est 15. La moitié de 2, c'est 1. 15 + 1 = 16. Donc la moitié de 32, c'est 16.",
+      "spoken": "32, c'est 30 et 2.\nLa moitié de 30, c'est 15.\nLa moitié de 2, c'est 1.\n15 plusse 1 égale 16.\nDonc la moitié de 32, c'est 16.",
+      "ms": 15400,
+      "cat": "enonce"
+    },
+    "8f18f4aeb7ded7c6": {
+      "text": "40, c'est 4 dizaines. La moitié de 4 dizaines, c'est 2 dizaines. 2 dizaines, ça s'écrit 20. Donc la moitié de 40, c'est 20.",
+      "spoken": "40, c'est 4 dizaines.\nLa moitié de 4 dizaines, c'est 2 dizaines.\n2 dizaines, ça s'écrit 20.\nDonc la moitié de 40, c'est 20.",
+      "ms": 13090,
+      "cat": "enonce"
+    },
+    "5d5275d2cd1beb63": {
+      "text": "28, c'est 20 et 8. La moitié de 20, c'est 10. La moitié de 8, c'est 4. 10 + 4 = 14. Donc la moitié de 28, c'est 14.",
+      "spoken": "28, c'est 20 et 8.\nLa moitié de 20, c'est 10.\nLa moitié de 8, c'est 4.\n10 plusse 4 égale 14.\nDonc la moitié de 28, c'est 14.",
+      "ms": 13960,
+      "cat": "enonce"
+    },
+    "6e0f7069ca37c326": {
+      "text": "26, c'est 20 et 6. La moitié de 20, c'est 10. La moitié de 6, c'est 3. 10 + 3 = 13. Donc la moitié de 26, c'est 13.",
+      "spoken": "26, c'est 20 et 6.\nLa moitié de 20, c'est 10.\nLa moitié de 6, c'est 3.\n10 plusse 3 égale 13.\nDonc la moitié de 26, c'est 13.",
+      "ms": 13640,
+      "cat": "enonce"
+    },
+    "1ca4cd219d93680f": {
+      "text": "34, c'est 30 et 4. La moitié de 30, c'est 15. La moitié de 4, c'est 2. 15 + 2 = 17. Donc la moitié de 34, c'est 17.",
+      "spoken": "34, c'est 30 et 4.\nLa moitié de 30, c'est 15.\nLa moitié de 4, c'est 2.\n15 plusse 2 égale 17.\nDonc la moitié de 34, c'est 17.",
+      "ms": 15720,
+      "cat": "enonce"
+    },
+    "a1dfe6f12abc3f94": {
+      "text": "22, c'est 20 et 2. La moitié de 20, c'est 10. La moitié de 2, c'est 1. 10 + 1 = 11. Donc la moitié de 22, c'est 11.",
+      "spoken": "22, c'est 20 et 2.\nLa moitié de 20, c'est 10.\nLa moitié de 2, c'est 1.\n10 plusse 1 égale 11.\nDonc la moitié de 22, c'est 11.",
+      "ms": 13880,
+      "cat": "enonce"
+    },
+    "64feb95aebb3b73d": {
+      "text": "60, c'est 6 dizaines. La moitié de 6 dizaines, c'est 3 dizaines. 3 dizaines, ça s'écrit 30. Donc la moitié de 60, c'est 30.",
+      "spoken": "60, c'est 6 dizaines.\nLa moitié de 6 dizaines, c'est 3 dizaines.\n3 dizaines, ça s'écrit 30.\nDonc la moitié de 60, c'est 30.",
+      "ms": 13010,
+      "cat": "enonce"
+    },
+    "104d32d3a830f53e": {
+      "text": "50, c'est 40 et 10. La moitié de 40, c'est 20. La moitié de 10, c'est 5. 20 + 5 = 25. Donc la moitié de 50, c'est 25.",
+      "spoken": "50, c'est 40 et 10.\nLa moitié de 40, c'est 20.\nLa moitié de 10, c'est 5.\n20 plusse 5 égale 25.\nDonc la moitié de 50, c'est 25.",
+      "ms": 15240,
+      "cat": "enonce"
+    },
+    "9470624dcd97c737": {
+      "text": "100, c'est 10 dizaines. La moitié de 10 dizaines, c'est 5 dizaines. 5 dizaines, ça s'écrit 50. Donc la moitié de 100, c'est 50.",
+      "spoken": "100, c'est 10 dizaines.\nLa moitié de 10 dizaines, c'est 5 dizaines.\n5 dizaines, ça s'écrit 50.\nDonc la moitié de 100, c'est 50.",
+      "ms": 13410,
+      "cat": "enonce"
+    },
+    "16ea28a114815b17": {
+      "text": "38, c'est 30 et 8. La moitié de 30, c'est 15. La moitié de 8, c'est 4. 15 + 4 = 19. Donc la moitié de 38, c'est 19.",
+      "spoken": "38, c'est 30 et 8.\nLa moitié de 30, c'est 15.\nLa moitié de 8, c'est 4.\n15 plusse 4 égale 19.\nDonc la moitié de 38, c'est 19.",
+      "ms": 15160,
+      "cat": "enonce"
+    },
+    "b10a76d24662fdba": {
+      "text": "On plie sur le trait : chaque case du bas a sa jumelle en haut, à la même distance du trait. Donc on colorie A5, B6, C5, D6 et E5.",
+      "spoken": "On plie sur le trait.\nChaque case du bas a sa jumelle en haut, à la même distance du trait.\nDonc on colorie A5, B6, C5, D6 et E5.",
+      "ms": 13180,
+      "cat": "enonce"
+    },
+    "2021db164ed188ba": {
+      "text": "On change 6905 € en billets de 10 €. 6 milliers, c'est 600 billets. 9 centaines, c'est 90 billets. 0 dizaine, c'est 0 billet. 600 + 90 + 0 = 690. Il reste 5 € : pas assez pour un billet de plus. Donc dans 6905, il y a 690 dizaines.",
+      "spoken": "On change six mille neuf cent cinq euros en billets de 10 euros.\n6 milliers, c'est 600 billets.\n9 centaines, c'est 90 billets.\n0 dizaine, c'est 0 billet.\n600 plusse 90 plusse 0 égale 690.\nIl reste 5 euros.\nPas assez pour un billet de plus.\nDonc dans six mille neuf cent cinq, il y a 690 dizaines.",
+      "ms": 29370,
+      "cat": "enonce"
+    },
+    "dbad185adc1a3461": {
+      "text": "On change 7004 € en billets de 10 €. 7 milliers, c'est 700 billets. 0 centaine, c'est 0 billet. 0 dizaine, c'est 0 billet. 700 + 0 + 0 = 700. Il reste 4 € : pas assez pour un billet de plus. Donc dans 7004, il y a 700 dizaines.",
+      "spoken": "On change sept mille quatre euros en billets de 10 euros.\n7 milliers, c'est 700 billets.\n0 centaine, c'est 0 billet.\n0 dizaine, c'est 0 billet.\n700 plusse 0 plusse 0 égale 700.\nIl reste 4 euros.\nPas assez pour un billet de plus.\nDonc dans sept mille quatre, il y a 700 dizaines.",
+      "ms": 27370,
+      "cat": "enonce"
+    },
+    "335b7258ebc6bdbf": {
+      "text": "On change 6646 € en billets de 10 €. 6 milliers, c'est 600 billets. 6 centaines, c'est 60 billets. 4 dizaines, c'est 4 billets. 600 + 60 + 4 = 664. Il reste 6 € : pas assez pour un billet de plus. Donc dans 6646, il y a 664 dizaines.",
+      "spoken": "On change six mille six cent quarante-six euros en billets de 10 euros.\n6 milliers, c'est 600 billets.\n6 centaines, c'est 60 billets.\n4 dizaines, c'est 4 billets.\n600 plusse 60 plusse 4 égale 664.\nIl reste 6 euros.\nPas assez pour un billet de plus.\nDonc dans six mille six cent quarante-six, il y a 664 dizaines.",
+      "ms": 30330,
+      "cat": "enonce"
+    },
+    "2911252d156eb0d1": {
+      "text": "On change 4962 € en billets de 10 €. 4 milliers, c'est 400 billets. 9 centaines, c'est 90 billets. 6 dizaines, c'est 6 billets. 400 + 90 + 6 = 496. Il reste 2 € : pas assez pour un billet de plus. Donc dans 4962, il y a 496 dizaines.",
+      "spoken": "On change quatre mille neuf cent soixante-deux euros en billets de 10 euros.\n4 milliers, c'est 400 billets.\n9 centaines, c'est 90 billets.\n6 dizaines, c'est 6 billets.\n400 plusse 90 plusse 6 égale 496.\nIl reste 2 euros.\nPas assez pour un billet de plus.\nDonc dans quatre mille neuf cent soixante-deux, il y a 496 dizaines.",
+      "ms": 30810,
+      "cat": "enonce"
+    },
+    "14165cb5090af526": {
+      "text": "On change 4435 € en billets de 100 €. 4 milliers, c'est 40 billets. 4 centaines, c'est encore 4 billets. 40 + 4 = 44. Il reste 35 € : pas assez pour un billet de plus. Donc dans 4435, il y a 44 centaines.",
+      "spoken": "On change quatre mille quatre cent trente-cinq euros en billets de 100 euros.\n4 milliers, c'est 40 billets.\n4 centaines, c'est encore 4 billets.\n40 plusse 4 égale 44.\nIl reste 35 euros.\nPas assez pour un billet de plus.\nDonc dans quatre mille quatre cent trente-cinq, il y a 44 centaines.",
+      "ms": 26180,
+      "cat": "enonce"
+    },
+    "23ceab360c65b7a8": {
+      "text": "On change 3430 € en billets de 10 €. 3 milliers, c'est 300 billets. 4 centaines, c'est 40 billets. 3 dizaines, c'est 3 billets. 300 + 40 + 3 = 343. Il ne reste rien. Donc dans 3430, il y a 343 dizaines.",
+      "spoken": "On change trois mille quatre cent trente euros en billets de 10 euros.\n3 milliers, c'est 300 billets.\n4 centaines, c'est 40 billets.\n3 dizaines, c'est 3 billets.\n300 plusse 40 plusse 3 égale 343.\nIl ne reste rien.\nDonc dans trois mille quatre cent trente, il y a 343 dizaines.",
+      "ms": 26180,
+      "cat": "enonce"
+    },
+    "7c61fac2dfd3f4a1": {
+      "text": "On change 9022 € en billets de 10 €. 9 milliers, c'est 900 billets. 0 centaine, c'est 0 billet. 2 dizaines, c'est 2 billets. 900 + 0 + 2 = 902. Il reste 2 € : pas assez pour un billet de plus. Donc dans 9022, il y a 902 dizaines.",
+      "spoken": "On change neuf mille vingt-deux euros en billets de 10 euros.\n9 milliers, c'est 900 billets.\n0 centaine, c'est 0 billet.\n2 dizaines, c'est 2 billets.\n900 plusse 0 plusse 2 égale 902.\nIl reste 2 euros.\nPas assez pour un billet de plus.\nDonc dans neuf mille vingt-deux, il y a 902 dizaines.",
+      "ms": 28010,
+      "cat": "enonce"
+    },
+    "56b4dfb2236f64e1": {
+      "text": "On change 3893 € en billets de 100 €. 3 milliers, c'est 30 billets. 8 centaines, c'est encore 8 billets. 30 + 8 = 38. Il reste 93 € : pas assez pour un billet de plus. Donc dans 3893, il y a 38 centaines.",
+      "spoken": "On change trois mille huit cent quatre-vingt-treize euros en billets de 100 euros.\n3 milliers, c'est 30 billets.\n8 centaines, c'est encore 8 billets.\n30 plusse 8 égale 38.\nIl reste 93 euros.\nPas assez pour un billet de plus.\nDonc dans trois mille huit cent quatre-vingt-treize, il y a 38 centaines.",
+      "ms": 25860,
+      "cat": "enonce"
+    },
+    "2c179322f07ef9b9": {
+      "text": "On change 1307 € en billets de 10 €. 1 millier, c'est 100 billets. 3 centaines, c'est 30 billets. 0 dizaine, c'est 0 billet. 100 + 30 + 0 = 130. Il reste 7 € : pas assez pour un billet de plus. Donc dans 1307, il y a 130 dizaines.",
+      "spoken": "On change mille trois cent sept euros en billets de 10 euros.\n1 millier, c'est 100 billets.\n3 centaines, c'est 30 billets.\n0 dizaine, c'est 0 billet.\n100 plusse 30 plusse 0 égale 130.\nIl reste 7 euros.\nPas assez pour un billet de plus.\nDonc dans mille trois cent sept, il y a 130 dizaines.",
+      "ms": 27130,
+      "cat": "enonce"
+    },
+    "5a9ef639b684f91c": {
+      "text": "On change 8874 € en billets de 10 €. 8 milliers, c'est 800 billets. 8 centaines, c'est 80 billets. 7 dizaines, c'est 7 billets. 800 + 80 + 7 = 887. Il reste 4 € : pas assez pour un billet de plus. Donc dans 8874, il y a 887 dizaines.",
+      "spoken": "On change huit mille huit cent soixante-quatorze euros en billets de 10 euros.\n8 milliers, c'est 800 billets.\n8 centaines, c'est 80 billets.\n7 dizaines, c'est 7 billets.\n800 plusse 80 plusse 7 égale 887.\nIl reste 4 euros.\nPas assez pour un billet de plus.\nDonc dans huit mille huit cent soixante-quatorze, il y a 887 dizaines.",
+      "ms": 30650,
+      "cat": "enonce"
+    },
+    "394f67debba032ad": {
+      "text": "On change 4791 € en billets de 100 €. 4 milliers, c'est 40 billets. 7 centaines, c'est encore 7 billets. 40 + 7 = 47. Il reste 91 € : pas assez pour un billet de plus. Donc dans 4791, il y a 47 centaines.",
+      "spoken": "On change quatre mille sept cent quatre-vingt-onze euros en billets de 100 euros.\n4 milliers, c'est 40 billets.\n7 centaines, c'est encore 7 billets.\n40 plusse 7 égale 47.\nIl reste 91 euros.\nPas assez pour un billet de plus.\nDonc dans quatre mille sept cent quatre-vingt-onze, il y a 47 centaines.",
+      "ms": 26980,
+      "cat": "enonce"
+    },
+    "4d468d06bd1c4769": {
+      "text": "On change 6523 € en billets de 10 €. 6 milliers, c'est 600 billets. 5 centaines, c'est 50 billets. 2 dizaines, c'est 2 billets. 600 + 50 + 2 = 652. Il reste 3 € : pas assez pour un billet de plus. Donc dans 6523, il y a 652 dizaines.",
+      "spoken": "On change six mille cinq cent vingt-trois euros en billets de 10 euros.\n6 milliers, c'est 600 billets.\n5 centaines, c'est 50 billets.\n2 dizaines, c'est 2 billets.\n600 plusse 50 plusse 2 égale 652.\nIl reste 3 euros.\nPas assez pour un billet de plus.\nDonc dans six mille cinq cent vingt-trois, il y a 652 dizaines.",
+      "ms": 29130,
+      "cat": "enonce"
+    },
+    "f08f826092e0c2fd": {
+      "text": "On change 9577 € en billets de 10 €. 9 milliers, c'est 900 billets. 5 centaines, c'est 50 billets. 7 dizaines, c'est 7 billets. 900 + 50 + 7 = 957. Il reste 7 € : pas assez pour un billet de plus. Donc dans 9577, il y a 957 dizaines.",
+      "spoken": "On change neuf mille cinq cent soixante-dix-sept euros en billets de 10 euros.\n9 milliers, c'est 900 billets.\n5 centaines, c'est 50 billets.\n7 dizaines, c'est 7 billets.\n900 plusse 50 plusse 7 égale 957.\nIl reste 7 euros.\nPas assez pour un billet de plus.\nDonc dans neuf mille cinq cent soixante-dix-sept, il y a 957 dizaines.",
+      "ms": 33690,
+      "cat": "enonce"
+    },
+    "93cd8eaa553d11e0": {
+      "text": "On change 3748 € en billets de 100 €. 3 milliers, c'est 30 billets. 7 centaines, c'est encore 7 billets. 30 + 7 = 37. Il reste 48 € : pas assez pour un billet de plus. Donc dans 3748, il y a 37 centaines.",
+      "spoken": "On change trois mille sept cent quarante-huit euros en billets de 100 euros.\n3 milliers, c'est 30 billets.\n7 centaines, c'est encore 7 billets.\n30 plusse 7 égale 37.\nIl reste 48 euros.\nPas assez pour un billet de plus.\nDonc dans trois mille sept cent quarante-huit, il y a 37 centaines.",
+      "ms": 25540,
+      "cat": "enonce"
+    },
+    "fb57ddb33572b390": {
+      "text": "On change 1238 € en billets de 100 €. 1 millier, c'est 10 billets. 2 centaines, c'est encore 2 billets. 10 + 2 = 12. Il reste 38 € : pas assez pour un billet de plus. Donc dans 1238, il y a 12 centaines.",
+      "spoken": "On change mille deux cent trente-huit euros en billets de 100 euros.\n1 millier, c'est 10 billets.\n2 centaines, c'est encore 2 billets.\n10 plusse 2 égale 12.\nIl reste 38 euros.\nPas assez pour un billet de plus.\nDonc dans mille deux cent trente-huit, il y a 12 centaines.",
+      "ms": 24180,
+      "cat": "enonce"
+    },
+    "e5d70d9da6344d65": {
+      "text": "On change 6624 € en billets de 10 €. 6 milliers, c'est 600 billets. 6 centaines, c'est 60 billets. 2 dizaines, c'est 2 billets. 600 + 60 + 2 = 662. Il reste 4 € : pas assez pour un billet de plus. Donc dans 6624, il y a 662 dizaines.",
+      "spoken": "On change six mille six cent vingt-quatre euros en billets de 10 euros.\n6 milliers, c'est 600 billets.\n6 centaines, c'est 60 billets.\n2 dizaines, c'est 2 billets.\n600 plusse 60 plusse 2 égale 662.\nIl reste 4 euros.\nPas assez pour un billet de plus.\nDonc dans six mille six cent vingt-quatre, il y a 662 dizaines.",
+      "ms": 29690,
+      "cat": "enonce"
+    },
+    "47d22f5811da77fd": {
+      "text": "On compte de 2 en 2 jusqu'à 12 : 2, 4, 6, 8, 10, 12. On a compté 6 fois. Donc il y a 6 fois 2 dans 12.",
+      "spoken": "On compte de 2 en 2 jusqu'à 12.\n2, 4, 6, 8, 10, 12.\nOn a compté 6 fois.\nDonc il y a 6 fois 2 dans 12.",
+      "ms": 13410,
+      "cat": "enonce"
+    },
+    "beb32420316e5906": {
+      "text": "On compte de 2 en 2 jusqu'à 8 : 2, 4, 6, 8. On a compté 4 fois. Donc il y a 4 fois 2 dans 8.",
+      "spoken": "On compte de 2 en 2 jusqu'à 8.\n2, 4, 6, 8.\nOn a compté 4 fois.\nDonc il y a 4 fois 2 dans 8.",
+      "ms": 11250,
+      "cat": "enonce"
+    },
+    "a459e0c6c32cf3e5": {
+      "text": "20, c'est dans la table de 2 : 2 × 10 = 20. Donc il y a 10 fois 2 dans 20.",
+      "spoken": "20, c'est dans la table de 2.\n2 fois 10 égale 20.\nDonc il y a 10 fois 2 dans 20.",
+      "ms": 7340,
+      "cat": "enonce"
+    },
+    "a9e60e273a2511ff": {
+      "text": "On compte de 2 en 2 jusqu'à 2 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 2 dans 2.",
+      "spoken": "On compte de 2 en 2 jusqu'à 2.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 2 dans 2.",
+      "ms": 10130,
+      "cat": "enonce"
+    },
+    "1d0814a45b2491ad": {
+      "text": "16, c'est dans la table de 2 : 2 × 8 = 16. Donc il y a 8 fois 2 dans 16.",
+      "spoken": "16, c'est dans la table de 2.\n2 fois 8 égale 16.\nDonc il y a 8 fois 2 dans 16.",
+      "ms": 8460,
+      "cat": "enonce"
+    },
+    "a6c569e6d5e3d975": {
+      "text": "14, c'est dans la table de 2 : 2 × 7 = 14. Donc il y a 7 fois 2 dans 14.",
+      "spoken": "14, c'est dans la table de 2.\n2 fois 7 égale 14.\nDonc il y a 7 fois 2 dans 14.",
+      "ms": 9020,
+      "cat": "enonce"
+    },
+    "92cd3e41e1b4248e": {
+      "text": "On compte de 2 en 2 jusqu'à 4 : 2, 4. On a compté 2 fois. Donc il y a 2 fois 2 dans 4.",
+      "spoken": "On compte de 2 en 2 jusqu'à 4.\n2, 4.\nOn a compté 2 fois.\nDonc il y a 2 fois 2 dans 4.",
+      "ms": 10130,
+      "cat": "enonce"
+    },
+    "635e5c2e58e2410b": {
+      "text": "On compte de 3 en 3 jusqu'à 18 : 3, 6, 9, 12, 15, 18. On a compté 6 fois. Donc il y a 6 fois 3 dans 18.",
+      "spoken": "On compte de 3 en 3 jusqu'à 18.\n3, 6, 9, 12, 15, 18.\nOn a compté 6 fois.\nDonc il y a 6 fois 3 dans 18.",
+      "ms": 14290,
+      "cat": "enonce"
+    },
+    "979111ab31032ac6": {
+      "text": "On compte de 3 en 3 jusqu'à 12 : 3, 6, 9, 12. On a compté 4 fois. Donc il y a 4 fois 3 dans 12.",
+      "spoken": "On compte de 3 en 3 jusqu'à 12.\n3, 6, 9, 12.\nOn a compté 4 fois.\nDonc il y a 4 fois 3 dans 12.",
+      "ms": 11170,
+      "cat": "enonce"
+    },
+    "33a41eaa5bd393cc": {
+      "text": "30, c'est dans la table de 3 : 3 × 10 = 30. Donc il y a 10 fois 3 dans 30.",
+      "spoken": "30, c'est dans la table de 3.\n3 fois 10 égale 30.\nDonc il y a 10 fois 3 dans 30.",
+      "ms": 8540,
+      "cat": "enonce"
+    },
+    "14ea4dce179eaf22": {
+      "text": "On compte de 3 en 3 jusqu'à 3 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 3 dans 3.",
+      "spoken": "On compte de 3 en 3 jusqu'à 3.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 3 dans 3.",
+      "ms": 10690,
+      "cat": "enonce"
+    },
+    "112fc7eded5fae9f": {
+      "text": "24, c'est dans la table de 3 : 3 × 8 = 24. Donc il y a 8 fois 3 dans 24.",
+      "spoken": "24, c'est dans la table de 3.\n3 fois 8 égale 24.\nDonc il y a 8 fois 3 dans 24.",
+      "ms": 8700,
+      "cat": "enonce"
+    },
+    "0ba8da0fd5975d00": {
+      "text": "21, c'est dans la table de 3 : 3 × 7 = 21. Donc il y a 7 fois 3 dans 21.",
+      "spoken": "21, c'est dans la table de 3.\n3 fois 7 égale 21.\nDonc il y a 7 fois 3 dans 21.",
+      "ms": 9180,
+      "cat": "enonce"
+    },
+    "3d3138090e077c0c": {
+      "text": "On compte de 3 en 3 jusqu'à 6 : 3, 6. On a compté 2 fois. Donc il y a 2 fois 3 dans 6.",
+      "spoken": "On compte de 3 en 3 jusqu'à 6.\n3, 6.\nOn a compté 2 fois.\nDonc il y a 2 fois 3 dans 6.",
+      "ms": 10530,
+      "cat": "enonce"
+    },
+    "b974cc687b2ef42d": {
+      "text": "On compte de 4 en 4 jusqu'à 24 : 4, 8, 12, 16, 20, 24. On a compté 6 fois. Donc il y a 6 fois 4 dans 24.",
+      "spoken": "On compte de 4 en 4 jusqu'à 24.\n4, 8, 12, 16, 20, 24.\nOn a compté 6 fois.\nDonc il y a 6 fois 4 dans 24.",
+      "ms": 14210,
+      "cat": "enonce"
+    },
+    "42c024aab8fed9b1": {
+      "text": "On compte de 4 en 4 jusqu'à 16 : 4, 8, 12, 16. On a compté 4 fois. Donc il y a 4 fois 4 dans 16.",
+      "spoken": "On compte de 4 en 4 jusqu'à 16.\n4, 8, 12, 16.\nOn a compté 4 fois.\nDonc il y a 4 fois 4 dans 16.",
+      "ms": 12290,
+      "cat": "enonce"
+    },
+    "a7d83289677c212f": {
+      "text": "40, c'est dans la table de 4 : 4 × 10 = 40. Donc il y a 10 fois 4 dans 40.",
+      "spoken": "40, c'est dans la table de 4.\n4 fois 10 égale 40.\nDonc il y a 10 fois 4 dans 40.",
+      "ms": 9420,
+      "cat": "enonce"
+    },
+    "89e2a2cf2341505c": {
+      "text": "On compte de 4 en 4 jusqu'à 4 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 4 dans 4.",
+      "spoken": "On compte de 4 en 4 jusqu'à 4.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 4 dans 4.",
+      "ms": 10610,
+      "cat": "enonce"
+    },
+    "63ce2ce09379581a": {
+      "text": "32, c'est dans la table de 4 : 4 × 8 = 32. Donc il y a 8 fois 4 dans 32.",
+      "spoken": "32, c'est dans la table de 4.\n4 fois 8 égale 32.\nDonc il y a 8 fois 4 dans 32.",
+      "ms": 8780,
+      "cat": "enonce"
+    },
+    "4977971e5620e6d8": {
+      "text": "28, c'est dans la table de 4 : 4 × 7 = 28. Donc il y a 7 fois 4 dans 28.",
+      "spoken": "28, c'est dans la table de 4.\n4 fois 7 égale 28.\nDonc il y a 7 fois 4 dans 28.",
+      "ms": 9260,
+      "cat": "enonce"
+    },
+    "095a10aab6a445b4": {
+      "text": "On compte de 4 en 4 jusqu'à 8 : 4, 8. On a compté 2 fois. Donc il y a 2 fois 4 dans 8.",
+      "spoken": "On compte de 4 en 4 jusqu'à 8.\n4, 8.\nOn a compté 2 fois.\nDonc il y a 2 fois 4 dans 8.",
+      "ms": 9970,
+      "cat": "enonce"
+    },
+    "076b02abc846a163": {
+      "text": "On compte de 5 en 5 jusqu'à 30 : 5, 10, 15, 20, 25, 30. On a compté 6 fois. Donc il y a 6 fois 5 dans 30.",
+      "spoken": "On compte de 5 en 5 jusqu'à 30.\n5, 10, 15, 20, 25, 30.\nOn a compté 6 fois.\nDonc il y a 6 fois 5 dans 30.",
+      "ms": 13010,
+      "cat": "enonce"
+    },
+    "446cba49c73789a3": {
+      "text": "On compte de 5 en 5 jusqu'à 20 : 5, 10, 15, 20. On a compté 4 fois. Donc il y a 4 fois 5 dans 20.",
+      "spoken": "On compte de 5 en 5 jusqu'à 20.\n5, 10, 15, 20.\nOn a compté 4 fois.\nDonc il y a 4 fois 5 dans 20.",
+      "ms": 11650,
+      "cat": "enonce"
+    },
+    "ee302b77d0502adf": {
+      "text": "50, c'est dans la table de 5 : 5 × 10 = 50. Donc il y a 10 fois 5 dans 50.",
+      "spoken": "50, c'est dans la table de 5.\n5 fois 10 égale 50.\nDonc il y a 10 fois 5 dans 50.",
+      "ms": 9660,
+      "cat": "enonce"
+    },
+    "544dc5f0bd524df8": {
+      "text": "On compte de 5 en 5 jusqu'à 5 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 5 dans 5.",
+      "spoken": "On compte de 5 en 5 jusqu'à 5.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 5 dans 5.",
+      "ms": 10450,
+      "cat": "enonce"
+    },
+    "3703e722f4da0605": {
+      "text": "40, c'est dans la table de 5 : 5 × 8 = 40. Donc il y a 8 fois 5 dans 40.",
+      "spoken": "40, c'est dans la table de 5.\n5 fois 8 égale 40.\nDonc il y a 8 fois 5 dans 40.",
+      "ms": 8780,
+      "cat": "enonce"
+    },
+    "7cf3d5533562879a": {
+      "text": "35, c'est dans la table de 5 : 5 × 7 = 35. Donc il y a 7 fois 5 dans 35.",
+      "spoken": "35, c'est dans la table de 5.\n5 fois 7 égale 35.\nDonc il y a 7 fois 5 dans 35.",
+      "ms": 9660,
+      "cat": "enonce"
+    },
+    "7e7b20a849fb13d9": {
+      "text": "On compte de 5 en 5 jusqu'à 10 : 5, 10. On a compté 2 fois. Donc il y a 2 fois 5 dans 10.",
+      "spoken": "On compte de 5 en 5 jusqu'à 10.\n5, 10.\nOn a compté 2 fois.\nDonc il y a 2 fois 5 dans 10.",
+      "ms": 10850,
+      "cat": "enonce"
+    },
+    "6aa73eeeed90143b": {
+      "text": "On compte de 6 en 6 jusqu'à 36 : 6, 12, 18, 24, 30, 36. On a compté 6 fois. Donc il y a 6 fois 6 dans 36.",
+      "spoken": "On compte de 6 en 6 jusqu'à 36.\n6, 12, 18, 24, 30, 36.\nOn a compté 6 fois.\nDonc il y a 6 fois 6 dans 36.",
+      "ms": 13650,
+      "cat": "enonce"
+    },
+    "75a8cdafcf293585": {
+      "text": "On compte de 6 en 6 jusqu'à 24 : 6, 12, 18, 24. On a compté 4 fois. Donc il y a 4 fois 6 dans 24.",
+      "spoken": "On compte de 6 en 6 jusqu'à 24.\n6, 12, 18, 24.\nOn a compté 4 fois.\nDonc il y a 4 fois 6 dans 24.",
+      "ms": 12690,
+      "cat": "enonce"
+    },
+    "5fc6bfcca4db6830": {
+      "text": "60, c'est dans la table de 6 : 6 × 10 = 60. Donc il y a 10 fois 6 dans 60.",
+      "spoken": "60, c'est dans la table de 6.\n6 fois 10 égale 60.\nDonc il y a 10 fois 6 dans 60.",
+      "ms": 9420,
+      "cat": "enonce"
+    },
+    "cebd89c270918276": {
+      "text": "On compte de 6 en 6 jusqu'à 6 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 6 dans 6.",
+      "spoken": "On compte de 6 en 6 jusqu'à 6.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 6 dans 6.",
+      "ms": 10610,
+      "cat": "enonce"
+    },
+    "a4b9a2ae59dcf8b7": {
+      "text": "48, c'est dans la table de 6 : 6 × 8 = 48. Donc il y a 8 fois 6 dans 48.",
+      "spoken": "48, c'est dans la table de 6.\n6 fois 8 égale 48.\nDonc il y a 8 fois 6 dans 48.",
+      "ms": 9260,
+      "cat": "enonce"
+    },
+    "a00369160b0337ba": {
+      "text": "42, c'est dans la table de 6 : 6 × 7 = 42. Donc il y a 7 fois 6 dans 42.",
+      "spoken": "42, c'est dans la table de 6.\n6 fois 7 égale 42.\nDonc il y a 7 fois 6 dans 42.",
+      "ms": 9580,
+      "cat": "enonce"
+    },
+    "7a3098b22ee64f8f": {
+      "text": "On compte de 6 en 6 jusqu'à 12 : 6, 12. On a compté 2 fois. Donc il y a 2 fois 6 dans 12.",
+      "spoken": "On compte de 6 en 6 jusqu'à 12.\n6, 12.\nOn a compté 2 fois.\nDonc il y a 2 fois 6 dans 12.",
+      "ms": 10370,
+      "cat": "enonce"
+    },
+    "bd348c8eff88a1a2": {
+      "text": "On compte de 7 en 7 jusqu'à 42 : 7, 14, 21, 28, 35, 42. On a compté 6 fois. Donc il y a 6 fois 7 dans 42.",
+      "spoken": "On compte de 7 en 7 jusqu'à 42.\n7, 14, 21, 28, 35, 42.\nOn a compté 6 fois.\nDonc il y a 6 fois 7 dans 42.",
+      "ms": 14370,
+      "cat": "enonce"
+    },
+    "5692d3f8d8e8edb1": {
+      "text": "On compte de 7 en 7 jusqu'à 28 : 7, 14, 21, 28. On a compté 4 fois. Donc il y a 4 fois 7 dans 28.",
+      "spoken": "On compte de 7 en 7 jusqu'à 28.\n7, 14, 21, 28.\nOn a compté 4 fois.\nDonc il y a 4 fois 7 dans 28.",
+      "ms": 12770,
+      "cat": "enonce"
+    },
+    "770e8b932d77ff90": {
+      "text": "70, c'est dans la table de 7 : 7 × 10 = 70. Donc il y a 10 fois 7 dans 70.",
+      "spoken": "70, c'est dans la table de 7.\n7 fois 10 égale 70.\nDonc il y a 10 fois 7 dans 70.",
+      "ms": 9820,
+      "cat": "enonce"
+    },
+    "f9ec63d8eaa060d5": {
+      "text": "On compte de 7 en 7 jusqu'à 7 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 7 dans 7.",
+      "spoken": "On compte de 7 en 7 jusqu'à 7.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 7 dans 7.",
+      "ms": 10770,
+      "cat": "enonce"
+    },
+    "55cc151d17b6a9f7": {
+      "text": "56, c'est dans la table de 7 : 7 × 8 = 56. Donc il y a 8 fois 7 dans 56.",
+      "spoken": "56, c'est dans la table de 7.\n7 fois 8 égale 56.\nDonc il y a 8 fois 7 dans 56.",
+      "ms": 9580,
+      "cat": "enonce"
+    },
+    "d5747625a9622203": {
+      "text": "49, c'est dans la table de 7 : 7 × 7 = 49. Donc il y a 7 fois 7 dans 49.",
+      "spoken": "49, c'est dans la table de 7.\n7 fois 7 égale 49.\nDonc il y a 7 fois 7 dans 49.",
+      "ms": 9900,
+      "cat": "enonce"
+    },
+    "6985119cace4a3fa": {
+      "text": "On compte de 7 en 7 jusqu'à 14 : 7, 14. On a compté 2 fois. Donc il y a 2 fois 7 dans 14.",
+      "spoken": "On compte de 7 en 7 jusqu'à 14.\n7, 14.\nOn a compté 2 fois.\nDonc il y a 2 fois 7 dans 14.",
+      "ms": 11010,
+      "cat": "enonce"
+    },
+    "170714cce75f0d0a": {
+      "text": "On compte de 8 en 8 jusqu'à 48 : 8, 16, 24, 32, 40, 48. On a compté 6 fois. Donc il y a 6 fois 8 dans 48.",
+      "spoken": "On compte de 8 en 8 jusqu'à 48.\n8, 16, 24, 32, 40, 48.\nOn a compté 6 fois.\nDonc il y a 6 fois 8 dans 48.",
+      "ms": 13970,
+      "cat": "enonce"
+    },
+    "becbb90e67418008": {
+      "text": "On compte de 8 en 8 jusqu'à 32 : 8, 16, 24, 32. On a compté 4 fois. Donc il y a 4 fois 8 dans 32.",
+      "spoken": "On compte de 8 en 8 jusqu'à 32.\n8, 16, 24, 32.\nOn a compté 4 fois.\nDonc il y a 4 fois 8 dans 32.",
+      "ms": 12850,
+      "cat": "enonce"
+    },
+    "4b8a7b9fe053c89d": {
+      "text": "80, c'est dans la table de 8 : 8 × 10 = 80. Donc il y a 10 fois 8 dans 80.",
+      "spoken": "80, c'est dans la table de 8.\n8 fois 10 égale 80.\nDonc il y a 10 fois 8 dans 80.",
+      "ms": 9660,
+      "cat": "enonce"
+    },
+    "175862263d9e0816": {
+      "text": "On compte de 8 en 8 jusqu'à 8 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 8 dans 8.",
+      "spoken": "On compte de 8 en 8 jusqu'à 8.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 8 dans 8.",
+      "ms": 10610,
+      "cat": "enonce"
+    },
+    "ba04bf388e9d7653": {
+      "text": "64, c'est dans la table de 8 : 8 × 8 = 64. Donc il y a 8 fois 8 dans 64.",
+      "spoken": "64, c'est dans la table de 8.\n8 fois 8 égale 64.\nDonc il y a 8 fois 8 dans 64.",
+      "ms": 9500,
+      "cat": "enonce"
+    },
+    "f5de089aa503ea72": {
+      "text": "56, c'est dans la table de 8 : 8 × 7 = 56. Donc il y a 7 fois 8 dans 56.",
+      "spoken": "56, c'est dans la table de 8.\n8 fois 7 égale 56.\nDonc il y a 7 fois 8 dans 56.",
+      "ms": 10860,
+      "cat": "enonce"
+    },
+    "8144085ebb6bb517": {
+      "text": "On compte de 8 en 8 jusqu'à 16 : 8, 16. On a compté 2 fois. Donc il y a 2 fois 8 dans 16.",
+      "spoken": "On compte de 8 en 8 jusqu'à 16.\n8, 16.\nOn a compté 2 fois.\nDonc il y a 2 fois 8 dans 16.",
+      "ms": 11170,
+      "cat": "enonce"
+    },
+    "c075530cfe7e5fa6": {
+      "text": "On compte de 9 en 9 jusqu'à 54 : 9, 18, 27, 36, 45, 54. On a compté 6 fois. Donc il y a 6 fois 9 dans 54.",
+      "spoken": "On compte de 9 en 9 jusqu'à 54.\n9, 18, 27, 36, 45, 54.\nOn a compté 6 fois.\nDonc il y a 6 fois 9 dans 54.",
+      "ms": 15010,
+      "cat": "enonce"
+    },
+    "28a7e171981af9dd": {
+      "text": "On compte de 9 en 9 jusqu'à 36 : 9, 18, 27, 36. On a compté 4 fois. Donc il y a 4 fois 9 dans 36.",
+      "spoken": "On compte de 9 en 9 jusqu'à 36.\n9, 18, 27, 36.\nOn a compté 4 fois.\nDonc il y a 4 fois 9 dans 36.",
+      "ms": 13410,
+      "cat": "enonce"
+    },
+    "ced4022a47224a94": {
+      "text": "90, c'est dans la table de 9 : 9 × 10 = 90. Donc il y a 10 fois 9 dans 90.",
+      "spoken": "90, c'est dans la table de 9.\n9 fois 10 égale 90.\nDonc il y a 10 fois 9 dans 90.",
+      "ms": 9100,
+      "cat": "enonce"
+    },
+    "964ec4f8a7c14340": {
+      "text": "On compte de 9 en 9 jusqu'à 9 : on y arrive tout de suite. On a compté 1 fois. Donc il y a 1 fois 9 dans 9.",
+      "spoken": "On compte de 9 en 9 jusqu'à 9.\nOn y arrive tout de suite.\nOn a compté une fois.\nDonc il y a une fois 9 dans 9.",
+      "ms": 10210,
+      "cat": "enonce"
+    },
+    "29c4e3f9d093188e": {
+      "text": "72, c'est dans la table de 9 : 9 × 8 = 72. Donc il y a 8 fois 9 dans 72.",
+      "spoken": "72, c'est dans la table de 9.\n9 fois 8 égale 72.\nDonc il y a 8 fois 9 dans 72.",
+      "ms": 11100,
+      "cat": "enonce"
+    },
+    "ce4bcd5bb274b27c": {
+      "text": "63, c'est dans la table de 9 : 9 × 7 = 63. Donc il y a 7 fois 9 dans 63.",
+      "spoken": "63, c'est dans la table de 9.\n9 fois 7 égale 63.\nDonc il y a 7 fois 9 dans 63.",
+      "ms": 10780,
+      "cat": "enonce"
+    },
+    "92296fc0c5315d47": {
+      "text": "On compte de 9 en 9 jusqu'à 18 : 9, 18. On a compté 2 fois. Donc il y a 2 fois 9 dans 18.",
+      "spoken": "On compte de 9 en 9 jusqu'à 18.\n9, 18.\nOn a compté 2 fois.\nDonc il y a 2 fois 9 dans 18.",
+      "ms": 10770,
+      "cat": "enonce"
+    },
+    "f1d8f79496226893": {
+      "text": "Avec 80 €, combien de billets de 10 € ? 80, c'est 8 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 8 billets. Donc 80 ÷ 10 = 8.",
+      "spoken": "Avec 80 euros, combien de billets de 10 euros ?\n80, c'est 8 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 8 billets.\nDonc 80 divisé par 10 égale 8.",
+      "ms": 16920,
+      "cat": "enonce"
+    },
+    "9154f8f5a02b505d": {
+      "text": "Avec 60 €, combien de billets de 10 € ? 60, c'est 6 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 6 billets. Donc 60 ÷ 10 = 6.",
+      "spoken": "Avec 60 euros, combien de billets de 10 euros ?\n60, c'est 6 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 6 billets.\nDonc 60 divisé par 10 égale 6.",
+      "ms": 17480,
+      "cat": "enonce"
+    },
+    "60fae9ecb784f4a6": {
+      "text": "Avec 70 €, combien de billets de 10 € ? 70, c'est 7 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 7 billets. Donc 70 ÷ 10 = 7.",
+      "spoken": "Avec 70 euros, combien de billets de 10 euros ?\n70, c'est 7 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 7 billets.\nDonc 70 divisé par 10 égale 7.",
+      "ms": 17560,
+      "cat": "enonce"
+    },
+    "2b2155fe7eb85f73": {
+      "text": "Avec 50 €, combien de billets de 10 € ? 50, c'est 5 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 5 billets. Donc 50 ÷ 10 = 5.",
+      "spoken": "Avec 50 euros, combien de billets de 10 euros ?\n50, c'est 5 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 5 billets.\nDonc 50 divisé par 10 égale 5.",
+      "ms": 17240,
+      "cat": "enonce"
+    },
+    "863bb9681a6f894c": {
+      "text": "Avec 40 €, combien de billets de 10 € ? 40, c'est 4 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 4 billets. Donc 40 ÷ 10 = 4.",
+      "spoken": "Avec 40 euros, combien de billets de 10 euros ?\n40, c'est 4 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 4 billets.\nDonc 40 divisé par 10 égale 4.",
+      "ms": 17320,
+      "cat": "enonce"
+    },
+    "ae7fa029158436d1": {
+      "text": "Avec 30 €, combien de billets de 10 € ? 30, c'est 3 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 3 billets. Donc 30 ÷ 10 = 3.",
+      "spoken": "Avec 30 euros, combien de billets de 10 euros ?\n30, c'est 3 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 3 billets.\nDonc 30 divisé par 10 égale 3.",
+      "ms": 16280,
+      "cat": "enonce"
+    },
+    "2be1493c941632a8": {
+      "text": "Avec 20 €, combien de billets de 10 € ? 20, c'est 2 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 2 billets. Donc 20 ÷ 10 = 2.",
+      "spoken": "Avec 20 euros, combien de billets de 10 euros ?\n20, c'est 2 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 2 billets.\nDonc 20 divisé par 10 égale 2.",
+      "ms": 16360,
+      "cat": "enonce"
+    },
+    "cad78109422d0c75": {
+      "text": "Avec 90 €, combien de billets de 10 € ? 90, c'est 9 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 9 billets. Donc 90 ÷ 10 = 9.",
+      "spoken": "Avec 90 euros, combien de billets de 10 euros ?\n90, c'est 9 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 9 billets.\nDonc 90 divisé par 10 égale 9.",
+      "ms": 18040,
+      "cat": "enonce"
+    },
+    "b8ea8ed43745126f": {
+      "text": "Avec 400 €, combien de billets de 10 € ? 400, c'est 40 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 40 billets. Donc 400 ÷ 10 = 40.",
+      "spoken": "Avec 400 euros, combien de billets de 10 euros ?\n400, c'est 40 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 40 billets.\nDonc 400 divisé par 10 égale 40.",
+      "ms": 18040,
+      "cat": "enonce"
+    },
+    "965c3a7a235c2746": {
+      "text": "Avec 190 €, combien de billets de 10 € ? 190, c'est 19 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 19 billets. Donc 190 ÷ 10 = 19.",
+      "spoken": "Avec 190 euros, combien de billets de 10 euros ?\n190, c'est 19 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 19 billets.\nDonc 190 divisé par 10 égale 19.",
+      "ms": 19080,
+      "cat": "enonce"
+    },
+    "4c4e33ca0c3c4789": {
+      "text": "Avec 100 €, combien de billets de 10 € ? 100, c'est 10 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 10 billets. Donc 100 ÷ 10 = 10.",
+      "spoken": "Avec 100 euros, combien de billets de 10 euros ?\n100, c'est 10 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 10 billets.\nDonc 100 divisé par 10 égale 10.",
+      "ms": 16440,
+      "cat": "enonce"
+    },
+    "011a45bbfdeed3a8": {
+      "text": "Avec 900 €, combien de billets de 10 € ? 900, c'est 90 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 90 billets. Donc 900 ÷ 10 = 90.",
+      "spoken": "Avec 900 euros, combien de billets de 10 euros ?\n900, c'est 90 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 90 billets.\nDonc 900 divisé par 10 égale 90.",
+      "ms": 18040,
+      "cat": "enonce"
+    },
+    "c0c81e8c90686203": {
+      "text": "Avec 530 €, combien de billets de 10 € ? 530, c'est 53 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 53 billets. Donc 530 ÷ 10 = 53.",
+      "spoken": "Avec 530 euros, combien de billets de 10 euros ?\n530, c'est 53 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 53 billets.\nDonc 530 divisé par 10 égale 53.",
+      "ms": 19320,
+      "cat": "enonce"
+    },
+    "7f631e88da5f9176": {
+      "text": "Avec 270 €, combien de billets de 10 € ? 270, c'est 27 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 27 billets. Donc 270 ÷ 10 = 27.",
+      "spoken": "Avec 270 euros, combien de billets de 10 euros ?\n270, c'est 27 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 27 billets.\nDonc 270 divisé par 10 égale 27.",
+      "ms": 20360,
+      "cat": "enonce"
+    },
+    "66b6d2da5c58fcde": {
+      "text": "Avec 980 €, combien de billets de 10 € ? 980, c'est 98 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 98 billets. Donc 980 ÷ 10 = 98.",
+      "spoken": "Avec 980 euros, combien de billets de 10 euros ?\n980, c'est 98 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 98 billets.\nDonc 980 divisé par 10 égale 98.",
+      "ms": 19960,
+      "cat": "enonce"
+    },
+    "148842d22da3246d": {
+      "text": "Avec 570 €, combien de billets de 10 € ? 570, c'est 57 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 57 billets. Donc 570 ÷ 10 = 57.",
+      "spoken": "Avec 570 euros, combien de billets de 10 euros ?\n570, c'est 57 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 57 billets.\nDonc 570 divisé par 10 égale 57.",
+      "ms": 20600,
+      "cat": "enonce"
+    },
+    "5e825af71e6c5b82": {
+      "text": "Avec 630 €, combien de billets de 10 € ? 630, c'est 63 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 63 billets. Donc 630 ÷ 10 = 63.",
+      "spoken": "Avec 630 euros, combien de billets de 10 euros ?\n630, c'est 63 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 63 billets.\nDonc 630 divisé par 10 égale 63.",
+      "ms": 18680,
+      "cat": "enonce"
+    },
+    "1171bf9225916b8b": {
+      "text": "Avec 540 €, combien de billets de 10 € ? 540, c'est 54 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 54 billets. Donc 540 ÷ 10 = 54.",
+      "spoken": "Avec 540 euros, combien de billets de 10 euros ?\n540, c'est 54 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 54 billets.\nDonc 540 divisé par 10 égale 54.",
+      "ms": 19400,
+      "cat": "enonce"
+    },
+    "4edabf7c52631a96": {
+      "text": "Avec 800 €, combien de billets de 10 € ? 800, c'est 80 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 80 billets. Donc 800 ÷ 10 = 80.",
+      "spoken": "Avec 800 euros, combien de billets de 10 euros ?\n800, c'est 80 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 80 billets.\nDonc 800 divisé par 10 égale 80.",
+      "ms": 17960,
+      "cat": "enonce"
+    },
+    "5542eed69a1ef844": {
+      "text": "Avec 840 €, combien de billets de 10 € ? 840, c'est 84 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 84 billets. Donc 840 ÷ 10 = 84.",
+      "spoken": "Avec 840 euros, combien de billets de 10 euros ?\n840, c'est 84 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 84 billets.\nDonc 840 divisé par 10 égale 84.",
+      "ms": 20040,
+      "cat": "enonce"
+    },
+    "7046c457407aea03": {
+      "text": "Avec 690 €, combien de billets de 10 € ? 690, c'est 69 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 69 billets. Donc 690 ÷ 10 = 69.",
+      "spoken": "Avec 690 euros, combien de billets de 10 euros ?\n690, c'est 69 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 69 billets.\nDonc 690 divisé par 10 égale 69.",
+      "ms": 19320,
+      "cat": "enonce"
+    },
+    "1b0f0b6a41a348cb": {
+      "text": "Avec 510 €, combien de billets de 10 € ? 510, c'est 51 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 51 billets. Donc 510 ÷ 10 = 51.",
+      "spoken": "Avec 510 euros, combien de billets de 10 euros ?\n510, c'est cinquante et une dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 51 billets.\nDonc 510 divisé par 10 égale 51.",
+      "ms": 18680,
+      "cat": "enonce"
+    },
+    "f495495714e316bc": {
+      "text": "Avec 2000 €, combien de billets de 100 € ? 2000, c'est 20 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 20 billets. Donc 2000 ÷ 100 = 20.",
+      "spoken": "Avec deux mille euros, combien de billets de 100 euros ?\nDeux mille, c'est 20 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 20 billets.\nDonc deux mille divisé par 100 égale 20.",
+      "ms": 18120,
+      "cat": "enonce"
+    },
+    "466262bd4ff4f634": {
+      "text": "Avec 1500 €, combien de billets de 100 € ? 1500, c'est 15 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 15 billets. Donc 1500 ÷ 100 = 15.",
+      "spoken": "Avec mille cinq cents euros, combien de billets de 100 euros ?\nMille cinq cents, c'est 15 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 15 billets.\nDonc mille cinq cents divisé par 100 égale 15.",
+      "ms": 19880,
+      "cat": "enonce"
+    },
+    "c40172f19da88836": {
+      "text": "Avec 1900 €, combien de billets de 100 € ? 1900, c'est 19 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 19 billets. Donc 1900 ÷ 100 = 19.",
+      "spoken": "Avec mille neuf cents euros, combien de billets de 100 euros ?\nMille neuf cents, c'est 19 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 19 billets.\nDonc mille neuf cents divisé par 100 égale 19.",
+      "ms": 19240,
+      "cat": "enonce"
+    },
+    "202652d5b72db27a": {
+      "text": "Avec 1700 €, combien de billets de 100 € ? 1700, c'est 17 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 17 billets. Donc 1700 ÷ 100 = 17.",
+      "spoken": "Avec mille sept cents euros, combien de billets de 100 euros ?\nMille sept cents, c'est 17 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 17 billets.\nDonc mille sept cents divisé par 100 égale 17.",
+      "ms": 20440,
+      "cat": "enonce"
+    },
+    "107d58ddfecfa45d": {
+      "text": "Avec 600 €, combien de billets de 100 € ? 600, c'est 6 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 6 billets. Donc 600 ÷ 100 = 6.",
+      "spoken": "Avec 600 euros, combien de billets de 100 euros ?\n600, c'est 6 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 6 billets.\nDonc 600 divisé par 100 égale 6.",
+      "ms": 17960,
+      "cat": "enonce"
+    },
+    "7a57a1ecf9e052c9": {
+      "text": "Avec 400 €, combien de billets de 100 € ? 400, c'est 4 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 4 billets. Donc 400 ÷ 100 = 4.",
+      "spoken": "Avec 400 euros, combien de billets de 100 euros ?\n400, c'est 4 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 4 billets.\nDonc 400 divisé par 100 égale 4.",
+      "ms": 18840,
+      "cat": "enonce"
+    },
+    "72abcf188710b005": {
+      "text": "Avec 700 €, combien de billets de 100 € ? 700, c'est 7 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 7 billets. Donc 700 ÷ 100 = 7.",
+      "spoken": "Avec 700 euros, combien de billets de 100 euros ?\n700, c'est 7 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 7 billets.\nDonc 700 divisé par 100 égale 7.",
+      "ms": 17880,
+      "cat": "enonce"
+    },
+    "a733ec8a927dc2d2": {
+      "text": "Avec 1400 €, combien de billets de 100 € ? 1400, c'est 14 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 14 billets. Donc 1400 ÷ 100 = 14.",
+      "spoken": "Avec mille quatre cents euros, combien de billets de 100 euros ?\nMille quatre cents, c'est 14 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 14 billets.\nDonc mille quatre cents divisé par 100 égale 14.",
+      "ms": 20040,
+      "cat": "enonce"
+    },
+    "b0ae7a5a8e7a4d59": {
+      "text": "Avec 1800 €, combien de billets de 100 € ? 1800, c'est 18 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 18 billets. Donc 1800 ÷ 100 = 18.",
+      "spoken": "Avec mille huit cents euros, combien de billets de 100 euros ?\nMille huit cents, c'est 18 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 18 billets.\nDonc mille huit cents divisé par 100 égale 18.",
+      "ms": 20040,
+      "cat": "enonce"
+    },
+    "c8603340aa6e5fd1": {
+      "text": "Avec 800 €, combien de billets de 100 € ? 800, c'est 8 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 8 billets. Donc 800 ÷ 100 = 8.",
+      "spoken": "Avec 800 euros, combien de billets de 100 euros ?\n800, c'est 8 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 8 billets.\nDonc 800 divisé par 100 égale 8.",
+      "ms": 17480,
+      "cat": "enonce"
+    },
+    "a1c9c82bbf3dff83": {
+      "text": "Avec 750 €, combien de billets de 10 € ? 750, c'est 75 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 75 billets. Donc 750 ÷ 10 = 75.",
+      "spoken": "Avec 750 euros, combien de billets de 10 euros ?\n750, c'est 75 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 75 billets.\nDonc 750 divisé par 10 égale 75.",
+      "ms": 19800,
+      "cat": "enonce"
+    },
+    "ceaa734c69dd2801": {
+      "text": "Avec 760 €, combien de billets de 10 € ? 760, c'est 76 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 76 billets. Donc 760 ÷ 10 = 76.",
+      "spoken": "Avec 760 euros, combien de billets de 10 euros ?\n760, c'est 76 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 76 billets.\nDonc 760 divisé par 10 égale 76.",
+      "ms": 19640,
+      "cat": "enonce"
+    },
+    "07409e16775ea958": {
+      "text": "Avec 730 €, combien de billets de 10 € ? 730, c'est 73 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 73 billets. Donc 730 ÷ 10 = 73.",
+      "spoken": "Avec 730 euros, combien de billets de 10 euros ?\n730, c'est 73 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 73 billets.\nDonc 730 divisé par 10 égale 73.",
+      "ms": 18840,
+      "cat": "enonce"
+    },
+    "679dcf3022dd405b": {
+      "text": "Avec 590 €, combien de billets de 10 € ? 590, c'est 59 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 59 billets. Donc 590 ÷ 10 = 59.",
+      "spoken": "Avec 590 euros, combien de billets de 10 euros ?\n590, c'est 59 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 59 billets.\nDonc 590 divisé par 10 égale 59.",
+      "ms": 19960,
+      "cat": "enonce"
+    },
+    "768bd664b88af408": {
+      "text": "Avec 5500 €, combien de billets de 100 € ? 5500, c'est 55 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 55 billets. Donc 5500 ÷ 100 = 55.",
+      "spoken": "Avec cinq mille cinq cents euros, combien de billets de 100 euros ?\nCinq mille cinq cents, c'est 55 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 55 billets.\nDonc cinq mille cinq cents divisé par 100 égale 55.",
+      "ms": 21400,
+      "cat": "enonce"
+    },
+    "f3ec7df9505d43da": {
+      "text": "Avec 470 €, combien de billets de 10 € ? 470, c'est 47 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 47 billets. Donc 470 ÷ 10 = 47.",
+      "spoken": "Avec 470 euros, combien de billets de 10 euros ?\n470, c'est 47 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 47 billets.\nDonc 470 divisé par 10 égale 47.",
+      "ms": 20280,
+      "cat": "enonce"
+    },
+    "439edbe2bac3123b": {
+      "text": "Avec 920 €, combien de billets de 10 € ? 920, c'est 92 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 92 billets. Donc 920 ÷ 10 = 92.",
+      "spoken": "Avec 920 euros, combien de billets de 10 euros ?\n920, c'est 92 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 92 billets.\nDonc 920 divisé par 10 égale 92.",
+      "ms": 19560,
+      "cat": "enonce"
+    },
+    "fdbb8a94ae27646c": {
+      "text": "Avec 5000 €, combien de billets de 100 € ? 5000, c'est 50 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 50 billets. Donc 5000 ÷ 100 = 50.",
+      "spoken": "Avec cinq mille euros, combien de billets de 100 euros ?\nCinq mille, c'est 50 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 50 billets.\nDonc cinq mille divisé par 100 égale 50.",
+      "ms": 19720,
+      "cat": "enonce"
+    },
+    "067ade4d2d197ed0": {
+      "text": "Avec 300 €, combien de billets de 10 € ? 300, c'est 30 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 30 billets. Donc 300 ÷ 10 = 30.",
+      "spoken": "Avec 300 euros, combien de billets de 10 euros ?\n300, c'est 30 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 30 billets.\nDonc 300 divisé par 10 égale 30.",
+      "ms": 17480,
+      "cat": "enonce"
+    },
+    "96f8e7984471ce45": {
+      "text": "Avec 5700 €, combien de billets de 100 € ? 5700, c'est 57 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 57 billets. Donc 5700 ÷ 100 = 57.",
+      "spoken": "Avec cinq mille sept cents euros, combien de billets de 100 euros ?\nCinq mille sept cents, c'est 57 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 57 billets.\nDonc cinq mille sept cents divisé par 100 égale 57.",
+      "ms": 21240,
+      "cat": "enonce"
+    },
+    "76a42c42d9e27eda": {
+      "text": "Avec 720 €, combien de billets de 10 € ? 720, c'est 72 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 72 billets. Donc 720 ÷ 10 = 72.",
+      "spoken": "Avec 720 euros, combien de billets de 10 euros ?\n720, c'est 72 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 72 billets.\nDonc 720 divisé par 10 égale 72.",
+      "ms": 18440,
+      "cat": "enonce"
+    },
+    "09d6412942f06ca9": {
+      "text": "Avec 960 €, combien de billets de 10 € ? 960, c'est 96 dizaines et 0 unité. Chaque dizaine fait un billet de 10 €. Ça fait 96 billets. Donc 960 ÷ 10 = 96.",
+      "spoken": "Avec 960 euros, combien de billets de 10 euros ?\n960, c'est 96 dizaines et 0 unité.\nChaque dizaine fait un billet de 10 euros.\nÇa fait 96 billets.\nDonc 960 divisé par 10 égale 96.",
+      "ms": 20200,
+      "cat": "enonce"
+    },
+    "4748243f88c9db4e": {
+      "text": "Avec 4900 €, combien de billets de 100 € ? 4900, c'est 49 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 49 billets. Donc 4900 ÷ 100 = 49.",
+      "spoken": "Avec quatre mille neuf cents euros, combien de billets de 100 euros ?\nQuatre mille neuf cents, c'est 49 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 49 billets.\nDonc quatre mille neuf cents divisé par 100 égale 49.",
+      "ms": 20920,
+      "cat": "enonce"
+    },
+    "02f4cb1c9196dfed": {
+      "text": "Avec 2900 €, combien de billets de 100 € ? 2900, c'est 29 centaines, 0 dizaine et 0 unité. Chaque centaine fait un billet de 100 €. Ça fait 29 billets. Donc 2900 ÷ 100 = 29.",
+      "spoken": "Avec deux mille neuf cents euros, combien de billets de 100 euros ?\nDeux mille neuf cents, c'est 29 centaines, 0 dizaine et 0 unité.\nChaque centaine fait un billet de 100 euros.\nÇa fait 29 billets.\nDonc deux mille neuf cents divisé par 100 égale 29.",
+      "ms": 20840,
+      "cat": "enonce"
+    },
+    "6e13c195b28d8028": {
+      "text": "le 14 juillet",
+      "ms": 1600,
+      "cat": "enonce"
+    },
+    "0eb34029c9b1cb5c": {
+      "text": "le 1er avril",
+      "ms": 2080,
+      "cat": "enonce"
+    },
+    "9d2d8b2c8454a020": {
+      "text": "le 25 décembre",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "2d0625606f341b3a": {
+      "text": "Clique dans le texte sur les petites bêtes que le chat retourne chasser à la fin.",
+      "ms": 4640,
+      "cat": "enonce"
+    },
+    "10a912ff20a00172": {
+      "text": "Clique sur l'animal qui boit à la fontaine.",
+      "ms": 2720,
+      "cat": "enonce"
+    },
+    "3d9c245785d56786": {
+      "text": "Clique sur le meuble tout en haut duquel le chat s'était perché.",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "5e446a72a9a82419": {
+      "text": "Clique sur le mot qui dit qui arrive chez Sophie.",
+      "ms": 3200,
+      "cat": "enonce"
+    },
+    "3b09c40d97665c3b": {
+      "text": "C'est le cerf qui boit à la fontaine. Le mot cerf nomme l'animal.",
+      "ms": 5120,
+      "cat": "enonce"
+    },
+    "6297ec6a1b9e71c4": {
+      "text": "Ce sont ses amies qui arrivaient en voiture. Le mot amies nomme les personnes qui arrivent.",
+      "ms": 5440,
+      "cat": "enonce"
+    },
+    "4ddfb86466ad3ac9": {
+      "text": "Le chat était juché tout en haut de la bibliothèque. Le mot bibliothèque nomme le meuble.",
+      "ms": 5120,
+      "cat": "enonce"
+    },
+    "f4b4b24976da55c1": {
+      "text": "Le chat retourne aux souris, ses petites bêtes préférées à chasser. Le mot souris les nomme.",
+      "ms": 6720,
+      "cat": "enonce"
+    },
+    "b940d72bb529aa96": {
+      "text": "À la fin, qu'a compris le petit grillon ?",
+      "ms": 3040,
+      "cat": "enonce"
+    },
+    "7d993df06146442a": {
+      "text": "À quoi compare-t-on le poil bien brossé du cheval ?",
+      "ms": 3520,
+      "cat": "enonce"
+    },
+    "650b32ed60936d4a": {
+      "text": "À quoi ressemble le petit chien avec ses gants blancs, d'après le texte ?",
+      "ms": 4720,
+      "cat": "enonce"
+    },
+    "ce8a038b3b3c9f09": {
+      "text": "Combien de petites filles a Mme de Fleurville ?",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "61ec85f441ad6cf3": {
+      "text": "Comment le poète s'occupe-t-il de son cheval ?",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "a9e7bf71af39a378": {
+      "text": "Comment s'appelle la princesse ?",
+      "ms": 2640,
+      "cat": "enonce"
+    },
+    "9b2cfdd95b91d484": {
+      "text": "Comment s'appelle le chat de Léa ?",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "4f2c7c751fc899ba": {
+      "text": "Comment s'appelle le chef des chiens de la troupe ?",
+      "ms": 3200,
+      "cat": "enonce"
+    },
+    "43aae7ab4147d97c": {
+      "text": "Dans ce texte, qu'est-ce qu'un herbage ?",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "27852df24a7cfbcb": {
+      "text": "Dans ce texte, qu'est-ce qu'un nourrisson ?",
+      "ms": 2640,
+      "cat": "enonce"
+    },
+    "3a4ff1d9b1bcfb7e": {
+      "text": "Dans ce texte, qu'est-ce qu'une fourmi ?",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "32619808c48ca26b": {
+      "text": "Dans ce texte, que veut dire affligé ?",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "4ee875d9a91859b9": {
+      "text": "Dans ce texte, que veut dire dédaigneux ?",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "e71c3ae2712fbf1d": {
+      "text": "Dans ce texte, que veut dire la légende ?",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "3627d774088a763b": {
+      "text": "Dans ce texte, que veut dire le tapage ?",
+      "ms": 2560,
+      "cat": "enonce"
+    },
+    "c0c40fab1c327818": {
+      "text": "Dans le poème, jaser veut dire...",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "95f7d56c12fe4843": {
+      "text": "Dans le texte, japper veut dire...",
+      "ms": 2560,
+      "cat": "enonce"
+    },
+    "937eed35096b22ed": {
+      "text": "La mouche croit que c'est elle qui a fait avancer le coche. Est-ce vraiment elle ?",
+      "ms": 5360,
+      "cat": "enonce"
+    },
+    "68f2f84ede75dfff": {
+      "text": "Où Toby-Chien regarde-t-il ?",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "a7f0d4d8e5704fc7": {
+      "text": "Où va le petit enfant au début du poème ?",
+      "ms": 3200,
+      "cat": "enonce"
+    },
+    "137618eba2c0db64": {
+      "text": "Pourquoi l'âne s'arrête-t-il parfois de marcher ?",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "cd9412d403a9db3b": {
+      "text": "Pourquoi la petite fille marche-t-elle tout doucement ?",
+      "ms": 3120,
+      "cat": "enonce"
+    },
+    "442647f007b5ddb6": {
+      "text": "Pourquoi la vieille reine cache-t-elle un pois sous les matelas ?",
+      "ms": 3520,
+      "cat": "enonce"
+    },
+    "b5b399aafcf88591": {
+      "text": "Pourquoi le pêcheur ne respire-t-il plus ?",
+      "ms": 2720,
+      "cat": "enonce"
+    },
+    "211fd5f29277629b": {
+      "text": "Pourquoi les petites filles s'assoient-elles enfin sur les chaises ?",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "3a3f579221384119": {
+      "text": "Pourquoi Sophie pleure-t-elle ?",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "2c8974100d037279": {
+      "text": "Qu'est-ce que tu verses dans le moule ?",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "ef50f6c0d4b605be": {
+      "text": "Que fait le printemps pour les fleurs pendant que tout dort ?",
+      "ms": 3200,
+      "cat": "enonce"
+    },
+    "627f114eb6b6358c": {
+      "text": "Que ressent Catherine pour le petit agneau Bichette ?",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "d22d4f1014cd600a": {
+      "text": "Que va faire l'abeille en redescendant du ciel ?",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "e72e07d97fb379ac": {
+      "text": "Que veut le prince au début de l'histoire ?",
+      "ms": 2720,
+      "cat": "enonce"
+    },
+    "4ca00151dca0d16c": {
+      "text": "Que vient-il de se passer ?",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "09f9faa0555e4400": {
+      "text": "Quel âge a Camille ?",
+      "ms": 2160,
+      "cat": "enonce"
+    },
+    "fabb9acf4f111f72": {
+      "text": "Quel nom Catherine donne-t-elle au petit agneau ?",
+      "ms": 3200,
+      "cat": "enonce"
+    },
+    "eaa2afcf42c7e961": {
+      "text": "Sur quoi les grenouilles se posent-elles ?",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "500ebbfb461590b0": {
+      "text": "Affligé veut dire triste, peiné. Le prince est triste de ne pas avoir trouvé de vraie princesse.",
+      "ms": 6080,
+      "cat": "enonce"
+    },
+    "8064b6678190ab31": {
+      "text": "Avec ses petites mitaines blanches, le chiot a l'air déguisé en petit gendarme. C'est une image rigolote.",
+      "ms": 6960,
+      "cat": "enonce"
+    },
+    "3f9345a7a6c18fb4": {
+      "text": "C'est une épreuve : une vraie princesse a la peau si fine qu'elle sentira le pois, même sous les matelas.",
+      "ms": 7120,
+      "cat": "enonce"
+    },
+    "966326ccbc74011b": {
+      "text": "Capi est le chef des chiens : c'est lui qui transmet les ordres de Vitalis.",
+      "ms": 5440,
+      "cat": "enonce"
+    },
+    "84665c07891c897a": {
+      "text": "Dédaigneux veut dire qui fait le difficile. Le héron trouve que rien n'est assez bien pour lui.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "4ae24bfe473e86b4": {
+      "text": "Elle l'appelle Bichette. C'est une petite femelle agneau, toute mignonne.",
+      "ms": 4880,
+      "cat": "enonce"
+    },
+    "a938c5b6007c8e70": {
+      "text": "Elle le caresse et le porte dans ses bras : elle l'aime très fort, avec tendresse.",
+      "ms": 5360,
+      "cat": "enonce"
+    },
+    "8e8784ba66107ee5": {
+      "text": "Elle marche sans bruit pour écouter les fleurs sans leur faire peur. Elles la croient partie.",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "8c28c7c50f75fbf7": {
+      "text": "Elles ont tant dansé qu'elles sont fatiguées : elles s'assoient pour se reposer. Quelle belle fête !",
+      "ms": 5840,
+      "cat": "enonce"
+    },
+    "bbd126b3c5cf6346": {
+      "text": "Embaumée veut dire remplie d'un bon parfum. La robe sent encore bon la rose.",
+      "ms": 5760,
+      "cat": "enonce"
+    },
+    "578939fd27ea1d80": {
+      "text": "Ici, la légende, c'est le petit texte écrit sous une image pour expliquer ce qu'on voit.",
+      "ms": 5760,
+      "cat": "enonce"
+    },
+    "e8d7ed7da2f39dcb": {
+      "text": "Il brosse, peigne et caresse son cheval : il s'en occupe avec beaucoup de soin et de douceur.",
+      "ms": 6640,
+      "cat": "enonce"
+    },
+    "61463c3435f843e4": {
+      "text": "Jaser, c'est bavarder gaiement, comme le font les oiseaux.",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "8ac4c73561dda115": {
+      "text": "L'abeille redescend pour fabriquer son miel avec les fleurs.",
+      "ms": 3520,
+      "cat": "enonce"
+    },
+    "3df1b7898b9b65b0": {
+      "text": "L'âne s'arrête car il sent un chardon, une plante qu'il aime manger. Il est gourmand !",
+      "ms": 6800,
+      "cat": "enonce"
+    },
+    "a659efd9d80a252a": {
+      "text": "La maîtresse ferme la classe et les enfants sont partis : la classe est finie.",
+      "ms": 5280,
+      "cat": "enonce"
+    },
+    "d5a31f64a108147b": {
+      "text": "La mouche se vante, mais ce sont les chevaux qui ont tiré le coche. Elle n'a rien fait de vrai.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "a8d7c94e45344019": {
+      "text": "La princesse s'appelle Florine, car elle est aussi jolie qu'une fleur.",
+      "ms": 5280,
+      "cat": "enonce"
+    },
+    "2e2efb0512438c19": {
+      "text": "Le grillon comprend qu'il est heureux d'être tranquille dans son herbe. Chacun peut être content de sa vie.",
+      "ms": 6800,
+      "cat": "enonce"
+    },
+    "d0359b6666b04222": {
+      "text": "Le pêcheur reste immobile et retient son souffle pour ne pas faire fuir le bel oiseau posé tout près de lui.",
+      "ms": 6320,
+      "cat": "enonce"
+    },
+    "c7de34e6349971ae": {
+      "text": "Le poème le dit : le petit enfant s'en allait à l'école.",
+      "ms": 4720,
+      "cat": "enonce"
+    },
+    "d6ccf02dc8bf0c89": {
+      "text": "Le poète brosse son cheval jusqu'à ce que le poil brille comme une cerise. Il en prend bien soin.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "b993f6bb3ff95d62": {
+      "text": "Le roi Loc fait ouvrir un coffre plein de pierres précieuses qui brillent de mille couleurs.",
+      "ms": 4960,
+      "cat": "enonce"
+    },
+    "f85b41cc4ab90014": {
+      "text": "Le soleil a fait fondre les yeux de la poupée. Sophie est très triste que sa poupée soit abîmée.",
+      "ms": 6800,
+      "cat": "enonce"
+    },
+    "60ccb59f0aab99e5": {
+      "text": "Le tapage, c'est un grand bruit, ici un grand bruit joyeux. Les filles rient et sautent très fort.",
+      "ms": 7280,
+      "cat": "enonce"
+    },
+    "d149afb3a40d06aa": {
+      "text": "Le texte dit qu'il lève le nez vers la vitre. Il regarde le paysage qui défile.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "69a657300f921d9b": {
+      "text": "Le texte dit qu'il y a par terre un hareng saur. C'est un poisson séché pour le garder longtemps.",
+      "ms": 6560,
+      "cat": "enonce"
+    },
+    "f9436559740241c0": {
+      "text": "Le texte dit qu'on verse la pâte dans le moule.",
+      "ms": 3120,
+      "cat": "enonce"
+    },
+    "99183868c2ae1ca4": {
+      "text": "Le texte dit que Camille a huit ans. Elle a un an de plus que sa sœur Madeleine.",
+      "ms": 5920,
+      "cat": "enonce"
+    },
+    "aad88e1069352465": {
+      "text": "Le texte dit que le chat s'appelle Mistigri.",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "59c2dc603d087224": {
+      "text": "Le texte le dit : il voulait épouser une princesse véritable, c'est-à-dire une vraie princesse.",
+      "ms": 7040,
+      "cat": "enonce"
+    },
+    "cc71bf271b75ed98": {
+      "text": "Les grenouilles se posent sur les larges feuilles du nénuphar, une fleur plate qui flotte sur l'eau.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "947ef8fc380ffb93": {
+      "text": "Luire, c'est briller doucement. La lune brille au-dessus des bois.",
+      "ms": 5680,
+      "cat": "enonce"
+    },
+    "812c0e7b39be359a": {
+      "text": "Menue veut dire toute fine. La tige de la citrouille est très fine pour un si gros fruit.",
+      "ms": 6560,
+      "cat": "enonce"
+    },
+    "582dcc8c877f8040": {
+      "text": "Mme de Fleurville a deux petites filles : Camille et Madeleine.",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "e9014258c676c73c": {
+      "text": "On comprend qu'il s'occupe des fleurs en secret, pendant la nuit, avec beaucoup de soin.",
+      "ms": 5200,
+      "cat": "enonce"
+    },
+    "4dce35c17195b0f8": {
+      "text": "Un nourrisson est un tout petit qui boit encore du lait. Ici, c'est un bébé chien.",
+      "ms": 5520,
+      "cat": "enonce"
+    },
+    "10c7bf1ad5b1f520": {
+      "text": "Une fourmi est un tout petit insecte qui vit en groupe et travaille beaucoup.",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "0951656471e44e7f": {
+      "text": "Comment s'appelle le long sommeil du hérisson ?",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "8a273b07a43cd70a": {
+      "text": "La fiancée n'est pas venue. Écris en un seul mot quand, d'après le paon, aura lieu son mariage.",
+      "ms": 7040,
+      "cat": "enonce"
+    },
+    "1ddf28ec18e87995": {
+      "text": "Quel objet Capi sort-il de la poche du gilet pour donner l'heure ? Écris le mot.",
+      "ms": 5200,
+      "cat": "enonce"
+    },
+    "320f44581ab3a609": {
+      "text": "Qui balance les berceaux nuit et jour ? Écris le mot : les douces mains des...",
+      "ms": 5280,
+      "cat": "enonce"
+    },
+    "f6fd0e88141dba3c": {
+      "text": "Capi sort une montre en argent et regarde le cadran pour donner l'heure.",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "89296621d2abfe37": {
+      "text": "Ce sont les femmes qui balancent les berceaux, de leurs douces mains, nuit et jour.",
+      "ms": 5280,
+      "cat": "enonce"
+    },
+    "930fa19f75ec95d1": {
+      "text": "Le paon se dit que son mariage sera pour demain. Il garde espoir, toujours aussi fier et beau.",
+      "ms": 6400,
+      "cat": "enonce"
+    },
+    "d9633aa7cbea4a67": {
+      "text": "Le texte dit : on appelle ce long sommeil l'hibernation. C'est le mot à retrouver, comme on cherche une information dans un documentaire.",
+      "ms": 9440,
+      "cat": "enonce"
+    },
+    "4d309bd634bc6932": {
+      "text": "1 heure",
+      "spoken": "Une heure",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "e2487e9c7c2c9f54": {
+      "text": "10",
+      "ms": 640,
+      "cat": "enonce"
+    },
+    "edcb72397d6c0e29": {
+      "text": "10 heures",
+      "ms": 880,
+      "cat": "enonce"
+    },
+    "18a0605309c73d8c": {
+      "text": "10 kg",
+      "spoken": "10 kilos.",
+      "ms": 960,
+      "cat": "enonce"
+    },
+    "ecc82e4574d96fdf": {
+      "text": "12",
+      "ms": 640,
+      "cat": "enonce"
+    },
+    "685e1708f01a8aa3": {
+      "text": "2 kg",
+      "spoken": "2 kilos.",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "1dc1c9fe1627c24f": {
+      "text": "24 heures",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "7f1aae07fcdaf720": {
+      "text": "30",
+      "ms": 880,
+      "cat": "enonce"
+    },
+    "a9d5166ba1b1d45a": {
+      "text": "5 kg",
+      "spoken": "5 kilos.",
+      "ms": 1520,
+      "cat": "enonce"
     }
   },
   "keys": {
@@ -54009,6 +55975,359 @@
     "txt:381e6adc576597ea": "9e23dc0f39731689",
     "txt:ec5a9d768124858f": "01816275d65357a5",
     "txt:f6cc510197c4b328": "b621ffded6bdd725",
-    "txt:7616167e28c0c604": "95965bf1a0062958"
+    "txt:7616167e28c0c604": "95965bf1a0062958",
+    "txt:b2c17e1ceaae3355": "b2c17e1ceaae3355",
+    "txt:b4ad3f42bf967916": "b4ad3f42bf967916",
+    "txt:1ec796c0df262ebd": "1ec796c0df262ebd",
+    "txt:75fa05c4799ae64d": "75fa05c4799ae64d",
+    "txt:0c7e5542b43fdfcf": "0c7e5542b43fdfcf",
+    "txt:50c4de198670492e": "50c4de198670492e",
+    "txt:db435689ed5ff5b0": "db435689ed5ff5b0",
+    "txt:d318007e586f4242": "d318007e586f4242",
+    "txt:85ebece9984a166c": "85ebece9984a166c",
+    "txt:a503cb5500505cd0": "a503cb5500505cd0",
+    "txt:fe4c95f4963512d1": "fe4c95f4963512d1",
+    "txt:4f0dd29990e32c23": "4f0dd29990e32c23",
+    "txt:0b6f011d5ae80baf": "0b6f011d5ae80baf",
+    "txt:27edd1ce171929f8": "27edd1ce171929f8",
+    "txt:8ed05c1043a8e48d": "8ed05c1043a8e48d",
+    "txt:a07318bb1f546b5c": "a07318bb1f546b5c",
+    "txt:a9ae36fada5cd1f9": "a9ae36fada5cd1f9",
+    "txt:6001e4c8d38862e2": "6001e4c8d38862e2",
+    "txt:177bcff6a9bbdcc9": "177bcff6a9bbdcc9",
+    "txt:ad2fe9bfaa55021a": "ad2fe9bfaa55021a",
+    "txt:0c37c073b623346a": "0c37c073b623346a",
+    "txt:53f1956d9dc70910": "53f1956d9dc70910",
+    "txt:cac2878f121c6e2a": "cac2878f121c6e2a",
+    "txt:21582a1e217b7ed2": "21582a1e217b7ed2",
+    "txt:30783a980c9fc208": "30783a980c9fc208",
+    "txt:77e7da4f301cef75": "77e7da4f301cef75",
+    "txt:ae691082ccdc909a": "ae691082ccdc909a",
+    "txt:ae43e4e9d993c367": "ae43e4e9d993c367",
+    "txt:b2bc3191e8a4a078": "b2bc3191e8a4a078",
+    "txt:d02f560ce5588805": "d02f560ce5588805",
+    "txt:cd677ddff9b60c99": "cd677ddff9b60c99",
+    "txt:13621ab8a6660787": "13621ab8a6660787",
+    "txt:7fb01890a808ac23": "7fb01890a808ac23",
+    "txt:2ad7add98e81097b": "2ad7add98e81097b",
+    "txt:7552e42f8e4b66a5": "7552e42f8e4b66a5",
+    "txt:95852f46eb938638": "95852f46eb938638",
+    "txt:09e7e973fe290cdd": "09e7e973fe290cdd",
+    "txt:a287b007d7357631": "a287b007d7357631",
+    "txt:7978fe4404fb349a": "7978fe4404fb349a",
+    "txt:609f7e7d93ceaed1": "609f7e7d93ceaed1",
+    "txt:3b65e83afe812b1a": "3b65e83afe812b1a",
+    "txt:9d5afcc0f641b9f1": "9d5afcc0f641b9f1",
+    "txt:bd714d59f73d4a3c": "bd714d59f73d4a3c",
+    "txt:133bb12e04da168f": "133bb12e04da168f",
+    "txt:1cdbfe83ffde0716": "1cdbfe83ffde0716",
+    "txt:24d1d6b2063bda0a": "25fff5729d857818",
+    "txt:fa6a71d4e054d8f6": "fa6a71d4e054d8f6",
+    "txt:66880eb18194da12": "66880eb18194da12",
+    "txt:795acb11cf044da5": "795acb11cf044da5",
+    "txt:24e220273402dd0a": "24e220273402dd0a",
+    "txt:484d7536d99e80f9": "484d7536d99e80f9",
+    "txt:da52ba71ab44f20c": "da52ba71ab44f20c",
+    "txt:dc41e521fbb5dc4a": "dc41e521fbb5dc4a",
+    "txt:2395dd880169aa0f": "2395dd880169aa0f",
+    "txt:6d33788c8eefe0a0": "6d33788c8eefe0a0",
+    "txt:0782759abd2c848d": "0782759abd2c848d",
+    "txt:331c1771a84536a3": "95d364c77563ec8f",
+    "txt:a2d6f2ac1d1fa13f": "0666075d2acd442c",
+    "txt:218959062099172a": "ff96becf7e76300c",
+    "txt:1d04b011cbd08de5": "227718eee1e55a60",
+    "txt:2bb3d58a09e419f8": "136d048affe8b71e",
+    "txt:848b661f58d8994d": "f60c16f3dabaef7e",
+    "txt:76067db89e86f5f7": "9ec26e5f6d19a480",
+    "txt:72c8e13fbc5ca106": "2388a08a598bccb1",
+    "txt:bce8667ff067e14a": "749480097e29355c",
+    "txt:fbb8ee5b01a91143": "6963fb86c8a7bdcf",
+    "txt:77c450a14ecbd3d1": "106e691b65568a61",
+    "txt:79f2b345bbcf9859": "168524f40f40e181",
+    "txt:fe0ec302faf7d829": "6b1ff02bf37576a4",
+    "txt:a8b342cefac4ba1a": "b3553d4537766f28",
+    "txt:46143c4695d574c5": "313d8d51c83d8593",
+    "txt:5853150e6703cfca": "34ba8d2a81580181",
+    "txt:6fa1b7b2f157b0b0": "8ed567f60108095c",
+    "txt:c71e3a998356f976": "44fde6de77abbd29",
+    "txt:c6530bf3ae8a0644": "d46bbf2174c1ec50",
+    "txt:44306d6cce452eaa": "41b3bbb682f80fae",
+    "txt:2cccd58c4bc7f040": "884546278a9d604f",
+    "txt:04368bcdd4377036": "81630fb0fd352c73",
+    "txt:974df9f2b89501c3": "00322f15a0e15715",
+    "txt:e31b1c5a5315034f": "c788890d6e23248d",
+    "txt:2105a6395840dab0": "efe6580362da17ff",
+    "txt:12cf112eb258403a": "48616ab7f8ba7bab",
+    "txt:4656189f883cfc7b": "c7d881c7f9f659a8",
+    "txt:445667ea832cba69": "85651c4fa35f2873",
+    "txt:834e8ad873f55af9": "851a3bf0c1edcfba",
+    "txt:dc365743d49339ee": "48772df3a86babc4",
+    "txt:42c26d6597970fdb": "1b6596cb3eb05017",
+    "txt:a16512e46a1fa8ae": "d3c6f77c039f4485",
+    "txt:4a45dfb4962d3acb": "d277caa9229308f9",
+    "txt:fecc886d57711c6f": "7ecda9094831c60e",
+    "txt:bafa9a335ccd546a": "b65c63e46b9e840d",
+    "txt:eda2fe34552f54b2": "3820b33820fc28e9",
+    "txt:bff4e323f9134b9e": "1f8319d4778c844e",
+    "txt:01b8fe64ea427a8c": "8ac5b5208f85f48f",
+    "txt:617a055a58fe9602": "66cad9746454d72c",
+    "txt:c213114e33436dae": "a5d5d56b274be82b",
+    "txt:0639b482394f17b3": "c5ee7ac60162afca",
+    "txt:cbe8f0c74c0b6731": "fb1235d5bd813291",
+    "txt:e5764f60d561cabd": "5427abb75e8eef5b",
+    "txt:b8752926976eff5f": "4934bd1c5a40140c",
+    "txt:3180f70136db6272": "24af5b437d2bf7d2",
+    "txt:a8157fbed6b926ed": "5bfc7c9ddf736f56",
+    "txt:6924cc00635b224a": "24786c4cb6f52b3c",
+    "txt:698d09bda76dcd7c": "72901db7c5d069ab",
+    "txt:36e5f5aa4733d8f6": "167ffb76ce35351c",
+    "txt:cd949792bde3a579": "f21e498976b66b06",
+    "txt:2e1129374ba58fa0": "9cfa0c0d6e336b91",
+    "txt:8c0a6ff4ae64d2aa": "4f5eb8f93ebd002a",
+    "txt:062124dad52c90bc": "d2738db462d3aabb",
+    "txt:5f25c2117e050b96": "34fb1339d68d5637",
+    "txt:4802091377db0146": "1e583015373a9da7",
+    "txt:74f7c55496e38731": "f7df8d2e2511e4b1",
+    "txt:c4f81bfb06fb54cb": "e311ff053a159aea",
+    "txt:fb85c1c38142cbf7": "6067a52b717d9c34",
+    "txt:c623b2983c096ecb": "99ca7ad5e3082512",
+    "txt:965a2a9b9760b7b4": "f0433c7e258cca4f",
+    "txt:401e3fafd6e7cc32": "38601f92d833e8ae",
+    "txt:6e9d1c5950481dc1": "42528fc10584f1a2",
+    "txt:80cac15c59755104": "309d0a1a7fe99d75",
+    "txt:2bc76bf1a22d825b": "6a314d4f0bba1c62",
+    "txt:8387b521873c1a09": "c4c2945bcb999879",
+    "txt:1315eeb268d816bb": "1b6c02c9cae17461",
+    "txt:928b119a947a5206": "b42c18496163b6a6",
+    "txt:dc6c0ad2d11ef7c8": "dd7030a966295bbe",
+    "txt:20e6b339678aa32d": "8f18f4aeb7ded7c6",
+    "txt:9695a754b0a92a9c": "5d5275d2cd1beb63",
+    "txt:8619da9a2f855899": "6e0f7069ca37c326",
+    "txt:6e1f8a8b93da05bb": "1ca4cd219d93680f",
+    "txt:6e8cd35bc302d01e": "a1dfe6f12abc3f94",
+    "txt:72f0754a15d0a7c6": "64feb95aebb3b73d",
+    "txt:ae079e956be6349d": "104d32d3a830f53e",
+    "txt:fd488e665dd42cba": "9470624dcd97c737",
+    "txt:ae589ab39684cb70": "16ea28a114815b17",
+    "txt:61141462db335056": "b10a76d24662fdba",
+    "txt:a2581ce644363b81": "2021db164ed188ba",
+    "txt:bb1de88bdd3c7822": "dbad185adc1a3461",
+    "txt:09689495e467a4f7": "335b7258ebc6bdbf",
+    "txt:8131f505e8c14a86": "2911252d156eb0d1",
+    "txt:606e2238b52917ab": "14165cb5090af526",
+    "txt:9ea307b86b20fc15": "23ceab360c65b7a8",
+    "txt:7918d9edb125504f": "7c61fac2dfd3f4a1",
+    "txt:2fb1a873f5295755": "56b4dfb2236f64e1",
+    "txt:cfb69e71732ca58a": "2c179322f07ef9b9",
+    "txt:98517f69b540b20d": "5a9ef639b684f91c",
+    "txt:5a7c3e4239e033b7": "394f67debba032ad",
+    "txt:2dd7f61f7406d8c0": "4d468d06bd1c4769",
+    "txt:c23c256f2e9116d6": "f08f826092e0c2fd",
+    "txt:e65ca664e7542da3": "93cd8eaa553d11e0",
+    "txt:65f2a05964b54074": "fb57ddb33572b390",
+    "txt:d86139beab659721": "e5d70d9da6344d65",
+    "txt:1af0faf9b0531571": "47d22f5811da77fd",
+    "txt:dd9a63a23a152c7a": "beb32420316e5906",
+    "txt:692f9fa9e467c16e": "a459e0c6c32cf3e5",
+    "txt:9d0d9a014feb3d01": "a9e60e273a2511ff",
+    "txt:37c734bc23712327": "1d0814a45b2491ad",
+    "txt:ce46fc3bca76a88f": "a6c569e6d5e3d975",
+    "txt:307dfe283a022ea5": "92cd3e41e1b4248e",
+    "txt:957ae49cc540d06b": "635e5c2e58e2410b",
+    "txt:56f47939a3949727": "979111ab31032ac6",
+    "txt:0099ea9900051c8b": "33a41eaa5bd393cc",
+    "txt:0d5ce17a365547b5": "14ea4dce179eaf22",
+    "txt:c3455f237d4098a9": "112fc7eded5fae9f",
+    "txt:b8c411c8e9ec3f79": "0ba8da0fd5975d00",
+    "txt:1f1eab23bc411f18": "3d3138090e077c0c",
+    "txt:1ab59aba1f541f54": "b974cc687b2ef42d",
+    "txt:6e7691fff20c9e58": "42c024aab8fed9b1",
+    "txt:a41af254dc813f65": "a7d83289677c212f",
+    "txt:e2fe902efdf05f0e": "89e2a2cf2341505c",
+    "txt:94e5de2714cf93c4": "63ce2ce09379581a",
+    "txt:f45defae4ca056ee": "4977971e5620e6d8",
+    "txt:16d183a60f4d9d87": "095a10aab6a445b4",
+    "txt:3eb8e707bb76a254": "076b02abc846a163",
+    "txt:c7e89147274498a2": "446cba49c73789a3",
+    "txt:b7078c67de2392e8": "ee302b77d0502adf",
+    "txt:36c57196c12dcf60": "544dc5f0bd524df8",
+    "txt:04bdf2022e7b7978": "3703e722f4da0605",
+    "txt:3e2b4c164c9372ed": "7cf3d5533562879a",
+    "txt:b32ab64068783fac": "7e7b20a849fb13d9",
+    "txt:acec0dac2c55c974": "6aa73eeeed90143b",
+    "txt:0306bfefa972a7ae": "75a8cdafcf293585",
+    "txt:ef10468ac19ef4cf": "5fc6bfcca4db6830",
+    "txt:d4644506f559f90d": "cebd89c270918276",
+    "txt:953387f7f3a34039": "a4b9a2ae59dcf8b7",
+    "txt:f521648a329d25d0": "a00369160b0337ba",
+    "txt:9883622ddf63c625": "7a3098b22ee64f8f",
+    "txt:adef80cd3f5f54cf": "bd348c8eff88a1a2",
+    "txt:08828afe66927411": "5692d3f8d8e8edb1",
+    "txt:62422336d2e81a70": "770e8b932d77ff90",
+    "txt:f036ef7cd0b65032": "f9ec63d8eaa060d5",
+    "txt:bf14c56f61ce8386": "55cc151d17b6a9f7",
+    "txt:be9ab9f4c938d93d": "d5747625a9622203",
+    "txt:d175d3e026d988be": "6985119cace4a3fa",
+    "txt:d695012270056ccd": "170714cce75f0d0a",
+    "txt:ea566f3d2ca2d6a2": "becbb90e67418008",
+    "txt:2ca0dbfe09d39443": "4b8a7b9fe053c89d",
+    "txt:7d9b458852302c7d": "175862263d9e0816",
+    "txt:a8fea8b05dd58f5c": "ba04bf388e9d7653",
+    "txt:bd13bc30a3c51a5d": "f5de089aa503ea72",
+    "txt:123f441e88b8384c": "8144085ebb6bb517",
+    "txt:91907e370f58b403": "c075530cfe7e5fa6",
+    "txt:2b0782732665f85a": "28a7e171981af9dd",
+    "txt:6a47ef90d5db76e9": "ced4022a47224a94",
+    "txt:7e999c42b6d4a3cf": "964ec4f8a7c14340",
+    "txt:24a7e4e7e9a8082c": "29c4e3f9d093188e",
+    "txt:74c2889aa294efbc": "ce4bcd5bb274b27c",
+    "txt:fb70360219536018": "92296fc0c5315d47",
+    "txt:806cf67c521108c0": "f1d8f79496226893",
+    "txt:8d24d20f1e8b8fa7": "9154f8f5a02b505d",
+    "txt:9059d722457617af": "60fae9ecb784f4a6",
+    "txt:a11ffc7399c16c60": "2b2155fe7eb85f73",
+    "txt:c0cdf04f8a936182": "863bb9681a6f894c",
+    "txt:c0b20d40026353c1": "ae7fa029158436d1",
+    "txt:d130afa9972f0ad4": "2be1493c941632a8",
+    "txt:2db6a59bfa7ceb77": "cad78109422d0c75",
+    "txt:e98ebea3770bc81b": "b8ea8ed43745126f",
+    "txt:ac69166e1eff06f2": "965c3a7a235c2746",
+    "txt:cdb47db80e8464ff": "4c4e33ca0c3c4789",
+    "txt:19ce5cd5a72d73f2": "011a45bbfdeed3a8",
+    "txt:de56daf277f58cb7": "c0c81e8c90686203",
+    "txt:e69da9ca69c15516": "7f631e88da5f9176",
+    "txt:99ff5c53b6f673ac": "66b6d2da5c58fcde",
+    "txt:eda0d7e7c1bf34ff": "148842d22da3246d",
+    "txt:b7047a01614affd5": "5e825af71e6c5b82",
+    "txt:f532a9b1014620a7": "1171bf9225916b8b",
+    "txt:e10ee437226f36f9": "4edabf7c52631a96",
+    "txt:f3c1fc1eb27ebfb0": "5542eed69a1ef844",
+    "txt:00eda882dffacb71": "7046c457407aea03",
+    "txt:1e27fa2014450902": "1b0f0b6a41a348cb",
+    "txt:9fae724ed126909f": "f495495714e316bc",
+    "txt:d52e03ac7ff46c09": "466262bd4ff4f634",
+    "txt:9e50caed43993939": "c40172f19da88836",
+    "txt:40f9f066aefd3019": "202652d5b72db27a",
+    "txt:22e390f843c32392": "107d58ddfecfa45d",
+    "txt:13becc6d72d83b41": "7a57a1ecf9e052c9",
+    "txt:bed887204befb967": "72abcf188710b005",
+    "txt:8e9cb4eca0e17187": "a733ec8a927dc2d2",
+    "txt:ef6b2ad8a43d62d8": "b0ae7a5a8e7a4d59",
+    "txt:f8c73f7c7c705968": "c8603340aa6e5fd1",
+    "txt:8651cbeaafee7144": "a1c9c82bbf3dff83",
+    "txt:1d757e4f4d238992": "ceaa734c69dd2801",
+    "txt:f049b03c0ddcc9b1": "07409e16775ea958",
+    "txt:a75ad29fa00c2d10": "679dcf3022dd405b",
+    "txt:031e4ccc881d54a6": "768bd664b88af408",
+    "txt:2ecbff3d94fc8f93": "f3ec7df9505d43da",
+    "txt:8808ad123cd438d3": "439edbe2bac3123b",
+    "txt:151912d4fdfa4a39": "fdbb8a94ae27646c",
+    "txt:c941e67d417cb675": "067ade4d2d197ed0",
+    "txt:cda8d6da73cc78c7": "96f8e7984471ce45",
+    "txt:c286c3b81de0df15": "76a42c42d9e27eda",
+    "txt:3b7031ed170d3e38": "09d6412942f06ca9",
+    "txt:29c9c2b50a80aa52": "4748243f88c9db4e",
+    "txt:42fa3e4490360473": "02f4cb1c9196dfed",
+    "txt:6e13c195b28d8028": "6e13c195b28d8028",
+    "txt:0eb34029c9b1cb5c": "0eb34029c9b1cb5c",
+    "txt:9d2d8b2c8454a020": "9d2d8b2c8454a020",
+    "txt:2d0625606f341b3a": "2d0625606f341b3a",
+    "txt:10a912ff20a00172": "10a912ff20a00172",
+    "txt:3d9c245785d56786": "3d9c245785d56786",
+    "txt:5e446a72a9a82419": "5e446a72a9a82419",
+    "txt:3b09c40d97665c3b": "3b09c40d97665c3b",
+    "txt:6297ec6a1b9e71c4": "6297ec6a1b9e71c4",
+    "txt:4ddfb86466ad3ac9": "4ddfb86466ad3ac9",
+    "txt:f4b4b24976da55c1": "f4b4b24976da55c1",
+    "txt:b940d72bb529aa96": "b940d72bb529aa96",
+    "txt:7d993df06146442a": "7d993df06146442a",
+    "txt:650b32ed60936d4a": "650b32ed60936d4a",
+    "txt:ce8a038b3b3c9f09": "ce8a038b3b3c9f09",
+    "txt:61ec85f441ad6cf3": "61ec85f441ad6cf3",
+    "txt:a9e7bf71af39a378": "a9e7bf71af39a378",
+    "txt:9b2cfdd95b91d484": "9b2cfdd95b91d484",
+    "txt:4f2c7c751fc899ba": "4f2c7c751fc899ba",
+    "txt:43aae7ab4147d97c": "43aae7ab4147d97c",
+    "txt:27852df24a7cfbcb": "27852df24a7cfbcb",
+    "txt:3a4ff1d9b1bcfb7e": "3a4ff1d9b1bcfb7e",
+    "txt:32619808c48ca26b": "32619808c48ca26b",
+    "txt:4ee875d9a91859b9": "4ee875d9a91859b9",
+    "txt:e71c3ae2712fbf1d": "e71c3ae2712fbf1d",
+    "txt:3627d774088a763b": "3627d774088a763b",
+    "txt:c0c40fab1c327818": "c0c40fab1c327818",
+    "txt:95f7d56c12fe4843": "95f7d56c12fe4843",
+    "txt:937eed35096b22ed": "937eed35096b22ed",
+    "txt:68f2f84ede75dfff": "68f2f84ede75dfff",
+    "txt:a7f0d4d8e5704fc7": "a7f0d4d8e5704fc7",
+    "txt:137618eba2c0db64": "137618eba2c0db64",
+    "txt:cd9412d403a9db3b": "cd9412d403a9db3b",
+    "txt:442647f007b5ddb6": "442647f007b5ddb6",
+    "txt:b5b399aafcf88591": "b5b399aafcf88591",
+    "txt:211fd5f29277629b": "211fd5f29277629b",
+    "txt:3a3f579221384119": "3a3f579221384119",
+    "txt:2c8974100d037279": "2c8974100d037279",
+    "txt:ef50f6c0d4b605be": "ef50f6c0d4b605be",
+    "txt:627f114eb6b6358c": "627f114eb6b6358c",
+    "txt:d22d4f1014cd600a": "d22d4f1014cd600a",
+    "txt:e72e07d97fb379ac": "e72e07d97fb379ac",
+    "txt:4ca00151dca0d16c": "4ca00151dca0d16c",
+    "txt:09f9faa0555e4400": "09f9faa0555e4400",
+    "txt:fabb9acf4f111f72": "fabb9acf4f111f72",
+    "txt:eaa2afcf42c7e961": "eaa2afcf42c7e961",
+    "txt:500ebbfb461590b0": "500ebbfb461590b0",
+    "txt:8064b6678190ab31": "8064b6678190ab31",
+    "txt:3f9345a7a6c18fb4": "3f9345a7a6c18fb4",
+    "txt:966326ccbc74011b": "966326ccbc74011b",
+    "txt:84665c07891c897a": "84665c07891c897a",
+    "txt:4ae24bfe473e86b4": "4ae24bfe473e86b4",
+    "txt:a938c5b6007c8e70": "a938c5b6007c8e70",
+    "txt:8e8784ba66107ee5": "8e8784ba66107ee5",
+    "txt:8c28c7c50f75fbf7": "8c28c7c50f75fbf7",
+    "txt:bbd126b3c5cf6346": "bbd126b3c5cf6346",
+    "txt:578939fd27ea1d80": "578939fd27ea1d80",
+    "txt:e8d7ed7da2f39dcb": "e8d7ed7da2f39dcb",
+    "txt:61463c3435f843e4": "61463c3435f843e4",
+    "txt:8ac4c73561dda115": "8ac4c73561dda115",
+    "txt:3df1b7898b9b65b0": "3df1b7898b9b65b0",
+    "txt:a659efd9d80a252a": "a659efd9d80a252a",
+    "txt:d5a31f64a108147b": "d5a31f64a108147b",
+    "txt:a8d7c94e45344019": "a8d7c94e45344019",
+    "txt:2e2efb0512438c19": "2e2efb0512438c19",
+    "txt:d0359b6666b04222": "d0359b6666b04222",
+    "txt:c7de34e6349971ae": "c7de34e6349971ae",
+    "txt:d6ccf02dc8bf0c89": "d6ccf02dc8bf0c89",
+    "txt:b993f6bb3ff95d62": "b993f6bb3ff95d62",
+    "txt:f85b41cc4ab90014": "f85b41cc4ab90014",
+    "txt:60ccb59f0aab99e5": "60ccb59f0aab99e5",
+    "txt:d149afb3a40d06aa": "d149afb3a40d06aa",
+    "txt:69a657300f921d9b": "69a657300f921d9b",
+    "txt:f9436559740241c0": "f9436559740241c0",
+    "txt:99183868c2ae1ca4": "99183868c2ae1ca4",
+    "txt:aad88e1069352465": "aad88e1069352465",
+    "txt:59c2dc603d087224": "59c2dc603d087224",
+    "txt:cc71bf271b75ed98": "cc71bf271b75ed98",
+    "txt:947ef8fc380ffb93": "947ef8fc380ffb93",
+    "txt:812c0e7b39be359a": "812c0e7b39be359a",
+    "txt:582dcc8c877f8040": "582dcc8c877f8040",
+    "txt:e9014258c676c73c": "e9014258c676c73c",
+    "txt:4dce35c17195b0f8": "4dce35c17195b0f8",
+    "txt:10c7bf1ad5b1f520": "10c7bf1ad5b1f520",
+    "txt:0951656471e44e7f": "0951656471e44e7f",
+    "txt:8a273b07a43cd70a": "8a273b07a43cd70a",
+    "txt:1ddf28ec18e87995": "1ddf28ec18e87995",
+    "txt:320f44581ab3a609": "320f44581ab3a609",
+    "txt:f6fd0e88141dba3c": "f6fd0e88141dba3c",
+    "txt:89296621d2abfe37": "89296621d2abfe37",
+    "txt:930fa19f75ec95d1": "930fa19f75ec95d1",
+    "txt:d9633aa7cbea4a67": "d9633aa7cbea4a67",
+    "txt:54bb1c3845aef50d": "4d309bd634bc6932",
+    "txt:e2487e9c7c2c9f54": "e2487e9c7c2c9f54",
+    "txt:edcb72397d6c0e29": "edcb72397d6c0e29",
+    "txt:5dc99d42571a4bed": "18a0605309c73d8c",
+    "txt:ecc82e4574d96fdf": "ecc82e4574d96fdf",
+    "txt:4325ec74916c2f40": "685e1708f01a8aa3",
+    "txt:1dc1c9fe1627c24f": "1dc1c9fe1627c24f",
+    "txt:7f1aae07fcdaf720": "7f1aae07fcdaf720",
+    "txt:2333571655998d40": "a9d5166ba1b1d45a"
   }
 }
