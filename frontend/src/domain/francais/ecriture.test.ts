@@ -185,6 +185,7 @@ describe("explication apres une erreur (ecriture)", () => {
     }
     expect(explicationApresErreur("Bravo ! Le mot était jardin. Tu as regardé chaque lettre dans l'ordre.")).toBe("Le mot était jardin. Regarde chaque lettre dans l'ordre.");
     const n3c = BANQUE_ECRITURE.find((i) => i.cle === "ecr-copie-n3-c")!;
-    expect(n3c.explication).toBe("Les commence la phrase : majuscule. Chantent finit par e, n, t qu'on n'entend pas. Et un point à la fin.");
+    // son du texte v3 refuse par l'ASR (06/12) : ancien texte (avec son) garde ; apres erreur, le modele seul
+    expect(explicationApresErreur(n3c.explication)).toBe("Les oiseaux chantent le matin.");
   });
 });

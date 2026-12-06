@@ -52,8 +52,9 @@ function textesDiv10100(): Entree[] {
 describe("textes v3 lot 1 : liste des sons a fabriquer", () => {
   it("la liste couvre tous les textes ÷ 10 / ÷ 100 sans son (et l'ecrit si VOIX_WRITE_V3=1)", () => {
     const div = textesDiv10100();
-    expect(div.length).toBeGreaterThan(20);
     if (process.env.VOIX_WRITE_V3) {
+      // avant fabrication seulement : une fois les sons en ligne (06/12), il n'en reste aucun
+      expect(div.length).toBeGreaterThan(20);
       const res = mesurerCouverture(rows, manifest, SEEDS);
       const lot1: Entree[] = [
         ...res.aGenerer.map((g) => ({ texte: g.texte, cat: g.cat, matiere: g.matiere, kind: g.kind, lot: "v3-lot1" })),

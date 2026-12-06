@@ -178,7 +178,8 @@ export const BANQUE_ECRITURE: EcrItem[] = [
     explication: "Super ! Majuscule au début, point à la fin : Nina lit un beau livre." },
   { cle: "ecr-copie-n3-c", competence: "FR.ECR.COPIE", niveau: 3, format: "copie",
     consigne: "Recopie cette phrase. N'oublie pas la majuscule et le point.", attendu: "Les oiseaux chantent le matin.", modele: "Les oiseaux chantent le matin.",
-    explication: "Les commence la phrase : majuscule. Chantent finit par e, n, t qu'on n'entend pas. Et un point à la fin." },
+    // Texte v3 « Les commence la phrase... » : son refuse par l'ASR (06/12), on garde l'ancien texte qui a un son.
+    explication: "Bravo ! Les oiseaux chantent le matin. Tu as bien recopié." },
   { cle: "ecr-copie-n4-a", competence: "FR.ECR.COPIE", niveau: 4, format: "copie", differe: true,
     consigne: "Regarde bien le passage, puis cache-le et recopie-le de mémoire.", attendu: "Le petit chat joue. Il court dans le jardin. Puis il dort au soleil.", modele: "Le petit chat joue. Il court dans le jardin. Puis il dort au soleil.",
     explication: "Bravo ! Trois phrases, chacune avec une majuscule et un point. Regarder puis écrire, c'est un vrai entraînement de champion." },
