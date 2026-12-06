@@ -215,3 +215,15 @@ devra alors être crédité ici et sur `/credits`).
 Les billets et pièces en euros, la police Andika, les icônes Lucide, la voix de
 synthèse et les avatars DiceBear sont documentés sur la page `/credits` de
 l'application (`frontend/public/credits.html`).
+
+## Couvertures de la Bibliothèque (images générées, Qwen-Image, Apache 2.0)
+
+- **Génération** : modèle **Qwen-Image** (Alibaba / Qwen), licence **Apache 2.0**
+  (https://github.com/QwenLM/Qwen-Image), version quantifiée GGUF Q4_K_M, encodeur
+  Qwen2.5-VL 7B, ComfyUI (GPL-3.0) sur la machine locale ; aucun LoRA de style tiers,
+  style décrit avec nos propres mots (aucun nom de studio ni d'artiste).
+- **Fichiers** : `frontend/public/biblio/couvertures/<id>.webp` (60 images, carré
+  512 px, WebP), liste générée par `node tools/biblio/couvertures-manifest.mjs`.
+- **Contrôle** : chaque image vérifiée à l'œil (aucun texte parasite, scène fidèle
+  à l'histoire). Texte alternatif : le titre de l'histoire.
+- Textes illustrés : domaine public (sources dans `frontend/src/domain/francais/bibliotheque.ts`).
