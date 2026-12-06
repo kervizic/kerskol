@@ -1,0 +1,3 @@
+# Corrections sans redondance : cles refusees par l'ASR apres 3 nouvelles graines (NE PAS mettre en ligne).
+# 2026-12-06 13:58. Detail : C:\kerskol-tts\sortie_sans_redondance\asr_parole_v2.json
+txt:7664dedc6e06e88f
