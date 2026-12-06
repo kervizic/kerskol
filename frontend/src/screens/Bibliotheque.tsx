@@ -106,7 +106,7 @@ function Couverture({ texte, lu, onOpen }: { texte: BiblioTexte; lu: boolean; on
     >
       <span className={`kk-biblio-carte__cover${image ? " kk-biblio-carte__cover--image" : ""}`} aria-hidden="true">
         {image ? (
-          <img src={image} alt="" width={512} height={512} loading="lazy" decoding="async" onError={() => setImageKo(true)} />
+          <img src={image} alt={texte.titre} width={512} height={512} loading="lazy" decoding="async" onError={() => setImageKo(true)} />
         ) : (
           <span className="kk-biblio-carte__initiale">{c.initiale}</span>
         )}

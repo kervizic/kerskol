@@ -84,4 +84,9 @@ describe("bibliotheque : filtres et couvertures", () => {
     expect([...manifeste.ids].sort()).toEqual(fichiers.filter((f) => ids.has(f)).sort());
     for (const id of manifeste.ids) expect(statSync(resolve(dossier, `${id}.webp`)).size, id).toBeLessThanOrEqual(40 * 1024);
   });
+
+  it("manifeste des couvertures : exactement une illustration par histoire (aucune manquante, aucune en trop)", () => {
+    expect([...manifeste.ids].sort()).toEqual(BIBLIOTHEQUE.map((t) => t.id).sort());
+    expect(new Set(manifeste.ids).size).toBe(manifeste.ids.length);
+  });
 });
