@@ -47291,6 +47291,564 @@
       "spoken": "5 kilos.",
       "ms": 1520,
       "cat": "enonce"
+    },
+    "f3c844bf5c6cd009": {
+      "text": "Je pars du plus grand nombre, 7, car il reste moins à compter. J'avance de 2 : j'arrive à 9. Donc 2 + 7 = 9.",
+      "spoken": "Je pars du plus grand nombre, 7, car il reste moins à compter.\nJ'avance de 2.\nJ'arrive à 9.\nDonc 2 plusse 7 égale 9.",
+      "ms": 13010,
+      "cat": "enonce"
+    },
+    "4933404e335205cf": {
+      "text": "Je pars du plus grand nombre, 5, car il reste moins à compter. J'avance de 3 : j'arrive à 8. Donc 3 + 5 = 8.",
+      "spoken": "Je pars du plus grand nombre, 5, car il reste moins à compter.\nJ'avance de 3.\nJ'arrive à 8.\nDonc 3 plusse 5 égale 8.",
+      "ms": 14210,
+      "cat": "enonce"
+    },
+    "412bf6cab16afc4d": {
+      "text": "Je pars du plus grand nombre, 5, car il reste moins à compter. J'avance de 4 : j'arrive à 9. Donc 4 + 5 = 9.",
+      "spoken": "Je pars du plus grand nombre, 5, car il reste moins à compter.\nJ'avance de 4.\nJ'arrive à 9.\nDonc 4 plusse 5 égale 9.",
+      "ms": 13810,
+      "cat": "enonce"
+    },
+    "177e280655652557": {
+      "text": "Je pars du plus grand nombre, 6, car il reste moins à compter. J'avance de 1 : j'arrive à 7. Donc 1 + 6 = 7.",
+      "spoken": "Je pars du plus grand nombre, 6, car il reste moins à compter.\nJ'avance de 1.\nJ'arrive à 7.\nDonc 1 plusse 6 égale 7.",
+      "ms": 12370,
+      "cat": "enonce"
+    },
+    "d21ac649cd7b5c5a": {
+      "text": "Je pars du plus grand nombre, 6, car il reste moins à compter. J'avance de 3 : j'arrive à 9. Donc 6 + 3 = 9.",
+      "spoken": "Je pars du plus grand nombre, 6, car il reste moins à compter.\nJ'avance de 3.\nJ'arrive à 9.\nDonc 6 plusse 3 égale 9.",
+      "ms": 12770,
+      "cat": "enonce"
+    },
+    "4e7343f8fa3e1d42": {
+      "text": "Je pars du plus grand nombre, 5, car il reste moins à compter. J'avance de 3 : j'arrive à 8. Donc 5 + 3 = 8.",
+      "spoken": "Je pars du plus grand nombre, 5, car il reste moins à compter.\nJ'avance de 3.\nJ'arrive à 8.\nDonc 5 plusse 3 égale 8.",
+      "ms": 13650,
+      "cat": "enonce"
+    },
+    "9b4f52a3ff44b319": {
+      "text": "Je pars du plus grand nombre, 4, car il reste moins à compter. J'avance de 2 : j'arrive à 6. Donc 2 + 4 = 6.",
+      "spoken": "Je pars du plus grand nombre, 4, car il reste moins à compter.\nJ'avance de 2.\nJ'arrive à 6.\nDonc 2 plusse 4 égale 6.",
+      "ms": 13170,
+      "cat": "enonce"
+    },
+    "42b83d0498a878a7": {
+      "text": "Je pars du plus grand nombre, 8, car il reste moins à compter. J'avance de 1 : j'arrive à 9. Donc 1 + 8 = 9.",
+      "spoken": "Je pars du plus grand nombre, 8, car il reste moins à compter.\nJ'avance de 1.\nJ'arrive à 9.\nDonc 1 plusse 8 égale 9.",
+      "ms": 13250,
+      "cat": "enonce"
+    },
+    "16e631e862896bee": {
+      "text": "Je pars du plus grand nombre, 2, car il reste moins à compter. J'avance de 1 : j'arrive à 3. Donc 2 + 1 = 3.",
+      "spoken": "Je pars du plus grand nombre, 2, car il reste moins à compter.\nJ'avance de 1.\nJ'arrive à 3.\nDonc 2 plusse 1 égale 3.",
+      "ms": 12850,
+      "cat": "enonce"
+    },
+    "8f648462194f2528": {
+      "text": "Je pars du plus grand nombre, 7, car il reste moins à compter. J'avance de 2 : j'arrive à 9. Donc 7 + 2 = 9.",
+      "spoken": "Je pars du plus grand nombre, 7, car il reste moins à compter.\nJ'avance de 2.\nJ'arrive à 9.\nDonc 7 plusse 2 égale 9.",
+      "ms": 12850,
+      "cat": "enonce"
+    },
+    "82ae9b0dfb49834f": {
+      "text": "Je pars du plus grand nombre, 6, car il reste moins à compter. J'avance de 2 : j'arrive à 8. Donc 2 + 6 = 8.",
+      "spoken": "Je pars du plus grand nombre, 6, car il reste moins à compter.\nJ'avance de 2.\nJ'arrive à 8.\nDonc 2 plusse 6 égale 8.",
+      "ms": 12850,
+      "cat": "enonce"
+    },
+    "299430e3fff6cee9": {
+      "text": "Je pars du plus grand nombre, 5, car il reste moins à compter. J'avance de 4 : j'arrive à 9. Donc 5 + 4 = 9.",
+      "spoken": "Je pars du plus grand nombre, 5, car il reste moins à compter.\nJ'avance de 4.\nJ'arrive à 9.\nDonc 5 plusse 4 égale 9.",
+      "ms": 13730,
+      "cat": "enonce"
+    },
+    "325fca7fe31bc715": {
+      "text": "8 + 8, c'est le double de 8, qui fait 16. Donc 8 + 8 = 16.",
+      "spoken": "8 plusse 8, c'est le double de 8, qui fait 16.\nDonc 8 plusse 8 égale 16.",
+      "ms": 7350,
+      "cat": "enonce"
+    },
+    "84d64daff2d67044": {
+      "text": "3 + 3, c'est le double de 3, qui fait 6. Donc 3 + 3 = 6.",
+      "spoken": "3 plusse 3, c'est le double de 3, qui fait 6.\nDonc 3 plusse 3 égale 6.",
+      "ms": 7030,
+      "cat": "enonce"
+    },
+    "bc3500b894320624": {
+      "text": "2 + 2, c'est le double de 2, qui fait 4. Donc 2 + 2 = 4.",
+      "spoken": "2 plusse 2, c'est le double de 2, qui fait 4.\nDonc 2 plusse 2 égale 4.",
+      "ms": 6550,
+      "cat": "enonce"
+    },
+    "55ec84ce308e8e84": {
+      "text": "6 + 6, c'est le double de 6, qui fait 12. Donc 6 + 6 = 12.",
+      "spoken": "6 plusse 6, c'est le double de 6, qui fait 12.\nDonc 6 plusse 6 égale 12.",
+      "ms": 8470,
+      "cat": "enonce"
+    },
+    "d6c7f9594290ca09": {
+      "text": "7 + 7, c'est le double de 7, qui fait 14. Donc 7 + 7 = 14.",
+      "spoken": "7 plusse 7, c'est le double de 7, qui fait 14.\nDonc 7 plusse 7 égale 14.",
+      "ms": 7350,
+      "cat": "enonce"
+    },
+    "242da631de80e7c5": {
+      "text": "1 + 1, c'est le double de 1, qui fait 2. Donc 1 + 1 = 2.",
+      "spoken": "1 plusse 1, c'est le double de 1, qui fait 2.\nDonc 1 plusse 1 égale 2.",
+      "ms": 7430,
+      "cat": "enonce"
+    },
+    "de68c58209634f22": {
+      "text": "On cherche ce qui manque pour aller de 99 à 100. Il suffit de finir la dizaine : 9 + 1 = 10. Donc 99 + 1 = 100.",
+      "spoken": "On cherche ce qui manque pour aller de 99 à 100.\nIl suffit de finir la dizaine.\n9 plusse 1 égale 10.\nDonc 99 plusse 1 égale 100.",
+      "ms": 14370,
+      "cat": "enonce"
+    },
+    "0a8093c397a11ae5": {
+      "text": "Le double de 2, c'est 2 fois 2 : 2 + 2 = 4. Donc le double de 2, c'est 4.",
+      "spoken": "Le double de 2, c'est 2 fois 2.\n2 plusse 2 égale 4.\nDonc le double de 2, c'est 4.",
+      "ms": 8460,
+      "cat": "enonce"
+    },
+    "05ee144de7ac9266": {
+      "text": "Le double de 4, c'est 2 fois 4 : 4 + 4 = 8. Donc le double de 4, c'est 8.",
+      "spoken": "Le double de 4, c'est 2 fois 4.\n4 plusse 4 égale 8.\nDonc le double de 4, c'est 8.",
+      "ms": 8380,
+      "cat": "enonce"
+    },
+    "c0c91b2d5f2a8ef0": {
+      "text": "Le double de 5, c'est 2 fois 5 : 5 + 5 = 10. Donc le double de 5, c'est 10.",
+      "spoken": "Le double de 5, c'est 2 fois 5.\n5 plusse 5 égale 10.\nDonc le double de 5, c'est 10.",
+      "ms": 9420,
+      "cat": "enonce"
+    },
+    "a6cda325226ab858": {
+      "text": "Le double de 9, c'est 2 fois 9 : 9 + 9 = 18. Donc le double de 9, c'est 18.",
+      "spoken": "Le double de 9, c'est 2 fois 9.\n9 plusse 9 égale 18.\nDonc le double de 9, c'est 18.",
+      "ms": 9260,
+      "cat": "enonce"
+    },
+    "17485bdf56608a84": {
+      "text": "Le double de 6, c'est 2 fois 6 : 6 + 6 = 12. Donc le double de 6, c'est 12.",
+      "spoken": "Le double de 6, c'est 2 fois 6.\n6 plusse 6 égale 12.\nDonc le double de 6, c'est 12.",
+      "ms": 9740,
+      "cat": "enonce"
+    },
+    "e4fb4df8262e344d": {
+      "text": "Le double de 3, c'est 2 fois 3 : 3 + 3 = 6. Donc le double de 3, c'est 6.",
+      "spoken": "Le double de 3, c'est 2 fois 3.\n3 plusse 3 égale 6.\nDonc le double de 3, c'est 6.",
+      "ms": 8460,
+      "cat": "enonce"
+    },
+    "09b6a2bce58a4e9a": {
+      "text": "Le double de 10, c'est 2 fois 10 : 10 + 10 = 20. Donc le double de 10, c'est 20.",
+      "spoken": "Le double de 10, c'est 2 fois 10.\n10 plusse 10 égale 20.\nDonc le double de 10, c'est 20.",
+      "ms": 8620,
+      "cat": "enonce"
+    },
+    "ea6e43f85c4e3688": {
+      "text": "Le double de 8, c'est 2 fois 8 : 8 + 8 = 16. Donc le double de 8, c'est 16.",
+      "spoken": "Le double de 8, c'est 2 fois 8.\n8 plusse 8 égale 16.\nDonc le double de 8, c'est 16.",
+      "ms": 8860,
+      "cat": "enonce"
+    },
+    "0760bb3cfa7baa9f": {
+      "text": "Le double de 7, c'est 2 fois 7 : 7 + 7 = 14. Donc le double de 7, c'est 14.",
+      "spoken": "Le double de 7, c'est 2 fois 7.\n7 plusse 7 égale 14.\nDonc le double de 7, c'est 14.",
+      "ms": 9500,
+      "cat": "enonce"
+    },
+    "368ecee81c6538b5": {
+      "text": "Le double de 20, c'est 2 fois 20 : 20 + 20 = 40. Donc le double de 20, c'est 40.",
+      "spoken": "Le double de 20, c'est 2 fois 20.\n20 plusse 20 égale 40.\nDonc le double de 20, c'est 40.",
+      "ms": 8380,
+      "cat": "enonce"
+    },
+    "11d35667f3328859": {
+      "text": "Le double de 50, c'est 2 fois 50 : 50 + 50 = 100. Donc le double de 50, c'est 100.",
+      "spoken": "Le double de 50, c'est 2 fois 50.\n50 plusse 50 égale 100.\nDonc le double de 50, c'est 100.",
+      "ms": 9980,
+      "cat": "enonce"
+    },
+    "a6953004214b43f6": {
+      "text": "Le double de 30, c'est 2 fois 30 : 30 + 30 = 60. Donc le double de 30, c'est 60.",
+      "spoken": "Le double de 30, c'est 2 fois 30.\n30 plusse 30 égale 60.\nDonc le double de 30, c'est 60.",
+      "ms": 9420,
+      "cat": "enonce"
+    },
+    "8ab16f9d3fb44b7f": {
+      "text": "Le double de 100, c'est 2 fois 100 : 100 + 100 = 200. Donc le double de 100, c'est 200.",
+      "spoken": "Le double de 100, c'est 2 fois 100.\n100 plusse 100 égale 200.\nDonc le double de 100, c'est 200.",
+      "ms": 9340,
+      "cat": "enonce"
+    },
+    "30e1eee6f0c50c7a": {
+      "text": "Le double de 60, c'est 2 fois 60 : 60 + 60 = 120. Donc le double de 60, c'est 120.",
+      "spoken": "Le double de 60, c'est 2 fois 60.\n60 plusse 60 égale 120.\nDonc le double de 60, c'est 120.",
+      "ms": 9900,
+      "cat": "enonce"
+    },
+    "03d97c2b804d8757": {
+      "text": "Le double de 40, c'est 2 fois 40 : 40 + 40 = 80. Donc le double de 40, c'est 80.",
+      "spoken": "Le double de 40, c'est 2 fois 40.\n40 plusse 40 égale 80.\nDonc le double de 40, c'est 80.",
+      "ms": 9820,
+      "cat": "enonce"
+    },
+    "2a9e87e12bc0ddc6": {
+      "text": "10/10, c'est toutes les parts : on a toute la figure. Donc 10/10 = 1.",
+      "spoken": "Dix dixièmes, c'est toutes les parts.\nOn a toute la figure.\nDonc dix dixièmes égale 1.",
+      "ms": 7820,
+      "cat": "enonce"
+    },
+    "8f0d8a159ed14b90": {
+      "text": "Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 h = 60 min.",
+      "spoken": "Il n'y a rien à calculer.\nC'est à connaître par cœur.\nDonc une heure égale 60 minutes.",
+      "ms": 7900,
+      "cat": "enonce"
+    },
+    "329db0ec4fef0256": {
+      "text": "De 12 h 20 à 12 h 45, on compte les minutes : 45 − 20 = 25. Donc il s'écoule 25 min.",
+      "spoken": "De 12 heures 20 à 12 heures 45, on compte les minutes.\n45 moins 20 égale 25.\nDonc il s'écoule 25 minutes.",
+      "ms": 10300,
+      "cat": "enonce"
+    },
+    "3fec437ba7419098": {
+      "text": "De 8 h 35 à 9 h, il faut 25 min pour finir l'heure, car 35 + 25 = 60. Donc il s'écoule 25 min.",
+      "spoken": "De 8 heures 35 à 9 heures, il faut 25 minutes pour finir l'heure, car 35 plusse 25 égale 60.\nDonc il s'écoule 25 minutes.",
+      "ms": 10950,
+      "cat": "enonce"
+    },
+    "ada14d838df6adb5": {
+      "text": "Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 cm = 10 mm.",
+      "spoken": "Il n'y a rien à calculer.\nC'est à connaître par cœur.\nDonc 1 centimètre égale 10 millimètres.",
+      "ms": 7740,
+      "cat": "enonce"
+    },
+    "9161ef577c840cd1": {
+      "text": "Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 m = 100 cm.",
+      "spoken": "Il n'y a rien à calculer.\nC'est à connaître par cœur.\nDonc 1 mètre égale 100 centimètres.",
+      "ms": 7580,
+      "cat": "enonce"
+    },
+    "5d3be8584c4ee165": {
+      "text": "Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 kg = 1000 g.",
+      "spoken": "Il n'y a rien à calculer.\nC'est à connaître par cœur.\nDonc 1 kilo égale mille grammes.",
+      "ms": 7340,
+      "cat": "enonce"
+    },
+    "23368e2635422094": {
+      "text": "Il n'y a rien à calculer : c'est à connaître par cœur. Donc 1 L = 100 cL.",
+      "spoken": "Il n'y a rien à calculer.\nC'est à connaître par cœur.\nDonc 1 litre égale 100 centilitres.",
+      "ms": 7740,
+      "cat": "enonce"
+    },
+    "ad1f1d499d382bc0": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 250, c'est 2 centaines, 5 dizaines et 0 unité.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 250, c'est 2 centaines, 5 dizaines et 0 unité.",
+      "ms": 12940,
+      "cat": "enonce"
+    },
+    "2120c9463e5f88e6": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 406, c'est 4 centaines, 0 dizaine et 6 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 406, c'est 4 centaines, 0 dizaine et 6 unités.",
+      "ms": 12540,
+      "cat": "enonce"
+    },
+    "ec3917942d602863": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 464, c'est 4 centaines, 6 dizaines et 4 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 464, c'est 4 centaines, 6 dizaines et 4 unités.",
+      "ms": 13260,
+      "cat": "enonce"
+    },
+    "ff2b0bf71c9f8367": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 849, c'est 8 centaines, 4 dizaines et 9 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 849, c'est 8 centaines, 4 dizaines et 9 unités.",
+      "ms": 13180,
+      "cat": "enonce"
+    },
+    "f6974357efd0454e": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 854, c'est 8 centaines, 5 dizaines et 4 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 854, c'est 8 centaines, 5 dizaines et 4 unités.",
+      "ms": 12140,
+      "cat": "enonce"
+    },
+    "6e3d80b846fced49": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 565, c'est 5 centaines, 6 dizaines et 5 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 565, c'est 5 centaines, 6 dizaines et 5 unités.",
+      "ms": 12860,
+      "cat": "enonce"
+    },
+    "b694b2bf0e475ab5": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 292, c'est 2 centaines, 9 dizaines et 2 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 292, c'est 2 centaines, 9 dizaines et 2 unités.",
+      "ms": 12860,
+      "cat": "enonce"
+    },
+    "1856742a73c648a8": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 973, c'est 9 centaines, 7 dizaines et 3 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 973, c'est 9 centaines, 7 dizaines et 3 unités.",
+      "ms": 12620,
+      "cat": "enonce"
+    },
+    "1d31ee2eb78f1131": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 263, c'est 2 centaines, 6 dizaines et 3 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 263, c'est 2 centaines, 6 dizaines et 3 unités.",
+      "ms": 12380,
+      "cat": "enonce"
+    },
+    "c852f76a2d2911c6": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 803, c'est 8 centaines, 0 dizaine et 3 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 803, c'est 8 centaines, 0 dizaine et 3 unités.",
+      "ms": 13100,
+      "cat": "enonce"
+    },
+    "1e8b1c4b2af794be": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 842, c'est 8 centaines, 4 dizaines et 2 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 842, c'est 8 centaines, 4 dizaines et 2 unités.",
+      "ms": 12300,
+      "cat": "enonce"
+    },
+    "adddd7b8ab0dcfb3": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 958, c'est 9 centaines, 5 dizaines et 8 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 958, c'est 9 centaines, 5 dizaines et 8 unités.",
+      "ms": 12940,
+      "cat": "enonce"
+    },
+    "ec196ff1dee13188": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 620, c'est 6 centaines, 2 dizaines et 0 unité.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 620, c'est 6 centaines, 2 dizaines et 0 unité.",
+      "ms": 12220,
+      "cat": "enonce"
+    },
+    "2d083f7f6c3b15fa": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 727, c'est 7 centaines, 2 dizaines et 7 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 727, c'est 7 centaines, 2 dizaines et 7 unités.",
+      "ms": 12140,
+      "cat": "enonce"
+    },
+    "2384618a9f48584f": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 635, c'est 6 centaines, 3 dizaines et 5 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 635, c'est 6 centaines, 3 dizaines et 5 unités.",
+      "ms": 12300,
+      "cat": "enonce"
+    },
+    "4e765082f8a17d32": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les centaines, les dizaines et les unités. Donc 868, c'est 8 centaines, 6 dizaines et 8 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les centaines, les dizaines et les unités.\nDonc 868, c'est 8 centaines, 6 dizaines et 8 unités.",
+      "ms": 12700,
+      "cat": "enonce"
+    },
+    "e8ed03674af55a4e": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 1800, c'est 1 millier, 8 centaines, 0 dizaine et 0 unité.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc mille huit cents, c'est 1 millier, 8 centaines, 0 dizaine et 0 unité.",
+      "ms": 13900,
+      "cat": "enonce"
+    },
+    "af2d9a58a8a35e82": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 7613, c'est 7 milliers, 6 centaines, 1 dizaine et 3 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc sept mille six cent treize, c'est 7 milliers, 6 centaines, une dizaine et 3 unités.",
+      "ms": 14220,
+      "cat": "enonce"
+    },
+    "0479b8c9f618c4d9": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 4688, c'est 4 milliers, 6 centaines, 8 dizaines et 8 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc quatre mille six cent quatre-vingt-huit, c'est 4 milliers, 6 centaines, 8 dizaines et 8 unités.",
+      "ms": 15420,
+      "cat": "enonce"
+    },
+    "3f01a741b5e00f9b": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 7645, c'est 7 milliers, 6 centaines, 4 dizaines et 5 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc sept mille six cent quarante-cinq, c'est 7 milliers, 6 centaines, 4 dizaines et 5 unités.",
+      "ms": 14940,
+      "cat": "enonce"
+    },
+    "be06b9efa97abb93": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 5427, c'est 5 milliers, 4 centaines, 2 dizaines et 7 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc cinq mille quatre cent vingt-sept, c'est 5 milliers, 4 centaines, 2 dizaines et 7 unités.",
+      "ms": 14780,
+      "cat": "enonce"
+    },
+    "27d95409bd223cca": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 9953, c'est 9 milliers, 9 centaines, 5 dizaines et 3 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc neuf mille neuf cent cinquante-trois, c'est 9 milliers, 9 centaines, 5 dizaines et 3 unités.",
+      "ms": 15340,
+      "cat": "enonce"
+    },
+    "1d6972f26e3f2455": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 4501, c'est 4 milliers, 5 centaines, 0 dizaine et 1 unité.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc quatre mille cinq cent un, c'est 4 milliers, 5 centaines, 0 dizaine et une unité.",
+      "ms": 14300,
+      "cat": "enonce"
+    },
+    "d361c45b79d399b2": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 3635, c'est 3 milliers, 6 centaines, 3 dizaines et 5 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc trois mille six cent trente-cinq, c'est 3 milliers, 6 centaines, 3 dizaines et 5 unités.",
+      "ms": 14860,
+      "cat": "enonce"
+    },
+    "8da575e2f923e2da": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 2665, c'est 2 milliers, 6 centaines, 6 dizaines et 5 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc deux mille six cent soixante-cinq, c'est 2 milliers, 6 centaines, 6 dizaines et 5 unités.",
+      "ms": 15100,
+      "cat": "enonce"
+    },
+    "feba9bf8ae273c54": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 5550, c'est 5 milliers, 5 centaines, 5 dizaines et 0 unité.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc cinq mille cinq cent cinquante, c'est 5 milliers, 5 centaines, 5 dizaines et 0 unité.",
+      "ms": 14620,
+      "cat": "enonce"
+    },
+    "1920bca58a40e214": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 3404, c'est 3 milliers, 4 centaines, 0 dizaine et 4 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc trois mille quatre cent quatre, c'est 3 milliers, 4 centaines, 0 dizaine et 4 unités.",
+      "ms": 14860,
+      "cat": "enonce"
+    },
+    "d80610bf521ef82d": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 6967, c'est 6 milliers, 9 centaines, 6 dizaines et 7 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc six mille neuf cent soixante-sept, c'est 6 milliers, 9 centaines, 6 dizaines et 7 unités.",
+      "ms": 13980,
+      "cat": "enonce"
+    },
+    "e6c6fe1168ee7ce3": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 1186, c'est 1 millier, 1 centaine, 8 dizaines et 6 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc mille cent quatre-vingt-six, c'est 1 millier, une centaine, 8 dizaines et 6 unités.",
+      "ms": 14220,
+      "cat": "enonce"
+    },
+    "829aa64b0280297c": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 6915, c'est 6 milliers, 9 centaines, 1 dizaine et 5 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc six mille neuf cent quinze, c'est 6 milliers, 9 centaines, une dizaine et 5 unités.",
+      "ms": 14540,
+      "cat": "enonce"
+    },
+    "478805e68701ffc8": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 3557, c'est 3 milliers, 5 centaines, 5 dizaines et 7 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc trois mille cinq cent cinquante-sept, c'est 3 milliers, 5 centaines, 5 dizaines et 7 unités.",
+      "ms": 14940,
+      "cat": "enonce"
+    },
+    "b78409750dbec12a": {
+      "text": "Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 3268, c'est 3 milliers, 2 centaines, 6 dizaines et 8 unités.",
+      "spoken": "Chaque chiffre a sa place.\nDe gauche à droite, les milliers, les centaines, les dizaines et les unités.\nDonc trois mille deux cent soixante-huit, c'est 3 milliers, 2 centaines, 6 dizaines et 8 unités.",
+      "ms": 14620,
+      "cat": "enonce"
+    },
+    "a7ff4dfa49988518": {
+      "text": "Dans 5531, le chiffre des unités est 1. Donc sa valeur est 1.",
+      "spoken": "Dans cinq mille cinq cent trente et un, le chiffre des unités est 1.\nDonc sa valeur est 1.",
+      "ms": 6550,
+      "cat": "enonce"
+    },
+    "cc3fdb36b90c855d": {
+      "text": "Dans 3722, le chiffre des dizaines est 2 : 2 dizaines, c'est 20. Donc sa valeur est 20.",
+      "spoken": "Dans trois mille sept cent vingt-deux, le chiffre des dizaines est 2.\n2 dizaines, c'est 20.\nDonc sa valeur est 20.",
+      "ms": 8860,
+      "cat": "enonce"
+    },
+    "cd5047d36e7299b0": {
+      "text": "Dans 9298, le chiffre des unités est 8. Donc sa valeur est 8.",
+      "spoken": "Dans neuf mille deux cent quatre-vingt-dix-huit, le chiffre des unités est 8.\nDonc sa valeur est 8.",
+      "ms": 7270,
+      "cat": "enonce"
+    },
+    "1f30d417770a56cd": {
+      "text": "Dans 1785, le chiffre des unités est 5. Donc sa valeur est 5.",
+      "spoken": "Dans mille sept cent quatre-vingt-cinq, le chiffre des unités est 5.\nDonc sa valeur est 5.",
+      "ms": 6870,
+      "cat": "enonce"
+    },
+    "52c0bfa61cdcd361": {
+      "text": "Dans 7405, le chiffre des dizaines est 0. Donc sa valeur est 0.",
+      "spoken": "Dans sept mille quatre cent cinq, le chiffre des dizaines est 0.\nDonc sa valeur est 0.",
+      "ms": 6230,
+      "cat": "enonce"
+    },
+    "b182f5cd3eb0533a": {
+      "text": "Dans 6624, le chiffre des unités est 4. Donc sa valeur est 4.",
+      "spoken": "Dans six mille six cent vingt-quatre, le chiffre des unités est 4.\nDonc sa valeur est 4.",
+      "ms": 6870,
+      "cat": "enonce"
+    },
+    "b384f63d9e491378": {
+      "text": "Dans 7402, le chiffre des centaines est 4 : 4 centaines, c'est 400. Donc sa valeur est 400.",
+      "spoken": "Dans sept mille quatre cent deux, le chiffre des centaines est 4.\n4 centaines, c'est 400.\nDonc sa valeur est 400.",
+      "ms": 10460,
+      "cat": "enonce"
+    },
+    "431578f932e8c821": {
+      "text": "Dans 5742, le chiffre des milliers est 5 : 5 milliers, c'est 5000. Donc sa valeur est 5000.",
+      "spoken": "Dans cinq mille sept cent quarante-deux, le chiffre des milliers est 5.\n5 milliers, c'est cinq mille.\nDonc sa valeur est cinq mille.",
+      "ms": 10140,
+      "cat": "enonce"
+    },
+    "9ed033066aeca761": {
+      "text": "Dans 8305, le chiffre des centaines est 3 : 3 centaines, c'est 300. Donc sa valeur est 300.",
+      "spoken": "Dans huit mille trois cent cinq, le chiffre des centaines est 3.\n3 centaines, c'est 300.\nDonc sa valeur est 300.",
+      "ms": 9100,
+      "cat": "enonce"
+    },
+    "123163c2e7275e1f": {
+      "text": "Dans 2417, le chiffre des unités est 7. Donc sa valeur est 7.",
+      "spoken": "Dans deux mille quatre cent dix-sept, le chiffre des unités est 7.\nDonc sa valeur est 7.",
+      "ms": 6230,
+      "cat": "enonce"
+    },
+    "9a1eb88effd45fa8": {
+      "text": "Dans 6150, le chiffre des unités est 0. Donc sa valeur est 0.",
+      "spoken": "Dans six mille cent cinquante, le chiffre des unités est 0.\nDonc sa valeur est 0.",
+      "ms": 6710,
+      "cat": "enonce"
+    },
+    "4622d29771e9d44b": {
+      "text": "Dans 3056, le chiffre des dizaines est 5 : 5 dizaines, c'est 50. Donc sa valeur est 50.",
+      "spoken": "Dans trois mille cinquante-six, le chiffre des dizaines est 5.\n5 dizaines, c'est 50.\nDonc sa valeur est 50.",
+      "ms": 9420,
+      "cat": "enonce"
+    },
+    "7cedd7fa87c4900c": {
+      "text": "Dans 9180, le chiffre des unités est 0. Donc sa valeur est 0.",
+      "spoken": "Dans neuf mille cent quatre-vingts, le chiffre des unités est 0.\nDonc sa valeur est 0.",
+      "ms": 6390,
+      "cat": "enonce"
+    },
+    "3c39a20a3b1799b4": {
+      "text": "Dans 5559, le chiffre des unités est 9. Donc sa valeur est 9.",
+      "spoken": "Dans cinq mille cinq cent cinquante-neuf, le chiffre des unités est 9.\nDonc sa valeur est 9.",
+      "ms": 6950,
+      "cat": "enonce"
+    },
+    "780eed2d126176a4": {
+      "text": "Dans 4049, le chiffre des unités est 9. Donc sa valeur est 9.",
+      "spoken": "Dans quatre mille quarante-neuf, le chiffre des unités est 9.\nDonc sa valeur est 9.",
+      "ms": 6070,
+      "cat": "enonce"
+    },
+    "569c6ecd69bd651a": {
+      "text": "Dans 7146, le chiffre des centaines est 1 : 1 centaine, c'est 100. Donc sa valeur est 100.",
+      "spoken": "Dans sept mille cent quarante-six, le chiffre des centaines est 1.\nUne centaine, c'est 100.\nDonc sa valeur est 100.",
+      "ms": 9660,
+      "cat": "enonce"
+    },
+    "ff75b8a0ab60332b": {
+      "text": "On change 6905 € en billets de 10 €. 6 milliers, c'est 600 billets. 9 centaines, c'est 90 billets. 600 + 90 = 690. Il reste 5 € : pas assez pour un billet de plus. Donc dans 6905, il y a 690 dizaines.",
+      "spoken": "On change six mille neuf cent cinq euros en billets de 10 euros.\n6 milliers, c'est 600 billets.\n9 centaines, c'est 90 billets.\n600 plusse 90 égale 690.\nIl reste 5 euros.\nPas assez pour un billet de plus.\nDonc dans six mille neuf cent cinq, il y a 690 dizaines.",
+      "ms": 26260,
+      "cat": "enonce"
+    },
+    "01c2890ad7ebf016": {
+      "text": "On change 9022 € en billets de 10 €. 9 milliers, c'est 900 billets. 2 dizaines, c'est 2 billets. 900 + 2 = 902. Il reste 2 € : pas assez pour un billet de plus. Donc dans 9022, il y a 902 dizaines.",
+      "spoken": "On change neuf mille vingt-deux euros en billets de 10 euros.\n9 milliers, c'est 900 billets.\n2 dizaines, c'est 2 billets.\n900 plusse 2 égale 902.\nIl reste 2 euros.\nPas assez pour un billet de plus.\nDonc dans neuf mille vingt-deux, il y a 902 dizaines.",
+      "ms": 24820,
+      "cat": "enonce"
+    },
+    "e539f2bb2ea10e8d": {
+      "text": "On change 1307 € en billets de 10 €. 1 millier, c'est 100 billets. 3 centaines, c'est 30 billets. 100 + 30 = 130. Il reste 7 € : pas assez pour un billet de plus. Donc dans 1307, il y a 130 dizaines.",
+      "spoken": "On change mille trois cent sept euros en billets de 10 euros.\n1 millier, c'est 100 billets.\n3 centaines, c'est 30 billets.\n100 plusse 30 égale 130.\nIl reste 7 euros.\nPas assez pour un billet de plus.\nDonc dans mille trois cent sept, il y a 130 dizaines.",
+      "ms": 23460,
+      "cat": "enonce"
     }
   },
   "keys": {
@@ -56328,6 +56886,99 @@
     "txt:4325ec74916c2f40": "685e1708f01a8aa3",
     "txt:1dc1c9fe1627c24f": "1dc1c9fe1627c24f",
     "txt:7f1aae07fcdaf720": "7f1aae07fcdaf720",
-    "txt:2333571655998d40": "a9d5166ba1b1d45a"
+    "txt:2333571655998d40": "a9d5166ba1b1d45a",
+    "txt:da13334cde6918c7": "f3c844bf5c6cd009",
+    "txt:5e090ce7c258728d": "4933404e335205cf",
+    "txt:7286c820774515d3": "412bf6cab16afc4d",
+    "txt:b14b46510618efb1": "177e280655652557",
+    "txt:02bdfdb35c698213": "d21ac649cd7b5c5a",
+    "txt:18158f4c68296f5e": "4e7343f8fa3e1d42",
+    "txt:67aaa9c241a107ef": "9b4f52a3ff44b319",
+    "txt:f9e0812238dbed52": "42b83d0498a878a7",
+    "txt:f3ff3f639897badb": "16e631e862896bee",
+    "txt:b36fcbd22e3bada5": "8f648462194f2528",
+    "txt:dc1e54429b0991e8": "82ae9b0dfb49834f",
+    "txt:2bf0f68e8a13b709": "299430e3fff6cee9",
+    "txt:24304c2570be3ad7": "325fca7fe31bc715",
+    "txt:b2e1e5f105a70e47": "84d64daff2d67044",
+    "txt:0ddcc8a2219e57a2": "bc3500b894320624",
+    "txt:943a610d63c6c1c1": "55ec84ce308e8e84",
+    "txt:3a8b666e81ade813": "d6c7f9594290ca09",
+    "txt:690f3b2d6547a070": "242da631de80e7c5",
+    "txt:8b00759834933612": "de68c58209634f22",
+    "txt:70144bcd17e6c655": "0a8093c397a11ae5",
+    "txt:218c6c467f494e58": "05ee144de7ac9266",
+    "txt:25a2db92fc284cd5": "c0c91b2d5f2a8ef0",
+    "txt:5e736db1f7640f30": "a6cda325226ab858",
+    "txt:80c6f09bd82ee5ce": "17485bdf56608a84",
+    "txt:d5328f916d709737": "e4fb4df8262e344d",
+    "txt:bf9e3580e61f632d": "09b6a2bce58a4e9a",
+    "txt:12f2f1a1246a097f": "ea6e43f85c4e3688",
+    "txt:fe0d33f17e20dd2c": "0760bb3cfa7baa9f",
+    "txt:c1426bc365fa8b6b": "368ecee81c6538b5",
+    "txt:0c10d7b0ec0901e4": "11d35667f3328859",
+    "txt:f1df3dfa789eb69f": "a6953004214b43f6",
+    "txt:d5b852f6a3e2b4c7": "8ab16f9d3fb44b7f",
+    "txt:7299924c16d3e8ca": "30e1eee6f0c50c7a",
+    "txt:ef470a01bbd8b5ea": "03d97c2b804d8757",
+    "txt:b88920f01c5091f0": "2a9e87e12bc0ddc6",
+    "txt:bd0022100c75a081": "8f0d8a159ed14b90",
+    "txt:680f1294ae0449fc": "329db0ec4fef0256",
+    "txt:dd76e11fdc0399b0": "3fec437ba7419098",
+    "txt:727aca9c2a767e77": "ada14d838df6adb5",
+    "txt:27cdefd01e5b6523": "9161ef577c840cd1",
+    "txt:26aa58f1f49d8297": "5d3be8584c4ee165",
+    "txt:477d38fd7edea6ea": "23368e2635422094",
+    "txt:dc62ac43f5a911e7": "ad1f1d499d382bc0",
+    "txt:cd5b4f045bf61a6b": "2120c9463e5f88e6",
+    "txt:6cd119909e38741e": "ec3917942d602863",
+    "txt:ca407950f6bd447b": "ff2b0bf71c9f8367",
+    "txt:5d5e199744b40252": "f6974357efd0454e",
+    "txt:663cb20703c1e72b": "6e3d80b846fced49",
+    "txt:72b740929df5a344": "b694b2bf0e475ab5",
+    "txt:1222ee4b0985d1df": "1856742a73c648a8",
+    "txt:3b9f4c98a3c8653c": "1d31ee2eb78f1131",
+    "txt:741ed98ad032b0c1": "c852f76a2d2911c6",
+    "txt:a19185d809756900": "1e8b1c4b2af794be",
+    "txt:de5237cd88269044": "adddd7b8ab0dcfb3",
+    "txt:62fa6851f820440b": "ec196ff1dee13188",
+    "txt:5796aa2ccdd362d0": "2d083f7f6c3b15fa",
+    "txt:ff146514431e27bf": "2384618a9f48584f",
+    "txt:c238f6f993c1a8eb": "4e765082f8a17d32",
+    "txt:c0190418b3e6df17": "e8ed03674af55a4e",
+    "txt:143e9092b5553067": "af2d9a58a8a35e82",
+    "txt:01d8d191529b48dd": "0479b8c9f618c4d9",
+    "txt:3645f44c339e865e": "3f01a741b5e00f9b",
+    "txt:a6a2f8bd6d694131": "be06b9efa97abb93",
+    "txt:444a621a3ff83682": "27d95409bd223cca",
+    "txt:539ce6f055da375c": "1d6972f26e3f2455",
+    "txt:b7862f2b0561f5e4": "d361c45b79d399b2",
+    "txt:ca7b7b7c69366d0b": "8da575e2f923e2da",
+    "txt:963ad37279a43dfb": "feba9bf8ae273c54",
+    "txt:322f4f46bc513279": "1920bca58a40e214",
+    "txt:85f09e680afc08b3": "d80610bf521ef82d",
+    "txt:01a6103acedc38c8": "e6c6fe1168ee7ce3",
+    "txt:622d75150dceb55f": "829aa64b0280297c",
+    "txt:91bd8846af44ef33": "478805e68701ffc8",
+    "txt:4d471720b2a166bc": "b78409750dbec12a",
+    "txt:b8253bfa48075d29": "a7ff4dfa49988518",
+    "txt:7d21ad00f044bfee": "cc3fdb36b90c855d",
+    "txt:6b74905f85a8809b": "cd5047d36e7299b0",
+    "txt:af33cbfc274bcdf7": "1f30d417770a56cd",
+    "txt:a8239aa3869a98f0": "52c0bfa61cdcd361",
+    "txt:9a77a644f4f25ed1": "b182f5cd3eb0533a",
+    "txt:c3c1569183533caa": "b384f63d9e491378",
+    "txt:10e8d9568a389ca3": "431578f932e8c821",
+    "txt:6b6c1741c3ede029": "9ed033066aeca761",
+    "txt:9f5e3cf3850561db": "123163c2e7275e1f",
+    "txt:2b8fb542078a639c": "9a1eb88effd45fa8",
+    "txt:60afb58f9f890154": "4622d29771e9d44b",
+    "txt:b7cef4ffe6356186": "7cedd7fa87c4900c",
+    "txt:57d12b09dbd75273": "3c39a20a3b1799b4",
+    "txt:66d5a19b352d55bd": "780eed2d126176a4",
+    "txt:eae0b199012632a3": "569c6ecd69bd651a",
+    "txt:bf35d2dd7232ade8": "ff75b8a0ab60332b",
+    "txt:65995538dbc0f1e2": "01c2890ad7ebf016",
+    "txt:00f4748688c5c034": "e539f2bb2ea10e8d"
   }
 }
