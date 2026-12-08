@@ -28,7 +28,11 @@ import {
   eligibleThemes,
   type EligibleTheme,
 } from "../domain/calcul/defi";
-import type { ExCalcul, GeneratedExercise } from "../domain/calcul/generator";
+import { exerciceSignature, type ExCalcul, type GeneratedExercise } from "../domain/calcul/generator";
+
+// Nombre de questions recentes qu'un defi evite de reposer (petites banques :
+// une table = 10 resultats -> on garde une marge pour ne pas tourner en rond).
+const DEFI_MEMOIRE = 8;
 
 function uuid(): string {
   try {
@@ -84,6 +88,8 @@ export function DefiChrono({
   const pausedRemaining = useRef(DEFI_DUREE_S * 1000);
   const questionStart = useRef(0);
   const seedCounter = useRef(0);
+  // Dernieres questions posees pendant ce defi (anti-repetition immediate).
+  const recentes = useRef<string[]>([]);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const finishing = useRef(false);
 
@@ -118,10 +124,14 @@ export function DefiChrono({
     (eligible: EligibleTheme) => {
       seedCounter.current += 1;
       const seed = ((Date.now() ^ (seedCounter.current * 0x85ebca6b)) >>> 0) + seedCounter.current;
-      const g = buildDefiExercise(sources, eligible.competences, seed, {
-        hero: profil.surnom,
-        univers: profil.univers,
-      });
+      const g = buildDefiExercise(
+        sources,
+        eligible.competences,
+        seed,
+        { hero: profil.surnom, univers: profil.univers },
+        new Set(recentes.current)
+      );
+      if (g) recentes.current = [...recentes.current, exerciceSignature(g)].slice(-DEFI_MEMOIRE);
       setEx(g);
       setVal("");
       setFlash(null);
@@ -174,6 +184,7 @@ export function DefiChrono({
     setGoodCount(0);
     setPaused(false);
     finishing.current = false;
+    recentes.current = [];
     void createSeance(seanceId.current, profil.id).catch(() => {});
     setStage("play");
     nextExercise(t);

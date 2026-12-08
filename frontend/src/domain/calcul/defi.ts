@@ -7,9 +7,12 @@
 // seul juge (verif + score + record) : ce module ne fait que CHOISIR quoi
 // proposer et generer des enonces simples a saisie rapide.
 
-import { makeRng, pick, type Rng } from "./rng";
-import { generateExercise, type ExCalcul, type GeneratedExercise, type ProblemContext } from "./generator";
+import { hashSeed, makeRng, pick, type Rng } from "./rng";
+import { exerciceSignature, generateExercise, type ExCalcul, type GeneratedExercise, type ProblemContext } from "./generator";
 import type { Progression } from "../../lib/types";
+
+// Essais pour trouver une question de defi absente des dernieres posees.
+const DEFI_TIRAGES_DISTINCTS = 40;
 
 // Niveau de maitrise requis pour qu'une competence soit eligible au defi.
 export const DEFI_NIVEAU_MIN = 3;
@@ -96,9 +99,24 @@ export function buildDefiExercise(
   sources: ExCalcul[],
   competences: string[],
   seed: number,
-  ctx?: ProblemContext
+  ctx?: ProblemContext,
+  eviter?: ReadonlySet<string>
 ): GeneratedExercise | null {
   if (competences.length === 0) return null;
+  // Anti-repetition : le defi enchaine des questions tres rapides sur de
+  // petites banques (ex. table de 2 = 10 resultats). Sans memoire, la meme
+  // question pouvait revenir aussitot. On retire jusqu'a trouver une question
+  // absente de `eviter` (les dernieres posees) ; repli : la derniere tiree.
+  if (eviter && eviter.size > 0) {
+    let dernier: GeneratedExercise | null = null;
+    for (let k = 0; k < DEFI_TIRAGES_DISTINCTS; k++) {
+      const g = buildDefiExercise(sources, competences, k === 0 ? seed : hashSeed(seed, "defi", k), ctx);
+      if (!g) return dernier;
+      if (!eviter.has(exerciceSignature(g))) return g;
+      dernier = g;
+    }
+    return dernier;
+  }
   const rng: Rng = makeRng(seed);
   // Quelques tentatives au cas ou une competence n'aurait pas de source.
   for (let i = 0; i < 8; i++) {
