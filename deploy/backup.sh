@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # backup.sh - sauvegarde quotidienne de la base kerskol (pg_dump compresse).
-# Rotation : 14 jours. Destination : /opt/kerskol/backups.
+# Rotation des dumps SQL : 14 jours. Audio : miroir + UNE archive (refaite
+# seulement si les sons changent). Destination : /opt/kerskol/backups.
 #
 # Cron (exemple, tous les jours a 03:30) :
 #   30 3 * * * /opt/kerskol/deploy/backup.sh >> /var/log/kerskol-backup.log 2>&1
@@ -63,11 +64,49 @@ if [ "${NB_MP3:-0}" -gt 0 ]; then
   # Pas de --delete : la sauvegarde ne perd jamais un fichier meme si la source
   # est videe entre deux passages.
   rsync -a "$AUDIO_SRC/" "$AUDIO_MIRROR/"
-  AUDIO_TAR="${BACKUP_DIR}/audio-${TS}.tar.gz"
-  tar -czf "$AUDIO_TAR" -C "$AUDIO_SRC" .
-  chmod 600 "$AUDIO_TAR"
-  echo "OK : audio sauvegarde (${NB_MP3} mp3) -> miroir ${AUDIO_MIRROR} + ${AUDIO_TAR} ($(du -h "$AUDIO_TAR" | cut -f1))."
-  find "$BACKUP_DIR" -name 'audio-*.tar.gz' -type f -mtime +"$RETENTION_DAYS" -delete
+  # UNE SEULE archive audio (demande de Manu, 09/12) : refaite seulement si les
+  # sons ont change, l'ancienne supprimee seulement APRES verification de la
+  # nouvelle -> jamais zero archive saine. Les dumps SQL gardent leur rotation.
+  # Signature = chemin + taille + date de modif de chaque fichier (find GNU).
+  AUDIO_SIG="$(cd "$AUDIO_SRC" && find . -type f -printf '%P %s %T@\n' | LC_ALL=C sort | sha256sum | cut -d' ' -f1)"
+  AUDIO_SIG_FILE="${BACKUP_DIR}/audio-latest.sig"
+  # Archive actuelle = la plus recente (aucune -> chaine vide, sans faire
+  # echouer le script sous set -e / pipefail).
+  LAST_TAR="$(find "$BACKUP_DIR" -maxdepth 1 -type f -name 'audio-*.tar.gz' -printf '%T@ %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)"
+
+  # Archive saine = gzip valide ET meme nombre de mp3 que la source.
+  archive_saine() {
+    local n
+    gzip -t "$1" || return 1
+    n="$(tar -tzf "$1" | grep -c '\.mp3$' || true)"
+    [ "$n" -eq "$NB_MP3" ]
+  }
+
+  if [ -n "$LAST_TAR" ] && [ -f "$AUDIO_SIG_FILE" ] && [ "$(cat "$AUDIO_SIG_FILE")" = "$AUDIO_SIG" ] \
+     && archive_saine "$LAST_TAR"; then
+    echo "OK : audio inchange (${NB_MP3} mp3), miroir a jour, archive ${LAST_TAR} conservee."
+  else
+    AUDIO_TAR="${BACKUP_DIR}/audio-${TS}.tar.gz"
+    AUDIO_TMP="${BACKUP_DIR}/.audio-${TS}.tar.gz.tmp"
+    # Interruption (coupure, kill) : pas de fichier temporaire orphelin.
+    trap 'rm -f -- "$AUDIO_TMP"' EXIT
+    # umask 077 : l'archive naît en 600 (pas de fenetre lisible par d'autres).
+    if ( umask 077 && tar -czf "$AUDIO_TMP" -C "$AUDIO_SRC" . ) && archive_saine "$AUDIO_TMP"; then
+      mv -- "$AUDIO_TMP" "$AUDIO_TAR"
+      chmod 600 "$AUDIO_TAR"
+      echo "$AUDIO_SIG" > "$AUDIO_SIG_FILE"
+      echo "OK : audio sauvegarde (${NB_MP3} mp3) -> miroir ${AUDIO_MIRROR} + ${AUDIO_TAR} ($(du -h "$AUDIO_TAR" | cut -f1))."
+      # Nouvelle archive verifiee : on supprime les AUTRES, nommement.
+      find "$BACKUP_DIR" -maxdepth 1 -type f -name 'audio-*.tar.gz' ! -path "$AUDIO_TAR" -print0 \
+        | while IFS= read -r -d '' old; do
+            rm -f -- "$old" && echo "Ancienne archive audio supprimee : ${old}"
+          done
+    else
+      rm -f -- "$AUDIO_TMP"
+      echo "ERREUR : archive audio ratee ou non verifiee, archive(s) precedente(s) conservee(s)." >&2
+      exit 1
+    fi
+  fi
 else
   # Source vide/absente : surtout NE PAS ecraser une sauvegarde saine existante.
   echo "ATTENTION : ${AUDIO_SRC} vide ou absent (${NB_MP3:-0} mp3). Sauvegarde audio ignoree (miroir precedent conserve intact)." >&2
