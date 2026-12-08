@@ -16,6 +16,7 @@ import { exerciceSignature, generateExercise, type ExCalcul, type GeneratedExerc
 import { classPlan, classUnlocks } from "./classes";
 import { hashSeed, makeRng, pick, type Rng } from "./rng";
 import { alterner, exerciceMatiere, exerciceType } from "./variete";
+import { cleQuestion } from "./memoireQuestions";
 
 // Cle d'alternance d'un item de seance : type (competence exacte) + matiere
 // (1er segment du code) + niveau (departage « debut facile »).
@@ -49,6 +50,9 @@ export interface ComposeInput {
   ctx?: ProblemContext; // personnalisation des enonces (mascotte/univers)
   matieres?: string[]; // matieres actives du profil (ex. ['MA','FR']) ; si absent, toutes
   domaines?: string[]; // sous-matieres actives (domaines de competences) ; si absent, toutes
+  // Questions vues recemment (memoireQuestions : cle -> instant de la derniere
+  // vue). Absent = comportement historique (aucune memoire inter-seances).
+  questionsAEviter?: ReadonlyMap<string, number>;
 }
 
 function progMap(progress: ProgressionDetail[]): Record<string, ProgressionDetail> {
@@ -89,7 +93,8 @@ function composeFirstSession(
   count: number,
   seed: number,
   rng: Rng,
-  ctx?: ProblemContext
+  ctx?: ProblemContext,
+  eviter?: ReadonlyMap<string, number>
 ): PlannedItem[] {
   const plan = classPlan(classe);
   const exists = (code: string) =>
@@ -119,7 +124,7 @@ function composeFirstSession(
   // Alternance dure : jamais deux exercices du meme type (ni de la meme matiere
   // quand evitable) d'affilee, meme en 1re seance (coeur de classe souvent
   // mono-matiere -> au moins pas deux fois la meme competence).
-  return alterner(materialize(specs, sources, seed, rng, ctx), varieteKey);
+  return alterner(materialize(specs, sources, seed, rng, ctx, eviter), varieteKey);
 }
 
 export function composeSession(input: ComposeInput): PlannedItem[] {
@@ -184,7 +189,7 @@ export function composeSession(input: ComposeInput): PlannedItem[] {
   // (classe precedente, niveau eleve) en amorce, puis le coeur de la classe.
   const isFirstSession = input.progress.length === 0;
   if (isFirstSession) {
-    return composeFirstSession(classe, active, sources, count, seed, rng, input.ctx);
+    return composeFirstSession(classe, active, sources, count, seed, rng, input.ctx, input.questionsAEviter);
   }
 
   // --- Classement des competences debloquees ------------------------------
@@ -248,9 +253,52 @@ export function composeSession(input: ComposeInput): PlannedItem[] {
   for (const c of lacunes) catByCode[c] = "lacune";
   for (const c of consolidation) catByCode[c] = "revision";
 
+  // --- Anti-repetition entre seances (Iris, 08/12) --------------------------
+  // Avant : dans chaque reservoir, la PREMIERE competence (ordre fixe du
+  // referentiel) etait toujours retenue pour sa matiere -> la meme competence
+  // revenait a CHAQUE seance (ex. 5 seances de suite le meme jour). Avec des
+  // banques de 2 questions par niveau (EMC / QM), l'enfant revoyait exactement
+  // les memes questions. Desormais, a besoin egal (meme reservoir) :
+  //   1. on prefere une competence qui a encore une question NON vue
+  //      recemment a son niveau (memoire locale, si fournie) ;
+  //   2. puis celle travaillee il y a le plus longtemps (derniere_reponse,
+  //      deja servie par le serveur) : rotation equitable ;
+  //   3. puis l'ordre du referentiel (stable, deterministe).
+  const eviter = input.questionsAEviter;
+  const neufCache = new Map<string, boolean>();
+  const aDuNeuf = (code: string): boolean => {
+    if (!eviter || eviter.size === 0) return true;
+    const memo = neufCache.get(code);
+    if (memo !== undefined) return memo;
+    const p = byCode[code];
+    const niveau = clampNiveau(p ? p.niveau : 1);
+    const src = findSource(sources, code, niveau);
+    let neuf = true;
+    if (src) {
+      neuf = false;
+      const eff: ExCalcul = { ...src, niveau };
+      for (let i = 0; i < SONDES_FRAICHEUR && !neuf; i++) {
+        const ex = generateExercise(eff, hashSeed(seed, "sonde", code, i), { ctx: input.ctx });
+        neuf = !eviter.has(cleQuestion(exerciceSignature(ex)));
+      }
+    }
+    neufCache.set(code, neuf);
+    return neuf;
+  };
+  const derniereFois = (code: string): number => {
+    const d = byCode[code]?.derniere_reponse;
+    const t = d ? Date.parse(d) : NaN;
+    return Number.isNaN(t) ? -Infinity : t;
+  };
+  const prioriser = (pool: string[]): string[] =>
+    pool
+      .map((c, i) => ({ c, i, f: aDuNeuf(c) ? 0 : 1, d: derniereFois(c) }))
+      .sort((a, b) => a.f - b.f || a.d - b.d || a.i - b.i)
+      .map((x) => x.c);
+
   // Reservoirs ~1/3 chacun, parcourus en round-robin : favorise les lacunes SANS
   // s'y focaliser (decouvertes et consolidation a parts egales).
-  const reservoirs: string[][] = [lacunes, decouverte, consolidation];
+  const reservoirs: string[][] = [lacunes, decouverte, consolidation].map(prioriser);
 
   // Matieres actives ayant au moins un candidat (competence debloquee).
   const poolAll = [...lacunes, ...decouverte, ...consolidation];
@@ -307,7 +355,10 @@ export function composeSession(input: ComposeInput): PlannedItem[] {
       if (chosen.length >= nbBlocks) break;
       const fresh = pool.filter((c) => peut(c));
       if (fresh.length > 0) {
-        prendre(pick(rng, fresh));
+        // Prefere une competence qui a encore des questions non vues (sans
+        // memoire, `neufs` === `fresh` : tirage historique inchange).
+        const neufs = fresh.filter(aDuNeuf);
+        prendre(pick(rng, neufs.length > 0 ? neufs : fresh));
         encore = true;
       }
     }
@@ -328,7 +379,7 @@ export function composeSession(input: ComposeInput): PlannedItem[] {
   // Alternance dure appliquee APRES la composition (ordre facile->difficile en
   // entree, l'alternance la respecte a contraintes egales) : aucune repetition
   // de type d'affilee, aucune de matiere quand une autre matiere active reste.
-  return alterner(materialize(specs, sources, seed, rng, input.ctx), varieteKey);
+  return alterner(materialize(specs, sources, seed, rng, input.ctx, eviter), varieteKey);
 }
 
 function clampNiveau(n: number): number {
@@ -405,15 +456,23 @@ function buildBlocks(
 // Nombre de tirages tentes pour produire un enonce DISTINCT dans la seance avant
 // d'abandonner cet item (banque de la competence epuisee a ce niveau).
 const MAX_TIRAGES_DISTINCTS = 12;
+// Avec une memoire inter-seances, plus d'essais pour trouver une question non
+// vue recemment dans une banque deja bien entamee.
+const MAX_TIRAGES_AVEC_MEMOIRE = 24;
+// Sondes pour savoir si une competence a encore une question non vue.
+const SONDES_FRAICHEUR = 12;
 
 function materialize(
   specs: BlockSpec[],
   sources: ExCalcul[],
   seed: number,
   rng: Rng,
-  ctx?: ProblemContext
+  ctx?: ProblemContext,
+  eviter?: ReadonlyMap<string, number>
 ): PlannedItem[] {
   const items: PlannedItem[] = [];
+  const avecMemoire = Boolean(eviter && eviter.size > 0);
+  const essais = avecMemoire ? MAX_TIRAGES_AVEC_MEMOIRE : MAX_TIRAGES_DISTINCTS;
   // Signatures deja presentes dans la seance : garantit qu'une meme question
   // (meme enonce ou meme item de banque) n'apparait jamais deux fois, A
   // L'INTERIEUR d'un bloc comme ENTRE deux competences. Cause historique du bug :
@@ -431,17 +490,32 @@ function materialize(
       // reconsommer le flux.
       const sel = Math.floor(rng() * 1e9);
       let chosen: GeneratedExercise | null = null;
-      for (let attempt = 0; attempt < MAX_TIRAGES_DISTINCTS; attempt++) {
+      // Repli si la banque est epuisee cote memoire : la question vue il y a le
+      // plus longtemps (jamais une question deja posee DANS cette seance).
+      let repli: GeneratedExercise | null = null;
+      let repliT = Infinity;
+      for (let attempt = 0; attempt < essais; attempt++) {
         const s =
           attempt === 0
             ? hashSeed(seed, spec.competence, spec.niveau, idx, sel)
             : hashSeed(seed, spec.competence, spec.niveau, idx, sel, "dedup", attempt);
         const cand = generateExercise(eff, s, { ctx });
-        if (!seen.has(exerciceSignature(cand))) {
+        const sig = exerciceSignature(cand);
+        if (seen.has(sig)) continue;
+        const vueLe = avecMemoire ? eviter!.get(cleQuestion(sig)) : undefined;
+        if (vueLe === undefined) {
           chosen = cand;
           break;
         }
+        if (vueLe < repliT) {
+          repli = cand;
+          repliT = vueLe;
+        }
       }
+      // Banque epuisee : on accepte de reprendre une question deja vue pour le
+      // 1er item du bloc (la notion reste travaillee), mais pas pour le 2e (la
+      // seance est un peu plus courte plutot que de repeter deux questions).
+      if (!chosen && (k === 0 || !avecMemoire)) chosen = repli;
       idx++;
       // Impossible de produire un enonce distinct (banque epuisee) : on saute cet
       // item plutot que de repeter la question. La seance est alors un peu plus
