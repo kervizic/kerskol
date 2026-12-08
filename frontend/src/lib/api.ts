@@ -403,6 +403,31 @@ export async function getReferentiel(): Promise<Referentiel> {
   };
 }
 
+// Village dessine : competences des matieres absentes du referentiel (FR, ST,
+// HIST, GEO), en LECTURE seule et sans les exercices (requete legere). Sert a
+// calculer la maitrise d'une matiere (etape du batiment).
+export async function getCompetencesVillage(): Promise<Competence[]> {
+  if (isDemo()) return [];
+  const { data, error } = await supabase()
+    .from("competences")
+    .select("code, matiere, domaine, libelle, ordre, nb_niveaux, actif, classe_min, classe_max")
+    .in("matiere", ["FR", "ST", "HIST", "GEO"]);
+  if (error) throw error;
+  return (data ?? []) as Competence[];
+}
+
+// Village dessine : nombre de parties jouees (tous jeux de la Maison des jeux),
+// compte seul (aucune ligne rapatriee).
+export async function compterPartiesJeux(profilId: string): Promise<number> {
+  if (isDemo()) return DEMO_PARTIES.length;
+  const { count, error } = await supabase()
+    .from("jeu_parties")
+    .select("profil_id", { count: "exact", head: true })
+    .eq("profil_id", profilId);
+  if (error) throw error;
+  return count ?? 0;
+}
+
 export async function getProgression(profilId: string): Promise<Progression[]> {
   if (isDemo()) return demoProgression(profilId);
   const { data, error } = await supabase()
