@@ -61,6 +61,8 @@ import type { DicteeTexte, DicteeReponse, DicteeResultat } from "../domain/franc
 import type { ContexteDictee } from "../domain/francais/selection-dictee";
 import { enqueueReponse, flushReponses } from "../lib/reponseQueue";
 import { composeSession } from "../domain/calcul/composer";
+import { QuestionsVues } from "../domain/calcul/memoireQuestions";
+import { exerciceSignature } from "../domain/calcul/generator";
 import type {
   GeneratedExercise,
   SupportData,
@@ -1389,6 +1391,8 @@ export function Session({
           ctx,
           matieres: profil.matieres_actives,
           domaines: domainesEffectifs,
+          // Anti-repetition entre seances (memoire locale de l'appareil).
+          questionsAEviter: new QuestionsVues(profil.id).aEviter(),
         });
         placement.current = {};
         for (const p of progress_) placement.current[p.competence] = p.placement_termine;
@@ -1845,6 +1849,10 @@ export function Session({
   const advance = useCallback(
     (correct: boolean, correctionRead: boolean) => {
       if (!engine) return;
+      // Memorise la question posee (empreinte seulement) : une question reussie
+      // ne reviendra pas avant longtemps, une ratee pourra revenir plus tard.
+      const posee = currentSlot(engine)?.exercise;
+      if (posee) new QuestionsVues(profil.id).noter(exerciceSignature(posee), correct);
       const { state } = answerCurrent(engine, correct, { correctionRead });
       persist(state);
       if (isFinished(state)) {
@@ -1855,7 +1863,7 @@ export function Session({
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [engine, persist]
+    [engine, persist, profil.id]
   );
 
   const finir = useCallback(
@@ -2295,6 +2303,14 @@ export function Session({
           </div>
         )}
 
+        {/* Reprise apres une erreur : une question SEMBLABLE (jamais la meme),
+            annoncee pour que l'enfant comprenne pourquoi la notion revient.
+            Texte affiche seulement (non lu par la voix). */}
+        {ex.rattrapage && phase === "answering" && (
+          <p className="kk-seance__hint">
+            <RotateCcw aria-hidden="true" /> On s'entraîne encore une fois sur cette notion.
+          </p>
+        )}
         {hint && phase === "answering" && (
           <p className="kk-seance__hint">
             <Info aria-hidden="true" /> Prends ton temps, tu peux t'aider de ta méthode.
