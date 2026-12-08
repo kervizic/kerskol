@@ -23,12 +23,93 @@ const OP_GLYPHS: Record<string, string> = {
 };
 
 // amorces verbales reconnues en tete d'enonce (texte -> cle), ordre = priorite
+// « Comment se lit le nombre » et « Écris en lettres le nombre » : clips deja
+// enregistres mais jamais branches avant le 08/12 (le lecteur ne disait que le
+// nombre).
 const AMORCES: Array<[RegExp, string]> = [
   [/^combien\s+font\b/i, "amorce:combien-font"],
   [/^combien\s+de\s+fois\b/i, "amorce:combien-de-fois"],
   [/^le\s+double\s+de\b/i, "amorce:le-double-de"],
   [/^la\s+moiti[ée]\s+de\b/i, "amorce:la-moitie-de"],
+  [/^comment\s+se\s+lit\s+le\s+nombre\b/i, "amorce:comment-se-lit"],
+  [/^[ée]cris\s+en\s+lettres\s+le\s+nombre\b/i, "amorce:ecris-en-lettres"],
 ];
+
+// MOTS ENTRE LES NOMBRES (retour d'Iris, 08/12 : « Combien de fois 5 dans 35 ? »
+// etait lu sans « dans »). Le lecteur sautait tout mot qui n'etait ni amorce, ni
+// nombre, ni operateur. Un bout de texte entre deux jetons est desormais lu S'IL
+// EST ENTIEREMENT COUVERT par des morceaux deja enregistres (liste fermee
+// ci-dessous, cles presentes dans le manifeste : verifie par les tests). Sinon il
+// reste muet, exactement comme avant (jamais de nouveau trou, jamais de bouton
+// grise en plus). `entre` : morceau lu seulement entre deux nombres.
+const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
+  { re: /^dans\b/i, cle: "frag:dans", entre: true },
+  // « = » entre une unite et la case reponse (« 17 cm = [q] mm ») : le glyphe
+  // ne touche aucun chiffre, il n'est donc pas pris comme operateur plus haut.
+  { re: /^=/, cle: "op:egale" },
+  { re: /^le\s+quart\s+de\b/i, cle: "frag:le-quart-de" },
+  { re: /^le\s+tiers\s+de\b/i, cle: "frag:le-tiers-de" },
+  { re: /^la\s+moiti[ée]\s+de\b/i, cle: "frag:la-moitie-de" },
+  { re: /^le\s+double\s+de\b/i, cle: "frag:le-double-de" },
+  { re: /^le\s+cinqui[èe]me\s+de\b/i, cle: "frag:le-cinquieme-de" },
+  { re: /^le\s+dixi[èe]me\s+de\b/i, cle: "frag:le-dixieme-de" },
+  // unites (sensibles a la casse : « L », « cL », « dL » ; jamais « l' »)
+  { re: /^mm(?![\p{L}'’])/u, cle: "frag:mm" },
+  { re: /^cm(?![\p{L}'’])/u, cle: "frag:cm" },
+  { re: /^km(?![\p{L}'’])/u, cle: "frag:km" },
+  { re: /^m(?![\p{L}'’])/u, cle: "frag:m" },
+  { re: /^kg(?![\p{L}'’])/u, cle: "frag:kg" },
+  { re: /^g(?![\p{L}'’])/u, cle: "frag:g" },
+  { re: /^cL(?![\p{L}'’])/u, cle: "frag:cl" },
+  { re: /^dL(?![\p{L}'’])/u, cle: "frag:dl" },
+  { re: /^L(?![\p{L}'’])/u, cle: "frag:l" },
+  { re: /^min(?![\p{L}'’])/u, cle: "frag:min" },
+  { re: /^h(?![\p{L}'’])/u, cle: "frag:h" },
+];
+
+/** Cles de tous les morceaux que l'assemblage d'enonce peut utiliser (tests). */
+export const CLES_MOTS_ENONCE: readonly string[] = [
+  ...AMORCES.map(([, c]) => c),
+  ...MOTS_CONNUS.map((m) => m.cle),
+];
+
+// Ponctuation, espaces et cases-reponses ([q], [r]) : sans son.
+const SANS_SON = /^(?:[\s.,;:!?()«»"“”'’…]|\[q\]|\[r\])+/u;
+
+// Cles d'un bout de texte s'il est ENTIEREMENT couvert par MOTS_CONNUS, sinon
+// null (le bout reste muet).
+function couvrirSegment(seg: string, entreDeuxNombres: boolean): string[] | null {
+  const cles: string[] = [];
+  let reste = seg;
+  for (;;) {
+    reste = reste.replace(SANS_SON, "");
+    if (!reste) return cles;
+    const mot = MOTS_CONNUS.find((m) => m.re.test(reste) && (!m.entre || entreDeuxNombres));
+    if (!mot) return null;
+    cles.push(mot.cle);
+    reste = reste.replace(mot.re, "");
+  }
+}
+
+/** Cle du morceau « virgule » des nombres decimaux (son a fabriquer). */
+export const CLE_VIRGULE = "frag:virgule";
+
+// « 4,38 » -> num:4, frag:virgule, num:38 ; « 2,02 » -> num:2, frag:virgule,
+// num:0, num:2 (chaque zero de tete est dit).
+export function decimalEnCles(texte: string): string[] {
+  const [ent, dec] = texte.split(",");
+  const cles: string[] = [];
+  const pousserNombre = (n: number) => {
+    const sous = nombreEnCles(n);
+    cles.push(...(sous.length ? sous : [`num:${n}`]));
+  };
+  pousserNombre(parseInt(ent, 10));
+  cles.push(CLE_VIRGULE);
+  const zeros = /^0*/.exec(dec)![0].length;
+  for (let i = 0; i < Math.min(zeros, dec.length); i++) cles.push("num:0");
+  if (zeros < dec.length) pousserNombre(parseInt(dec.slice(zeros), 10));
+  return cles;
+}
 
 // Decompose un entier 0..10000 en cles de clips (miroir de decomposer()).
 export function nombreEnCles(n: number): string[] {
@@ -43,23 +124,65 @@ export function nombreEnCles(n: number): string[] {
 // lecture. Les jetons non reconnus (mots, ponctuation) sont ignores : le lecteur
 // saute silencieusement toute cle absente du manifest (l'app marche sans voix).
 export function enonceEnCles(prompt: string): string[] {
-  if (!prompt) return [];
+  return analyserEnonce(prompt).cles;
+}
+
+/**
+ * Vrai si l'assemblage lit TOUS les mots de l'enonce (aucun mot saute). Faux pour
+ * les enonces rediges lus en « nombres seuls » (chantier sons, voir
+ * .livrables-phase3/retours-iris/SONS-A-FAIRE.md).
+ */
+export function enonceLuEnEntier(prompt: string): boolean {
+  return analyserEnonce(prompt).toutCouvert;
+}
+
+function analyserEnonce(prompt: string): { cles: string[]; toutCouvert: boolean } {
+  if (!prompt) return { cles: [], toutCouvert: true };
   const cles: string[] = [];
 
-  // amorce verbale eventuelle en tete
+  // amorce verbale eventuelle en tete (son texte n'est pas relu ensuite)
+  let debut = prompt.length - prompt.trimStart().length;
   for (const [re, cle] of AMORCES) {
-    if (re.test(prompt.trim())) {
+    const am = re.exec(prompt.trim());
+    if (am) {
       cles.push(cle);
+      debut += am[0].length;
       break;
     }
   }
+  // Bout de texte en attente (entre le jeton precedent et le suivant) : lu a
+  // l'arrivee du jeton suivant (ou en fin d'enonce) s'il est entierement couvert.
+  // Les mots ne sont ajoutes que si TOUT l'enonce est couvert (enonce court :
+  // « Combien de fois 5 dans 35 ? », « 17 cm = ? mm », « 12 h 30 ») ; un probleme
+  // redige garde la lecture d'avant (chantier « nombres seuls », sons a faire).
+  const sansMots: string[] = [];
+  let toutCouvert = true;
+  let dernierEstNombre = false;
+  const lireSegment = (fin: number, suivantEstNombre: boolean) => {
+    if (fin > debut) {
+      const couvert = couvrirSegment(prompt.slice(debut, fin), dernierEstNombre && suivantEstNombre);
+      if (couvert) cles.push(...couvert);
+      else toutCouvert = false;
+    }
+  };
+  const pousser = (...k: string[]) => {
+    cles.push(...k);
+    sansMots.push(...k);
+  };
+  if (cles.length) sansMots.push(cles[0]); // amorce
 
   // jetons : nombres entiers (en tolerant les separateurs de milliers que fmt()
   // insere : « 1 234 », « 12 500 » avec espace U+0020, insecable U+00A0 ou fin
   // U+202F) et glyphes d'operateur.
   // On capture la POSITION de chaque jeton pour decider si un glyphe est un vrai
   // operateur arithmetique (colle a un chiffre) ou un simple trait d'union de mot.
-  const re = /\d{1,3}(?:[\u0020\u00a0\u202f]\d{3})+|\d+|[+\-−×÷*/=]/g;
+  // Nombre DECIMAL (« 4,38 ») : lu « quatre virgule trente-huit » (zeros de tete
+  // de la partie decimale dits un par un : « 2,02 » -> deux virgule zero deux).
+  // Avant le 08/12 la virgule etait sautee (« quatre trente-huit » = un AUTRE
+  // nombre). Tant que la brique frag:virgule n'existe pas dans le manifeste, la
+  // phrase est non jouable (bouton grise, jamais un nombre faux) ; elle sera lue
+  // des que le son sera fabrique (SONS-A-FAIRE.md).
+  const re = /\d{1,3}(?:[\u0020\u00a0\u202f]\d{3})+|\d+,\d+|\d+|[+\-−×÷*/=]/g;
   const SEP = /[\u0020\u00a0\u202f]/;
   const estChiffre = (c: string | undefined) => !!c && c >= "0" && c <= "9";
   // vrai si le caractere non-espace le plus proche AVANT (dir -1) ou APRES (dir
@@ -70,9 +193,17 @@ export function enonceEnCles(prompt: string): string[] {
     return estChiffre(s[i]);
   };
   let m: RegExpExecArray | null;
+  re.lastIndex = debut;
   while ((m = re.exec(prompt)) !== null) {
     const j = m[0];
     if (/\d/.test(j)) {
+      lireSegment(m.index, true);
+      debut = re.lastIndex;
+      dernierEstNombre = true;
+      if (j.includes(",")) {
+        pousser(...decimalEnCles(j));
+        continue;
+      }
       const n = parseInt(j.replace(/[\u0020\u00a0\u202f]/g, ""), 10);
       const sousCles = nombreEnCles(n);
       // Un nombre hors catalogue (> MAX_NOMBRE) n'a pas de brique. On NE l'omet
@@ -80,7 +211,7 @@ export function enonceEnCles(prompt: string): string[] {
       // phrase entiere devienne non jouable (bouton grise) plutot que de lire
       // l'operateur sans son nombre (bug prod du 27/10 : la voix disait « moins »
       // sans les nombres sur un ancien catalogue incomplet).
-      cles.push(...(sousCles.length ? sousCles : [`num:${n}`]));
+      pousser(...(sousCles.length ? sousCles : [`num:${n}`]));
     } else {
       const op = OP_GLYPHS[j];
       if (!op) continue;
@@ -90,11 +221,15 @@ export function enonceEnCles(prompt: string): string[] {
       // (enonce EMC, conjugaison...). Bug prod du 27/10 : « Que fais-tu ? » lisait
       // « moins » a cause du trait d'union de « fais-tu ».
       if (chiffreVoisin(prompt, m.index - 1, -1) || chiffreVoisin(prompt, re.lastIndex, 1)) {
-        cles.push(op);
+        lireSegment(m.index, false);
+        debut = re.lastIndex;
+        dernierEstNombre = false;
+        pousser(op);
       }
     }
   }
-  return cles;
+  lireSegment(prompt.length, false);
+  return toutCouvert ? { cles, toutCouvert } : { cles: sansMots, toutCouvert };
 }
 
 // --- Lecture des CORRECTIONS par ASSEMBLAGE de briques --------------------
