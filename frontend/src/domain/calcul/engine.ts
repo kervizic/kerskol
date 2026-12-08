@@ -7,7 +7,9 @@
 //   * 3 erreurs sur les 5 dernieres -> on n'insiste plus (les items restants de
 //     cette competence sont retires de la seance) ;
 //   * erreur + correction lue -> un exercice SIMILAIRE (non identique) est
-//     reinsere 2 a 4 positions plus loin (rattrapage) ;
+//     reinsere 2 a 4 positions plus loin (rattrapage), au plus
+//     MAX_RATTRAPAGES_PAR_COMPETENCE fois par competence et par seance, et
+//     jamais en chaine (une reprise ratee n'en declenche pas une autre) ;
 //   * « Tu es sure de toi ? » environ 1 fois sur 6.
 
 import { exerciceSignature, generateExercise, type ExCalcul, type GeneratedExercise, type ProblemContext } from "./generator";
@@ -52,6 +54,12 @@ function reordonnerQueue(slots: Slot[], comps: Record<string, CompLive>, posRepo
 // Nombre de tirages tentes pour produire un enonce DISTINCT de ceux deja presents
 // dans la seance (reinsertion / bascule confiance / regeneration).
 const MAX_TIRAGES_DISTINCTS = 12;
+
+// Reprise apres erreur : utile pour apprendre, mais limitee. Sans plafond, une
+// notion ratee plusieurs fois revenait a chaque erreur (et une reprise ratee
+// relancait une reprise) : l'enfant avait l'impression de « toujours la meme
+// question ».
+export const MAX_RATTRAPAGES_PAR_COMPETENCE = 1;
 
 // Signatures de contenu de tous les slots (y compris deja repondus) : une meme
 // question ne doit jamais reapparaitre dans la seance.
@@ -267,7 +275,16 @@ export function answerCurrent(
   let counter = state.counter;
 
   // Reinsertion d'un exercice SIMILAIRE (non identique) apres une erreur comprise.
-  if (!correct && opts.correctionRead && !live.dropped) {
+  const rattrapagesDejaPrevus = slots.filter(
+    (sl) => sl.exercise.rattrapage && sl.exercise.competence === code
+  ).length;
+  if (
+    !correct &&
+    opts.correctionRead &&
+    !live.dropped &&
+    !s.exercise.rattrapage &&
+    rattrapagesDejaPrevus < MAX_RATTRAPAGES_PAR_COMPETENCE
+  ) {
     const rng = makeRng(hashSeed(state.seed, "reinsert", state.pos));
     const offset = 2 + Math.floor(rng() * 3); // 2..4
     const insertAt = Math.min(state.pos + offset, slots.length);
