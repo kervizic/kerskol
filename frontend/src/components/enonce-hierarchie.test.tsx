@@ -15,7 +15,7 @@ import RemiseEnOrdre from "./RemiseEnOrdre";
 import { BANQUE_EMC } from "../domain/emc";
 import { BANQUE_GRAMMAIRE } from "../domain/francais/grammaire";
 import { BANQUE_COMPREHENSION } from "../domain/francais/comprehension";
-import { CLASSE_ENONCE, CLASSE_ENONCE_PHRASE, classeEnonce } from "../lib/enonce";
+import { CLASSE_ENONCE, CLASSE_ENONCE_PHRASE, classeEnonce, classeQcm } from "../lib/enonce";
 
 const nop = vi.fn().mockResolvedValue(null);
 
@@ -58,9 +58,14 @@ describe("énoncé : classe commune dans tous les types d'exercice", () => {
 });
 
 describe("classeEnonce : un seul système calcul / phrase", () => {
-  it("expression courte -> taille calcul", () => {
+  it("égalité courte -> taille calcul", () => {
     expect(classeEnonce("La moitié de 16 = ?")).toBe(CLASSE_ENONCE);
-    expect(classeEnonce("Il manque combien à 46 pour faire 50 ?")).toBe(CLASSE_ENONCE);
+    expect(classeEnonce("7 × 3 = [q]")).toBe(CLASSE_ENONCE);
+  });
+  it("question courte en mots -> taille phrase (retour d'Iris, iPad)", () => {
+    expect(classeEnonce("Quelle heure indique l'horloge ?")).toBe(CLASSE_ENONCE_PHRASE);
+    expect(classeEnonce("Combien de fois 5 dans 35 ?")).toBe(CLASSE_ENONCE_PHRASE);
+    expect(classeEnonce("Il manque combien à 46 pour faire 50 ?")).toBe(CLASSE_ENONCE_PHRASE);
   });
   it("problème rédigé ou plusieurs phrases -> taille phrase", () => {
     expect(classeEnonce("Il y a 6 bocaux. Chaque bocal contient 5 crayons. Combien de crayons ?")).toBe(
@@ -69,6 +74,16 @@ describe("classeEnonce : un seul système calcul / phrase", () => {
     expect(classeEnonce("Lou partage 21 cailloux entre 3 amis, à parts égales. Combien chacun ?")).toBe(
       CLASSE_ENONCE_PHRASE,
     );
+  });
+});
+
+describe("classeQcm : réponses courtes sur 2 colonnes", () => {
+  it("toutes courtes -> grille courte", () => {
+    expect(classeQcm(["12 h 30", "1 h 30", "2 h", "2 h 30"])).toBe("kk-qcm kk-qcm--court");
+  });
+  it("une réponse longue -> grille normale", () => {
+    expect(classeQcm(["à un adulte de confiance", "à personne"])).toBe("kk-qcm");
+    expect(classeQcm(["7"])).toBe("kk-qcm");
   });
 });
 
@@ -81,6 +96,15 @@ describe("tokens CSS : les choix restent plus petits que l'énoncé", () => {
   };
   it("--kk-choix-fs (max) < --kk-enonce-fs (min)", () => {
     expect(clamp("--kk-choix-fs").max).toBeLessThan(clamp("--kk-enonce-fs").min);
+  });
+  it("retour d'Iris (iPad) : énoncé plafonné à 36 px, réponses jusqu'à 20 px au moins", () => {
+    expect(clamp("--kk-enonce-fs").max * 16).toBeLessThanOrEqual(36);
+    expect(clamp("--kk-choix-fs").max * 16).toBeGreaterThanOrEqual(20);
+  });
+  it("retour d'Iris (iPad) : réponses d'au moins 56 px, bordure visible, 2 colonnes en paysage", () => {
+    expect(css).toMatch(/\.kk-btn\.kk-qcm__opt \{[^}]*min-height: 56px/);
+    expect(css).toMatch(/\.kk-btn\.kk-qcm__opt \{[^}]*border: 2px solid var\(--kk-choix-bord\)/);
+    expect(css).toMatch(/@media \(orientation: landscape\) and \(min-width: 700px\) \{[^@]*\.kk-qcm \{[^}]*flex-wrap: wrap/);
   });
   it("les choix utilisent les tokens, l'énoncé phrase aussi", () => {
     expect(css).toMatch(/\.kk-qcm__opt \{[^}]*font-size: var\(--kk-choix-fs\)/);
