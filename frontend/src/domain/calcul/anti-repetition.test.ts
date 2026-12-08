@@ -68,6 +68,20 @@ describe("memoire des questions vues", () => {
     expect(m.aEviter(T0 + RETOUR_REUSSIE_JOURS * JOUR + 1).has(k("q-ok"))).toBe(false);
   });
 
+  it("delais voulus : reussie 30 jours, ratee des le lendemain", () => {
+    expect(RETOUR_REUSSIE_JOURS).toBe(30);
+    expect(RETOUR_RATEE_JOURS).toBe(1);
+  });
+
+  it("une reussie n'est pas oubliee avant la fin de son delai (purge au fil des notes)", () => {
+    const m = new QuestionsVues("p", stockage());
+    m.noter("q-ok", true, T0);
+    // Une autre note juste avant l'echeance declenche la purge des vieilles entrees.
+    const presque = T0 + (RETOUR_REUSSIE_JOURS - 1) * JOUR;
+    m.noter("autre", true, presque);
+    expect(m.aEviter(presque + 1000).has(cleQuestion("q-ok"))).toBe(true);
+  });
+
   it("la derniere reponse fait foi (ratee puis reussie -> evitee longtemps)", () => {
     const m = new QuestionsVues("p", stockage());
     m.noter("q", false, T0);
