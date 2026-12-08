@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { typoAffichage } from "../lib/typo";
-import { CLASSE_ENONCE, classeEnonce } from "../lib/enonce";
+import { CLASSE_ENONCE, classeEnonce, classeQcm } from "../lib/enonce";
 import { Check, Clock, Grid3x3, Info, Keyboard, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
 import { IconButton, IconToolbar, KkButton } from "@/components/kit";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -326,7 +326,7 @@ function QcmChoice({
   onPick: (v: number) => void;
 }) {
   return (
-    <div className="kk-qcm">
+    <div className={classeQcm(options.map((o) => o.label))}>
       {options.map((o, i) => (
         <button
           key={i}
@@ -406,7 +406,7 @@ function QcmTexte({
   onPick: (s: string) => void;
 }) {
   return (
-    <div className="kk-qcm">
+    <div className={classeQcm(options)}>
       {options.map((o, i) => (
         <button
           key={i}
@@ -2118,6 +2118,15 @@ export function Session({
       <LecteurEcranContext.Provider value={lecteurEcran}>
       <main className="kk-seance__main">
         <h1 className="sr-only">Séance d'exercices</h1>
+        {/* Reprise apres une erreur : une question SEMBLABLE (jamais la meme),
+            annoncee pour que l'enfant comprenne pourquoi la notion revient.
+            Affichee EN HAUT, pour tous les types d'exercice (calcul, grammaire,
+            Questionner le monde...). Texte affiche seulement (non lu par la voix). */}
+        {ex.rattrapage && phase === "answering" && (
+          <p className="kk-seance__hint kk-seance__hint--reprise">
+            <RotateCcw aria-hidden="true" /> On s'entraîne encore une fois sur cette notion.
+          </p>
+        )}
         {ex.saisie === "dictee" ? (
           <DicteeDetective
             key={ex.key}
@@ -2303,14 +2312,6 @@ export function Session({
           </div>
         )}
 
-        {/* Reprise apres une erreur : une question SEMBLABLE (jamais la meme),
-            annoncee pour que l'enfant comprenne pourquoi la notion revient.
-            Texte affiche seulement (non lu par la voix). */}
-        {ex.rattrapage && phase === "answering" && (
-          <p className="kk-seance__hint">
-            <RotateCcw aria-hidden="true" /> On s'entraîne encore une fois sur cette notion.
-          </p>
-        )}
         {hint && phase === "answering" && (
           <p className="kk-seance__hint">
             <Info aria-hidden="true" /> Prends ton temps, tu peux t'aider de ta méthode.
