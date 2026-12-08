@@ -16,6 +16,7 @@ import {
   casesRemplies,
   toutesPairesReliees,
   paireDuBout,
+  peutCommencer,
   cellIndex,
   type EtatJeu,
   type GrilleRelie,
@@ -93,18 +94,27 @@ export function RelieLesFruits({ grille, profil, onTermine }: Props) {
     return Number.isFinite(v) ? v : null;
   }, []);
 
+  // Etat courant lisible depuis les gestionnaires (sans les recreer a chaque trace).
+  const etatRef = useRef(etat);
+  etatRef.current = etat;
+
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
       if (gagneRef.current) return;
       const c = caseSousPointeur(e.clientX, e.clientY);
       if (c == null) return;
-      // On ne demarre que depuis un fruit.
-      if (paireDuBout(grille, c) < 0) return;
-      boardRef.current?.setPointerCapture(e.pointerId);
+      // On demarre depuis un fruit, ou on REPREND un tuyau depuis son bout (ou
+      // une de ses cases) apres avoir leve le doigt.
+      if (!peutCommencer(etatRef.current, c)) return;
+      try {
+        boardRef.current?.setPointerCapture(e.pointerId);
+      } catch {
+        /* capture refusee (pointeur deja relache) : le geste reste utilisable */
+      }
       voix.activer();
       setEtat((s) => commencer(s, c));
     },
-    [caseSousPointeur, grille, voix]
+    [caseSousPointeur, voix]
   );
 
   const onPointerMove = useCallback(
@@ -130,6 +140,32 @@ export function RelieLesFruits({ grille, profil, onTermine }: Props) {
     },
     [verifierVictoire]
   );
+
+  // Geste interrompu sans « pointerup » (capture perdue, geste systeme d'iPadOS,
+  // changement d'onglet, mise en veille, rotation) : on termine proprement le
+  // trace en cours pour que le doigt suivant reparte toujours sans blocage.
+  const interrompre = useCallback(() => {
+    setEtat((s) => (s.actif == null ? s : terminer(s)));
+  }, []);
+  useEffect(() => {
+    const surVisibilite = () => {
+      if (document.visibilityState === "hidden") interrompre();
+    };
+    window.addEventListener("pointerup", interrompre);
+    window.addEventListener("pointercancel", interrompre);
+    window.addEventListener("blur", interrompre);
+    window.addEventListener("pagehide", interrompre);
+    window.addEventListener("orientationchange", interrompre);
+    document.addEventListener("visibilitychange", surVisibilite);
+    return () => {
+      window.removeEventListener("pointerup", interrompre);
+      window.removeEventListener("pointercancel", interrompre);
+      window.removeEventListener("blur", interrompre);
+      window.removeEventListener("pagehide", interrompre);
+      window.removeEventListener("orientationchange", interrompre);
+      document.removeEventListener("visibilitychange", surVisibilite);
+    };
+  }, [interrompre]);
 
   // ----- Boutons
   const onAnnuler = () => setEtat((s) => annuler(s));
@@ -200,6 +236,7 @@ export function RelieLesFruits({ grille, profil, onTermine }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onLostPointerCapture={interrompre}
         role="grid"
         aria-label="Grille à relier"
       >

@@ -6,7 +6,8 @@
 // generees hors ligne (tools/jeux/generate.mjs) avec solution UNIQUE verifiee.
 //
 // Gestes (geres par le composant via pointer events, appliques ici) :
-//   - partir d'un fruit pour tracer ;
+//   - partir d'un fruit pour tracer, ou reprendre un tuyau depuis son bout
+//     (ou une de ses cases) apres avoir leve le doigt ;
 //   - revenir sur son propre tuyau = le raccourcir ;
 //   - tracer sur un autre tuyau le coupe ;
 //   - toucher un fruit (sans glisser) = effacer son tuyau (le trace repart du
@@ -120,16 +121,37 @@ function autreBout(grille: GrilleRelie, i: number, depart: Cell): Cell {
   return depart === a ? b : a;
 }
 
-// pointer down sur `cell`. On ne demarre un trace que depuis un fruit : le trace
-// de cette paire repart du fruit seul (ce qui EFFACE son ancien tuyau — le
-// geste « toucher un fruit »). Sans glisser ensuite, le tuyau reste efface.
+// pointer down sur `cell`.
+//   - Sur un FRUIT : le trace de cette paire repart du fruit seul (ce qui EFFACE
+//     son ancien tuyau — le geste « toucher un fruit »). Sans glisser ensuite,
+//     le tuyau reste efface.
+//   - Sur une case d'un TUYAU deja trace (son bout ou plus loin en arriere) :
+//     on REPREND ce tuyau a partir de cette case (retour d'Iris, 08/12 : « si on
+//     s'arrete on ne peut plus repartir » — lever le doigt au milieu d'un trait
+//     obligeait a tout refaire depuis le fruit). Les cases au-dela sont retirees.
+//   - Sur une case vide : rien.
 export function commencer(etat: EtatJeu, cell: Cell): EtatJeu {
   const i = paireDuBout(etat.grille, cell);
-  if (i < 0) return etat; // on ne part que d'un fruit
+  if (i >= 0) {
+    const histo = [...etat.histo, snapshot(etat.traces)];
+    const traces = snapshot(etat.traces);
+    traces[i] = [cell];
+    return { ...etat, traces, actif: i, histo };
+  }
+  const j = occupant(etat.traces, cell);
+  if (j < 0) return etat.actif == null ? etat : { ...etat, actif: null }; // case vide : on ne part pas de rien
+  const chemin = etat.traces[j];
+  const k = chemin.indexOf(cell);
+  if (k === chemin.length - 1) return { ...etat, actif: j }; // reprise au bout : rien ne change
   const histo = [...etat.histo, snapshot(etat.traces)];
   const traces = snapshot(etat.traces);
-  traces[i] = [cell];
-  return { ...etat, traces, actif: i, histo };
+  traces[j] = chemin.slice(0, k + 1);
+  return { ...etat, traces, actif: j, histo };
+}
+
+/** Le doigt peut-il commencer un geste sur cette case (fruit ou tuyau trace) ? */
+export function peutCommencer(etat: EtatJeu, cell: Cell): boolean {
+  return paireDuBout(etat.grille, cell) >= 0 || occupant(etat.traces, cell) >= 0;
 }
 
 // pointer move : la case `cell` est survolee. Applique les regles de trace.

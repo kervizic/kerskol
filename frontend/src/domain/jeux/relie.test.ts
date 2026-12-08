@@ -7,6 +7,7 @@ import {
   annuler,
   recommencer,
   indice,
+  peutCommencer,
   paireComplete,
   estGagne,
   casesRemplies,
@@ -300,5 +301,65 @@ describe("relie — indice, annuler, recommencer", () => {
     s = recommencer(s);
     expect(s.traces).toEqual([[], []]);
     expect(casesRemplies(s)).toBe(0);
+  });
+});
+
+// Retour d'Iris (08/12) : « si on s'arrete on ne peut plus repartir ».
+describe("relie — reprendre un trait apres avoir leve le doigt", () => {
+  it("lever le doigt au milieu puis reprendre depuis le BOUT continue le meme tuyau", () => {
+    let s = commencer(creerEtat(G), 0);
+    s = terminer(deplacer(deplacer(s, 3), 6)); // A : 0,3,6 puis doigt leve
+    expect(s.actif).toBeNull();
+    expect(peutCommencer(s, 6)).toBe(true);
+    s = commencer(s, 6); // on repose le doigt sur le bout
+    expect(s.actif).toBe(0);
+    expect(s.traces[0]).toEqual([0, 3, 6]); // rien d'efface
+    s = terminer(deplacer(deplacer(s, 7), 8));
+    expect(paireComplete(s, 0)).toBe(true);
+  });
+
+  it("reprendre depuis une case plus en arriere tronque le tuyau a cette case", () => {
+    let s = commencer(creerEtat(G), 0);
+    s = terminer(deplacer(deplacer(deplacer(s, 3), 6), 7)); // 0,3,6,7
+    s = commencer(s, 3);
+    expect(s.actif).toBe(0);
+    expect(s.traces[0]).toEqual([0, 3]);
+    s = annuler(terminer(s)); // la troncature s'annule
+    expect(s.traces[0]).toEqual([0, 3, 6, 7]);
+  });
+
+  it("reprendre au bout ne cree pas d'etape vide dans « Annuler »", () => {
+    let s = commencer(creerEtat(G), 0);
+    s = terminer(deplacer(s, 3));
+    const n = s.histo.length;
+    s = terminer(commencer(s, 3));
+    expect(s.histo.length).toBe(n);
+  });
+
+  it("reprendre depuis le FRUIT recommence le tuyau (geste inchange)", () => {
+    let s = commencer(creerEtat(G), 0);
+    s = terminer(deplacer(deplacer(s, 3), 6));
+    s = commencer(s, 0);
+    expect(s.traces[0]).toEqual([0]);
+    s = terminer(deplacer(deplacer(deplacer(deplacer(s, 3), 6), 7), 8));
+    expect(paireComplete(s, 0)).toBe(true);
+  });
+
+  it("un geste jamais termine (doigt perdu) ne bloque pas le suivant", () => {
+    let s = commencer(creerEtat(G), 0);
+    s = deplacer(s, 3); // pas de terminer() : pointerup perdu (onglet, rotation...)
+    s = commencer(s, 1); // on repart d'un autre fruit
+    expect(s.actif).toBe(1);
+    s = terminer(deplacer(deplacer(deplacer(s, 2), 5), 4));
+    expect(paireComplete(s, 1)).toBe(true);
+    s = commencer(s, 3); // et on reprend A a son bout
+    s = terminer(deplacer(deplacer(deplacer(s, 6), 7), 8));
+    expect(estGagne(s)).toBe(true);
+  });
+
+  it("une case vide ne demarre rien", () => {
+    const s = creerEtat(G);
+    expect(peutCommencer(s, 7)).toBe(false);
+    expect(commencer(s, 7)).toBe(s);
   });
 });
