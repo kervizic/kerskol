@@ -47,7 +47,11 @@ function isImmutableAsset(url) {
     url.pathname.startsWith("/audio/") ||
     url.pathname.startsWith("/voix/lecture/") ||
     // Couvertures de la bibliotheque (nom = id du texte, liste figee au build).
-    url.pathname.startsWith("/biblio/couvertures/")
+    url.pathname.startsWith("/biblio/couvertures/") ||
+    // Dessins du village (nom = batiment + etape, liste figee au build) : mis
+    // en cache a la demande (seule l'etape affichee est chargee), pas de
+    // prechargement des 44 images.
+    url.pathname.startsWith("/village/")
   );
 }
 
