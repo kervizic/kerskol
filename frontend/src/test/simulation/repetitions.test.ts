@@ -93,6 +93,16 @@ describe("Simulation des repetitions de questions", () => {
     L.push("\n-- Top questions les plus posees (APRES) --");
     for (const t of apres.top.slice(0, 10)) L.push(`  ${t.fois}x ${t.competence} : ${t.texte.slice(0, 70)}`);
 
+    // Horizon long (45 jours, 3 seances/jour) : seul horizon ou le delai de
+    // retour d'une question reussie (RETOUR_REUSSIE_JOURS) se voit.
+    const SEANCES_LONG = 135;
+    const long = simuler(ref, options(TOUTES, true, SEANCES_LONG));
+    L.push(`\n-- Horizon long (memoire, ${SEANCES_LONG} seances sur 45 j, toutes matieres) --`);
+    L.push(`  questions posees            : ${long.questions}`);
+    L.push(`  longueur moyenne de seance  : ${(long.questions / SEANCES_LONG).toFixed(2)} questions`);
+    L.push(`  deja vues (sans limite)     : ${pc(long.dejaVuesTout, long.questions)}%`);
+    L.push(`  deja reussies il y a < 30 j : ${pc(long.dejaVues30jApresReussite, long.questions)}%`);
+
     // Taille reelle des banques (competence x niveau), portee CE2.
     const banques = ref.sources
       .filter((s) => {
