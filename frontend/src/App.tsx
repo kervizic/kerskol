@@ -48,13 +48,14 @@ function currentPath(): string {
     return "/";
   }
 }
+// Seance d'une seule matiere (batiment du village dessine) : /enfant/<uuid>/seance/<MA|FR|QM|EMC>.
 // La « dictée avec papa ou maman » (segment `dictee-maitresse`) n'est routable
 // que si son drapeau est actif : sinon l'URL directe ne matche pas et retombe
 // sur la selection de profil (fonctionnalite masquee mais code conserve).
 const CHILD_RE = new RegExp(
   "^/enfant/([^/]+)/(village|seance|defi|bibliotheque|histoire|geo-parcours|sciences-parcours|maison-jeux" +
     (FEATURE_DICTEE_PARENT ? "|dictee-maitresse" : "") +
-    ")$"
+    ")(?:/([A-Z]{2,4}))?$"
 );
 
 export function App() {
@@ -171,7 +172,7 @@ export function App() {
     const busy =
       path === "/creer-profil" ||
       path === "/reglages" ||
-      /^\/enfant\/[^/]+\/(seance|defi|histoire|geo-parcours|sciences-parcours)$/.test(path);
+      /^\/enfant\/[^/]+\/(seance|defi|histoire|geo-parcours|sciences-parcours)(\/[A-Z]{2,4})?$/.test(path);
     window.Kerskol?.version?.setBusy?.(busy);
     // A chaque changement d'ecran : on verifie /version.json. Si non occupe et
     // qu'une nouvelle version existe, app-version.js l'applique (transition).
@@ -350,6 +351,7 @@ export function App() {
               onSciencesParcours={() => navigate(`/enfant/${prof.id}/sciences-parcours`)}
               onMaisonJeux={() => navigate(`/enfant/${prof.id}/maison-jeux`)}
               onProfilChange={upsertProfil}
+              onStartMatiere={(matiere) => navigate(`/enfant/${prof.id}/seance/${matiere}`)}
             />
           </ChildTheme>
         );
@@ -412,7 +414,9 @@ export function App() {
       return (
         <ChildTheme couleur={couleur}>
           <Session
+            key={path}
             profil={prof}
+            matiereFocus={m[2] === "seance" ? m[3] : undefined}
             referentiel={referentiel}
             onExit={() => navigate(`/enfant/${prof.id}/village`)}
             onProfilChange={upsertProfil}

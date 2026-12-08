@@ -23,7 +23,7 @@ describe("Lot D - dictée avec papa ou maman masquée", () => {
     expect(FEATURE_DICTEE_PARENT).toBe(false);
   });
 
-  it("le menu enfant (Village) n'affiche pas l'entree dictée avec un parent", () => {
+  it("le menu enfant (Village) n'affiche pas l'entree dictée avec un parent", async () => {
     render(
       <Village
         profil={DEMO_PROFILS[0]}
@@ -42,8 +42,10 @@ describe("Lot D - dictée avec papa ou maman masquée", () => {
     );
     // L'entree masquee est absente...
     expect(screen.queryByText(/Dict[ée]e avec un parent/i)).toBeNull();
-    // ...mais le reste du menu est bien rendu (temoin de non-regression).
-    expect(screen.getByRole("button", { name: /Défi chrono/i })).toBeInTheDocument();
+    // ...mais le reste du menu est bien rendu (temoin de non-regression). Avec
+    // le village dessine, ce sont des batiments, affiches apres chargement.
+    expect(await screen.findByRole("button", { name: /Défi chrono/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Bibliothèque/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Dict[ée]e avec un parent/i)).toBeNull();
   });
 });

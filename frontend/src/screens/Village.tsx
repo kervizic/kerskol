@@ -15,7 +15,10 @@ import { MatieresEditor } from "../components/MatieresEditor";
 import { UNIVERS_LIST, universDef } from "../domain/univers";
 import { BUILDING_LABEL, computePort, type BuildingState } from "../domain/buildings";
 import { TOUS_DOMAINES } from "../domain/matieres";
-import { FEATURE_DICTEE_PARENT } from "../domain/featureFlags";
+import { FEATURE_DICTEE_PARENT, FEATURE_VILLAGE_DESSINE } from "../domain/featureFlags";
+import { VillageDessine } from "../components/village/VillageDessine";
+import { useVillage } from "../components/village/useVillage";
+import type { Destination } from "../domain/village/batiments";
 import { Spinner } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { Mascotte } from "../components/Mascotte";
@@ -48,6 +51,7 @@ export function Village({
   onSciencesParcours,
   onMaisonJeux,
   onProfilChange,
+  onStartMatiere,
 }: {
   profil: Profil;
   referentiel: Referentiel;
@@ -61,6 +65,8 @@ export function Village({
   onSciencesParcours: () => void;
   onMaisonJeux: () => void;
   onProfilChange: (p: Profil) => void;
+  /** Seance d'une seule matiere (batiment du village dessine). Sans elle : seance normale. */
+  onStartMatiere?: (matiere: string) => void;
 }) {
   const [progression, setProgression] = useState<Progression[] | null>(null);
   const [panel, setPanel] = useState(false);
@@ -134,9 +140,32 @@ export function Village({
     }
   }
 
-  const port = progression
+  const port = progression && !FEATURE_VILLAGE_DESSINE
     ? computePort(referentiel.competences, referentiel.prerequis, progression, profil.classe)
     : [];
+  const village = useVillage(profil, referentiel.competences, FEATURE_VILLAGE_DESSINE ? progression : null);
+
+  // Batiment du village dessine -> meme ecran que les anciens boutons.
+  function ouvrir(d: Destination) {
+    switch (d.vers) {
+      case "seance":
+        return onStartMatiere ? onStartMatiere(d.matiere) : onStart();
+      case "bibliotheque":
+        return onBiblio();
+      case "maison-jeux":
+        return onMaisonJeux();
+      case "defi":
+        return onDefi();
+      case "histoire":
+        return onHistoire();
+      case "geo-parcours":
+        return onGeoParcours();
+      case "sciences-parcours":
+        return onSciencesParcours();
+      case "dictee-maitresse":
+        return onDictee();
+    }
+  }
 
   return (
     <div className="kk-village">
@@ -225,100 +254,122 @@ export function Village({
         </div>
       )}
 
-      <main className="kk-village__main">
-        <div className="kk-mascotte-ligne kk-village__accueil">
-          <Mascotte expression="coucou" taille={88} />
-          <h1>Le port des maths</h1>
-        </div>
-        {progression === null ? (
-          <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
-            <Spinner />
-          </div>
-        ) : port.length === 0 ? (
-          <p className="kk-muted">
-            Ton village est encore vierge. Lance une séance pour poser la première pierre !
-          </p>
-        ) : (
-          <div className="kk-plots">
-            {port.map((plot) => (
-              <div
-                key={plot.code}
-                className={`kk-plot${plot.state === "vide" ? " kk-plot--vide" : ""}`}
-                title={`${plot.libelle} — ${BUILDING_LABEL[plot.state]}`}
-              >
-                <Building state={plot.state} />
-                <div className="kk-plot__name">{plot.libelle}</div>
-                <div className="kk-plot__state">{BUILDING_LABEL[plot.state]}</div>
+      {FEATURE_VILLAGE_DESSINE ? (
+        <>
+          <main className="kk-village__main kk-village__main--dessine">
+            <h1 className="sr-only">Mon village</h1>
+            {village === null ? (
+              <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
+                <Spinner />
               </div>
-            ))}
+            ) : (
+              <VillageDessine batiments={village.batiments} passages={village.passages} onOuvrir={ouvrir} onDemarrer={onStart} />
+            )}
+          </main>
+          <div className="kk-village__cta kk-village__cta--dessine">
+            <button className="kk-btn kk-btn--accent kk-btn--big kk-btn--block" onClick={onStart}>
+              C’est parti !
+            </button>
           </div>
-        )}
-      </main>
+        </>
+      ) : (
+        <>
+        <main className="kk-village__main">
+          <div className="kk-mascotte-ligne kk-village__accueil">
+            <Mascotte expression="coucou" taille={88} />
+            <h1>Le port des maths</h1>
+          </div>
+          {progression === null ? (
+            <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
+              <Spinner />
+            </div>
+          ) : port.length === 0 ? (
+            <p className="kk-muted">
+              Ton village est encore vierge. Lance une séance pour poser la première pierre !
+            </p>
+          ) : (
+            <div className="kk-plots">
+              {port.map((plot) => (
+                <div
+                  key={plot.code}
+                  className={`kk-plot${plot.state === "vide" ? " kk-plot--vide" : ""}`}
+                  title={`${plot.libelle} — ${BUILDING_LABEL[plot.state]}`}
+                >
+                  <Building state={plot.state} />
+                  <div className="kk-plot__name">{plot.libelle}</div>
+                  <div className="kk-plot__state">{BUILDING_LABEL[plot.state]}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </main>
 
-      <div className="kk-village__cta kk-stack">
-        <button className="kk-btn kk-btn--accent kk-btn--big kk-btn--block" onClick={onStart}>
-          C’est parti !
-        </button>
-        <button
-          className="kk-btn kk-btn--block kk-defi-cta"
-          onClick={onDefi}
-          title="Un jeu de rapidité, sur ce que tu maîtrises déjà"
-        >
-          <Timer size={20} aria-hidden="true" /> Défi chrono
-        </button>
-        <button
-          className="kk-btn kk-btn--block"
-          onClick={onMaisonJeux}
-          title="Des jeux pour s'amuser avec tes bonbons"
-        >
-          <Gamepad2 size={20} aria-hidden="true" /> Maison des jeux
-        </button>
-        <button
-          className="kk-btn kk-btn--block"
-          onClick={onBiblio}
-          title="Des histoires, des fables et des poésies à lire"
-        >
-          <BookOpen size={20} aria-hidden="true" /> Bibliothèque
-        </button>
-        {FEATURE_DICTEE_PARENT && (
+        <div className="kk-village__cta kk-stack">
+          <button className="kk-btn kk-btn--accent kk-btn--big kk-btn--block" onClick={onStart}>
+            C’est parti !
+          </button>
+          <button
+            className="kk-btn kk-btn--block kk-defi-cta"
+            onClick={onDefi}
+            title="Un jeu de rapidité, sur ce que tu maîtrises déjà"
+          >
+            <Timer size={20} aria-hidden="true" /> Défi chrono
+          </button>
           <button
             className="kk-btn kk-btn--block"
-            onClick={onDictee}
-            title="Un parent te lit des mots, tu les écris"
+            onClick={onMaisonJeux}
+            title="Des jeux pour s'amuser avec tes bonbons"
           >
-            <PencilLine size={20} aria-hidden="true" /> Dictée avec un parent
+            <Gamepad2 size={20} aria-hidden="true" /> Maison des jeux
           </button>
-        )}
-        {/* Parcours d'Histoire : contenu CM1 (nouveau programme). Visible a partir
-            du CM1 seulement (comme les sous-matieres HIST). */}
-        {classeDansPortee("CM1", undefined, profil.classe) && (
           <button
             className="kk-btn kk-btn--block"
-            onClick={onHistoire}
-            title="Lis un récit, réponds aux questions et construis ta frise du temps"
+            onClick={onBiblio}
+            title="Des histoires, des fables et des poésies à lire"
           >
-            <ScrollText size={20} aria-hidden="true" /> Parcours d'Histoire
+            <BookOpen size={20} aria-hidden="true" /> Bibliothèque
           </button>
-        )}
-        {classeDansPortee("CM1", undefined, profil.classe) && (
-          <button
-            className="kk-btn kk-btn--block"
-            onClick={onGeoParcours}
-            title="Un enfant d'un autre pays te raconte sa vie, avec une carte"
-          >
-            <Globe size={20} aria-hidden="true" /> Parcours de Géographie
-          </button>
-        )}
-        {classeDansPortee("CM1", undefined, profil.classe) && (
-          <button
-            className="kk-btn kk-btn--block"
-            onClick={onSciencesParcours}
-            title="Observe, expérimente et réponds aux questions de sciences"
-          >
-            <FlaskConical size={20} aria-hidden="true" /> Parcours de Sciences
-          </button>
-        )}
-      </div>
+          {FEATURE_DICTEE_PARENT && (
+            <button
+              className="kk-btn kk-btn--block"
+              onClick={onDictee}
+              title="Un parent te lit des mots, tu les écris"
+            >
+              <PencilLine size={20} aria-hidden="true" /> Dictée avec un parent
+            </button>
+          )}
+          {/* Parcours d'Histoire : contenu CM1 (nouveau programme). Visible a partir
+              du CM1 seulement (comme les sous-matieres HIST). */}
+          {classeDansPortee("CM1", undefined, profil.classe) && (
+            <button
+              className="kk-btn kk-btn--block"
+              onClick={onHistoire}
+              title="Lis un récit, réponds aux questions et construis ta frise du temps"
+            >
+              <ScrollText size={20} aria-hidden="true" /> Parcours d'Histoire
+            </button>
+          )}
+          {classeDansPortee("CM1", undefined, profil.classe) && (
+            <button
+              className="kk-btn kk-btn--block"
+              onClick={onGeoParcours}
+              title="Un enfant d'un autre pays te raconte sa vie, avec une carte"
+            >
+              <Globe size={20} aria-hidden="true" /> Parcours de Géographie
+            </button>
+          )}
+          {classeDansPortee("CM1", undefined, profil.classe) && (
+            <button
+              className="kk-btn kk-btn--block"
+              onClick={onSciencesParcours}
+              title="Observe, expérimente et réponds aux questions de sciences"
+            >
+              <FlaskConical size={20} aria-hidden="true" /> Parcours de Sciences
+            </button>
+          )}
+        </div>
+        </>
+      )}
     </div>
   );
 }

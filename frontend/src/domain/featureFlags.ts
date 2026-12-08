@@ -13,3 +13,9 @@
 // maitresse_dictee_enregistrer et l'historique restent intacts cote code et
 // cote base ; seuls les points d'entree de l'interface sont caches.
 export const FEATURE_DICTEE_PARENT = false;
+
+// VILLAGE_DESSINE : le village dessine (11 batiments, un par matiere /
+// activite, 4 etapes chacun). Repasser a `false` rend l'ANCIEN village (le
+// « port des maths » et ses boutons) : son code est garde intact dans
+// screens/Village.tsx, rien d'autre a changer.
+export const FEATURE_VILLAGE_DESSINE = true;

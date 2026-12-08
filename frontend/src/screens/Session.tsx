@@ -1258,11 +1258,14 @@ export function Session({
   referentiel,
   onExit,
   onProfilChange,
+  matiereFocus,
 }: {
   profil: Profil;
   referentiel: Referentiel;
   onExit: () => void;
   onProfilChange: (p: Profil) => void;
+  /** Seance d'une seule matiere (batiment du village dessine), si elle est active. */
+  matiereFocus?: string;
 }) {
   const u = universDef(profil.univers);
 
@@ -1389,7 +1392,11 @@ export function Session({
           now: Date.now(),
           classe: profil.classe,
           ctx,
-          matieres: profil.matieres_actives,
+          // Batiment du village : une seule matiere (si elle est bien active).
+          matieres:
+            matiereFocus && (profil.matieres_actives ?? []).includes(matiereFocus)
+              ? [matiereFocus]
+              : profil.matieres_actives,
           domaines: domainesEffectifs,
           // Anti-repetition entre seances (memoire locale de l'appareil).
           questionsAEviter: new QuestionsVues(profil.id).aEviter(),
