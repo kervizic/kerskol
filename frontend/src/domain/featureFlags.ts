@@ -19,3 +19,9 @@ export const FEATURE_DICTEE_PARENT = false;
 // « port des maths » et ses boutons) : son code est garde intact dans
 // screens/Village.tsx, rien d'autre a changer.
 export const FEATURE_VILLAGE_DESSINE = true;
+
+// VILLAGE_SCENE : le village dessine affiche comme une vraie SCENE (paysage
+// dessine, bourg, place, mer, chemins ; composant SceneVillage). Repasser a
+// `false` rend la GRILLE de 4 colonnes (retour arriere immediat, rien d'autre a
+// changer). Sans effet si FEATURE_VILLAGE_DESSINE vaut `false`.
+export const FEATURE_VILLAGE_SCENE = true;

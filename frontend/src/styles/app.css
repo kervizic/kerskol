@@ -1772,6 +1772,108 @@ body::before {
 }
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 620px) { .kk-vd { --vd-img: min(calc((100vw - 110px) / 4 - 40px), 160px); } }
 
+/* ---------------------- Village : la SCENE dessinee ---------------------- */
+/* Decor SVG (DecorVillage) + batiments poses en % de la scene. Paysage : toute
+   la scene visible (largeur tiree de la hauteur utile, entre 1000 et 1400 px).
+   Hauteur (iPad debout, telephone) : pleine largeur (720 px au plus), on fait
+   defiler verticalement. Les pancartes gardent un texte >= 16 px. */
+.kk-village__main--scene { max-width: none; padding: 0 clamp(6px, 1.6vw, 16px) 4px; }
+.kk-vd--scene { background: none; box-shadow: none; padding: 0; border-radius: 0; overflow: visible; }
+.kk-vs {
+  --vs-reserve: 184px;
+  position: relative;
+  isolation: isolate; /* z-index des batiments confines a la scene (fiche, fete au-dessus) */
+  margin: 0 auto;
+  width: min(100%, 720px);
+  container-type: inline-size;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #2b2b2b, 0 6px 18px rgba(40, 60, 20, 0.16);
+  background: #CDEBA6;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.kk-vs[data-format="paysage"] {
+  width: clamp(min(100%, 1000px), calc((100dvh - var(--vs-reserve)) * var(--vs-ratio)), min(100%, 1400px));
+}
+.kk-vs[data-format="hauteur"] { border-radius: 22px; }
+.kk-vs-decor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kk-vs-batiments { list-style: none; margin: 0; padding: 0; }
+.kk-vs-batiment {
+  position: absolute;
+  display: block;
+  padding: 0; margin: 0; border: 0; background: none;
+  border-radius: 18px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+}
+.kk-vs-batiment:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
+.kk-vs-batiment__image {
+  position: absolute; max-width: none; object-fit: contain; pointer-events: none;
+  transition: transform 160ms ease; transform-origin: 50% 86%;
+}
+.kk-vs-batiment:active .kk-vs-batiment__image { transform: scale(0.96); }
+@media (hover: hover) { .kk-vs-batiment:hover .kk-vs-batiment__image { transform: translateY(-1.5%); } }
+.kk-vd-batiment--ferme .kk-vs-batiment__image { filter: saturate(0.5) brightness(1.02); opacity: 0.88; }
+.kk-vs-cadenas {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  width: max(36px, 22%); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #FFF8E6; color: #5B4632; border: 2.5px solid #2b2b2b;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+.kk-vs-cadenas svg { width: 56%; height: 56%; }
+.kk-vs-pancartes { position: absolute; inset: 0; z-index: 5000; pointer-events: none; }
+.kk-vs-pancarte {
+  position: absolute; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  width: max-content;
+  pointer-events: auto; cursor: pointer;
+  font-size: clamp(16px, 1.25cqw, 19px);
+}
+.kk-vs[data-format="hauteur"] .kk-vs-pancarte { font-size: clamp(16px, 3cqw, 20px); }
+.kk-vs-pancarte__planche {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 3px 10px 5px;
+  background: #F4D9A2;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%);
+  border: 2.5px solid #2b2b2b; border-radius: 10px;
+  box-shadow: 0 2px 0 #C79A62;
+  color: #3D2A17;
+}
+/* Les deux piquets plantes dans l'herbe. */
+.kk-vs-pancarte::after {
+  content: ""; width: 46%; height: 9px; margin-top: -1px;
+  border-left: 5px solid #9A6B3E; border-right: 5px solid #9A6B3E;
+  filter: drop-shadow(1px 0 0 #2b2b2b) drop-shadow(-1px 0 0 #2b2b2b);
+}
+.kk-vs-pancarte__nom {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-weight: 800; font-size: 1em; line-height: 1.1; text-align: center;
+  max-width: 7.6em; text-wrap: balance;
+}
+.kk-vs-pancarte__cadenas { flex: none; }
+.kk-vs-pancarte .kk-vd-point { border-color: #8A6A44; }
+.kk-vs-pancarte--fermee .kk-vs-pancarte__planche { background: #E9E1D3; box-shadow: 0 2px 0 #B5AA98; }
+.kk-vs-mascotte { position: absolute; pointer-events: none; }
+.kk-vs-mascotte picture, .kk-vs-mascotte img { display: block; width: 100% !important; height: auto !important; }
+.kk-vs-nuages { animation: kk-vs-nuages 38s ease-in-out infinite alternate; }
+.kk-vs-vagues { animation: kk-vs-vagues 7s ease-in-out infinite alternate; }
+@keyframes kk-vs-nuages { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
+@keyframes kk-vs-vagues { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+.kk-village__cta--scene { max-width: 520px; padding-top: 10px; }
+@media (min-width: 1000px) and (orientation: landscape) {
+  .kk-village__cta--dessine.kk-village__cta--scene { display: block; background: none; padding-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-vs-nuages, .kk-vs-vagues { animation: none; }
+  .kk-vs-batiment__image { transition: none; }
+  .kk-vs-batiment:active .kk-vs-batiment__image, .kk-vs-batiment:hover .kk-vs-batiment__image { transform: none; }
+}
+
 /* Fiche d'un batiment et fete de passage d'etape. */
 .kk-vd-fiche__image { width: 200px; height: 200px; object-fit: contain; }
 .kk-vd-fiche .kk-vd-repli { width: 200px; height: 200px; }

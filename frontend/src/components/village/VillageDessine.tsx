@@ -13,55 +13,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Mascotte } from "../Mascotte";
-import { imageBatiment, NB_ETAPES, texteAlternatif, type BatimentDef, type Destination } from "../../domain/village/batiments";
+import { NB_ETAPES, type BatimentDef, type Destination } from "../../domain/village/batiments";
+import { ImageBatiment, PointsEtape } from "./ImageBatiment";
+import { SceneVillageVue, useFormatScene } from "./SceneVillage";
+import { FEATURE_VILLAGE_SCENE } from "../../domain/featureFlags";
 import { phraseProchaineEtape } from "../../domain/village/etapes";
 import type { Fusion } from "../../domain/village/memoire";
 import type { BatimentVue } from "./useVillage";
-
-// --------------------------------------------------------------------------
-// Image d'un batiment (avec repli si l'image manque ou ne charge pas).
-
-function ImageBatiment({ def, etape, className, eager }: { def: BatimentDef; etape: number; className?: string; eager?: boolean }) {
-  const src = imageBatiment(def.id, etape);
-  const [ko, setKo] = useState(false);
-  useEffect(() => setKo(false), [src]);
-  const alt = texteAlternatif(def, etape);
-  if (!src || ko) {
-    return (
-      <span role="img" aria-label={alt} className={`kk-vd-repli ${className ?? ""}`} data-batiment={def.id}>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <ellipse cx="50" cy="82" rx="40" ry="11" fill="#9BCB6B" stroke="#2b2b2b" strokeWidth="3" />
-          <path d="M26 78V46h48v32z" fill="#F3E2C2" stroke="#2b2b2b" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M20 48L50 22l30 26z" fill="#D9A441" stroke="#2b2b2b" strokeWidth="3" strokeLinejoin="round" />
-          <rect x="44" y="60" width="12" height="18" rx="5" fill="#8D5A3B" stroke="#2b2b2b" strokeWidth="2.5" />
-        </svg>
-      </span>
-    );
-  }
-  return (
-    <img
-      src={src}
-      alt={alt}
-      width={512}
-      height={512}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      draggable={false}
-      className={className}
-      onError={() => setKo(true)}
-    />
-  );
-}
-
-function PointsEtape({ etape, grand }: { etape: number; grand?: boolean }) {
-  return (
-    <span className={`kk-vd-points${grand ? " kk-vd-points--grand" : ""}`} aria-hidden="true">
-      {Array.from({ length: NB_ETAPES }, (_, i) => (
-        <span key={i} className={i < etape ? "kk-vd-point kk-vd-point--plein" : "kk-vd-point"} />
-      ))}
-    </span>
-  );
-}
 
 // --------------------------------------------------------------------------
 // Decor : chemin sinueux (SVG) qui passe par toutes les cases, en serpentin.
@@ -283,13 +241,17 @@ export function VillageDessine({
   passages,
   onOuvrir,
   onDemarrer,
+  affichage = FEATURE_VILLAGE_SCENE ? "scene" : "grille",
 }: {
   batiments: BatimentVue[];
   passages: Fusion["passages"];
   onOuvrir: (d: Destination) => void;
-  /** Seance normale (bouton « C'est parti ! » du bosquet, en paysage). */
+  /** Seance normale (bouton « C'est parti ! » du bosquet, en paysage, grille seulement). */
   onDemarrer?: () => void;
+  /** « scene » : le vrai village dessine ; « grille » : l'ancienne grille (retour arriere). */
+  affichage?: "scene" | "grille";
 }) {
+  const format = useFormatScene();
   const [ouvert, setOuvert] = useState<BatimentVue | null>(null);
   const [fetes, setFetes] = useState(passages);
   useEffect(() => setFetes(passages), [passages]);
@@ -301,35 +263,41 @@ export function VillageDessine({
   useLayoutEffect(() => setAccent(accentDe(racine.current)), []);
 
   return (
-    <div className="kk-vd" data-testid="village-dessine" ref={racine}>
-      <Chemin cols={4} rows={3} className="kk-vd-chemin--4" />
-      <Chemin cols={3} rows={4} className="kk-vd-chemin--3" />
-      <Chemin cols={2} rows={6} className="kk-vd-chemin--2" />
-      <ul className="kk-vd-grille" aria-label="Les bâtiments du village">
-        {batiments.map((vue) => (
-          <li key={vue.def.id} className="kk-vd-case">
-            <button
-              type="button"
-              className={`kk-vd-batiment${vue.cible.ouvert ? "" : " kk-vd-batiment--ferme"}`}
-              data-batiment={vue.def.id}
-              data-etape={vue.etape}
-              onClick={() => setOuvert(vue)}
-            >
-              <ImageBatiment def={vue.def} etape={vue.etape} className="kk-vd-batiment__image" />
-              <span className="kk-vd-etiquette">
-                <span className="kk-vd-etiquette__nom">
-                  {!vue.cible.ouvert && <Lock size={15} aria-label="fermé" className="kk-vd-etiquette__cadenas" />}
-                  {vue.def.libelle}
-                </span>
-                <PointsEtape etape={vue.etape} />
-              </span>
-            </button>
-          </li>
-        ))}
-        <li className="kk-vd-case kk-vd-case--bosquet">
-          <Bosquet onDemarrer={onDemarrer} />
-        </li>
-      </ul>
+    <div className={affichage === "scene" ? "kk-vd kk-vd--scene" : "kk-vd"} data-testid="village-dessine" ref={racine}>
+      {affichage === "scene" ? (
+        <SceneVillageVue batiments={batiments} format={format} onChoisir={setOuvert} />
+      ) : (
+        <>
+          <Chemin cols={4} rows={3} className="kk-vd-chemin--4" />
+          <Chemin cols={3} rows={4} className="kk-vd-chemin--3" />
+          <Chemin cols={2} rows={6} className="kk-vd-chemin--2" />
+          <ul className="kk-vd-grille" aria-label="Les bâtiments du village">
+            {batiments.map((vue) => (
+              <li key={vue.def.id} className="kk-vd-case">
+                <button
+                  type="button"
+                  className={`kk-vd-batiment${vue.cible.ouvert ? "" : " kk-vd-batiment--ferme"}`}
+                  data-batiment={vue.def.id}
+                  data-etape={vue.etape}
+                  onClick={() => setOuvert(vue)}
+                >
+                  <ImageBatiment def={vue.def} etape={vue.etape} className="kk-vd-batiment__image" />
+                  <span className="kk-vd-etiquette">
+                    <span className="kk-vd-etiquette__nom">
+                      {!vue.cible.ouvert && <Lock size={15} aria-label="fermé" className="kk-vd-etiquette__cadenas" />}
+                      {vue.def.libelle}
+                    </span>
+                    <PointsEtape etape={vue.etape} />
+                  </span>
+                </button>
+              </li>
+            ))}
+            <li className="kk-vd-case kk-vd-case--bosquet">
+              <Bosquet onDemarrer={onDemarrer} />
+            </li>
+          </ul>
+        </>
+      )}
 
       {ouvert && (
         <Fiche

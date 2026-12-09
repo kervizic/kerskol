@@ -56,4 +56,44 @@ describe("VillageDessine", () => {
     fireEvent.error(img);
     expect(screen.getByRole("img", { name: "Le phare, étape 2 sur 4" }).tagName).toBe("SPAN");
   });
+
+  it("scène : 11 bâtiments placés, pancartes, mascotte, décor sans texte", () => {
+    const { container } = render(<VillageDessine batiments={vues()} passages={[]} onOuvrir={vi.fn()} affichage="scene" />);
+    const scene = screen.getByTestId("village-scene");
+    expect(scene).toHaveAttribute("data-format", "paysage");
+    const boutons = container.querySelectorAll(".kk-vs-batiment");
+    expect(boutons).toHaveLength(11);
+    for (const b of boutons) {
+      const st = (b as HTMLElement).style;
+      expect(parseFloat(st.left)).toBeGreaterThanOrEqual(0);
+      expect(parseFloat(st.left) + parseFloat(st.width)).toBeLessThanOrEqual(100);
+      expect(parseFloat(st.top)).toBeGreaterThanOrEqual(0);
+      expect(parseFloat(st.top) + parseFloat(st.height)).toBeLessThanOrEqual(100);
+    }
+    expect(container.querySelectorAll(".kk-vs-pancarte")).toHaveLength(11);
+    expect(container.querySelector(".kk-vs-mascotte")).not.toBeNull();
+    expect(container.querySelector(".kk-vs-decor text")).toBeNull();
+    // Ordre de lecture = ordre logique des batiments (pas l'ordre d'affichage).
+    expect([...boutons].map((b) => (b as HTMLElement).dataset.batiment)).toEqual(BATIMENTS.map((b) => b.id));
+  });
+
+  it("scène : bâtiments fermés avec cadenas (CE2 : moulin, château, port)", () => {
+    const { container } = render(<VillageDessine batiments={vues()} passages={[]} onOuvrir={vi.fn()} affichage="scene" />);
+    const fermes = [...container.querySelectorAll(".kk-vs-batiment.kk-vd-batiment--ferme")].map((b) => (b as HTMLElement).dataset.batiment);
+    expect(fermes.sort()).toEqual(["chateau", "moulin", "port"]);
+    expect(screen.getByRole("button", { name: /Le moulin.*fermé/ })).toBeInTheDocument();
+  });
+
+  it("scène : toucher la pancarte ouvre aussi la fiche", () => {
+    const { container } = render(<VillageDessine batiments={vues(3)} passages={[]} onOuvrir={vi.fn()} affichage="scene" />);
+    fireEvent.click(container.querySelector("[data-pancarte=ecole]")!);
+    expect(screen.getByRole("dialog")).toHaveTextContent("L'école");
+  });
+
+  it("l'ancienne grille reste disponible (interrupteur)", () => {
+    const { container } = render(<VillageDessine batiments={vues()} passages={[]} onOuvrir={vi.fn()} affichage="grille" />);
+    expect(container.querySelector(".kk-vd-grille")).not.toBeNull();
+    expect(screen.queryByTestId("village-scene")).toBeNull();
+    expect(screen.getAllByRole("button", { name: /étape 2 sur 4/ })).toHaveLength(11);
+  });
 });

@@ -15,7 +15,7 @@ import { MatieresEditor } from "../components/MatieresEditor";
 import { UNIVERS_LIST, universDef } from "../domain/univers";
 import { BUILDING_LABEL, computePort, type BuildingState } from "../domain/buildings";
 import { TOUS_DOMAINES } from "../domain/matieres";
-import { FEATURE_DICTEE_PARENT, FEATURE_VILLAGE_DESSINE } from "../domain/featureFlags";
+import { FEATURE_DICTEE_PARENT, FEATURE_VILLAGE_DESSINE, FEATURE_VILLAGE_SCENE } from "../domain/featureFlags";
 import { VillageDessine } from "../components/village/VillageDessine";
 import { useVillage } from "../components/village/useVillage";
 import type { Destination } from "../domain/village/batiments";
@@ -256,7 +256,7 @@ export function Village({
 
       {FEATURE_VILLAGE_DESSINE ? (
         <>
-          <main className="kk-village__main kk-village__main--dessine">
+          <main className={`kk-village__main kk-village__main--dessine${FEATURE_VILLAGE_SCENE ? " kk-village__main--scene" : ""}`}>
             <h1 className="sr-only">Mon village</h1>
             {village === null ? (
               <div style={{ padding: 24, display: "flex", justifyContent: "center" }}>
@@ -266,7 +266,7 @@ export function Village({
               <VillageDessine batiments={village.batiments} passages={village.passages} onOuvrir={ouvrir} onDemarrer={onStart} />
             )}
           </main>
-          <div className="kk-village__cta kk-village__cta--dessine">
+          <div className={`kk-village__cta kk-village__cta--dessine${FEATURE_VILLAGE_SCENE ? " kk-village__cta--scene" : ""}`}>
             <button className="kk-btn kk-btn--accent kk-btn--big kk-btn--block" onClick={onStart}>
               C’est parti !
             </button>
