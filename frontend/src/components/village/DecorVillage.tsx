@@ -331,14 +331,30 @@ function Barriere({ points, k }: { points: Pt[]; k: number }) {
   );
 }
 
-// Muret de pierre seche : bande de pierre claire, joints, contour noir.
+// Muret de pierre seche : deux rangs de pierres arrondies, posees en quinconce.
 function Muret({ points, k }: { points: Pt[]; k: number }) {
-  const d = points.map(([x, y], i) => `${i ? "L" : "M"} ${x} ${y}`).join(" ");
+  const pierres: { x: number; y: number; c: string }[] = [];
+  const pas = 13 * k;
+  let n = 0;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [ax, ay] = points[i];
+    const [bx, by] = points[i + 1];
+    const m = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / pas));
+    for (let j = 0; j < m; j++) {
+      const f = j / m;
+      const x = ax + (bx - ax) * f;
+      const y = ay + (by - ay) * f;
+      pierres.push({ x, y, c: n % 3 ? C.pierre : C.pierreClaire });
+      pierres.push({ x: x + pas / 2, y: y - 8 * k, c: n % 2 ? C.pierreClaire : C.pierreFonce });
+      n++;
+    }
+  }
+  pierres.sort((p, q) => p.y - q.y);
   return (
     <g>
-      <path d={d} stroke={ENCRE} strokeWidth={14 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} stroke={C.pierre} strokeWidth={9 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} stroke={C.pierreFonce} strokeWidth={9 * k} fill="none" strokeDasharray={`${2 * k} ${12 * k}`} />
+      {pierres.map((p, i) => (
+        <rect key={i} x={p.x - 7 * k} y={p.y - 6 * k} width={14 * k} height={10 * k} rx={4 * k} fill={p.c} stroke={ENCRE} strokeWidth={1.8 * k} />
+      ))}
     </g>
   );
 }

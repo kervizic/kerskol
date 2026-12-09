@@ -187,6 +187,7 @@ export const SCENE_PAYSAGE: SceneVillage = {
       { x: 84, y: 646, s: 0.9, toit: "ardoise", mur: "blanc", fumee: true },
       { x: 92, y: 782, s: 0.84, toit: "chaume", mur: "pierre", sens: -1 },
       { x: 400, y: 902, s: 0.82, toit: "ardoise", mur: "blanc", sens: -1 },
+      { x: 1058, y: 738, s: 0.66, toit: "ardoise", mur: "creme", sens: -1 },
       { x: 1566, y: 560, s: 0.74, toit: "tuile", mur: "creme", sens: -1, fumee: true },
     ],
     jardins: [
