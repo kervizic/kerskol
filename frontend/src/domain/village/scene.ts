@@ -32,6 +32,9 @@ export interface Rect {
   h: number;
 }
 
+/** Sol dessine sous un batiment (il y est « pose », pas colle). */
+export type SolBatiment = "pave" | "terre" | "herbe" | "quai" | "rocher";
+
 export interface EmplacementBatiment {
   id: BatimentId;
   /** Pied du batiment (centre du socle). */
@@ -39,8 +42,24 @@ export interface EmplacementBatiment {
   y: number;
   /** Cote de l'image (unites de scene). */
   taille: number;
-  /** Decalage de la pancarte par rapport au pied (haut-centre de la pancarte). */
+  /** Decalage de l'etiquette du nom (« Voir les noms ») par rapport au pied (haut-centre). */
   pancarte: { dx: number; dy: number };
+  /** Sol sous le batiment (defaut : terre battue). */
+  sol?: SolBatiment;
+}
+
+/** Maison de village anonyme (decor, meme style que les batiments). */
+export interface MaisonDecor {
+  x: number;
+  y: number;
+  s: number;
+  toit: "ardoise" | "chaume" | "tuile";
+  mur?: "pierre" | "blanc" | "creme";
+  /** Pignon tourne vers la gauche (-1) ou la droite (1). */
+  sens?: 1 | -1;
+  fumee?: boolean;
+  /** Maison longue (longere). */
+  longue?: boolean;
 }
 
 export interface DecorScene {
@@ -60,16 +79,35 @@ export interface DecorScene {
   /** Rochers / ilots dans la mer. */
   ilots: Ellipse[];
   riviere: { points: Pt[]; largeur: number };
-  ponts: { x: number; y: number; angle: number; longueur: number; largeur: number }[];
+  ponts: { x: number; y: number; angle: number; longueur: number; largeur: number; pierre?: boolean }[];
   /** Routes et chemins (lignes brisees, lissees au dessin). */
   routes: Pt[][];
   /** Digue de pierre (ligne brisee) et ponton de bois. */
   digue: Pt[];
   ponton: { x: number; y: number; longueur: number; angle: number };
   place: Ellipse;
-  /** Cour de l'ecole (polygone) et parc du kiosque. */
-  cour: Pt[];
-  parc: Ellipse;
+  /** Parc du kiosque (pelouse plus claire). */
+  parc?: Ellipse;
+  /** Quai de pierre du port (polygone). */
+  quai: Pt[];
+  maisons: MaisonDecor[];
+  /** Potagers (rangs de legumes, petite cloture). */
+  jardins: Rect[];
+  /** Murets de pierre seche (lignes brisees). */
+  murets: Pt[][];
+  /** Lavoir couvert au bord de la riviere. */
+  lavoir?: { x: number; y: number; s: number };
+  /** Vergers : grille d'arbres fruitiers. */
+  vergers: { x: number; y: number; cols: number; rows: number; pas: number }[];
+  moutons: { x: number; y: number; s: number; sens?: 1 | -1 }[];
+  /** Cordes a linge (deux poteaux). */
+  linges: { a: Pt; b: Pt }[];
+  /** Forets du fond : rangs de sapins et d'arbres ronds entre x0 et x1. */
+  forets: { x0: number; x1: number; y: number; s: number; rangs: number }[];
+  /** Petits drapeaux / fanions qui flottent. */
+  drapeaux: { x: number; y: number; s: number; c: string }[];
+  /** Soleil (lumiere douce du ciel). */
+  soleil: { x: number; y: number };
   champs: { points: Pt[]; teinte: string }[];
   arbres: { x: number; y: number; s: number; v?: number }[];
   haies: Pt[][];
@@ -129,9 +167,29 @@ export function zoneTactile(b: EmplacementBatiment, scene: Pick<SceneVillage, "l
   return { x: b.x - w / 2, y: b.y + 0.06 * s - h, w, h };
 }
 
-// Pancarte : estimation de sa taille (px CSS) pour les controles. Police de
+// --------------------------------------------------------------------------
+// Bulle d'un batiment touche : a cote du batiment (paysage), dessous ou
+// dessus (en hauteur). Point d'ancrage en unites de scene ; la bulle est
+// ensuite gardee dans le cadre a l'affichage (mesure reelle).
+
+export type CoteBulle = "droite" | "gauche" | "dessous" | "dessus";
+
+export function ancreBulle(scene: Pick<SceneVillage, "format" | "largeur" | "hauteur">, b: EmplacementBatiment, etape: number): { cote: CoteBulle; x: number; y: number } {
+  const s = b.taille * echelleEtape(etape);
+  if (scene.format === "paysage") {
+    const y = b.y - 0.42 * s;
+    return b.x < scene.largeur * 0.56 ? { cote: "droite", x: b.x + 0.3 * s, y } : { cote: "gauche", x: b.x - 0.3 * s, y };
+  }
+  // En hauteur : dessous s'il reste la place (environ 0,7 largeur), sinon dessus.
+  const dessous = b.y + 0.1 * s;
+  if (dessous + 0.7 * scene.largeur <= scene.hauteur) return { cote: "dessous", x: b.x, y: dessous };
+  return { cote: "dessus", x: b.x, y: b.y - 0.8 * s };
+}
+
+// Etiquette du nom : estimation de sa taille (px CSS) pour les controles. Police de
 // 16 px minimum, gras arrondi (~0,6 em par caractere), au plus ~12 caracteres
-// par ligne (au-dela, le texte passe a la ligne), 4 points d'etape dessous.
+// par ligne (au-dela, le texte passe a la ligne). Affichee seulement quand on
+// demande les noms (bouton « ? », premiere visite), jamais en permanence.
 export const PANCARTE_POLICE_PX = 16;
 const CAR_PAR_LIGNE = 12;
 
@@ -149,8 +207,8 @@ export function taillePancartePx(libelle: string, fermee = false): { w: number; 
   const lignes = lignesPancarte(libelle);
   const car = Math.max(...lignes.map((l) => l.length)) + (fermee ? 1.6 : 0);
   const f = PANCARTE_POLICE_PX;
-  // planche (texte + points + marges) puis les piquets (10 px)
-  return { w: car * 0.6 * f + 22, h: lignes.length * 1.15 * f + 12 + 14 + 10 };
+  // texte + marges
+  return { w: car * 0.6 * f + 22, h: lignes.length * 1.15 * f + 12 };
 }
 
 /** Rectangle de la pancarte (unites de scene) pour une largeur d'affichage donnee. */

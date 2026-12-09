@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { BATIMENTS } from "./batiments";
 import {
+  ancreBulle,
   boiteImage,
   cheminLisse,
   dansCadre,
@@ -34,7 +35,33 @@ describe.each(Object.values(SCENES))("scène du village, format $format", (scene
     }
   });
 
-  it("zones à toucher et pancartes ne se recouvrent pas", () => {
+  it("chaque bulle s'ancre dans le cadre, à côté de son bâtiment", () => {
+    for (const b of scene.batiments)
+      for (const e of [1, 4]) {
+        const a = ancreBulle(scene, b, e);
+        expect(a.x, b.id).toBeGreaterThan(0);
+        expect(a.x, b.id).toBeLessThan(scene.largeur);
+        expect(a.y, b.id).toBeGreaterThan(0);
+        expect(a.y, b.id).toBeLessThan(scene.hauteur);
+        if (scene.format === "paysage") expect(Math.abs(a.x - b.x), b.id).toBeLessThan(0.4 * b.taille * 1.1);
+      }
+  });
+
+  it("les maisons de décor ne cachent pas le cœur d'un bâtiment", () => {
+    const conflits: string[] = [];
+    for (const m of scene.decor.maisons) {
+      const w = 100 * m.s * (scene.decor.trait / 3);
+      const r: Rect = { x: m.x - w / 2, y: m.y - 0.7 * w, w, h: 0.7 * w };
+      for (const b of scene.batiments) {
+        // coeur du dessin : moitie centrale de l'image, au-dessus du pied
+        const c: Rect = { x: b.x - b.taille * 0.25, y: b.y - b.taille * 0.6, w: b.taille * 0.5, h: b.taille * 0.6 };
+        if (m.y > b.y && seChevauchent(r, c)) conflits.push(`maison ${m.x},${m.y} devant ${b.id}`);
+      }
+    }
+    expect(conflits).toEqual([]);
+  });
+
+  it("zones à toucher et étiquettes des noms ne se recouvrent pas", () => {
     const zones: { id: string; quoi: string; r: Rect }[] = [];
     for (const b of scene.batiments) {
       zones.push({ id: b.id, quoi: "zone", r: zoneTactile(b, scene) });
