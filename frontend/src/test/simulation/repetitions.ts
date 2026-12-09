@@ -42,7 +42,9 @@ export interface SimResultat {
   vuesAuMoins2: number; // questions distinctes vues >= 2 fois (toute la simu)
   vuesAuMoins3: number;
   distinctes: number;
-  parCompetence: Record<string, { posees: number; dejaVues7j: number }>;
+  // distinctes / maxFois : questions differentes posees, et nombre de fois de la
+  // plus repetee (calcules en fin de simulation).
+  parCompetence: Record<string, { posees: number; dejaVues7j: number; distinctes?: number; maxFois?: number }>;
   top: Array<{ texte: string; competence: string; fois: number }>;
 }
 
@@ -234,6 +236,12 @@ export function simuler(
   res.distinctes = comptes.length;
   res.vuesAuMoins2 = comptes.filter((c) => c.fois >= 2).length;
   res.vuesAuMoins3 = comptes.filter((c) => c.fois >= 3).length;
+  for (const c of comptes) {
+    const pc = res.parCompetence[texteDe.get(c.sig)!.competence];
+    if (!pc) continue;
+    pc.distinctes = (pc.distinctes ?? 0) + 1;
+    pc.maxFois = Math.max(pc.maxFois ?? 0, c.fois);
+  }
   res.top = comptes
     .sort((a, b) => b.fois - a.fois)
     .slice(0, 15)

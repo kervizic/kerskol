@@ -5,6 +5,7 @@ import {
   enonceLuEnEntier,
   decimalEnCles,
   CLES_MOTS_ENONCE,
+  BRIQUES_EN_ATTENTE,
   CLE_VIRGULE,
   correctionEnCles,
   fragmentsDeCorrection,
@@ -162,5 +163,14 @@ describe("enonceEnCles : plus aucun mot saute dans les enonces courts", () => {
 
   it("toutes les briques de mots utilisees existent dans le manifeste servi", () => {
     for (const c of CLES_MOTS_ENONCE) expect(manifest.keys[c], c).toBeTruthy();
+  });
+
+  it("briques en attente : aucune n'est deja en ligne (sinon la retirer de BRIQUES_EN_ATTENTE)", () => {
+    for (const c of BRIQUES_EN_ATTENTE) expect(manifest.keys[c], `${c} est en ligne : l'activer`).toBeFalsy();
+  });
+
+  it("« reste » : lu seulement une fois son son en ligne", () => {
+    const cles = enonceEnCles("57 ÷ 2 = [q] reste [r]");
+    expect(cles.includes("frag:reste")).toBe(!BRIQUES_EN_ATTENTE.has("frag:reste"));
   });
 });

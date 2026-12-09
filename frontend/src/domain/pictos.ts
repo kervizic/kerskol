@@ -116,6 +116,25 @@ const REGLES: Array<[RegExp, string]> = [
   [/revolution|bastille/, "🚩"],
   [/etats generaux|reunion/, "🏛️"],
   [/declaration|droits/, "📜"],
+  // Lot « questions-plus » 1 (09/12), en FIN de liste : ne change aucune
+  // etiquette existante. Chaines alimentaires (« gros poisson » avant
+  // « poisson ») puis droits de l'enfant (Lina malade, Jade s'exprime).
+  [/mulot/, "🐭"],
+  [/chouette/, "🦉"],
+  [/salade/, "🥬"],
+  [/limace/, "🐌"],
+  [/herisson/, "🦔"],
+  [/sauterelle/, "🦗"],
+  [/algue/, "🌿"],
+  [/gros poisson/, "🦈"],
+  [/poisson/, "🐟"],
+  [/fievre/, "🤒"],
+  [/appelle le medecin/, "📞"],
+  [/medecin soigne/, "🩺"],
+  [/a une idee/, "💡"],
+  [/leve le doigt/, "☝️"],
+  [/explique son idee/, "💬"],
+  [/donne son avis/, "👍"],
 ];
 
 // Un picto est soit un emoji (rendu par la police du systeme), soit une image
