@@ -145,5 +145,1664 @@
     "matiere": "MA",
     "kind": "correction",
     "lot": "sans-redondance"
+  },
+  {
+    "texte": "Dès sa naissance, chaque enfant a le droit d'avoir...",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "un nom et un prénom",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaque enfant a le droit d'avoir un nom dès sa naissance. Son nom montre qui il est.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lina est malade. Quel est son droit ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "être soignée",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "aller travailler",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "rester sans aide",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Tous les enfants ont le droit d'être soignés quand ils sont malades, par un médecin par exemple.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les enfants ont-ils le droit de jouer ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "oui, c'est un droit",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "non, c'est interdit",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jouer est un droit de l'enfant. Le jeu aide à grandir, à se reposer et à se faire des amis.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Inès a une idée pour la classe. A-t-elle le droit de la dire ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "oui, elle peut s'exprimer",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "non, elle doit se taire",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les enfants ont le droit de donner leur avis. On écoute l'idée d'Inès, puis chacun peut répondre.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les droits de l'enfant sont pour quels enfants ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "tous les enfants",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "seulement les garçons",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "seulement les grands",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les droits de l'enfant sont les mêmes pour tous les enfants du monde, filles et garçons, petits et grands.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le matin, quel est le devoir de l'élève ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "arriver à l'heure",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "arriver quand il veut",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'élève doit arriver à l'heure. Comme ça, il commence le travail en même temps que toute la classe.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Avoir à manger et une maison, pour un enfant, c'est...",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "un droit",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "un devoir",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaque enfant a le droit d'avoir à manger et un endroit pour vivre. Il en a besoin pour grandir.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Qui doit protéger les enfants ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "les adultes",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "les animaux",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les enfants ont le droit d'être protégés. Les parents, la maîtresse et les autres adultes veillent sur eux.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Droit de l'enfant ou devoir de l'élève ? Classe chaque phrase.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "avoir un nom",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "vivre avec sa famille",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "être à l'heure",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "prendre soin des livres",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "ranger sa place",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Avoir un nom et vivre en famille sont des droits. Être à l'heure, prendre soin des livres et ranger sont des devoirs.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Quel droit permet à un enfant d'appartenir à un pays ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le droit à une nationalité",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le droit de jouer",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le droit d'être soigné",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaque enfant a droit à une nationalité : il appartient à un pays. Par exemple, la nationalité française.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les droits de l'enfant sont écrits dans un grand texte. Comment s'appelle-t-il ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la Convention des droits de l'enfant",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le règlement de la cantine",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le carnet de santé",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La Convention internationale des droits de l'enfant liste les droits de tous les enfants. Presque tous les pays du monde l'ont signée.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Tom a mal aux dents. Ses parents l'emmènent chez le dentiste. Quel droit est respecté ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le droit d'avoir un nom",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Tom a le droit d'être soigné. Le dentiste s'occupe de ses dents pour qu'il n'ait plus mal.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Est-ce un droit de l'enfant ? Classe chaque phrase.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "être protégé",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "aller à l'école",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "vivre en famille",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "avoir le dernier jeu vidéo",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "manger des bonbons tous les jours",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Être protégé, aller à l'école et vivre en famille sont des droits. Un jeu vidéo ou des bonbons sont des envies, pas des droits.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Que veut dire avoir le droit de s'exprimer ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "pouvoir donner son avis",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "pouvoir crier sur les autres",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "pouvoir tout décider seul",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "S'exprimer, c'est dire ce qu'on pense. On le fait calmement, en respectant l'avis des autres.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jade emprunte un livre de la classe. Quel est son devoir ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "en prendre soin et le rendre",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le garder pour toujours",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "dessiner dedans",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le livre est à toute la classe. Jade doit en prendre soin et le rendre pour que d'autres le lisent.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le dimanche, Sami fait du vélo avec ses amis. Quel droit utilise-t-il ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le droit aux loisirs",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les loisirs, c'est le temps pour jouer, faire du sport ou se reposer. Les enfants y ont droit pour bien grandir.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Adam arrive d'un autre pays et parle encore peu le français. A-t-il le droit d'aller à l'école ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "oui, comme tous les enfants",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "non, il doit attendre",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "seulement s'il est grand",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Tous les enfants ont le droit d'aller à l'école, d'où qu'ils viennent. À l'école, Adam va aussi apprendre le français.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Voici des phrases. Lesquelles sont des droits, lesquelles sont des devoirs ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "dire ce qu'on pense",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "être protégé par les adultes",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "avoir à manger chaque jour",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "écouter quand un camarade parle",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "ranger le matériel de la classe",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dire ce qu'on pense, être protégé et avoir à manger sont des droits. Écouter et ranger sont des devoirs de l'élève.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Nour a une idée pour la classe, mais elle est timide. Que peut-elle faire ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "l'écrire et la donner à la maîtresse",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la garder pour elle",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la crier très fort",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Nour a le droit de s'exprimer. Si parler est difficile, elle peut écrire son idée : elle sera quand même écoutée.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Théo voit un enfant qu'on embête souvent dans la cour. Que fait-il ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "il en parle à un adulte de confiance",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "il regarde sans rien dire",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "il fait comme les autres",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaque enfant a le droit d'être protégé. En parlant à un adulte de confiance, Théo aide son camarade.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Emma veut jouer au ballon. Léo dit que c'est un jeu de garçons. A-t-il raison ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "non, tous les enfants peuvent jouer",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "oui, le ballon est pour les garçons",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "oui, s'il est le plus grand",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les droits sont les mêmes pour les filles et les garçons. Emma a le droit de jouer au ballon comme tout le monde.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lina est malade. Remets son histoire dans l'ordre.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lina a de la fièvre",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Papa appelle le médecin",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le médecin soigne Lina",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lina retourne à l'école",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lina est malade, alors un médecin la soigne. Être soigné est un droit de tous les enfants.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Mia a le droit de s'exprimer. Pendant qu'elle parle, que doit faire Yanis ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "l'écouter jusqu'au bout",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "parler en même temps",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "se boucher les oreilles",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chacun a le droit de parler, donc chacun a le devoir d'écouter. Yanis attend son tour.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La maîtresse demande aux élèves de choisir le nom du poisson de la classe. Quel droit est respecté ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le droit de donner son avis",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La maîtresse demande l'avis des élèves. Les enfants ont le droit de s'exprimer sur ce qui les concerne.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Quand on est malade, on a le droit d'être... par un médecin. Écris le mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Tous les enfants ont le droit d'être soignés quand ils sont malades.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Avec un ballon ou une poupée, un enfant a le droit de... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jouer est un droit de l'enfant. Le jeu aide à grandir et à se faire des amis.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dès sa naissance, chaque enfant reçoit un prénom et un... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaque enfant a droit à un nom et à un prénom dès sa naissance.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les droits sont les mêmes pour les filles et les garçons. C'est l'... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Égalité veut dire que tous les enfants ont les mêmes droits, filles et garçons.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le texte qui donne des droits à tous les enfants du monde s'appelle la Convention internationale des droits de l'... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La Convention internationale des droits de l'enfant protège tous les enfants du monde.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Vivre avec ses parents, ses frères et ses sœurs, c'est vivre en... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaque enfant a le droit de vivre en famille, avec des adultes qui prennent soin de lui.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Classe ces six phrases : droit de l'enfant ou devoir de l'élève ?",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "se reposer",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "respecter les adultes de l'école",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "lever le doigt pour parler",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "prendre soin des jeux de la cour",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Être protégé, avoir un nom et se reposer sont des droits. Respecter les adultes, lever le doigt et prendre soin des jeux sont des devoirs.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jade utilise son droit de s'exprimer. Remets les étapes dans l'ordre.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jade a une idée",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jade lève le doigt",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jade explique son idée",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La classe donne son avis",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Jade a le droit de s'exprimer. Elle demande la parole, explique son idée, puis chacun peut donner son avis.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Que mange la vache dans le pré ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "de l'herbe",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des poissons",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des souris",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La vache mange de l'herbe toute la journée. Elle ne mange pas d'animaux : elle est herbivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Quel animal mange de la viande ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le mouton",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la chèvre",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le loup mange d'autres animaux : c'est un carnivore. Le mouton et la chèvre mangent des plantes.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Quel animal mange seulement des plantes ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le cheval",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le lion",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le requin",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le cheval mange de l'herbe, du foin et de l'avoine. C'est un herbivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Un animal qui mange seulement des plantes est un...",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Herbivore veut dire qui mange de l'herbe et des plantes, comme le lapin ou la vache.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La chouette mange des souris et des mulots. La chouette est...",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La chouette mange d'autres animaux, comme les souris : elle est carnivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans la chaîne herbe, sauterelle, grenouille, lequel est une plante ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la sauterelle",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'herbe est une plante. Une chaîne alimentaire commence toujours par une plante.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Que mange l'escargot du jardin ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des feuilles de salade",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'escargot du jardin mange des plantes, comme les feuilles de salade. C'est un herbivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Que mange l'araignée ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des mouches",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des fleurs",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des graines",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'araignée attrape des insectes, comme les mouches, dans sa toile. Elle est carnivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Classe chaque animal : herbivore ou carnivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le tigre",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la girafe",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le mouton, la girafe et la chèvre mangent des plantes. Le tigre et le requin mangent d'autres animaux.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lequel de ces animaux mange des plantes et des animaux ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le sanglier",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le sanglier mange des racines, des fruits, des vers et des insectes. Il est omnivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans une chaîne alimentaire, que veut dire la flèche ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "est mangé par",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "habite avec",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La flèche veut dire est mangé par. Par exemple, l'herbe est mangée par le lapin.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans la chaîne salade, limace, hérisson, que mange la limace ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la salade",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le hérisson",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La limace mange la salade, puis le hérisson mange la limace.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Plante ou animal ? Classe chaque être vivant.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la limace",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'herbe et la salade sont des plantes. La sauterelle et la limace sont des animaux qui les mangent.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Quel animal des champs mange des graines ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le mulot",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le mulot est un petit rongeur des champs. Il mange surtout des graines.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Que mange la grenouille ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "des insectes",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La grenouille attrape des insectes avec sa longue langue collante, comme les mouches.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La poule mange des graines et des vers de terre. Elle est...",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les graines viennent des plantes et les vers sont des animaux. La poule mange les deux : elle est omnivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans le champ, la chouette cherche sa nourriture. Range la chaîne alimentaire.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "la chouette",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les graines sont mangées par le mulot, et le mulot est mangé par la chouette.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Au potager, range la chaîne alimentaire, de la plante au dernier animal.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La salade est mangée par la limace, et la limace est mangée par le hérisson.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans la prairie, qui est mangé par qui ? Range la chaîne alimentaire.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'herbe est mangée par la sauterelle, et la sauterelle est mangée par la grenouille.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Sous la mer, qui mange qui ? Range la chaîne alimentaire.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "les algues",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le petit poisson",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le gros poisson",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les algues sont mangées par le petit poisson, et le petit poisson est mangé par le gros poisson.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Chaîne : herbe, sauterelle, grenouille. S'il n'y a plus d'herbe, que se passe-t-il ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "les sauterelles n'ont plus à manger",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "les grenouilles ont plus à manger",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "rien ne change",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Les sauterelles mangent l'herbe. Sans herbe, elles manquent de nourriture, et les grenouilles trouvent moins de sauterelles.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Classe chaque animal selon ce qu'il mange.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "le cochon",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "l'ours brun",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le cheval et la girafe mangent des plantes, le lion et la chouette de la viande. Le cochon et l'ours brun mangent de tout.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans une chaîne alimentaire, que mange le premier animal ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "une plante",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "un autre animal",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le premier animal de la chaîne mange une plante, comme le lapin qui mange l'herbe. C'est un herbivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Lina écrit la chaîne : salade, escargot... Quel animal peut la continuer ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le hérisson mange les escargots. La chèvre et le lapin mangent des plantes, pas des escargots.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le lion mange seulement de la viande. C'est un animal... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Un animal qui mange de la viande est carnivore, comme le lion, le loup ou le requin.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La girafe mange seulement des feuilles. C'est un animal... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Un animal qui mange seulement des plantes est herbivore, comme la girafe ou la vache.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le cochon mange des plantes et de la viande. Il est... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Un animal qui mange des plantes et des animaux est omnivore, comme le cochon ou l'ours brun.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans une chaîne alimentaire, la flèche veut dire : est... par. Écris le mot.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans le pré, le mouton mange de l'... Écris le mot.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Le mouton mange de l'herbe. L'herbe est la plante au début de sa chaîne alimentaire.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Range cette longue chaîne alimentaire. Commence par la plante.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'herbe est mangée par la sauterelle, la sauterelle par la grenouille, la grenouille par le serpent, et le serpent par l'aigle.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Range chaque être vivant : plante, herbivore ou carnivore.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "L'herbe et la salade sont des plantes. Le mouton et le lapin mangent des plantes, le loup et la chouette mangent des animaux.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Herbivore ou carnivore ? Classe les six animaux.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "l'escargot",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "l'araignée",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La vache, le lapin et l'escargot mangent des plantes. Le tigre, l'araignée et le requin mangent d'autres animaux.",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
   }
 ]
