@@ -6,6 +6,7 @@ import {
   BATIMENTS,
   cibleBatiment,
   imageBatiment,
+  imageBatimentSol,
   imagesDuTheme,
   IMAGES_PRESENTES,
   NB_ETAPES,
@@ -198,6 +199,9 @@ describe("village dessiné : images et thèmes", () => {
     expect(imageBatiment("ecole", 2, imagesDuTheme("ile_tropicale"), "ile_tropicale")).toBeNull();
     expect(imageBatiment("ecole", 2, new Set(["ecole-2"]), "ile_tropicale")).toBe("/village/ile_tropicale/ecole-2.webp");
     expect(imageBatiment("ecole", 2, new Set())).toBeNull();
+    // Variante au sol (scene) ; repli sur l'image normale si elle manque.
+    expect(imageBatimentSol("ecole", 2, new Set(["ecole-2"]))).toBe("/village/village_breton/sol/ecole-2.webp");
+    expect(imageBatimentSol("ecole", 2, new Set())).toBe("/village/village_breton/ecole-2.webp");
     expect(IMAGES_PRESENTES.size).toBe(44);
     expect(texteAlternatif(def("ecole"), 2)).toBe("L'école, étape 2 sur 4");
   });

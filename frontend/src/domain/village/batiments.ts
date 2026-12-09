@@ -81,7 +81,7 @@ export interface ThemeVillage {
 interface ManifesteVillage {
   taille: number;
   themeParDefaut: string;
-  themes: Record<string, { label: string; source?: string; ids: string[] }>;
+  themes: Record<string, { label: string; source?: string; ids: string[]; sol?: string[] }>;
 }
 
 const MANIFESTE = manifeste as ManifesteVillage;
@@ -102,6 +102,14 @@ export function imagesDuTheme(theme: ThemeVillageId): ReadonlySet<string> {
 
 export const IMAGES_PRESENTES: ReadonlySet<string> = imagesDuTheme(THEME_VILLAGE_COURANT);
 
+// Variante « posee au sol » (scene du village) : meme dessin, sans la galette
+// d'herbe ni le gros lisere d'autocollant (scripts/village-detourage.py --sol).
+export function imagesSolDuTheme(theme: ThemeVillageId): ReadonlySet<string> {
+  return new Set(MANIFESTE.themes[theme]?.sol ?? []);
+}
+
+export const IMAGES_SOL_PRESENTES: ReadonlySet<string> = imagesSolDuTheme(THEME_VILLAGE_COURANT);
+
 export function idImage(id: BatimentId, etape: number): string {
   return `${id}-${Math.min(NB_ETAPES, Math.max(1, Math.round(etape)))}`;
 }
@@ -116,6 +124,18 @@ export function imageBatiment(
 ): string | null {
   const nom = idImage(id, etape);
   return presentes.has(nom) ? `/village/${theme}/${nom}.webp` : null;
+}
+
+// Image « au sol » pour la scene ; a defaut, l'image normale (jamais d'image absente).
+export function imageBatimentSol(
+  id: BatimentId,
+  etape: number,
+  sol: ReadonlySet<string> = IMAGES_SOL_PRESENTES,
+  presentes: ReadonlySet<string> = IMAGES_PRESENTES,
+  theme: ThemeVillageId = THEME_VILLAGE_COURANT
+): string | null {
+  const nom = idImage(id, etape);
+  return sol.has(nom) ? `/village/${theme}/sol/${nom}.webp` : imageBatiment(id, etape, presentes, theme);
 }
 
 // Texte alternatif : « L'école, étape 2 sur 4 ».

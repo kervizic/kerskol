@@ -18,7 +18,14 @@ Theme : identifiant de l'univers habille (docs/motivation.md, « Les univers »)
 village_breton (defaut, serie A), ile_tropicale, base_spatiale...
 
 Usage : python3 scripts/village-detourage.py <dossier serie> [--theme <id>]
-        [--label "<nom affiche>"] [--apercu <dossier>]
+        [--label "<nom affiche>"] [--apercu <dossier>] [--sol]
+
+--sol : fabrique AUSSI la variante « posee au sol » pour la scene du village
+(public/village/<theme>/sol/*.webp) : la galette d'herbe (ou d'eau) et son
+contour sont effaces, le lisere blanc est fin et s'efface vers le pied (le
+decor dessine le sol, l'ombre et l'ancrage). Meme cadre que les images
+normales (meme pied, memes positions dans la scene). Les images normales
+(fiche, fete, grille) ne sont pas reecrites.
 Necessite Pillow + numpy (pas de scipy).
 """
 from __future__ import annotations
@@ -105,7 +112,78 @@ def dilate_disque(m: np.ndarray, r: int) -> np.ndarray:
     return out
 
 
-def detoure(src: Path) -> np.ndarray:
+LISERE_SOL = 7  # lisere fin de la variante « au sol » (px, image 1024)
+
+
+def efface_socle(a: np.ndarray, dessin: np.ndarray, eau: bool) -> tuple[np.ndarray, float]:
+    """Retire la galette d'herbe (et d'eau pour le port) sous le batiment :
+    composantes vertes (bleues) touchant le bas du dessin, puis le contour noir
+    et l'ecume claire qui la bordaient. Renvoie (masque garde, ligne du pied)."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mx = a.max(axis=2)
+    mn = a.min(axis=2)
+    herbe = (g > r + 6) & (g > b + 18) & (mx - mn > 22) & (mx > 90)
+    if eau:
+        herbe |= (b > r + 25) & (b >= g - 25) & (mx > 110)
+    herbe &= dessin
+    ys = np.nonzero(dessin)[0]
+    y0, y1 = ys.min(), ys.max()
+    seuil = y0 + 0.62 * (y1 - y0)
+    lab, n = composantes(herbe)
+    bas = np.unique(lab[int(seuil):, :][herbe[int(seuil):, :]])
+    aires = np.bincount(lab.ravel(), minlength=n + 1)
+    galette = np.isin(lab, [l for l in bas if l and aires[l] > 400])
+    lignes = np.arange(a.shape[0])[:, None]
+    galette = dilate_disque(galette, 2) & dessin & (herbe | (mx < 95)) & (lignes > seuil - 40)
+    reste = dessin & ~galette
+    neutre = (mx < 95) | ((mn > 170) & ((mx - mn) < 50))
+    neutre_strict = (mx < 95) | ((mn > 205) & ((mx - mn) < 22))
+    # contour de la galette (et son ecume) : entre la galette et l'exterieur
+    reste &= ~(dilate_disque(galette, 7) & dilate_disque(~dessin, 9) & neutre)
+    # on pele le noir / blanc qui borde le vide, en bas seulement, sans
+    # toucher au trait de pied des murs (proche d'une vraie couleur)
+    protege = dilate_disque(reste & ~neutre & ~herbe, 3)
+    proche = dilate_disque(galette, 12)
+    for _ in range(8):
+        pel = reste & neutre_strict & dilate_disque(~reste, 1) & (lignes > seuil - 40) & proche & ~(protege & (mx < 95))
+        if not pel.any():
+            break
+        reste &= ~pel
+    # traits sombres orphelins (loin de toute couleur), en bas pres de la
+    # galette seulement : les grandes surfaces sombres du dessin (portes,
+    # fenetres) ne sont jamais touchees
+    reste &= ~((mx < 95) & ~dilate_disque(reste & ~neutre, 4) & proche & (lignes > seuil - 40))
+    labd, nd = composantes(reste)
+    if nd > 1:
+        ai = np.bincount(labd.ravel(), minlength=nd + 1)
+        ai[0] = 0
+        garde = []
+        for l in range(1, nd + 1):
+            if ai[l] < 0.01 * ai.max():
+                continue
+            yy, xx = np.nonzero(labd == l)
+            mince = ai[l] < 0.15 * (np.ptp(yy) + 1) * (np.ptp(xx) + 1)
+            if l != ai.argmax() and yy.min() > seuil - 40 and mince:
+                continue  # arc de galette isole
+            garde.append(l)
+        reste = np.isin(labd, garde)
+    return reste, float(seuil)
+
+
+def variante_sol(a: np.ndarray, dessin: np.ndarray, eau: bool) -> np.ndarray:
+    reste, seuil = efface_socle(a, dessin, eau)
+    contour = dilate_disque(reste, LISERE_SOL)
+    lignes = np.arange(a.shape[0], dtype=np.float32)[:, None]
+    # le lisere blanc s'efface vers le pied : le batiment est pose, pas colle
+    fondu = np.clip((seuil + 30 - lignes) / 90.0, 0.0, 1.0)
+    alpha = np.where(reste, 255.0, contour * 255.0 * fondu)
+    alpha = np.asarray(Image.fromarray(alpha.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32)
+    alpha = np.where(reste, 255.0, alpha)
+    rgb = np.where(reste[..., None], a, 255.0)
+    return np.dstack([rgb, alpha]).astype(np.uint8)
+
+
+def detoure(src: Path, sol: bool = False, eau: bool = False) -> np.ndarray:
     """Retire le fond ET le lisere d'origine (clairs, relies au bord), puis
     redessine un lisere blanc regulier autour du contour noir. Avantages : meme
     lisere sur les 44 images (y compris quand le fond est presque blanc ou
@@ -130,12 +208,31 @@ def detoure(src: Path) -> np.ndarray:
         aires_d[0] = 0
         garde = np.flatnonzero(aires_d >= 0.02 * aires_d.max())
         dessin = np.isin(labd, garde)
+    if sol:
+        return variante_sol(a, dessin, eau)
     contour = dilate_disque(dessin, LISERE)
     rgb = np.where(dessin[..., None], a, 255.0)
     # Alpha antialiase : masque flou d'un pixel (le redimensionnement 1024 -> 512
     # ajoute encore un lissage par sur-echantillonnage).
     alpha = np.asarray(Image.fromarray((contour * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0))).astype(np.float32)
     return np.dstack([rgb, alpha]).astype(np.uint8)
+
+
+def exporte(img: np.ndarray, boite: tuple[int, int, int, int], out: Path, apercu: Path | None) -> int:
+    im = Image.fromarray(img, "RGBA").crop(boite)
+    im = im.convert("RGBa").resize((TAILLE, TAILLE), Image.LANCZOS).convert("RGBA")
+    # Qualite 82, baissee par pas de 4 (min 66) si l'image depasse 40 Ko.
+    q = QUALITE
+    while True:
+        im.save(out, "WEBP", quality=q, method=6, alpha_quality=90)
+        taille = out.stat().st_size
+        if taille <= PLAFOND or q <= 66:
+            break
+        q -= 4
+    if apercu:
+        apercu.mkdir(parents=True, exist_ok=True)
+        im.save(apercu / f"{out.parent.name}-{out.stem}.png")
+    return taille
 
 
 def main() -> None:
@@ -151,11 +248,15 @@ def main() -> None:
     sortie = RACINE_IMAGES / theme
     choix = json.loads((serie / "choix.json").read_text())
 
+    sol = "--sol" in sys.argv
     rgba: dict[str, np.ndarray] = {}
+    rgba_sol: dict[str, np.ndarray] = {}
     for cle, bid in BATIMENTS.items():
         for e in range(1, 5):
             src = serie / "brut" / f"{nom_source(cle, choix, e)}.png"
             rgba[f"{bid}-{e}"] = detoure(src)
+            if sol:
+                rgba_sol[f"{bid}-{e}"] = detoure(src, sol=True, eau=bid == "port")
             print("detoure", src.name, file=sys.stderr)
 
     # Cadre commun (union des boites englobantes), carre, marge 2 %.
@@ -174,28 +275,26 @@ def main() -> None:
     sortie.mkdir(parents=True, exist_ok=True)
     fichiers = []
     total = 0
-    for nom, img in rgba.items():
-        im = Image.fromarray(img, "RGBA").crop(boite)
-        im = im.convert("RGBa").resize((TAILLE, TAILLE), Image.LANCZOS).convert("RGBA")
-        out = sortie / f"{nom}.webp"
-        # Qualite 82, baissee par pas de 4 (min 66) si l'image depasse 40 Ko.
-        q = QUALITE
-        while True:
-            im.save(out, "WEBP", quality=q, method=6, alpha_quality=90)
-            taille = out.stat().st_size
-            if taille <= PLAFOND or q <= 66:
-                break
-            q -= 4
-        total += taille
-        fichiers.append({"id": nom, "octets": taille})
-        if apercu:
-            apercu.mkdir(parents=True, exist_ok=True)
-            im.save(apercu / f"{nom}.png")
+    lots = [(sortie / "sol", rgba_sol)] if sol else [(sortie, rgba)]
+    for dossier, images in lots:
+        dossier.mkdir(parents=True, exist_ok=True)
+        for nom, img in images.items():
+            taille = exporte(img, boite, dossier / f"{nom}.webp", apercu)
+            total += taille
+            fichiers.append({"id": nom, "octets": taille})
+    if sol:
+        # Images normales inchangees : on ne touche qu'a l'entree « sol » du manifeste.
+        manifeste = json.loads(MANIFESTE.read_text())
+        manifeste["themes"][theme]["sol"] = [f["id"] for f in fichiers]
+        MANIFESTE.write_text(json.dumps(manifeste, indent=2, ensure_ascii=False) + "\n")
+        print(f"{len(fichiers)} images au sol, total {total / 1024:.0f} Ko", file=sys.stderr)
+        return
     MANIFESTE.parent.mkdir(parents=True, exist_ok=True)
     manifeste = json.loads(MANIFESTE.read_text()) if MANIFESTE.exists() else {}
     themes = manifeste.get("themes", {})
     ancien = themes.get(theme, {})
     themes[theme] = {
+        **({"sol": ancien["sol"]} if "sol" in ancien else {}),
         "label": label or ancien.get("label") or theme.replace("_", " ").capitalize(),
         "source": f"Qwen-Image (genere pour Kerskol), serie {serie.name}, detoure par scripts/village-detourage.py",
         "ids": [f["id"] for f in fichiers],
