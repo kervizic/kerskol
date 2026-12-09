@@ -93,6 +93,13 @@ describe("Simulation des repetitions de questions", () => {
     L.push("\n-- Top questions les plus posees (APRES) --");
     for (const t of apres.top.slice(0, 10)) L.push(`  ${t.fois}x ${t.competence} : ${t.texte.slice(0, 70)}`);
 
+    // Notions suivies (lot questions-plus 1, 09/12 : 2 -> 10 questions par niveau).
+    L.push("\n-- Notions suivies (une matiere seule, memoire, 30 seances) : posees / distinctes / max par question / deja vues < 7 j --");
+    for (const [c, m] of [["EMC.REPUBLIQUE.DROITS", "EMC"], ["QM.VIVANT.CHAINES", "QM"]]) {
+      const v = simuler(ref, options([m], true)).parCompetence[c];
+      L.push(`  ${c.padEnd(24)} ${v ? `${v.posees} / ${v.distinctes} / ${v.maxFois}x / ${pc(v.dejaVues7j, v.posees)}%` : "non tiree"}`);
+    }
+
     // Horizon long (45 jours, 3 seances/jour) : seul horizon ou le delai de
     // retour d'une question reussie (RETOUR_REUSSIE_JOURS) se voit.
     const SEANCES_LONG = 135;
