@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Detourage des 44 dessins du village (serie A) -> public/village/*.webp.
+"""Detourage des 44 dessins d'un theme du village -> public/village/<theme>/*.webp.
 
 Les images sources (fond creme uni + lisere blanc d'autocollant) vivent HORS du
 depot (kerskol-kits/village-dessine/serieA). Ce script :
@@ -11,14 +11,20 @@ depot (kerskol-kits/village-dessine/serieA). Ce script :
      les 44 images, bord exterieur en blanc pur : aucun halo creme possible) ;
   4. recadre TOUTES les images avec le MEME cadre (meme echelle : l'etape 4
      reste visiblement plus grande que l'etape 1) et exporte en WebP 512 px ;
-  5. ecrit src/domain/village/village-images.json (manifeste).
+  5. met a jour src/domain/village/village-images.json (manifeste) : seule
+     l'entree du theme traite est remplacee, les autres themes sont gardes.
 
-Usage : python3 scripts/village-detourage.py <dossier serieA> [--apercu <dossier>]
+Theme : identifiant de l'univers habille (docs/motivation.md, « Les univers ») :
+village_breton (defaut, serie A), ile_tropicale, base_spatiale...
+
+Usage : python3 scripts/village-detourage.py <dossier serie> [--theme <id>]
+        [--label "<nom affiche>"] [--apercu <dossier>]
 Necessite Pillow + numpy (pas de scipy).
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import deque
 from pathlib import Path
@@ -27,7 +33,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ICI = Path(__file__).resolve().parent.parent
-SORTIE = ICI / "public" / "village"
+RACINE_IMAGES = ICI / "public" / "village"
+THEME_PAR_DEFAUT = "village_breton"
 MANIFESTE = ICI / "src" / "domain" / "village" / "village-images.json"
 
 # Cle choix.json -> identifiant du batiment dans l'appli (noms de fichiers).
@@ -137,6 +144,11 @@ def main() -> None:
         sys.exit(2)
     serie = Path(sys.argv[1]).expanduser()
     apercu = Path(sys.argv[sys.argv.index("--apercu") + 1]) if "--apercu" in sys.argv else None
+    theme = sys.argv[sys.argv.index("--theme") + 1] if "--theme" in sys.argv else THEME_PAR_DEFAUT
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", theme):
+        sys.exit(f"theme invalide : {theme!r} (attendu : identifiant d'univers, ex. village_breton)")
+    label = sys.argv[sys.argv.index("--label") + 1] if "--label" in sys.argv else None
+    sortie = RACINE_IMAGES / theme
     choix = json.loads((serie / "choix.json").read_text())
 
     rgba: dict[str, np.ndarray] = {}
@@ -159,13 +171,13 @@ def main() -> None:
     boite = (cx - cote // 2, cy - cote // 2, cx - cote // 2 + cote, cy - cote // 2 + cote)
     print("cadre commun", boite, file=sys.stderr)
 
-    SORTIE.mkdir(parents=True, exist_ok=True)
+    sortie.mkdir(parents=True, exist_ok=True)
     fichiers = []
     total = 0
     for nom, img in rgba.items():
         im = Image.fromarray(img, "RGBA").crop(boite)
         im = im.convert("RGBa").resize((TAILLE, TAILLE), Image.LANCZOS).convert("RGBA")
-        out = SORTIE / f"{nom}.webp"
+        out = sortie / f"{nom}.webp"
         # Qualite 82, baissee par pas de 4 (min 66) si l'image depasse 40 Ko.
         q = QUALITE
         while True:
@@ -180,14 +192,23 @@ def main() -> None:
             apercu.mkdir(parents=True, exist_ok=True)
             im.save(apercu / f"{nom}.png")
     MANIFESTE.parent.mkdir(parents=True, exist_ok=True)
+    manifeste = json.loads(MANIFESTE.read_text()) if MANIFESTE.exists() else {}
+    themes = manifeste.get("themes", {})
+    ancien = themes.get(theme, {})
+    themes[theme] = {
+        "label": label or ancien.get("label") or theme.replace("_", " ").capitalize(),
+        "source": f"Qwen-Image (genere pour Kerskol), serie {serie.name}, detoure par scripts/village-detourage.py",
+        "ids": [f["id"] for f in fichiers],
+    }
     MANIFESTE.write_text(
         json.dumps(
             {
                 "taille": TAILLE,
-                "source": "Qwen-Image (genere pour Kerskol), serie A, detoure par scripts/village-detourage.py",
-                "ids": [f["id"] for f in fichiers],
+                "themeParDefaut": manifeste.get("themeParDefaut", THEME_PAR_DEFAUT),
+                "themes": themes,
             },
             indent=2,
+            ensure_ascii=False,
         )
         + "\n"
     )

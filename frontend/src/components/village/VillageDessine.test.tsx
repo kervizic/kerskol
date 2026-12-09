@@ -19,7 +19,7 @@ describe("VillageDessine", () => {
   it("affiche les 11 bâtiments, avec matière et texte alternatif", () => {
     render(<VillageDessine batiments={vues()} passages={[]} onOuvrir={vi.fn()} />);
     expect(screen.getAllByRole("button", { name: /étape 2 sur 4/ })).toHaveLength(11);
-    expect(screen.getByAltText("L'école, étape 2 sur 4")).toHaveAttribute("src", "/village/ecole-2.webp");
+    expect(screen.getByAltText("L'école, étape 2 sur 4")).toHaveAttribute("src", "/village/village_breton/ecole-2.webp");
     expect(screen.getByAltText("L'école, étape 2 sur 4")).toHaveAttribute("loading", "lazy");
     expect(screen.getByRole("button", { name: /Défi chrono/ })).toBeInTheDocument();
   });

@@ -2,7 +2,18 @@ import { describe, it, expect } from "vitest";
 import { readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Competence, Progression } from "../../lib/types";
-import { BATIMENTS, cibleBatiment, imageBatiment, IMAGES_PRESENTES, NB_ETAPES, texteAlternatif } from "./batiments";
+import {
+  BATIMENTS,
+  cibleBatiment,
+  imageBatiment,
+  imagesDuTheme,
+  IMAGES_PRESENTES,
+  NB_ETAPES,
+  texteAlternatif,
+  THEME_VILLAGE_COURANT,
+  THEMES_VILLAGE,
+} from "./batiments";
+import { UNIVERS } from "../univers";
 import manifeste from "./village-images.json";
 import {
   etapeBatiment,
@@ -156,20 +167,36 @@ describe("village dessiné : l'étape ne redescend jamais", () => {
   });
 });
 
-describe("village dessiné : images", () => {
-  const dossier = resolve(__dirname, "../../../public/village");
+describe("village dessiné : images et thèmes", () => {
+  const racine = resolve(__dirname, "../../../public/village");
+  const attendus = BATIMENTS.flatMap((b) => Array.from({ length: NB_ETAPES }, (_, i) => `${b.id}-${i + 1}`));
+  const m = manifeste as { themeParDefaut: string; themes: Record<string, { label: string; ids: string[] }> };
 
-  it("44 images présentes = manifeste (11 bâtiments × 4 étapes), ≤ 40 Ko chacune", () => {
-    const fichiers = readdirSync(dossier).filter((f) => f.endsWith(".webp")).map((f) => f.replace(/\.webp$/, ""));
-    const attendus = BATIMENTS.flatMap((b) => Array.from({ length: NB_ETAPES }, (_, i) => `${b.id}-${i + 1}`));
-    expect(attendus).toHaveLength(44);
-    expect([...fichiers].sort()).toEqual([...attendus].sort());
-    expect([...(manifeste as { ids: string[] }).ids].sort()).toEqual([...attendus].sort());
-    for (const f of fichiers) expect(statSync(resolve(dossier, `${f}.webp`)).size).toBeLessThanOrEqual(40 * 1024);
+  it("un seul thème pour l'instant : village_breton (univers par défaut), thème courant", () => {
+    expect(THEMES_VILLAGE.map((t) => t.id)).toEqual(["village_breton"]);
+    expect(THEME_VILLAGE_COURANT).toBe("village_breton");
+    expect(Object.keys(m.themes)).toContain(m.themeParDefaut);
   });
 
-  it("chemin de l'image, repli si absente, texte alternatif", () => {
-    expect(imageBatiment("ecole", 2)).toBe("/village/ecole-2.webp");
+  it("chaque thème = un univers connu, 44 images = manifeste (11 bâtiments × 4 étapes), ≤ 40 Ko chacune", () => {
+    expect(attendus).toHaveLength(44);
+    // Pas d'image orpheline a la racine (toutes rangees sous un theme).
+    expect(readdirSync(racine).filter((f) => f.endsWith(".webp"))).toEqual([]);
+    expect(readdirSync(racine).sort()).toEqual(Object.keys(m.themes).sort());
+    for (const t of THEMES_VILLAGE) {
+      expect(Object.keys(UNIVERS)).toContain(t.id);
+      const dossier = resolve(racine, t.id);
+      const fichiers = readdirSync(dossier).filter((f) => f.endsWith(".webp")).map((f) => f.replace(/\.webp$/, ""));
+      expect([...fichiers].sort()).toEqual([...attendus].sort());
+      expect([...t.ids].sort()).toEqual([...attendus].sort());
+      for (const f of fichiers) expect(statSync(resolve(dossier, `${f}.webp`)).size).toBeLessThanOrEqual(40 * 1024);
+    }
+  });
+
+  it("chemin de l'image (sous le thème), repli si absente, texte alternatif", () => {
+    expect(imageBatiment("ecole", 2)).toBe("/village/village_breton/ecole-2.webp");
+    expect(imageBatiment("ecole", 2, imagesDuTheme("ile_tropicale"), "ile_tropicale")).toBeNull();
+    expect(imageBatiment("ecole", 2, new Set(["ecole-2"]), "ile_tropicale")).toBe("/village/ile_tropicale/ecole-2.webp");
     expect(imageBatiment("ecole", 2, new Set())).toBeNull();
     expect(IMAGES_PRESENTES.size).toBe(44);
     expect(texteAlternatif(def("ecole"), 2)).toBe("L'école, étape 2 sur 4");

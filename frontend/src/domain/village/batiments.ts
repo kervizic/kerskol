@@ -1,12 +1,20 @@
 // Les 11 batiments du village dessine (un par matiere ou activite) et ce qu'ils
 // ouvrent quand on les touche. Logique PURE (testable sans rendu).
 //
-// Images : public/village/<id>-<etape>.webp (etapes 1 a 4), liste figee dans
-// village-images.json (genere par scripts/village-detourage.py).
+// Images : public/village/<theme>/<id>-<etape>.webp (etapes 1 a 4), liste
+// figee par theme dans village-images.json (genere par
+// scripts/village-detourage.py --theme <theme>).
+//
+// Themes : un theme = un jeu complet de 44 dessins. Son identifiant reprend
+// celui de l'univers (docs/motivation.md, « Les univers ») qu'il habille. Un
+// seul theme pour l'instant (village_breton, l'univers par defaut) et AUCUN
+// selecteur : THEME_VILLAGE_COURANT est utilise pour tous les enfants. Ajouter
+// un theme = deposer ses images + une entree dans le manifeste ; le brancher
+// sur profil.univers se fera alors ici (themeVillage).
 
 import { FEATURE_DICTEE_PARENT } from "../featureFlags";
 import { classeDansPortee } from "../../lib/types";
-import type { Classe } from "../../lib/types";
+import type { Classe, UniversId } from "../../lib/types";
 import manifeste from "./village-images.json";
 
 export type BatimentId =
@@ -61,7 +69,38 @@ export const BATIMENTS: readonly BatimentDef[] = [
 
 export const NB_ETAPES = 4;
 
-export const IMAGES_PRESENTES: ReadonlySet<string> = new Set((manifeste as { ids: string[] }).ids);
+// Identifiant d'un theme du village = identifiant de l'univers qu'il habille.
+export type ThemeVillageId = UniversId;
+
+export interface ThemeVillage {
+  id: ThemeVillageId;
+  label: string;
+  ids: readonly string[]; // images presentes (« ecole-2 »...)
+}
+
+interface ManifesteVillage {
+  taille: number;
+  themeParDefaut: string;
+  themes: Record<string, { label: string; source?: string; ids: string[] }>;
+}
+
+const MANIFESTE = manifeste as ManifesteVillage;
+
+// Liste des themes connus (ordre du manifeste).
+export const THEMES_VILLAGE: readonly ThemeVillage[] = Object.entries(MANIFESTE.themes).map(([id, t]) => ({
+  id: id as ThemeVillageId,
+  label: t.label,
+  ids: t.ids,
+}));
+
+// Theme utilise partout tant qu'il n'y a pas de choix par enfant.
+export const THEME_VILLAGE_COURANT = MANIFESTE.themeParDefaut as ThemeVillageId;
+
+export function imagesDuTheme(theme: ThemeVillageId): ReadonlySet<string> {
+  return new Set(MANIFESTE.themes[theme]?.ids ?? []);
+}
+
+export const IMAGES_PRESENTES: ReadonlySet<string> = imagesDuTheme(THEME_VILLAGE_COURANT);
 
 export function idImage(id: BatimentId, etape: number): string {
   return `${id}-${Math.min(NB_ETAPES, Math.max(1, Math.round(etape)))}`;
@@ -69,9 +108,14 @@ export function idImage(id: BatimentId, etape: number): string {
 
 // Chemin de l'image, ou null si elle n'est pas dans le manifeste (repli dessine
 // en CSS : on ne demande jamais une image absente).
-export function imageBatiment(id: BatimentId, etape: number, presentes: ReadonlySet<string> = IMAGES_PRESENTES): string | null {
+export function imageBatiment(
+  id: BatimentId,
+  etape: number,
+  presentes: ReadonlySet<string> = IMAGES_PRESENTES,
+  theme: ThemeVillageId = THEME_VILLAGE_COURANT
+): string | null {
   const nom = idImage(id, etape);
-  return presentes.has(nom) ? `/village/${nom}.webp` : null;
+  return presentes.has(nom) ? `/village/${theme}/${nom}.webp` : null;
 }
 
 // Texte alternatif : « L'école, étape 2 sur 4 ».
