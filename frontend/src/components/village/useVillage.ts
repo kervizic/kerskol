@@ -12,7 +12,7 @@ import { lireTextesLus } from "../biblio/biblio";
 import { BATIMENTS, cibleBatiment, type BatimentDef, type BatimentId, type Cible } from "../../domain/village/batiments";
 import { etapesVillage, manqueBatiment, type DonneesVillage, type Manque } from "../../domain/village/etapes";
 import { ecrireMemoire, fusionnerEtapes, lireMemoire, type Fusion } from "../../domain/village/memoire";
-import { donneesDemoVillage, MATIERES_DEMO_VILLAGE, scenarioVillage } from "../../domain/village/demoVillage";
+import { donneesDemoVillage, profilDemoVillage, scenarioVillage } from "../../domain/village/demoVillage";
 
 export interface BatimentVue {
   def: BatimentDef;
@@ -88,7 +88,7 @@ export function useVillage(
     if (progression === null) return;
     let alive = true;
     const scenario = isDemo() ? scenarioVillage() : null;
-    const vu: Profil = scenario ? { ...profil, classe: "CM1", matieres_actives: MATIERES_DEMO_VILLAGE } : profil;
+    const vu: Profil = scenario ? { ...profil, ...profilDemoVillage(scenario) } : profil;
     const charge = scenario
       ? Promise.resolve(donneesDemoVillage(scenario, profil.id))
       : chargerDonnees(profil, referentiel, progression).catch(

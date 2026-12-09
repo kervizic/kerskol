@@ -252,3 +252,15 @@ describe("village dessiné : banc d'essai de démo", () => {
     expect(etapeBatiment(def("phare"), donneesDemoVillage("encours"))?.etape).toBe(2);
   });
 });
+
+describe("démo du village : scénario CE2", () => {
+  it("profil CE2 : moulin, château et port fermés", async () => {
+    const { profilDemoVillage, scenarioVillage } = await import("./demoVillage");
+    expect(scenarioVillage("?village=ce2")).toBe("ce2");
+    const p = profilDemoVillage("ce2");
+    expect(p.classe).toBe("CE2");
+    const fermes = BATIMENTS.filter((b) => !cibleBatiment(b, p, false).ouvert).map((b) => b.id);
+    expect(fermes.sort()).toEqual(["chateau", "moulin", "port"]);
+    expect(profilDemoVillage("encours").classe).toBe("CM1");
+  });
+});
