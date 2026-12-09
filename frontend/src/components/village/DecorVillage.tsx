@@ -631,10 +631,10 @@ function SolBatiment({ b, uid }: { b: EmplacementBatiment; uid: string }) {
   return (
     <g>
       {sol !== "quai" && sol !== "rocher" && (
-        <ellipse cx={b.x} cy={b.y - s * 0.02} rx={s * 0.47} ry={s * 0.135} fill={`url(#sol-${fond}${uid})`} />
+        <ellipse cx={b.x} cy={b.y - s * 0.045} rx={s * 0.45} ry={s * 0.115} fill={`url(#sol-${fond}${uid})`} />
       )}
-      {sol === "pave" && <ellipse cx={b.x} cy={b.y - s * 0.02} rx={s * 0.4} ry={s * 0.1} fill={`url(#paves${uid})`} opacity={0.7} />}
-      <ellipse cx={b.x + s * 0.05} cy={b.y + s * 0.005} rx={s * 0.38} ry={s * 0.075} fill={`url(#ombre${uid})`} />
+      {sol === "pave" && <ellipse cx={b.x} cy={b.y - s * 0.045} rx={s * 0.38} ry={s * 0.085} fill={`url(#paves${uid})`} opacity={0.7} />}
+      <ellipse cx={b.x + s * 0.04} cy={b.y - s * 0.012} rx={s * 0.36} ry={s * 0.055} fill={`url(#ombre${uid})`} />
     </g>
   );
 }
@@ -774,8 +774,8 @@ function DecorVillageBrut({ scene }: { scene: SceneVillage }) {
           </radialGradient>
         ))}
         <radialGradient id={`ombre${uid}`}>
-          <stop offset="0" stopColor="#2E4A1C" stopOpacity="0.32" />
-          <stop offset="0.65" stopColor="#2E4A1C" stopOpacity="0.16" />
+          <stop offset="0" stopColor="#2E4A1C" stopOpacity="0.28" />
+          <stop offset="0.65" stopColor="#2E4A1C" stopOpacity="0.14" />
           <stop offset="1" stopColor="#2E4A1C" stopOpacity="0" />
         </radialGradient>
       </defs>

@@ -182,12 +182,11 @@ export const SCENE_PAYSAGE: SceneVillage = {
     maisons: [
       { x: 560, y: 300, s: 0.82, toit: "chaume", mur: "creme", fumee: true },
       { x: 672, y: 278, s: 0.62, toit: "ardoise", mur: "pierre", sens: -1 },
-      { x: 968, y: 318, s: 0.78, toit: "ardoise", mur: "blanc", longue: true, fumee: true },
+      { x: 1004, y: 318, s: 0.78, toit: "ardoise", mur: "blanc", longue: true, fumee: true },
       { x: 1092, y: 300, s: 0.62, toit: "tuile", mur: "creme", sens: -1 },
       { x: 84, y: 646, s: 0.9, toit: "ardoise", mur: "blanc", fumee: true },
       { x: 92, y: 782, s: 0.84, toit: "chaume", mur: "pierre", sens: -1 },
       { x: 400, y: 902, s: 0.82, toit: "ardoise", mur: "blanc", sens: -1 },
-      { x: 1058, y: 738, s: 0.66, toit: "ardoise", mur: "creme", sens: -1 },
       { x: 1566, y: 560, s: 0.74, toit: "tuile", mur: "creme", sens: -1, fumee: true },
     ],
     jardins: [
