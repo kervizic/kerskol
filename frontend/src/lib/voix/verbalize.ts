@@ -45,8 +45,7 @@ const AMORCES: Array<[RegExp, string]> = [
 const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
   { re: /^dans\b/i, cle: "frag:dans", entre: true },
   // « 57 ÷ 2 = [q] reste [r] » (MA.CM.DIV_RESTE). Son frag:reste fabrique avec le
-  // lot questions-plus 1 (SONS-A-FAIRE.md) : inerte tant qu'il est dans
-  // BRIQUES_EN_ATTENTE (lecture d'avant, « reste » saute).
+  // lot questions-plus 1 (SONS-A-FAIRE.md), en ligne depuis le 09/12.
   { re: /^reste\b/i, cle: "frag:reste" },
   // « = » entre une unite et la case reponse (« 17 cm = [q] mm ») : le glyphe
   // ne touche aucun chiffre, il n'est donc pas pris comme operateur plus haut.
@@ -77,7 +76,7 @@ const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
  * aujourd'hui. A VIDER quand deploy_lot.py a mis le son dans le manifeste (le
  * test verbalize « briques en attente » echoue alors pour le rappeler).
  */
-export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set(["frag:reste"]);
+export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set<string>([]);
 const MOTS_ACTIFS = MOTS_CONNUS.filter((m) => !BRIQUES_EN_ATTENTE.has(m.cle));
 
 /** Cles de tous les morceaux que l'assemblage d'enonce peut utiliser (tests). */
