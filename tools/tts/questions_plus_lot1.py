@@ -47,7 +47,7 @@ def fusionner_source() -> int:
     src = Path(catalogue.CORRECTIONS_V2)
     base = json.loads(src.read_text(encoding="utf-8")) if src.exists() else []
     connus = {cle_texte(e["texte"]) for e in base}
-    ajout = [{k: e[k] for k in ("texte", "cat", "matiere", "kind")} for e in entrees()
+    ajout = [{k: e[k] for k in ("texte", "cat", "matiere", "kind", "lot")} for e in entrees()
              if cle_texte(e["texte"]) not in connus]
     src.write_text(json.dumps(base + ajout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{src.name} : {len(ajout)} texte(s) ajoute(s)")
