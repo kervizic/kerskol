@@ -1,6 +1,8 @@
-// Le village DESSINE : les 11 batiments (un par matiere / activite) sur un
-// decor simple (herbe, chemin clair, bosquet). Toucher un batiment ouvre sa
-// fiche (etape, « encore X pour l'étape suivante », bouton « J'y vais »).
+// Le village DESSINE : les 11 batiments (un par matiere / activite).
+// - « scene » (defaut) : un vrai village dessine (SceneVillage) ; toucher un
+//   batiment ouvre sa bulle juste a cote.
+// - « grille » (retour arriere) : grille sur un decor simple ; toucher un
+//   batiment ouvre sa fiche (etape, « encore X... », bouton « J'y vais »).
 // Un passage d'etape joue une petite fete (une seule fois par passage).
 //
 // Images : etape COURANTE seulement, chargement differe (loading="lazy"),
@@ -14,7 +16,7 @@ import { Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Mascotte } from "../Mascotte";
 import { NB_ETAPES, type BatimentDef, type Destination } from "../../domain/village/batiments";
-import { ImageBatiment, PointsEtape } from "./ImageBatiment";
+import { ImageBatiment, PointsEtape, libelleDestination } from "./ImageBatiment";
 import { SceneVillageVue, useFormatScene } from "./SceneVillage";
 import { FEATURE_VILLAGE_SCENE } from "../../domain/featureFlags";
 import { phraseProchaineEtape } from "../../domain/village/etapes";
@@ -113,19 +115,6 @@ function accentDe(el: HTMLElement | null): CSSProperties {
 
 // --------------------------------------------------------------------------
 // Fiche d'un batiment.
-
-function libelleDestination(d: Destination): string {
-  switch (d.vers) {
-    case "bibliotheque":
-      return "Ouvrir la bibliothèque";
-    case "maison-jeux":
-      return "Aller jouer";
-    case "defi":
-      return "Lancer un défi";
-    default:
-      return "J'y vais !";
-  }
-}
 
 function Fiche({ vue, accent, onFermer, onOuvrir }: { vue: BatimentVue; accent: CSSProperties; onFermer: () => void; onOuvrir: (d: Destination) => void }) {
   const { def, etape, cible } = vue;
@@ -265,7 +254,7 @@ export function VillageDessine({
   return (
     <div className={affichage === "scene" ? "kk-vd kk-vd--scene" : "kk-vd"} data-testid="village-dessine" ref={racine}>
       {affichage === "scene" ? (
-        <SceneVillageVue batiments={batiments} format={format} onChoisir={setOuvert} />
+        <SceneVillageVue batiments={batiments} format={format} onOuvrir={onOuvrir} />
       ) : (
         <>
           <Chemin cols={4} rows={3} className="kk-vd-chemin--4" />

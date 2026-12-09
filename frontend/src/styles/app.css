@@ -1799,6 +1799,9 @@ body::before {
 }
 .kk-vs[data-format="hauteur"] { border-radius: 22px; }
 .kk-vs-decor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Deux couches : le decor fixe (mis en cache) et la petite couche animee. */
+.kk-vs-decor { will-change: transform; }
+.kk-vs-decor--anime { pointer-events: none; }
 .kk-vs-batiments { list-style: none; margin: 0; padding: 0; }
 .kk-vs-batiment {
   position: absolute;
@@ -1812,66 +1815,146 @@ body::before {
 .kk-vs-batiment:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
 .kk-vs-batiment__image {
   position: absolute; max-width: none; object-fit: contain; pointer-events: none;
-  transition: transform 160ms ease; transform-origin: 50% 86%;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 220ms ease; transform-origin: 50% 86%;
 }
-.kk-vs-batiment:active .kk-vs-batiment__image { transform: scale(0.96); }
+.kk-vs-batiment:active .kk-vs-batiment__image { transform: scale(0.97); }
 @media (hover: hover) { .kk-vs-batiment:hover .kk-vs-batiment__image { transform: translateY(-1.5%); } }
-.kk-vd-batiment--ferme .kk-vs-batiment__image { filter: saturate(0.5) brightness(1.02); opacity: 0.88; }
+/* Batiment touche : il se souleve un peu, avec une ombre plus marquee. */
+.kk-vs-batiment--choisi .kk-vs-batiment__image,
+.kk-vs-batiment--choisi:hover .kk-vs-batiment__image {
+  transform: translateY(-5%) scale(1.05);
+  filter: drop-shadow(0 10px 6px rgba(40, 60, 20, 0.28));
+}
+.kk-vd-batiment--ferme .kk-vs-batiment__image { filter: saturate(0.55) brightness(1.03); }
+/* Cadenas des matieres fermees : petit et discret, au pied du batiment. */
 .kk-vs-cadenas {
-  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-  width: max(36px, 22%); aspect-ratio: 1; border-radius: 50%;
+  position: absolute; right: 10%; bottom: 12%;
+  width: 26px; height: 26px; border-radius: 50%;
   display: grid; place-items: center;
-  background: #FFF8E6; color: #5B4632; border: 2.5px solid #2b2b2b;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+  background: #FFF8E6; color: #5B4632; border: 2px solid #2b2b2b;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
 }
-.kk-vs-cadenas svg { width: 56%; height: 56%; }
-.kk-vs-pancartes { position: absolute; inset: 0; z-index: 5000; pointer-events: none; }
-.kk-vs-pancarte {
+.kk-vs-cadenas svg { width: 14px; height: 14px; }
+
+/* Bouton rond « ? » : reste visible en haut a droite pendant le defilement. */
+.kk-vs { overflow: clip; }
+.kk-vs-outils {
+  position: sticky; top: 10px; z-index: 6000; height: 0;
+  display: flex; justify-content: flex-end; padding-right: 10px;
+  pointer-events: none;
+}
+.kk-vs-noms-bouton {
+  pointer-events: auto; margin-top: 10px;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 1.45rem; font-weight: 800; line-height: 1; color: #3D2A17;
+  background: #FFF8E6; border: 2.5px solid #2b2b2b;
+  box-shadow: 0 3px 0 #C79A62;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kk-vs-noms-bouton[aria-pressed="true"] { background: #F4D9A2; transform: translateY(2px); box-shadow: 0 1px 0 #C79A62; }
+.kk-vs-noms-bouton:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 2px; }
+
+/* Noms de tous les batiments (bouton « ? », premiere visite). */
+.kk-vs-noms { position: absolute; inset: 0; z-index: 5000; pointer-events: none; }
+.kk-vs-nom {
   position: absolute; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center;
-  width: max-content;
-  pointer-events: auto; cursor: pointer;
-  font-size: clamp(16px, 1.25cqw, 19px);
-}
-.kk-vs[data-format="hauteur"] .kk-vs-pancarte { font-size: clamp(16px, 3cqw, 20px); }
-.kk-vs-pancarte__planche {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  padding: 3px 10px 5px;
-  background: #F4D9A2;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px 4px; width: max-content; max-width: 9em;
+  font: inherit; font-weight: 800; font-size: clamp(15px, 1.15cqw, 18px); line-height: 1.1; text-align: center;
+  color: #3D2A17; background: #F4D9A2;
   background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%);
-  border: 2.5px solid #2b2b2b; border-radius: 10px;
-  box-shadow: 0 2px 0 #C79A62;
-  color: #3D2A17;
+  border: 2.5px solid #2b2b2b; border-radius: 10px; box-shadow: 0 2px 0 #C79A62;
+  pointer-events: auto; cursor: pointer;
+  animation: kk-vs-nom-entree 260ms ease-out both;
 }
-/* Les deux piquets plantes dans l'herbe. */
-.kk-vs-pancarte::after {
-  content: ""; width: 46%; height: 9px; margin-top: -1px;
-  border-left: 5px solid #9A6B3E; border-right: 5px solid #9A6B3E;
-  filter: drop-shadow(1px 0 0 #2b2b2b) drop-shadow(-1px 0 0 #2b2b2b);
+.kk-vs[data-format="hauteur"] .kk-vs-nom { font-size: clamp(15px, 3.4cqw, 19px); }
+.kk-vs-nom--ferme { background: #E9E1D3; box-shadow: 0 2px 0 #B5AA98; }
+@keyframes kk-vs-nom-entree { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* Bulle d'un batiment touche, juste a cote de lui. */
+.kk-vs-bulle {
+  --bulle-dx: 0px; --bulle-dy: 0px;
+  position: absolute; z-index: 5500;
+  width: min(276px, 86cqw);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 16px 16px;
+  text-align: center; color: var(--kk-text, #2b2b2b);
+  background: #FFFDF6; border: 2.5px solid #2b2b2b; border-radius: 20px;
+  box-shadow: 0 4px 0 rgba(43, 43, 43, 0.18), 0 12px 28px rgba(40, 60, 20, 0.22);
+  animation: kk-vs-bulle-entree 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  cursor: default;
+  /* Defilement (telephone) : la bulle s'arrete au-dessus du bouton « C'est parti ! ». */
+  scroll-margin: 80px 0 130px;
 }
-.kk-vs-pancarte__nom {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  font-weight: 800; font-size: 1em; line-height: 1.1; text-align: center;
-  max-width: 7.6em; text-wrap: balance;
+.kk-vs-bulle:focus { outline: none; }
+.kk-vs-bulle:focus-visible { outline: 3px solid var(--kk-accent); outline-offset: 3px; }
+.kk-vs-bulle--droite { transform: translate(calc(18px + var(--bulle-dx)), calc(-50% + var(--bulle-dy))); }
+.kk-vs-bulle--gauche { transform: translate(calc(-100% - 18px + var(--bulle-dx)), calc(-50% + var(--bulle-dy))); }
+.kk-vs-bulle--dessous { transform: translate(calc(-50% + var(--bulle-dx)), calc(16px + var(--bulle-dy))); }
+.kk-vs-bulle--dessus { transform: translate(calc(-50% + var(--bulle-dx)), calc(-100% - 16px + var(--bulle-dy))); }
+@keyframes kk-vs-bulle-entree { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
+/* Pointe vers le batiment (elle reste en face de lui malgre le recadrage). */
+.kk-vs-bulle__pointe {
+  position: absolute; width: 20px; height: 20px;
+  background: #FFFDF6; border: 2.5px solid #2b2b2b; border-radius: 0 0 0 5px;
 }
-.kk-vs-pancarte__cadenas { flex: none; }
-.kk-vs-pancarte .kk-vd-point { border-color: #8A6A44; }
-.kk-vs-pancarte--fermee .kk-vs-pancarte__planche { background: #E9E1D3; box-shadow: 0 2px 0 #B5AA98; }
+.kk-vs-bulle--droite .kk-vs-bulle__pointe { left: -11px; top: calc(50% - 10px - var(--bulle-dy)); transform: rotate(45deg); border-top: 0; border-right: 0; }
+.kk-vs-bulle--gauche .kk-vs-bulle__pointe { right: -11px; top: calc(50% - 10px - var(--bulle-dy)); transform: rotate(225deg); border-top: 0; border-right: 0; }
+.kk-vs-bulle--dessous .kk-vs-bulle__pointe { top: -11px; left: calc(50% - 10px - var(--bulle-dx)); transform: rotate(135deg); border-top: 0; border-right: 0; }
+.kk-vs-bulle--dessus .kk-vs-bulle__pointe { bottom: -11px; left: calc(50% - 10px - var(--bulle-dx)); transform: rotate(-45deg); border-top: 0; border-right: 0; }
+.kk-vs-bulle__fermer {
+  position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; border: 0; background: none; color: #6B5A48; cursor: pointer;
+}
+.kk-vs-bulle__fermer:focus-visible { outline: 3px solid var(--kk-accent); }
+.kk-vs-bulle__titre {
+  margin: 0; padding: 0 26px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 1.4rem; font-weight: 800; line-height: 1.15;
+}
+.kk-vs-bulle__nom { margin: -4px 0 0; font-weight: 600; color: var(--kk-text-2, #6b6b6b); }
+.kk-vs-bulle__etape { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.kk-vs-bulle__phrase { margin: 2px 0 4px; font-size: 1.02rem; line-height: 1.35; }
+.kk-vs-bulle__aller { margin-top: 2px; }
+
 .kk-vs-mascotte { position: absolute; pointer-events: none; }
 .kk-vs-mascotte picture, .kk-vs-mascotte img { display: block; width: 100% !important; height: auto !important; }
-.kk-vs-nuages { animation: kk-vs-nuages 38s ease-in-out infinite alternate; }
-.kk-vs-vagues { animation: kk-vs-vagues 7s ease-in-out infinite alternate; }
-@keyframes kk-vs-nuages { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
-@keyframes kk-vs-vagues { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+
+/* Petites animations du decor (transformations seulement). */
+.kk-vs-nuages { animation: kk-vs-nuages 40s ease-in-out infinite alternate; }
+.kk-vs-vagues { animation: kk-vs-vagues 6s ease-in-out infinite alternate; }
+.kk-vs-ecume { animation: kk-vs-ecume 4s ease-in-out infinite alternate; }
+.kk-vs-oiseaux { animation: kk-vs-oiseaux 18s ease-in-out infinite alternate; }
+.kk-vs-courant { animation: kk-vs-courant 5s linear infinite; }
+.kk-vs-barque { animation: kk-vs-barque 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.kk-vs-fumee { animation: kk-vs-fumee 4.2s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.kk-vs-drapeau { animation: kk-vs-drapeau 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+.kk-vs-linge { animation: kk-vs-linge 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes kk-vs-nuages { from { transform: translateX(-16px); } to { transform: translateX(26px); } }
+@keyframes kk-vs-vagues { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes kk-vs-ecume { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes kk-vs-oiseaux { from { transform: translate(-10px, 4px); } to { transform: translate(14px, -6px); } }
+@keyframes kk-vs-courant { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -54; } }
+@keyframes kk-vs-barque { from { transform: rotate(-2.5deg) translateY(0); } to { transform: rotate(2.5deg) translateY(2px); } }
+@keyframes kk-vs-fumee {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translate(8px, -42px) scale(1.5); opacity: 0; }
+}
+@keyframes kk-vs-drapeau { from { transform: skewY(-6deg) scaleX(1); } to { transform: skewY(5deg) scaleX(0.9); } }
+@keyframes kk-vs-linge { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 .kk-village__cta--scene { max-width: 520px; padding-top: 10px; }
 @media (min-width: 1000px) and (orientation: landscape) {
   .kk-village__cta--dessine.kk-village__cta--scene { display: block; background: none; padding-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kk-vs-nuages, .kk-vs-vagues { animation: none; }
+  .kk-vs-anim { animation: none; }
+  .kk-vs-fumee { opacity: 0.8; transform: translate(4px, -14px); }
+  .kk-vs-bulle, .kk-vs-nom { animation: none; }
   .kk-vs-batiment__image { transition: none; }
   .kk-vs-batiment:active .kk-vs-batiment__image, .kk-vs-batiment:hover .kk-vs-batiment__image { transform: none; }
+  .kk-vs-batiment--choisi .kk-vs-batiment__image { transform: translateY(-3%); }
 }
 
 /* Fiche d'un batiment et fete de passage d'etape. */

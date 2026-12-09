@@ -1,8 +1,22 @@
-// Image d'un batiment (avec repli dessine si l'image manque ou ne charge pas)
-// et points d'etape : partages par la scene, la grille, la fiche et la fete.
+// Image d'un batiment (avec repli dessine si l'image manque ou ne charge pas),
+// points d'etape et libelle du bouton d'entree : partages par la scene, la
+// grille, la fiche et la fete.
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { imageBatiment, NB_ETAPES, texteAlternatif, type BatimentDef } from "../../domain/village/batiments";
+import { imageBatiment, imageBatimentSol, NB_ETAPES, texteAlternatif, type BatimentDef, type Destination } from "../../domain/village/batiments";
+
+export function libelleDestination(d: Destination): string {
+  switch (d.vers) {
+    case "bibliotheque":
+      return "Ouvrir la bibliothèque";
+    case "maison-jeux":
+      return "Aller jouer";
+    case "defi":
+      return "Lancer un défi";
+    default:
+      return "J'y vais !";
+  }
+}
 
 export function ImageBatiment({
   def,
@@ -10,14 +24,17 @@ export function ImageBatiment({
   className,
   eager,
   style,
+  sol,
 }: {
   def: BatimentDef;
   etape: number;
   className?: string;
   eager?: boolean;
   style?: CSSProperties;
+  /** Variante « posee au sol » (scene du village : sans galette d'herbe). */
+  sol?: boolean;
 }) {
-  const src = imageBatiment(def.id, etape);
+  const src = sol ? imageBatimentSol(def.id, etape) : imageBatiment(def.id, etape);
   const [ko, setKo] = useState(false);
   useEffect(() => setKo(false), [src]);
   const alt = texteAlternatif(def, etape);
