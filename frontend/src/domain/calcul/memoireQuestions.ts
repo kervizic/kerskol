@@ -19,10 +19,11 @@
 
 import { hashSeed } from "./rng";
 
-export const RETOUR_REUSSIE_JOURS = 14;
+export const RETOUR_REUSSIE_JOURS = 30;
 export const RETOUR_RATEE_JOURS = 1;
-// Au-dela, l'entree est oubliee (taille bornee du stockage).
-const OUBLI_JOURS = 30;
+// Au-dela, l'entree est oubliee (taille bornee du stockage). Doit rester
+// superieur a RETOUR_REUSSIE_JOURS, sinon une reussie serait oubliee trop tot.
+const OUBLI_JOURS = 45;
 const MAX_ENTREES = 1500;
 const JOUR = 86_400_000;
 

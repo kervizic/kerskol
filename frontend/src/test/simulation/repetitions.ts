@@ -37,6 +37,8 @@ export interface SimResultat {
   dejaVues7j: number;
   dejaVues7jApresReussite: number;
   dejaVues7jApresErreur: number;
+  dejaVuesTout: number; // question deja posee auparavant (sans limite de temps)
+  dejaVues30jApresReussite: number; // derniere vue < 30 j ET reussie
   vuesAuMoins2: number; // questions distinctes vues >= 2 fois (toute la simu)
   vuesAuMoins3: number;
   distinctes: number;
@@ -159,6 +161,8 @@ export function simuler(
     dejaVues7j: 0,
     dejaVues7jApresReussite: 0,
     dejaVues7jApresErreur: 0,
+    dejaVuesTout: 0,
+    dejaVues30jApresReussite: 0,
     vuesAuMoins2: 0,
     vuesAuMoins3: 0,
     distinctes: 0,
@@ -199,6 +203,12 @@ export function simuler(
       pc.posees++;
       if (cetteSeance.has(sig)) res.doublonsSeance++;
       if (precedente.has(sig)) res.dejaVuesSeancePrecedente++;
+      const avant = (journal.get(sig) ?? []).filter((e) => e.t < now);
+      if (avant.length > 0) {
+        res.dejaVuesTout++;
+        const der = avant[avant.length - 1];
+        if (der.ok && now - der.t < 30 * JOUR) res.dejaVues30jApresReussite++;
+      }
       const passe = (journal.get(sig) ?? []).filter((e) => now - e.t <= 7 * JOUR && e.t < now);
       if (passe.length > 0) {
         res.dejaVues7j++;
