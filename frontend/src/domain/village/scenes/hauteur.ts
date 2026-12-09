@@ -23,7 +23,7 @@ export const SCENE_HAUTEUR: SceneVillage = {
     { id: "poste", x: 772, y: 1928, taille: 330, pancarte: { dx: 0, dy: 14 }, sol: "pave" },
     { id: "moulin", x: 250, y: 528, taille: 380, pancarte: { dx: 0, dy: 14 }, sol: "herbe" },
     { id: "chateau", x: 712, y: 478, taille: 430, pancarte: { dx: 0, dy: 14 }, sol: "terre" },
-    { id: "port", x: 300, y: 2474, taille: 370, pancarte: { dx: 0, dy: 10 }, sol: "quai" },
+    { id: "port", x: 300, y: 2502, taille: 370, pancarte: { dx: 0, dy: 10 }, sol: "quai" },
   ],
   mascotte: { x: 640, y: 1262, taille: 150 },
   decor: {
@@ -109,7 +109,7 @@ export const SCENE_HAUTEUR: SceneVillage = {
         [510, 2050],
         [480, 2250],
         [410, 2420],
-        [302, 2474],
+        [302, 2502],
       ],
       // epicerie
       [
@@ -131,7 +131,7 @@ export const SCENE_HAUTEUR: SceneVillage = {
       ],
     ],
     digue: [
-      [302, 2476],
+      [302, 2504],
       [420, 2580],
       [560, 2700],
       [680, 2740],
