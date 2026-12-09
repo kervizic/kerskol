@@ -257,6 +257,15 @@ describe("lot questions-plus 1 : migration 0133 == banques front", () => {
     expect(lot.length).toBe(64);
     expect(lignes.length).toBe(64);
   });
+  it("uniquement des INSERT (aucun UPDATE/DELETE/ALTER hors commentaires)", () => {
+    const code = sql.replace(/--.*$/gm, "");
+    expect(code).not.toMatch(/\b(UPDATE|DELETE|ALTER|DROP|TRUNCATE|CREATE|GRANT|REVOKE)\b/i);
+    expect(code).not.toMatch(/profil/i);
+    expect(code.match(/\bINSERT INTO\s+public\.(\w+)/g)).toEqual([
+      "INSERT INTO public.qm_item",
+      "INSERT INTO public.schema_migrations",
+    ]);
+  });
   it("meme competence, niveau, format et attendu des deux cotes", () => {
     for (const [, cle, competence, niveau, format, attendu] of lignes) {
       const item = banque.find((i) => i.cle === cle);

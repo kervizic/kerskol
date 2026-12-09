@@ -9,7 +9,8 @@
 -- par cle : sans elles, les nouvelles questions seraient comptees fausses.
 --
 -- ADDITIVE et IDEMPOTENTE : aucune colonne, aucune competence, aucun exercice
--- ne change ; seulement des lignes qm_item. Rollback (verifier d'abord qu'aucune
+-- ne change ; seulement des INSERT de lignes qm_item neuves. ON CONFLICT DO
+-- NOTHING (jamais DO UPDATE) : une ligne existante n'est jamais reecrite. Rollback (verifier d'abord qu'aucune
 -- reponse enregistree ne pointe vers ces cles) :
 --   DELETE FROM public.qm_item WHERE competence IN ('EMC.REPUBLIQUE.DROITS','QM.VIVANT.CHAINES')
 --      AND cle ~ '-n[1-4]-[c-j]$';
@@ -80,8 +81,7 @@ INSERT INTO public.qm_item (cle, competence, niveau, format, attendu) VALUES
     ('qm-viv-cha-n4-h', 'QM.VIVANT.CHAINES', 4, 'ordre', 'l''herbe>la sauterelle>la grenouille>le serpent>l''aigle'),
     ('qm-viv-cha-n4-i', 'QM.VIVANT.CHAINES', 4, 'tri', 'l''herbe=plante;la salade=plante;le mouton=herbivore;le lapin=herbivore;le loup=carnivore;la chouette=carnivore'),
     ('qm-viv-cha-n4-j', 'QM.VIVANT.CHAINES', 4, 'tri', 'la vache=herbivore;le lapin=herbivore;l''escargot=herbivore;le tigre=carnivore;l''araignée=carnivore;le requin=carnivore')
-ON CONFLICT (cle) DO UPDATE SET competence=EXCLUDED.competence, niveau=EXCLUDED.niveau,
-    format=EXCLUDED.format, attendu=EXCLUDED.attendu;
+ON CONFLICT (cle) DO NOTHING;
 
 INSERT INTO public.schema_migrations (version)
 VALUES ('0133_questions_plus_lot1')
