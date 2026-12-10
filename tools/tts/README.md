@@ -138,3 +138,17 @@ recopie la phrase d'avant...), test anti-redondance dans `corrections.test.ts`.
   état : `bash tools/tts/chaine_sans_redondance.sh --etat`). Rien en ligne.
 - Mise en ligne : `WIN_OUT='C:\kerskol-tts\sortie_sans_redondance' DEPLOY_KEYS=<clés
   non refusées> python3 tools/tts/deploy_lot.py`, puis tolérance réduite aux refus.
+
+### Valeur d'un chiffre sans « Donc sa valeur est » (10/12, branche `valeur-chiffre-court`)
+
+Retour de Manu : « dans 7405 le chiffre des dizaines est 0 ... pourquoi épiloguer ? ».
+`correctionValeurChiffre` s'arrête sur la réponse : « Dans 7405, le chiffre des
+dizaines est 0. » / « Dans 7458, le chiffre des dizaines est 5 : 5 dizaines, c'est 50. »
+- Textes changés : lot `valeur-chiffre-court` de `data/voix-corrections-v2.json`
+  (16 textes, ceux des 32 anciens clips du manifest), puis
+  `python3 sans_redondance.py --ecrire --lot valeur-chiffre-court --cles data/cles_valeur_chiffre_court.txt`.
+- Sons : `nohup bash tools/tts/chaine_valeur_chiffre_court.sh >/dev/null 2>&1 & disown`
+  (attend la fin de la chaîne questions-plus lot 2, puis génération + ASR + graines,
+  sortie `C:\kerskol-tts\sortie_valeur_chiffre_court`, état :
+  `bash tools/tts/chaine_valeur_chiffre_court.sh --etat`, refus :
+  `~/Library/Logs/kerskol_valeur_chiffre_court_refusees.txt`). Rien en ligne.
