@@ -1,6 +1,9 @@
 #!/bin/bash
-# chaine_valeur_chiffre_court.sh - sons des corrections « valeur d'un chiffre »
-# sans « Donc sa valeur est ... » (10/12, Manu : « pourquoi épiloguer ? »).
+# chaine_valeur_chiffre_court.sh - MORCEAUX de voix (frag:*) du chiffre d'un rang
+# et du nombre a trous (10/12, Manu : « quelle est la valeur du chiffre » etait un
+# piege). 5 morceaux : « quel est le chiffre des milliers/centaines/dizaines/
+# unites ? » et « combien » (trou) ; enonces et corrections se lisent ensuite par
+# morceaux pour n'importe quel nombre (plus de clip entier par tirage).
 # Chaine AUTONOME pilotee depuis le Mac, calquee sur chaine_sans_redondance.sh :
 #   0. ATTEND (toutes les 5 min) que la chaine questions-plus lot 2 (pid 62595,
 #      chaine_questions_plus_lot2 / apres_questions_plus_lot2) et tout process
@@ -15,7 +18,7 @@
 #   nohup bash tools/tts/chaine_valeur_chiffre_court.sh >/dev/null 2>&1 & disown   # lancer
 #   bash tools/tts/chaine_valeur_chiffre_court.sh --etat                           # etat lisible
 #
-# Cles   : tools/tts/data/cles_valeur_chiffre_court.txt
+# Cles   : tools/tts/data/cles_valeur_chiffre_court.txt (= verbalize.BRIQUES_EN_ATTENTE)
 # Sortie : C:\kerskol-tts\sortie_valeur_chiffre_court (sortie_textes_v3_lot1 n'est
 #          que LUE, pour copier le cache de phrases)
 # Refus  : ~/Library/Logs/kerskol_valeur_chiffre_court_refusees.txt
@@ -54,10 +57,11 @@ log() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1" >> "$LOG"; }
 win() { ssh "${OPTS[@]}" "$WIN" "$1"; }
 avancement() { win "Get-Content $OUT\\avancement.txt -ErrorAction SilentlyContinue" 2>/dev/null | tr -d '\r'; }
 KEYS_SRC="$REPO/tools/tts/data/$CLES_NOM"
-NB="$(grep -c '^txt:' "$SNAP/data/$CLES_NOM" 2>/dev/null || grep -c '^txt:' "$KEYS_SRC" 2>/dev/null || echo '?')"
+RE_CLE='^(txt|frag):'
+NB="$(grep -cE "$RE_CLE" "$SNAP/data/$CLES_NOM" 2>/dev/null || grep -cE "$RE_CLE" "$KEYS_SRC" 2>/dev/null || echo '?')"
 etat() {  # $1 = phase ; $2 = "attente" : ne pas interroger manu-win
   {
-    echo "VALEUR D'UN CHIFFRE SANS « DONC SA VALEUR EST » - sons ($NB clips) - $(date '+%d/%m/%Y %H:%M')"
+    echo "CHIFFRE D'UN RANG + NOMBRE A TROUS - morceaux de voix ($NB clips) - $(date '+%d/%m/%Y %H:%M')"
     echo "Phase : $1"
     if [ "${2:-}" != "attente" ]; then
       echo "Generation : $(avancement || true)"
@@ -125,7 +129,7 @@ case " $* " in
       cp "$REPO"/tools/tts/data/*.json "$REPO"/tools/tts/data/*.txt "$SNAP/data/" || { log "ARRET : instantane impossible"; exit 1; }
       git -C "$REPO" log -1 --format='%h %s (%D)' > "$SNAP/COMMIT"
     fi
-    NB="$(grep -c '^txt:' "$SNAP/data/$CLES_NOM")"
+    NB="$(grep -cE "$RE_CLE" "$SNAP/data/$CLES_NOM")"
     log "=== chaine valeur-chiffre-court (pid $$), $NB cles, instantane $(cat "$SNAP/COMMIT"), SANS mise en ligne ==="
     attendre || { echo "ARRET : attente > 48 h (relancer)" > "$LOCK/phase"; etat "ARRET : attente > 48 h, rien lance (relancer : nohup bash $SELF >/dev/null 2>&1 & disown)" attente; log "=== ARRET : attente > 48 h ==="; exit 1; }
     log "fin d'attente : chaine questions-plus lot 2 terminee, manu-win libre"
@@ -145,7 +149,15 @@ die() { phase "ARRET : $1 (relancer : nohup bash $SELF >/dev/null 2>&1 & disown)
 
 # ------------------------------------------------------------ 1. preparation
 grep -qE '^(num:31|num:61|num:101|consigne:ecoute-bien)$' "$KEYS" && die "clip fige dans les cles (interdit)"
-(cd "$SNAP" && python3 sans_redondance.py --lot valeur-chiffre-court --cles "data/$CLES_NOM") >> "$LOG" 2>&1 || die "cles absentes du catalogue"
+(cd "$SNAP" && KERSKOL_PAROLE_V2="$KEYS" python3 - "$KEYS" <<'EOF'
+import sys, catalogue
+cles = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
+presentes = {c["key"] for c in catalogue.construire()}
+manque = [k for k in cles if k not in presentes]
+print(f"catalogue de generation : {len(cles) - len(manque)}/{len(cles)} cles presentes {manque}")
+sys.exit(1 if manque else 0)
+EOF
+) >> "$LOG" 2>&1 || die "cles absentes du catalogue"
 win "New-Item -ItemType Directory -Force -Path $CODE\\data | Out-Null; New-Item -ItemType Directory -Force -Path $OUT | Out-Null" || die "manu-win injoignable"
 scp -q "${OPTS[@]}" "$SNAP"/*.py "$WIN:$CODE_FWD/" || die "copie du code"
 scp -q "${OPTS[@]}" "$SNAP"/data/*.json "$SNAP"/data/*.txt "$WIN:$CODE_FWD/data/" || die "copie des donnees"
@@ -182,7 +194,7 @@ refuses() {
   scp -q "${OPTS[@]}" "$WIN:$OUT_FWD/asr_parole_v2.json" "$TMP/asr.json" || die "rapport ASR introuvable"
   python3 - "$KEYS" "$TMP/asr.json" "$TMP/ko.txt" <<'EOF'
 import json, sys
-keys = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.startswith("txt:")]
+keys = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
 r = json.load(open(sys.argv[2], encoding="utf-8"))
 ko = [k for k in keys if not r.get(k, {}).get("ok")]
 open(sys.argv[3], "w", encoding="utf-8").write("".join(k + "\n" for k in ko))
@@ -204,11 +216,11 @@ done
 
 # ------------------------------------------------------------ 4. liste finale
 {
-  echo "# Valeur d'un chiffre (court) : cles refusees par l'ASR apres 3 nouvelles graines (NE PAS mettre en ligne)."
+  echo "# Chiffre d'un rang + nombre a trous (morceaux) : cles refusees par l'ASR apres 3 nouvelles graines (NE PAS mettre en ligne)."
   echo "# $(date '+%Y-%m-%d %H:%M'). Detail : $OUT\\asr_parole_v2.json"
   cat "$TMP/ko.txt"
 } > "$REFUS"
-NR="$(grep -c '^txt:' "$REFUS" || true)"
-phase "TERMINE : $NB sons faits et controles, $NR refus ASR (liste : $REFUS). Rien en ligne."
+NR="$(grep -cE "$RE_CLE" "$REFUS" || true)"
+phase "TERMINE : $NB morceaux faits et controles, $NR refus ASR (liste : $REFUS). Rien en ligne."
 log "=== FIN : $NR refus ==="
 exit 0

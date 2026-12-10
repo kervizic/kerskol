@@ -8,9 +8,8 @@
 // Contenu ajoute : les corrections de maths lues (graines du garde-fou) qui
 // n'ont pas de clip entier dans le manifest (sans voix, ou lues en briques),
 // absentes de la liste. Les entrees deja presentes (autres lots) sont gardees.
-// Ecrit uniquement avec VOIX_WRITE_SR=1 (lot « sans-redondance », ou celui de
-// VOIX_LOT_SR, ex. « valeur-chiffre-court » le 10/12). Sans cette variable :
-// verifie que la liste committee couvre toutes ces corrections.
+// Ecrit uniquement avec VOIX_WRITE_SR=1. Sans cette variable : verifie que la
+// liste committee couvre toutes ces corrections.
 import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -25,20 +24,24 @@ const SEEDS = Array.from({ length: 16 }, (_, i) => i + 1); // memes graines que 
 
 type Entree = { texte: string; cat: string; matiere: string; kind: string; lot?: string };
 
+// Corrections VOULUES en lecture par morceaux (pas de clip entier par tirage) :
+// chiffre d'un rang et nombre a trous (10/12, chiffreRang.test.ts).
+const PAR_MORCEAUX = [/^Dans \d{4}, le chiffre des \S+ est \d\.$/, /^\d{4} = \d+ \+ \d+ \+ \d+ \+ \d+\.$/];
+
 describe("corrections sans redondance : liste des sons a fabriquer", () => {
   it("la liste couvre toutes les corrections de maths sans clip entier (et l'ecrit si VOIX_WRITE_SR=1)", () => {
     const res = mesurerCouverture(rows, manifest, SEEDS);
     const aFaire: Entree[] = [
       ...res.aGenerer.filter((g) => g.matiere === "MA" && g.kind === "correction")
         .map((g) => ({ texte: g.texte, cat: g.cat, matiere: g.matiere, kind: g.kind })),
-      ...res.correctionsEnBriques.filter((c) => c.matiere === "MA")
+      ...res.correctionsEnBriques.filter((c) => c.matiere === "MA" && !PAR_MORCEAUX.some((re) => re.test(c.texte)))
         .map((c) => ({ texte: c.texte, cat: "enonce", matiere: c.matiere, kind: "correction" })),
     ];
     const liste: Entree[] = JSON.parse(readFileSync(LISTE, "utf8"));
     const connus = new Set(liste.map((e) => e.texte));
     const nouveaux = aFaire.filter((e) => !connus.has(e.texte) && connus.add(e.texte));
     if (process.env.VOIX_WRITE_SR) {
-      const ajout = nouveaux.map((e) => ({ ...e, lot: process.env.VOIX_LOT_SR || "sans-redondance" }));
+      const ajout = nouveaux.map((e) => ({ ...e, lot: "sans-redondance" }));
       writeFileSync(LISTE, JSON.stringify([...liste, ...ajout], null, 2) + "\n", "utf8");
       return;
     }

@@ -41,9 +41,19 @@ const AMORCES: Array<[RegExp, string]> = [
 // EST ENTIEREMENT COUVERT par des morceaux deja enregistres (liste fermee
 // ci-dessous, cles presentes dans le manifeste : verifie par les tests). Sinon il
 // reste muet, exactement comme avant (jamais de nouveau trou, jamais de bouton
-// grise en plus). `entre` : morceau lu seulement entre deux nombres.
-const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
+// grise en plus). `entre` : morceau lu seulement entre deux nombres ;
+// `avantNombre` : seulement juste avant un nombre (« Dans 7458, ... »).
+const RANGS_QUESTION = ["milliers", "centaines", "dizaines", "unités"] as const;
+const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean; avantNombre?: boolean }> = [
   { re: /^dans\b/i, cle: "frag:dans", entre: true },
+  // « Dans 7458, quel est le chiffre des dizaines ? » (10/12, MA.NUM.DECOMPOSER) :
+  // « Dans » en tete devant le nombre, puis la question en un seul morceau par
+  // rang (intonation de question).
+  { re: /^dans\b/i, cle: "frag:dans", avantNombre: true },
+  ...RANGS_QUESTION.map((r) => ({
+    re: new RegExp(`^quel\\s+est\\s+le\\s+chiffre\\s+des\\s+${r}(?![\\p{L}])`, "iu"),
+    cle: `frag:quel-est-le-chiffre-des-${slugFragment(r)}`,
+  })),
   // « 57 ÷ 2 = [q] reste [r] » (MA.CM.DIV_RESTE). Son frag:reste fabrique avec le
   // lot questions-plus 1 (SONS-A-FAIRE.md), en ligne depuis le 09/12.
   { re: /^reste\b/i, cle: "frag:reste" },
@@ -76,7 +86,11 @@ const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
  * aujourd'hui. A VIDER quand deploy_lot.py a mis le son dans le manifeste (le
  * test verbalize « briques en attente » echoue alors pour le rappeler).
  */
-export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set<string>([]);
+export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set<string>([
+  // 10/12, chiffre d'un rang + nombre a trous (tools/tts/data/cles_valeur_chiffre_court.txt)
+  ...RANGS_QUESTION.map((r) => `frag:quel-est-le-chiffre-des-${slugFragment(r)}`),
+  "frag:combien",
+]);
 const MOTS_ACTIFS = MOTS_CONNUS.filter((m) => !BRIQUES_EN_ATTENTE.has(m.cle));
 
 /** Cles de tous les morceaux que l'assemblage d'enonce peut utiliser (tests). */
@@ -85,18 +99,31 @@ export const CLES_MOTS_ENONCE: readonly string[] = [
   ...MOTS_ACTIFS.map((m) => m.cle),
 ];
 
+/** Trou AU MILIEU d'une operation (« 7458 = 7000 + 400 + [q] + 8 », 10/12) :
+ *  dit « combien » (sinon on entendrait « plus plus »). Case en fin d'enonce
+ *  (« 2 + 5 = [q] ») : toujours sans son. */
+export const CLE_TROU = "frag:combien";
+const TROU_ACTIF = !BRIQUES_EN_ATTENTE.has(CLE_TROU);
+
 // Ponctuation, espaces et cases-reponses ([q], [r]) : sans son.
 const SANS_SON = /^(?:[\s.,;:!?()«»"“”'’…]|\[q\]|\[r\])+/u;
 
 // Cles d'un bout de texte s'il est ENTIEREMENT couvert par MOTS_CONNUS, sinon
 // null (le bout reste muet).
-function couvrirSegment(seg: string, entreDeuxNombres: boolean): string[] | null {
+// `cible` : lecture une fois TOUTES les briques en attente en ligne (tests).
+function couvrirSegment(
+  seg: string, entreDeuxNombres: boolean, avantNombre: boolean, entreDeuxOps: boolean, cible: boolean,
+): string[] | null {
+  if (entreDeuxOps && (TROU_ACTIF || cible) && /^\s*\[q\]\s*$/.test(seg)) return [CLE_TROU];
+  const mots = cible ? MOTS_CONNUS : MOTS_ACTIFS;
   const cles: string[] = [];
   let reste = seg;
   for (;;) {
     reste = reste.replace(SANS_SON, "");
     if (!reste) return cles;
-    const mot = MOTS_ACTIFS.find((m) => m.re.test(reste) && (!m.entre || entreDeuxNombres));
+    const mot = mots.find(
+      (m) => m.re.test(reste) && (!m.entre || entreDeuxNombres) && (!m.avantNombre || (avantNombre && cles.length === 0)),
+    );
     if (!mot) return null;
     cles.push(mot.cle);
     reste = reste.replace(mot.re, "");
@@ -139,6 +166,12 @@ export function enonceEnCles(prompt: string): string[] {
   return analyserEnonce(prompt).cles;
 }
 
+/** Cles de l'enonce et lecture complete ou non UNE FOIS les briques en attente
+ *  (BRIQUES_EN_ATTENTE) en ligne : sert a lister les morceaux a fabriquer. */
+export function enonceEnClesCible(prompt: string): { cles: string[]; toutCouvert: boolean } {
+  return analyserEnonce(prompt, true);
+}
+
 /**
  * Vrai si l'assemblage lit TOUS les mots de l'enonce (aucun mot saute). Faux pour
  * les enonces rediges lus en « nombres seuls » (chantier sons, voir
@@ -148,7 +181,7 @@ export function enonceLuEnEntier(prompt: string): boolean {
   return analyserEnonce(prompt).toutCouvert;
 }
 
-function analyserEnonce(prompt: string): { cles: string[]; toutCouvert: boolean } {
+function analyserEnonce(prompt: string, cible = false): { cles: string[]; toutCouvert: boolean } {
   if (!prompt) return { cles: [], toutCouvert: true };
   const cles: string[] = [];
 
@@ -170,9 +203,16 @@ function analyserEnonce(prompt: string): { cles: string[]; toutCouvert: boolean 
   const sansMots: string[] = [];
   let toutCouvert = true;
   let dernierEstNombre = false;
-  const lireSegment = (fin: number, suivantEstNombre: boolean) => {
+  let dernierEstOp = false;
+  const lireSegment = (fin: number, suivantEstNombre: boolean, suivantEstOp = false) => {
     if (fin > debut) {
-      const couvert = couvrirSegment(prompt.slice(debut, fin), dernierEstNombre && suivantEstNombre);
+      const couvert = couvrirSegment(
+        prompt.slice(debut, fin),
+        dernierEstNombre && suivantEstNombre,
+        suivantEstNombre,
+        dernierEstOp && suivantEstOp,
+        cible,
+      );
       if (couvert) cles.push(...couvert);
       else toutCouvert = false;
     }
@@ -212,6 +252,7 @@ function analyserEnonce(prompt: string): { cles: string[]; toutCouvert: boolean 
       lireSegment(m.index, true);
       debut = re.lastIndex;
       dernierEstNombre = true;
+      dernierEstOp = false;
       if (j.includes(",")) {
         pousser(...decimalEnCles(j));
         continue;
@@ -233,9 +274,10 @@ function analyserEnonce(prompt: string): { cles: string[]; toutCouvert: boolean 
       // (enonce EMC, conjugaison...). Bug prod du 27/10 : « Que fais-tu ? » lisait
       // « moins » a cause du trait d'union de « fais-tu ».
       if (chiffreVoisin(prompt, m.index - 1, -1) || chiffreVoisin(prompt, re.lastIndex, 1)) {
-        lireSegment(m.index, false);
+        lireSegment(m.index, false, true);
         debut = re.lastIndex;
         dernierEstNombre = false;
+        dernierEstOp = true;
         pousser(op);
       }
     }

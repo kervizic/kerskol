@@ -139,16 +139,21 @@ recopie la phrase d'avant...), test anti-redondance dans `corrections.test.ts`.
 - Mise en ligne : `WIN_OUT='C:\kerskol-tts\sortie_sans_redondance' DEPLOY_KEYS=<clés
   non refusées> python3 tools/tts/deploy_lot.py`, puis tolérance réduite aux refus.
 
-### Valeur d'un chiffre sans « Donc sa valeur est » (10/12, branche `valeur-chiffre-court`)
+### Chiffre d'un rang + nombre à trous (10/12, branche `valeur-chiffre-court`)
 
-Retour de Manu : « dans 7405 le chiffre des dizaines est 0 ... pourquoi épiloguer ? ».
-`correctionValeurChiffre` s'arrête sur la réponse : « Dans 7405, le chiffre des
-dizaines est 0. » / « Dans 7458, le chiffre des dizaines est 5 : 5 dizaines, c'est 50. »
-- Textes changés : lot `valeur-chiffre-court` de `data/voix-corrections-v2.json`
-  (16 textes, ceux des 32 anciens clips du manifest), puis
-  `python3 sans_redondance.py --ecrire --lot valeur-chiffre-court --cles data/cles_valeur_chiffre_court.txt`.
+Retour de Manu : « Dans 7458, quelle est la valeur du chiffre des dizaines ? » est
+un piège (on répond 5). L'exercice `valeur_chiffre` (MA.NUM.DECOMPOSER niveau 3,
+sans migration : vérif `val` déjà autorisée) tire au hasard :
+- A. « Dans 7458, quel est le chiffre des dizaines ? » → 5 ; correction « Dans 7458,
+  le chiffre des dizaines est 5. » ;
+- B. « 7458 = 7000 + 400 + … + 8 » → 50 ; correction « 7458 = 7000 + 400 + 50 + 8. »
+Voix par MORCEAUX pour n'importe quel nombre (aucun clip entier par tirage) : les
+corrections se lisent déjà ; les énoncés attendent 5 morceaux
+(`data/cles_valeur_chiffre_court.txt`, `catalogue.FRAGMENTS_MANUELS`, inertes côté
+front tant qu'ils sont dans `verbalize.BRIQUES_EN_ATTENTE`).
 - Sons : `nohup bash tools/tts/chaine_valeur_chiffre_court.sh >/dev/null 2>&1 & disown`
   (attend la fin de la chaîne questions-plus lot 2, puis génération + ASR + graines,
   sortie `C:\kerskol-tts\sortie_valeur_chiffre_court`, état :
   `bash tools/tts/chaine_valeur_chiffre_court.sh --etat`, refus :
   `~/Library/Logs/kerskol_valeur_chiffre_court_refusees.txt`). Rien en ligne.
+- Après mise en ligne : vider `BRIQUES_EN_ATTENTE` (le test verbalize le rappelle).

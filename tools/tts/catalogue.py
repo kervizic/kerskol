@@ -36,7 +36,17 @@ _DATA = Path(__file__).resolve().parent / "data" / "phrases.json"
 CORRECTIONS_V2 = _DATA.parent / "corrections-v2-textes.json"
 TOLERANCE_SANS_VOIX = _DATA.parent / "voix-corrections-v2.json"
 # Fragments (frag:*) hors voix-fragments.json, cle -> texte dit.
-FRAGMENTS_MANUELS = {"frag:virgule": "virgule", "frag:reste": "reste"}
+FRAGMENTS_MANUELS = {
+    "frag:virgule": "virgule", "frag:reste": "reste",
+    # 10/12 : chiffre d'un rang (« Dans 7458, quel est le chiffre des dizaines ? »)
+    # et trou d'un nombre a trous (« 7458 = 7000 + 400 + combien + 8 »),
+    # data/cles_valeur_chiffre_court.txt.
+    "frag:quel-est-le-chiffre-des-milliers": "quel est le chiffre des milliers ?",
+    "frag:quel-est-le-chiffre-des-centaines": "quel est le chiffre des centaines ?",
+    "frag:quel-est-le-chiffre-des-dizaines": "quel est le chiffre des dizaines ?",
+    "frag:quel-est-le-chiffre-des-unites": "quel est le chiffre des unités ?",
+    "frag:combien": "combien",
+}
 
 
 def corrections_v2() -> list[dict]:
