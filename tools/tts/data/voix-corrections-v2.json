@@ -145,5 +145,61 @@
     "matiere": "MA",
     "kind": "correction",
     "lot": "sans-redondance"
+  },
+  {
+    "texte": "rester sans aide",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "arriver à l'heure",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "arriver quand il veut",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "La Convention internationale des droits de l'enfant liste les droits de tous les enfants. Presque tous les pays du monde l'ont signée.",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "correction",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "dessiner dedans",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "écouter quand un camarade parle",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "lever le doigt pour parler",
+    "cat": "enonce",
+    "matiere": "EMC",
+    "kind": "choix",
+    "lot": "questions-plus-lot1"
+  },
+  {
+    "texte": "Dans la chaîne salade, limace, hérisson, que mange la limace ?",
+    "cat": "enonce",
+    "matiere": "QM",
+    "kind": "consigne",
+    "lot": "questions-plus-lot1"
   }
 ]

@@ -47849,6 +47849,1161 @@
       "spoken": "On change mille trois cent sept euros en billets de 10 euros.\n1 millier, c'est 100 billets.\n3 centaines, c'est 30 billets.\n100 plusse 30 égale 130.\nIl reste 7 euros.\nPas assez pour un billet de plus.\nDonc dans mille trois cent sept, il y a 130 dizaines.",
       "ms": 23460,
       "cat": "enonce"
+    },
+    "baba76ce9bfed0bc": {
+      "text": "Dès sa naissance, chaque enfant a le droit d'avoir...",
+      "ms": 3440,
+      "cat": "enonce"
+    },
+    "f9e87b1d125d563b": {
+      "text": "un nom et un prénom",
+      "ms": 1760,
+      "cat": "enonce"
+    },
+    "18724c522f0f4ed6": {
+      "text": "Chaque enfant a le droit d'avoir un nom dès sa naissance. Son nom montre qui il est.",
+      "ms": 5520,
+      "cat": "enonce"
+    },
+    "221928720be0e2bb": {
+      "text": "Lina est malade. Quel est son droit ?",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "a0fad94980d18475": {
+      "text": "être soignée",
+      "ms": 1280,
+      "cat": "enonce"
+    },
+    "0a0b2567c5978ce8": {
+      "text": "aller travailler",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "7d4b0de64f3a7077": {
+      "text": "Tous les enfants ont le droit d'être soignés quand ils sont malades, par un médecin par exemple.",
+      "ms": 4880,
+      "cat": "enonce"
+    },
+    "fb46454db6c9590e": {
+      "text": "Les enfants ont-ils le droit de jouer ?",
+      "ms": 2960,
+      "cat": "enonce"
+    },
+    "76478cf8c41de39e": {
+      "text": "oui, c'est un droit",
+      "ms": 1600,
+      "cat": "enonce"
+    },
+    "6cab581c0a90cccb": {
+      "text": "non, c'est interdit",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "4c5f41495b6dd005": {
+      "text": "Jouer est un droit de l'enfant. Le jeu aide à grandir, à se reposer et à se faire des amis.",
+      "ms": 7200,
+      "cat": "enonce"
+    },
+    "569c3db71dabcc62": {
+      "text": "Inès a une idée pour la classe. A-t-elle le droit de la dire ?",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "ed06a35e2e689935": {
+      "text": "oui, elle peut s'exprimer",
+      "ms": 1840,
+      "cat": "enonce"
+    },
+    "161ae744c6d98d14": {
+      "text": "non, elle doit se taire",
+      "ms": 2560,
+      "cat": "enonce"
+    },
+    "4dddf8cadbd9caa4": {
+      "text": "Les enfants ont le droit de donner leur avis. On écoute l'idée d'Inès, puis chacun peut répondre.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "bead8ff93dd028f9": {
+      "text": "Les droits de l'enfant sont pour quels enfants ?",
+      "ms": 3200,
+      "cat": "enonce"
+    },
+    "e44c9890117dba9f": {
+      "text": "tous les enfants",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "b7265696fb517ff1": {
+      "text": "seulement les garçons",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "ff55db37942558bd": {
+      "text": "seulement les grands",
+      "ms": 1840,
+      "cat": "enonce"
+    },
+    "8af96dfd31c8055d": {
+      "text": "Les droits de l'enfant sont les mêmes pour tous les enfants du monde, filles et garçons, petits et grands.",
+      "ms": 6880,
+      "cat": "enonce"
+    },
+    "3c474a773baadc46": {
+      "text": "Le matin, quel est le devoir de l'élève ?",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "27bc6fb019753bd9": {
+      "text": "L'élève doit arriver à l'heure. Comme ça, il commence le travail en même temps que toute la classe.",
+      "ms": 6560,
+      "cat": "enonce"
+    },
+    "29c4a194d91ef791": {
+      "text": "Avoir à manger et une maison, pour un enfant, c'est...",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "f1249e6a98d98641": {
+      "text": "un droit",
+      "ms": 960,
+      "cat": "enonce"
+    },
+    "4d3d5e136d32e6df": {
+      "text": "un devoir",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "65e498e0f458df4b": {
+      "text": "Chaque enfant a le droit d'avoir à manger et un endroit pour vivre. Il en a besoin pour grandir.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "3da6dd0df734eb87": {
+      "text": "Qui doit protéger les enfants ?",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "13d2bc78407fa52a": {
+      "text": "les adultes",
+      "ms": 1760,
+      "cat": "enonce"
+    },
+    "131f22e0fd227a2b": {
+      "text": "les animaux",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "eb5fe3e35655c114": {
+      "text": "Les enfants ont le droit d'être protégés. Les parents, la maîtresse et les autres adultes veillent sur eux.",
+      "ms": 6720,
+      "cat": "enonce"
+    },
+    "1ecb2dff9870c9e7": {
+      "text": "Droit de l'enfant ou devoir de l'élève ? Classe chaque phrase.",
+      "ms": 4080,
+      "cat": "enonce"
+    },
+    "c90e996fddbb44d9": {
+      "text": "avoir un nom",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "52cc5835d4ead928": {
+      "text": "vivre avec sa famille",
+      "ms": 1440,
+      "cat": "enonce"
+    },
+    "12fc8da1c50aba4b": {
+      "text": "être à l'heure",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "a5992bdb975acf71": {
+      "text": "prendre soin des livres",
+      "ms": 2080,
+      "cat": "enonce"
+    },
+    "3a1f710a6ce9ecc1": {
+      "text": "ranger sa place",
+      "ms": 1600,
+      "cat": "enonce"
+    },
+    "dc5b604eefe43cdc": {
+      "text": "Avoir un nom et vivre en famille sont des droits. Être à l'heure, prendre soin des livres et ranger sont des devoirs.",
+      "ms": 7440,
+      "cat": "enonce"
+    },
+    "7148c2f6ebe407fb": {
+      "text": "Quel droit permet à un enfant d'appartenir à un pays ?",
+      "ms": 3520,
+      "cat": "enonce"
+    },
+    "fbd7324824d6c9fb": {
+      "text": "le droit à une nationalité",
+      "ms": 2000,
+      "cat": "enonce"
+    },
+    "fd595ab028c0b280": {
+      "text": "le droit de jouer",
+      "ms": 1360,
+      "cat": "enonce"
+    },
+    "26755311747bba7d": {
+      "text": "le droit d'être soigné",
+      "ms": 1520,
+      "cat": "enonce"
+    },
+    "55e18563c242e59a": {
+      "text": "Chaque enfant a droit à une nationalité : il appartient à un pays. Par exemple, la nationalité française.",
+      "ms": 7600,
+      "cat": "enonce"
+    },
+    "d66af171161a6448": {
+      "text": "Les droits de l'enfant sont écrits dans un grand texte. Comment s'appelle-t-il ?",
+      "ms": 5120,
+      "cat": "enonce"
+    },
+    "6dc58455e6cfc6cc": {
+      "text": "la Convention des droits de l'enfant",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "0850063a38866031": {
+      "text": "le règlement de la cantine",
+      "ms": 2000,
+      "cat": "enonce"
+    },
+    "8863a10ce04cd624": {
+      "text": "le carnet de santé",
+      "ms": 1760,
+      "cat": "enonce"
+    },
+    "fa83e02e344d538d": {
+      "text": "Tom a mal aux dents. Ses parents l'emmènent chez le dentiste. Quel droit est respecté ?",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "28c4dd650424c35c": {
+      "text": "le droit d'avoir un nom",
+      "ms": 1440,
+      "cat": "enonce"
+    },
+    "a8a28f64fe393592": {
+      "text": "Tom a le droit d'être soigné. Le dentiste s'occupe de ses dents pour qu'il n'ait plus mal.",
+      "ms": 5520,
+      "cat": "enonce"
+    },
+    "fe8b6b9df579d42d": {
+      "text": "Est-ce un droit de l'enfant ? Classe chaque phrase.",
+      "ms": 4320,
+      "cat": "enonce"
+    },
+    "fb697f3ba9b43682": {
+      "text": "être protégé",
+      "ms": 1360,
+      "cat": "enonce"
+    },
+    "397ef3f2045d721c": {
+      "text": "aller à l'école",
+      "ms": 1520,
+      "cat": "enonce"
+    },
+    "96d369d9f3da020c": {
+      "text": "vivre en famille",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "6af7277adf4d78f1": {
+      "text": "avoir le dernier jeu vidéo",
+      "ms": 1840,
+      "cat": "enonce"
+    },
+    "b2359dae4cc8347e": {
+      "text": "manger des bonbons tous les jours",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "708b8b117e52b304": {
+      "text": "Être protégé, aller à l'école et vivre en famille sont des droits. Un jeu vidéo ou des bonbons sont des envies, pas des droits.",
+      "ms": 8160,
+      "cat": "enonce"
+    },
+    "8e70d3d0e5a1d756": {
+      "text": "Que veut dire avoir le droit de s'exprimer ?",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "1a7c5f19badc5fe6": {
+      "text": "pouvoir donner son avis",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "ec8dde385ec5984a": {
+      "text": "pouvoir crier sur les autres",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "19c036f449db8c01": {
+      "text": "pouvoir tout décider seul",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "185763c8fadf528b": {
+      "text": "S'exprimer, c'est dire ce qu'on pense. On le fait calmement, en respectant l'avis des autres.",
+      "ms": 6240,
+      "cat": "enonce"
+    },
+    "b97d4f4c844ac41a": {
+      "text": "Jade emprunte un livre de la classe. Quel est son devoir ?",
+      "ms": 4720,
+      "cat": "enonce"
+    },
+    "f0cce32b9025d1ba": {
+      "text": "en prendre soin et le rendre",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "255d67f6054d5314": {
+      "text": "le garder pour toujours",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "88de81e36af34f5a": {
+      "text": "Le livre est à toute la classe. Jade doit en prendre soin et le rendre pour que d'autres le lisent.",
+      "ms": 6880,
+      "cat": "enonce"
+    },
+    "b691318f417907bc": {
+      "text": "Le dimanche, Sami fait du vélo avec ses amis. Quel droit utilise-t-il ?",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "a191e0f404067474": {
+      "text": "le droit aux loisirs",
+      "ms": 1600,
+      "cat": "enonce"
+    },
+    "545df9e4e0abae2a": {
+      "text": "Les loisirs, c'est le temps pour jouer, faire du sport ou se reposer. Les enfants y ont droit pour bien grandir.",
+      "ms": 7200,
+      "cat": "enonce"
+    },
+    "0fdd39e0065f491e": {
+      "text": "Adam arrive d'un autre pays et parle encore peu le français. A-t-il le droit d'aller à l'école ?",
+      "ms": 5840,
+      "cat": "enonce"
+    },
+    "1b54a46efabff2da": {
+      "text": "oui, comme tous les enfants",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "673f6d1cdb584563": {
+      "text": "non, il doit attendre",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "d6d64fd9dc282b86": {
+      "text": "seulement s'il est grand",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "e4e9d3281bc0e0fe": {
+      "text": "Tous les enfants ont le droit d'aller à l'école, d'où qu'ils viennent. À l'école, Adam va aussi apprendre le français.",
+      "ms": 7280,
+      "cat": "enonce"
+    },
+    "c980aea0d6301a1e": {
+      "text": "Voici des phrases. Lesquelles sont des droits, lesquelles sont des devoirs ?",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "10d2a151712f234e": {
+      "text": "dire ce qu'on pense",
+      "ms": 1360,
+      "cat": "enonce"
+    },
+    "b741f762c7c8586d": {
+      "text": "être protégé par les adultes",
+      "ms": 2080,
+      "cat": "enonce"
+    },
+    "7d629cfd229807fb": {
+      "text": "avoir à manger chaque jour",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "7e485c09a227d69c": {
+      "text": "ranger le matériel de la classe",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "5fac4aa5da3b22f4": {
+      "text": "Dire ce qu'on pense, être protégé et avoir à manger sont des droits. Écouter et ranger sont des devoirs de l'élève.",
+      "ms": 6960,
+      "cat": "enonce"
+    },
+    "b5f82f922d9ef317": {
+      "text": "Nour a une idée pour la classe, mais elle est timide. Que peut-elle faire ?",
+      "ms": 5760,
+      "cat": "enonce"
+    },
+    "e3111315e5f18e56": {
+      "text": "l'écrire et la donner à la maîtresse",
+      "ms": 3440,
+      "cat": "enonce"
+    },
+    "c66dbdedc5442b6b": {
+      "text": "la garder pour elle",
+      "ms": 1440,
+      "cat": "enonce"
+    },
+    "524b800bd5b85c79": {
+      "text": "la crier très fort",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "d9f569968a7bb308": {
+      "text": "Nour a le droit de s'exprimer. Si parler est difficile, elle peut écrire son idée : elle sera quand même écoutée.",
+      "ms": 8560,
+      "cat": "enonce"
+    },
+    "446855c5b944af3a": {
+      "text": "Théo voit un enfant qu'on embête souvent dans la cour. Que fait-il ?",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "d64bc1a388dd3bc3": {
+      "text": "il en parle à un adulte de confiance",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "ac5fbea73482b006": {
+      "text": "il regarde sans rien dire",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "e04d17ad11771d33": {
+      "text": "il fait comme les autres",
+      "ms": 2560,
+      "cat": "enonce"
+    },
+    "4bff075f694213d4": {
+      "text": "Chaque enfant a le droit d'être protégé. En parlant à un adulte de confiance, Théo aide son camarade.",
+      "ms": 7040,
+      "cat": "enonce"
+    },
+    "54a8002dcb1d56d5": {
+      "text": "Emma veut jouer au ballon. Léo dit que c'est un jeu de garçons. A-t-il raison ?",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "c333730a98a7dd20": {
+      "text": "non, tous les enfants peuvent jouer",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "52a77733f8ea0058": {
+      "text": "oui, le ballon est pour les garçons",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "dcb97ba30c6d909e": {
+      "text": "oui, s'il est le plus grand",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "91fd7423b36d8a52": {
+      "text": "Les droits sont les mêmes pour les filles et les garçons. Emma a le droit de jouer au ballon comme tout le monde.",
+      "ms": 6800,
+      "cat": "enonce"
+    },
+    "8e3e16c67069a738": {
+      "text": "Lina est malade. Remets son histoire dans l'ordre.",
+      "ms": 4480,
+      "cat": "enonce"
+    },
+    "32d099b8d1ef70dd": {
+      "text": "Lina a de la fièvre",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "957ca83eb3953d29": {
+      "text": "Papa appelle le médecin",
+      "ms": 2000,
+      "cat": "enonce"
+    },
+    "0bbbba65eea0ca96": {
+      "text": "Le médecin soigne Lina",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "7daabe0b56041a23": {
+      "text": "Lina retourne à l'école",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "335c9b7503560a73": {
+      "text": "Lina est malade, alors un médecin la soigne. Être soigné est un droit de tous les enfants.",
+      "ms": 7280,
+      "cat": "enonce"
+    },
+    "a040f9f46929ab2a": {
+      "text": "Mia a le droit de s'exprimer. Pendant qu'elle parle, que doit faire Yanis ?",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "ca75edf1b2df5477": {
+      "text": "l'écouter jusqu'au bout",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "16017e4b7476bd6d": {
+      "text": "parler en même temps",
+      "ms": 1520,
+      "cat": "enonce"
+    },
+    "da7cbbf3ed9e3d73": {
+      "text": "se boucher les oreilles",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "c0adc906d07635cb": {
+      "text": "Chacun a le droit de parler, donc chacun a le devoir d'écouter. Yanis attend son tour.",
+      "ms": 6400,
+      "cat": "enonce"
+    },
+    "94278ff53e69b7f8": {
+      "text": "La maîtresse demande aux élèves de choisir le nom du poisson de la classe. Quel droit est respecté ?",
+      "ms": 6240,
+      "cat": "enonce"
+    },
+    "bf31bb1d5e340f00": {
+      "text": "le droit de donner son avis",
+      "ms": 1760,
+      "cat": "enonce"
+    },
+    "9e0fe865177f239f": {
+      "text": "La maîtresse demande l'avis des élèves. Les enfants ont le droit de s'exprimer sur ce qui les concerne.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "9b2b03f99ce4b518": {
+      "text": "Quand on est malade, on a le droit d'être... par un médecin. Écris le mot.",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "1c9fc1292a47cd21": {
+      "text": "Tous les enfants ont le droit d'être soignés quand ils sont malades.",
+      "ms": 3440,
+      "cat": "enonce"
+    },
+    "2c5c4caffe2ac2b2": {
+      "text": "Avec un ballon ou une poupée, un enfant a le droit de... Écris le mot.",
+      "ms": 6080,
+      "cat": "enonce"
+    },
+    "f17810629d37af3a": {
+      "text": "Jouer est un droit de l'enfant. Le jeu aide à grandir et à se faire des amis.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "deb7bf213a8bff1c": {
+      "text": "Dès sa naissance, chaque enfant reçoit un prénom et un... Écris le mot.",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "ad112f20aaef83f8": {
+      "text": "Chaque enfant a droit à un nom et à un prénom dès sa naissance.",
+      "ms": 4560,
+      "cat": "enonce"
+    },
+    "13cc8fcf13682808": {
+      "text": "Les droits sont les mêmes pour les filles et les garçons. C'est l'... Écris le mot.",
+      "ms": 4800,
+      "cat": "enonce"
+    },
+    "6b5c60f3f3cf8b9c": {
+      "text": "Égalité veut dire que tous les enfants ont les mêmes droits, filles et garçons.",
+      "ms": 4720,
+      "cat": "enonce"
+    },
+    "5a00b453883cd35d": {
+      "text": "Le texte qui donne des droits à tous les enfants du monde s'appelle la Convention internationale des droits de l'... Écris le mot.",
+      "ms": 7680,
+      "cat": "enonce"
+    },
+    "1e90e3a1f5f79c0a": {
+      "text": "La Convention internationale des droits de l'enfant protège tous les enfants du monde.",
+      "ms": 5040,
+      "cat": "enonce"
+    },
+    "a58bdb4eaf5701c7": {
+      "text": "Vivre avec ses parents, ses frères et ses sœurs, c'est vivre en... Écris le mot.",
+      "ms": 6800,
+      "cat": "enonce"
+    },
+    "8463bd12f6d29b7f": {
+      "text": "Chaque enfant a le droit de vivre en famille, avec des adultes qui prennent soin de lui.",
+      "ms": 5600,
+      "cat": "enonce"
+    },
+    "1b45a7f17cc81675": {
+      "text": "Classe ces six phrases : droit de l'enfant ou devoir de l'élève ?",
+      "ms": 3840,
+      "cat": "enonce"
+    },
+    "f811aed1b22e8ba3": {
+      "text": "se reposer",
+      "ms": 1360,
+      "cat": "enonce"
+    },
+    "783cd492ffa480f1": {
+      "text": "respecter les adultes de l'école",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "74f5db2fd4f6dfa8": {
+      "text": "prendre soin des jeux de la cour",
+      "ms": 2480,
+      "cat": "enonce"
+    },
+    "859633b2b1ba9896": {
+      "text": "Être protégé, avoir un nom et se reposer sont des droits. Respecter les adultes, lever le doigt et prendre soin des jeux sont des devoirs.",
+      "ms": 7840,
+      "cat": "enonce"
+    },
+    "eb4a3b98d6871ebb": {
+      "text": "Jade utilise son droit de s'exprimer. Remets les étapes dans l'ordre.",
+      "ms": 5840,
+      "cat": "enonce"
+    },
+    "4f21b1a726270009": {
+      "text": "Jade a une idée",
+      "ms": 1840,
+      "cat": "enonce"
+    },
+    "8ddd0df106585db9": {
+      "text": "Jade lève le doigt",
+      "ms": 2080,
+      "cat": "enonce"
+    },
+    "6c1590802a91a626": {
+      "text": "Jade explique son idée",
+      "ms": 2720,
+      "cat": "enonce"
+    },
+    "1de4d3f47eb9d3dc": {
+      "text": "La classe donne son avis",
+      "ms": 2640,
+      "cat": "enonce"
+    },
+    "ae7168711826ccb3": {
+      "text": "Jade a le droit de s'exprimer. Elle demande la parole, explique son idée, puis chacun peut donner son avis.",
+      "ms": 7760,
+      "cat": "enonce"
+    },
+    "2b3f48c90572da68": {
+      "text": "Que mange la vache dans le pré ?",
+      "ms": 2160,
+      "cat": "enonce"
+    },
+    "cb2e810c37fdb21b": {
+      "text": "de l'herbe",
+      "ms": 800,
+      "cat": "enonce"
+    },
+    "a583bcaccdcdf2d2": {
+      "text": "des poissons",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "7f5788a45ca1dc6c": {
+      "text": "des souris",
+      "ms": 880,
+      "cat": "enonce"
+    },
+    "db5d8216433d1b6b": {
+      "text": "La vache mange de l'herbe toute la journée. Elle ne mange pas d'animaux : elle est herbivore.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "58f05907827718cf": {
+      "text": "Quel animal mange de la viande ?",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "3b616736e5504fae": {
+      "text": "le mouton",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "046a62669e29be1c": {
+      "text": "la chèvre",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "eaa256cf8235812a": {
+      "text": "Le loup mange d'autres animaux : c'est un carnivore. Le mouton et la chèvre mangent des plantes.",
+      "ms": 6640,
+      "cat": "enonce"
+    },
+    "dfcb0a15fe369509": {
+      "text": "Quel animal mange seulement des plantes ?",
+      "ms": 2320,
+      "cat": "enonce"
+    },
+    "5b66a07e3c79dd2c": {
+      "text": "le cheval",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "0ec6475986d86414": {
+      "text": "le lion",
+      "ms": 960,
+      "cat": "enonce"
+    },
+    "c31241a6689d9715": {
+      "text": "le requin",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "824c861de6b4df68": {
+      "text": "Le cheval mange de l'herbe, du foin et de l'avoine. C'est un herbivore.",
+      "ms": 4560,
+      "cat": "enonce"
+    },
+    "a35355d85ca020ec": {
+      "text": "Un animal qui mange seulement des plantes est un...",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "290e944dc516fde3": {
+      "text": "Herbivore veut dire qui mange de l'herbe et des plantes, comme le lapin ou la vache.",
+      "ms": 5440,
+      "cat": "enonce"
+    },
+    "7b1c0fd1056fa17c": {
+      "text": "La chouette mange des souris et des mulots. La chouette est...",
+      "ms": 4560,
+      "cat": "enonce"
+    },
+    "899d7d9971471b91": {
+      "text": "La chouette mange d'autres animaux, comme les souris : elle est carnivore.",
+      "ms": 4560,
+      "cat": "enonce"
+    },
+    "8a8115e6bf2bbf14": {
+      "text": "Dans la chaîne herbe, sauterelle, grenouille, lequel est une plante ?",
+      "ms": 4400,
+      "cat": "enonce"
+    },
+    "ce198d187ef284b4": {
+      "text": "la sauterelle",
+      "ms": 1120,
+      "cat": "enonce"
+    },
+    "f3fd2134afbca8ce": {
+      "text": "L'herbe est une plante. Une chaîne alimentaire commence toujours par une plante.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "be0406d975e5978d": {
+      "text": "Que mange l'escargot du jardin ?",
+      "ms": 2400,
+      "cat": "enonce"
+    },
+    "61e19fad085c1a6b": {
+      "text": "des feuilles de salade",
+      "ms": 1280,
+      "cat": "enonce"
+    },
+    "85a39fdbe0a081ad": {
+      "text": "L'escargot du jardin mange des plantes, comme les feuilles de salade. C'est un herbivore.",
+      "ms": 6160,
+      "cat": "enonce"
+    },
+    "53cd5556189941c9": {
+      "text": "Que mange l'araignée ?",
+      "ms": 2240,
+      "cat": "enonce"
+    },
+    "5da6aa233379dd12": {
+      "text": "des mouches",
+      "ms": 960,
+      "cat": "enonce"
+    },
+    "972055da5f25195b": {
+      "text": "des fleurs",
+      "ms": 880,
+      "cat": "enonce"
+    },
+    "08a0d5817d446e80": {
+      "text": "des graines",
+      "ms": 880,
+      "cat": "enonce"
+    },
+    "4268a0bf03ae9267": {
+      "text": "L'araignée attrape des insectes, comme les mouches, dans sa toile. Elle est carnivore.",
+      "ms": 5920,
+      "cat": "enonce"
+    },
+    "45a467506aa20d20": {
+      "text": "Classe chaque animal : herbivore ou carnivore.",
+      "ms": 4080,
+      "cat": "enonce"
+    },
+    "3d1af2b5b86d98f9": {
+      "text": "le tigre",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "ebac914a058614ca": {
+      "text": "la girafe",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "dd39c4e4e0f39f0b": {
+      "text": "Le mouton, la girafe et la chèvre mangent des plantes. Le tigre et le requin mangent d'autres animaux.",
+      "ms": 7120,
+      "cat": "enonce"
+    },
+    "5eae9c9f02f10dfd": {
+      "text": "Lequel de ces animaux mange des plantes et des animaux ?",
+      "ms": 4160,
+      "cat": "enonce"
+    },
+    "0876836b6ef22e1c": {
+      "text": "le sanglier",
+      "ms": 2000,
+      "cat": "enonce"
+    },
+    "142443482a246829": {
+      "text": "Le sanglier mange des racines, des fruits, des vers et des insectes. Il est omnivore.",
+      "ms": 6720,
+      "cat": "enonce"
+    },
+    "98b75a4faf00b32e": {
+      "text": "Dans une chaîne alimentaire, que veut dire la flèche ?",
+      "ms": 3520,
+      "cat": "enonce"
+    },
+    "83c1545cd599f4db": {
+      "text": "est mangé par",
+      "ms": 1280,
+      "cat": "enonce"
+    },
+    "8af029ea23637e8a": {
+      "text": "habite avec",
+      "ms": 960,
+      "cat": "enonce"
+    },
+    "ab777e7580623fa2": {
+      "text": "La flèche veut dire est mangé par. Par exemple, l'herbe est mangée par le lapin.",
+      "ms": 5600,
+      "cat": "enonce"
+    },
+    "e61860a8af1226b3": {
+      "text": "la salade",
+      "ms": 1920,
+      "cat": "enonce"
+    },
+    "75ab3329acbe08c8": {
+      "text": "le hérisson",
+      "ms": 1280,
+      "cat": "enonce"
+    },
+    "a3c8a22a7bd7f4d6": {
+      "text": "La limace mange la salade, puis le hérisson mange la limace.",
+      "ms": 4160,
+      "cat": "enonce"
+    },
+    "87750d36cca9fe98": {
+      "text": "Plante ou animal ? Classe chaque être vivant.",
+      "ms": 3920,
+      "cat": "enonce"
+    },
+    "382e3362627a59e1": {
+      "text": "la limace",
+      "ms": 1840,
+      "cat": "enonce"
+    },
+    "fdffa611ea72ee12": {
+      "text": "L'herbe et la salade sont des plantes. La sauterelle et la limace sont des animaux qui les mangent.",
+      "ms": 6720,
+      "cat": "enonce"
+    },
+    "f529ea8a24c75f92": {
+      "text": "Quel animal des champs mange des graines ?",
+      "ms": 2960,
+      "cat": "enonce"
+    },
+    "344090d716bd7440": {
+      "text": "le mulot",
+      "ms": 880,
+      "cat": "enonce"
+    },
+    "0148c8882dc63efb": {
+      "text": "Le mulot est un petit rongeur des champs. Il mange surtout des graines.",
+      "ms": 4160,
+      "cat": "enonce"
+    },
+    "08334407d18adbd8": {
+      "text": "Que mange la grenouille ?",
+      "ms": 1600,
+      "cat": "enonce"
+    },
+    "9b67a4dc8a924f7d": {
+      "text": "des insectes",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "7bf89f29e73fb8c2": {
+      "text": "La grenouille attrape des insectes avec sa longue langue collante, comme les mouches.",
+      "ms": 5280,
+      "cat": "enonce"
+    },
+    "b223a597a4cf410a": {
+      "text": "La poule mange des graines et des vers de terre. Elle est...",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "b38541fccf1d8c76": {
+      "text": "Les graines viennent des plantes et les vers sont des animaux. La poule mange les deux : elle est omnivore.",
+      "ms": 6960,
+      "cat": "enonce"
+    },
+    "d30a5a7409f4523d": {
+      "text": "Dans le champ, la chouette cherche sa nourriture. Range la chaîne alimentaire.",
+      "ms": 4960,
+      "cat": "enonce"
+    },
+    "0e5a8e27efbc560a": {
+      "text": "la chouette",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "92e55beeb03af7a1": {
+      "text": "Les graines sont mangées par le mulot, et le mulot est mangé par la chouette.",
+      "ms": 4400,
+      "cat": "enonce"
+    },
+    "7b0ab767ead80881": {
+      "text": "Au potager, range la chaîne alimentaire, de la plante au dernier animal.",
+      "ms": 5680,
+      "cat": "enonce"
+    },
+    "684ecc25ef388002": {
+      "text": "La salade est mangée par la limace, et la limace est mangée par le hérisson.",
+      "ms": 5120,
+      "cat": "enonce"
+    },
+    "adf195740c25ca4e": {
+      "text": "Dans la prairie, qui est mangé par qui ? Range la chaîne alimentaire.",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "4e16340b5fe0beb1": {
+      "text": "L'herbe est mangée par la sauterelle, et la sauterelle est mangée par la grenouille.",
+      "ms": 4960,
+      "cat": "enonce"
+    },
+    "60a36d3c77604518": {
+      "text": "Sous la mer, qui mange qui ? Range la chaîne alimentaire.",
+      "ms": 4240,
+      "cat": "enonce"
+    },
+    "d4d89ef8dc9546d5": {
+      "text": "les algues",
+      "ms": 1040,
+      "cat": "enonce"
+    },
+    "dc74357764ff1ec5": {
+      "text": "le petit poisson",
+      "ms": 1280,
+      "cat": "enonce"
+    },
+    "458f3249dc8c4eb3": {
+      "text": "le gros poisson",
+      "ms": 1360,
+      "cat": "enonce"
+    },
+    "8d828724dc2734c0": {
+      "text": "Les algues sont mangées par le petit poisson, et le petit poisson est mangé par le gros poisson.",
+      "ms": 6000,
+      "cat": "enonce"
+    },
+    "09f9e9c8a5091b35": {
+      "text": "Chaîne : herbe, sauterelle, grenouille. S'il n'y a plus d'herbe, que se passe-t-il ?",
+      "ms": 6960,
+      "cat": "enonce"
+    },
+    "1c951ccc2ec4b145": {
+      "text": "les sauterelles n'ont plus à manger",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "4df45316954a5057": {
+      "text": "les grenouilles ont plus à manger",
+      "ms": 2800,
+      "cat": "enonce"
+    },
+    "d3f019fb04a3d318": {
+      "text": "rien ne change",
+      "ms": 1680,
+      "cat": "enonce"
+    },
+    "8afa2d6d6b605808": {
+      "text": "Les sauterelles mangent l'herbe. Sans herbe, elles manquent de nourriture, et les grenouilles trouvent moins de sauterelles.",
+      "ms": 7120,
+      "cat": "enonce"
+    },
+    "c238fb8922cb8864": {
+      "text": "Classe chaque animal selon ce qu'il mange.",
+      "ms": 2880,
+      "cat": "enonce"
+    },
+    "7a29f6e11a96a41c": {
+      "text": "le cochon",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "b2730e482041e866": {
+      "text": "l'ours brun",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "52a9e4afeaded5e1": {
+      "text": "Le cheval et la girafe mangent des plantes, le lion et la chouette de la viande. Le cochon et l'ours brun mangent de tout.",
+      "ms": 7840,
+      "cat": "enonce"
+    },
+    "d06f2e6eb2e40389": {
+      "text": "Dans une chaîne alimentaire, que mange le premier animal ?",
+      "ms": 3600,
+      "cat": "enonce"
+    },
+    "eb9b115c233299d2": {
+      "text": "une plante",
+      "ms": 1200,
+      "cat": "enonce"
+    },
+    "63f9620747bd7fde": {
+      "text": "un autre animal",
+      "ms": 1360,
+      "cat": "enonce"
+    },
+    "cfc7d35998976c2f": {
+      "text": "Le premier animal de la chaîne mange une plante, comme le lapin qui mange l'herbe. C'est un herbivore.",
+      "ms": 6880,
+      "cat": "enonce"
+    },
+    "7bc65bdaac380eb0": {
+      "text": "Lina écrit la chaîne : salade, escargot... Quel animal peut la continuer ?",
+      "ms": 6880,
+      "cat": "enonce"
+    },
+    "478ebe71c6715802": {
+      "text": "Le hérisson mange les escargots. La chèvre et le lapin mangent des plantes, pas des escargots.",
+      "ms": 7200,
+      "cat": "enonce"
+    },
+    "174ce7edb449f1a4": {
+      "text": "Le lion mange seulement de la viande. C'est un animal... Écris le mot.",
+      "ms": 5840,
+      "cat": "enonce"
+    },
+    "c41cbb22ddda6318": {
+      "text": "Un animal qui mange de la viande est carnivore, comme le lion, le loup ou le requin.",
+      "ms": 5600,
+      "cat": "enonce"
+    },
+    "82bd55ef253838c1": {
+      "text": "La girafe mange seulement des feuilles. C'est un animal... Écris le mot.",
+      "ms": 5760,
+      "cat": "enonce"
+    },
+    "3e6c488c8d3f0177": {
+      "text": "Un animal qui mange seulement des plantes est herbivore, comme la girafe ou la vache.",
+      "ms": 5680,
+      "cat": "enonce"
+    },
+    "2920ec890ba180ec": {
+      "text": "Le cochon mange des plantes et de la viande. Il est... Écris le mot.",
+      "ms": 5360,
+      "cat": "enonce"
+    },
+    "547498ae6cd6f5e6": {
+      "text": "Un animal qui mange des plantes et des animaux est omnivore, comme le cochon ou l'ours brun.",
+      "ms": 6400,
+      "cat": "enonce"
+    },
+    "470cb5f1a82d3b14": {
+      "text": "Dans une chaîne alimentaire, la flèche veut dire : est... par. Écris le mot.",
+      "ms": 6320,
+      "cat": "enonce"
+    },
+    "02cb4272f2c19b5f": {
+      "text": "Dans le pré, le mouton mange de l'... Écris le mot.",
+      "ms": 3360,
+      "cat": "enonce"
+    },
+    "b65fa743f57a8199": {
+      "text": "Le mouton mange de l'herbe. L'herbe est la plante au début de sa chaîne alimentaire.",
+      "ms": 5680,
+      "cat": "enonce"
+    },
+    "e4814016387d3ba0": {
+      "text": "Range cette longue chaîne alimentaire. Commence par la plante.",
+      "ms": 4640,
+      "cat": "enonce"
+    },
+    "c828a5156d34de3f": {
+      "text": "L'herbe est mangée par la sauterelle, la sauterelle par la grenouille, la grenouille par le serpent, et le serpent par l'aigle.",
+      "ms": 8800,
+      "cat": "enonce"
+    },
+    "a452bc40d11e93dc": {
+      "text": "Range chaque être vivant : plante, herbivore ou carnivore.",
+      "ms": 4720,
+      "cat": "enonce"
+    },
+    "0d51b547fdab5496": {
+      "text": "L'herbe et la salade sont des plantes. Le mouton et le lapin mangent des plantes, le loup et la chouette mangent des animaux.",
+      "ms": 7760,
+      "cat": "enonce"
+    },
+    "b6b319236e2b4475": {
+      "text": "Herbivore ou carnivore ? Classe les six animaux.",
+      "ms": 4960,
+      "cat": "enonce"
+    },
+    "1a0fe75b808e0fd8": {
+      "text": "l'escargot",
+      "ms": 2000,
+      "cat": "enonce"
+    },
+    "6e4e65498b27b40f": {
+      "text": "l'araignée",
+      "ms": 960,
+      "cat": "enonce"
+    },
+    "b88b28090eaaecdc": {
+      "text": "La vache, le lapin et l'escargot mangent des plantes. Le tigre, l'araignée et le requin mangent d'autres animaux.",
+      "ms": 8400,
+      "cat": "enonce"
+    },
+    "292f3fc55f8992af": {
+      "text": "virgule",
+      "ms": 960,
+      "cat": "fragment"
+    },
+    "1b87a87ab553a67d": {
+      "text": "reste",
+      "ms": 800,
+      "cat": "fragment"
     }
   },
   "keys": {
@@ -56979,6 +58134,237 @@
     "txt:eae0b199012632a3": "569c6ecd69bd651a",
     "txt:bf35d2dd7232ade8": "ff75b8a0ab60332b",
     "txt:65995538dbc0f1e2": "01c2890ad7ebf016",
-    "txt:00f4748688c5c034": "e539f2bb2ea10e8d"
+    "txt:00f4748688c5c034": "e539f2bb2ea10e8d",
+    "txt:baba76ce9bfed0bc": "baba76ce9bfed0bc",
+    "txt:f9e87b1d125d563b": "f9e87b1d125d563b",
+    "txt:18724c522f0f4ed6": "18724c522f0f4ed6",
+    "txt:221928720be0e2bb": "221928720be0e2bb",
+    "txt:a0fad94980d18475": "a0fad94980d18475",
+    "txt:0a0b2567c5978ce8": "0a0b2567c5978ce8",
+    "txt:7d4b0de64f3a7077": "7d4b0de64f3a7077",
+    "txt:fb46454db6c9590e": "fb46454db6c9590e",
+    "txt:76478cf8c41de39e": "76478cf8c41de39e",
+    "txt:6cab581c0a90cccb": "6cab581c0a90cccb",
+    "txt:4c5f41495b6dd005": "4c5f41495b6dd005",
+    "txt:569c3db71dabcc62": "569c3db71dabcc62",
+    "txt:ed06a35e2e689935": "ed06a35e2e689935",
+    "txt:161ae744c6d98d14": "161ae744c6d98d14",
+    "txt:4dddf8cadbd9caa4": "4dddf8cadbd9caa4",
+    "txt:bead8ff93dd028f9": "bead8ff93dd028f9",
+    "txt:e44c9890117dba9f": "e44c9890117dba9f",
+    "txt:b7265696fb517ff1": "b7265696fb517ff1",
+    "txt:ff55db37942558bd": "ff55db37942558bd",
+    "txt:8af96dfd31c8055d": "8af96dfd31c8055d",
+    "txt:3c474a773baadc46": "3c474a773baadc46",
+    "txt:27bc6fb019753bd9": "27bc6fb019753bd9",
+    "txt:29c4a194d91ef791": "29c4a194d91ef791",
+    "txt:f1249e6a98d98641": "f1249e6a98d98641",
+    "txt:4d3d5e136d32e6df": "4d3d5e136d32e6df",
+    "txt:65e498e0f458df4b": "65e498e0f458df4b",
+    "txt:3da6dd0df734eb87": "3da6dd0df734eb87",
+    "txt:13d2bc78407fa52a": "13d2bc78407fa52a",
+    "txt:131f22e0fd227a2b": "131f22e0fd227a2b",
+    "txt:eb5fe3e35655c114": "eb5fe3e35655c114",
+    "txt:1ecb2dff9870c9e7": "1ecb2dff9870c9e7",
+    "txt:c90e996fddbb44d9": "c90e996fddbb44d9",
+    "txt:52cc5835d4ead928": "52cc5835d4ead928",
+    "txt:12fc8da1c50aba4b": "12fc8da1c50aba4b",
+    "txt:a5992bdb975acf71": "a5992bdb975acf71",
+    "txt:3a1f710a6ce9ecc1": "3a1f710a6ce9ecc1",
+    "txt:dc5b604eefe43cdc": "dc5b604eefe43cdc",
+    "txt:7148c2f6ebe407fb": "7148c2f6ebe407fb",
+    "txt:fbd7324824d6c9fb": "fbd7324824d6c9fb",
+    "txt:fd595ab028c0b280": "fd595ab028c0b280",
+    "txt:26755311747bba7d": "26755311747bba7d",
+    "txt:55e18563c242e59a": "55e18563c242e59a",
+    "txt:d66af171161a6448": "d66af171161a6448",
+    "txt:6dc58455e6cfc6cc": "6dc58455e6cfc6cc",
+    "txt:0850063a38866031": "0850063a38866031",
+    "txt:8863a10ce04cd624": "8863a10ce04cd624",
+    "txt:fa83e02e344d538d": "fa83e02e344d538d",
+    "txt:28c4dd650424c35c": "28c4dd650424c35c",
+    "txt:a8a28f64fe393592": "a8a28f64fe393592",
+    "txt:fe8b6b9df579d42d": "fe8b6b9df579d42d",
+    "txt:fb697f3ba9b43682": "fb697f3ba9b43682",
+    "txt:397ef3f2045d721c": "397ef3f2045d721c",
+    "txt:96d369d9f3da020c": "96d369d9f3da020c",
+    "txt:6af7277adf4d78f1": "6af7277adf4d78f1",
+    "txt:b2359dae4cc8347e": "b2359dae4cc8347e",
+    "txt:708b8b117e52b304": "708b8b117e52b304",
+    "txt:8e70d3d0e5a1d756": "8e70d3d0e5a1d756",
+    "txt:1a7c5f19badc5fe6": "1a7c5f19badc5fe6",
+    "txt:ec8dde385ec5984a": "ec8dde385ec5984a",
+    "txt:19c036f449db8c01": "19c036f449db8c01",
+    "txt:185763c8fadf528b": "185763c8fadf528b",
+    "txt:b97d4f4c844ac41a": "b97d4f4c844ac41a",
+    "txt:f0cce32b9025d1ba": "f0cce32b9025d1ba",
+    "txt:255d67f6054d5314": "255d67f6054d5314",
+    "txt:88de81e36af34f5a": "88de81e36af34f5a",
+    "txt:b691318f417907bc": "b691318f417907bc",
+    "txt:a191e0f404067474": "a191e0f404067474",
+    "txt:545df9e4e0abae2a": "545df9e4e0abae2a",
+    "txt:0fdd39e0065f491e": "0fdd39e0065f491e",
+    "txt:1b54a46efabff2da": "1b54a46efabff2da",
+    "txt:673f6d1cdb584563": "673f6d1cdb584563",
+    "txt:d6d64fd9dc282b86": "d6d64fd9dc282b86",
+    "txt:e4e9d3281bc0e0fe": "e4e9d3281bc0e0fe",
+    "txt:c980aea0d6301a1e": "c980aea0d6301a1e",
+    "txt:10d2a151712f234e": "10d2a151712f234e",
+    "txt:b741f762c7c8586d": "b741f762c7c8586d",
+    "txt:7d629cfd229807fb": "7d629cfd229807fb",
+    "txt:7e485c09a227d69c": "7e485c09a227d69c",
+    "txt:5fac4aa5da3b22f4": "5fac4aa5da3b22f4",
+    "txt:b5f82f922d9ef317": "b5f82f922d9ef317",
+    "txt:e3111315e5f18e56": "e3111315e5f18e56",
+    "txt:c66dbdedc5442b6b": "c66dbdedc5442b6b",
+    "txt:524b800bd5b85c79": "524b800bd5b85c79",
+    "txt:d9f569968a7bb308": "d9f569968a7bb308",
+    "txt:446855c5b944af3a": "446855c5b944af3a",
+    "txt:d64bc1a388dd3bc3": "d64bc1a388dd3bc3",
+    "txt:ac5fbea73482b006": "ac5fbea73482b006",
+    "txt:e04d17ad11771d33": "e04d17ad11771d33",
+    "txt:4bff075f694213d4": "4bff075f694213d4",
+    "txt:54a8002dcb1d56d5": "54a8002dcb1d56d5",
+    "txt:c333730a98a7dd20": "c333730a98a7dd20",
+    "txt:52a77733f8ea0058": "52a77733f8ea0058",
+    "txt:dcb97ba30c6d909e": "dcb97ba30c6d909e",
+    "txt:91fd7423b36d8a52": "91fd7423b36d8a52",
+    "txt:8e3e16c67069a738": "8e3e16c67069a738",
+    "txt:32d099b8d1ef70dd": "32d099b8d1ef70dd",
+    "txt:957ca83eb3953d29": "957ca83eb3953d29",
+    "txt:0bbbba65eea0ca96": "0bbbba65eea0ca96",
+    "txt:7daabe0b56041a23": "7daabe0b56041a23",
+    "txt:335c9b7503560a73": "335c9b7503560a73",
+    "txt:a040f9f46929ab2a": "a040f9f46929ab2a",
+    "txt:ca75edf1b2df5477": "ca75edf1b2df5477",
+    "txt:16017e4b7476bd6d": "16017e4b7476bd6d",
+    "txt:da7cbbf3ed9e3d73": "da7cbbf3ed9e3d73",
+    "txt:c0adc906d07635cb": "c0adc906d07635cb",
+    "txt:94278ff53e69b7f8": "94278ff53e69b7f8",
+    "txt:bf31bb1d5e340f00": "bf31bb1d5e340f00",
+    "txt:9e0fe865177f239f": "9e0fe865177f239f",
+    "txt:9b2b03f99ce4b518": "9b2b03f99ce4b518",
+    "txt:1c9fc1292a47cd21": "1c9fc1292a47cd21",
+    "txt:2c5c4caffe2ac2b2": "2c5c4caffe2ac2b2",
+    "txt:f17810629d37af3a": "f17810629d37af3a",
+    "txt:deb7bf213a8bff1c": "deb7bf213a8bff1c",
+    "txt:ad112f20aaef83f8": "ad112f20aaef83f8",
+    "txt:13cc8fcf13682808": "13cc8fcf13682808",
+    "txt:6b5c60f3f3cf8b9c": "6b5c60f3f3cf8b9c",
+    "txt:5a00b453883cd35d": "5a00b453883cd35d",
+    "txt:1e90e3a1f5f79c0a": "1e90e3a1f5f79c0a",
+    "txt:a58bdb4eaf5701c7": "a58bdb4eaf5701c7",
+    "txt:8463bd12f6d29b7f": "8463bd12f6d29b7f",
+    "txt:1b45a7f17cc81675": "1b45a7f17cc81675",
+    "txt:f811aed1b22e8ba3": "f811aed1b22e8ba3",
+    "txt:783cd492ffa480f1": "783cd492ffa480f1",
+    "txt:74f5db2fd4f6dfa8": "74f5db2fd4f6dfa8",
+    "txt:859633b2b1ba9896": "859633b2b1ba9896",
+    "txt:eb4a3b98d6871ebb": "eb4a3b98d6871ebb",
+    "txt:4f21b1a726270009": "4f21b1a726270009",
+    "txt:8ddd0df106585db9": "8ddd0df106585db9",
+    "txt:6c1590802a91a626": "6c1590802a91a626",
+    "txt:1de4d3f47eb9d3dc": "1de4d3f47eb9d3dc",
+    "txt:ae7168711826ccb3": "ae7168711826ccb3",
+    "txt:2b3f48c90572da68": "2b3f48c90572da68",
+    "txt:cb2e810c37fdb21b": "cb2e810c37fdb21b",
+    "txt:a583bcaccdcdf2d2": "a583bcaccdcdf2d2",
+    "txt:7f5788a45ca1dc6c": "7f5788a45ca1dc6c",
+    "txt:db5d8216433d1b6b": "db5d8216433d1b6b",
+    "txt:58f05907827718cf": "58f05907827718cf",
+    "txt:3b616736e5504fae": "3b616736e5504fae",
+    "txt:046a62669e29be1c": "046a62669e29be1c",
+    "txt:eaa256cf8235812a": "eaa256cf8235812a",
+    "txt:dfcb0a15fe369509": "dfcb0a15fe369509",
+    "txt:5b66a07e3c79dd2c": "5b66a07e3c79dd2c",
+    "txt:0ec6475986d86414": "0ec6475986d86414",
+    "txt:c31241a6689d9715": "c31241a6689d9715",
+    "txt:824c861de6b4df68": "824c861de6b4df68",
+    "txt:a35355d85ca020ec": "a35355d85ca020ec",
+    "txt:290e944dc516fde3": "290e944dc516fde3",
+    "txt:7b1c0fd1056fa17c": "7b1c0fd1056fa17c",
+    "txt:899d7d9971471b91": "899d7d9971471b91",
+    "txt:8a8115e6bf2bbf14": "8a8115e6bf2bbf14",
+    "txt:ce198d187ef284b4": "ce198d187ef284b4",
+    "txt:f3fd2134afbca8ce": "f3fd2134afbca8ce",
+    "txt:be0406d975e5978d": "be0406d975e5978d",
+    "txt:61e19fad085c1a6b": "61e19fad085c1a6b",
+    "txt:85a39fdbe0a081ad": "85a39fdbe0a081ad",
+    "txt:53cd5556189941c9": "53cd5556189941c9",
+    "txt:5da6aa233379dd12": "5da6aa233379dd12",
+    "txt:972055da5f25195b": "972055da5f25195b",
+    "txt:08a0d5817d446e80": "08a0d5817d446e80",
+    "txt:4268a0bf03ae9267": "4268a0bf03ae9267",
+    "txt:45a467506aa20d20": "45a467506aa20d20",
+    "txt:3d1af2b5b86d98f9": "3d1af2b5b86d98f9",
+    "txt:ebac914a058614ca": "ebac914a058614ca",
+    "txt:dd39c4e4e0f39f0b": "dd39c4e4e0f39f0b",
+    "txt:5eae9c9f02f10dfd": "5eae9c9f02f10dfd",
+    "txt:0876836b6ef22e1c": "0876836b6ef22e1c",
+    "txt:142443482a246829": "142443482a246829",
+    "txt:98b75a4faf00b32e": "98b75a4faf00b32e",
+    "txt:83c1545cd599f4db": "83c1545cd599f4db",
+    "txt:8af029ea23637e8a": "8af029ea23637e8a",
+    "txt:ab777e7580623fa2": "ab777e7580623fa2",
+    "txt:e61860a8af1226b3": "e61860a8af1226b3",
+    "txt:75ab3329acbe08c8": "75ab3329acbe08c8",
+    "txt:a3c8a22a7bd7f4d6": "a3c8a22a7bd7f4d6",
+    "txt:87750d36cca9fe98": "87750d36cca9fe98",
+    "txt:382e3362627a59e1": "382e3362627a59e1",
+    "txt:fdffa611ea72ee12": "fdffa611ea72ee12",
+    "txt:f529ea8a24c75f92": "f529ea8a24c75f92",
+    "txt:344090d716bd7440": "344090d716bd7440",
+    "txt:0148c8882dc63efb": "0148c8882dc63efb",
+    "txt:08334407d18adbd8": "08334407d18adbd8",
+    "txt:9b67a4dc8a924f7d": "9b67a4dc8a924f7d",
+    "txt:7bf89f29e73fb8c2": "7bf89f29e73fb8c2",
+    "txt:b223a597a4cf410a": "b223a597a4cf410a",
+    "txt:b38541fccf1d8c76": "b38541fccf1d8c76",
+    "txt:d30a5a7409f4523d": "d30a5a7409f4523d",
+    "txt:0e5a8e27efbc560a": "0e5a8e27efbc560a",
+    "txt:92e55beeb03af7a1": "92e55beeb03af7a1",
+    "txt:7b0ab767ead80881": "7b0ab767ead80881",
+    "txt:684ecc25ef388002": "684ecc25ef388002",
+    "txt:adf195740c25ca4e": "adf195740c25ca4e",
+    "txt:4e16340b5fe0beb1": "4e16340b5fe0beb1",
+    "txt:60a36d3c77604518": "60a36d3c77604518",
+    "txt:d4d89ef8dc9546d5": "d4d89ef8dc9546d5",
+    "txt:dc74357764ff1ec5": "dc74357764ff1ec5",
+    "txt:458f3249dc8c4eb3": "458f3249dc8c4eb3",
+    "txt:8d828724dc2734c0": "8d828724dc2734c0",
+    "txt:09f9e9c8a5091b35": "09f9e9c8a5091b35",
+    "txt:1c951ccc2ec4b145": "1c951ccc2ec4b145",
+    "txt:4df45316954a5057": "4df45316954a5057",
+    "txt:d3f019fb04a3d318": "d3f019fb04a3d318",
+    "txt:8afa2d6d6b605808": "8afa2d6d6b605808",
+    "txt:c238fb8922cb8864": "c238fb8922cb8864",
+    "txt:7a29f6e11a96a41c": "7a29f6e11a96a41c",
+    "txt:b2730e482041e866": "b2730e482041e866",
+    "txt:52a9e4afeaded5e1": "52a9e4afeaded5e1",
+    "txt:d06f2e6eb2e40389": "d06f2e6eb2e40389",
+    "txt:eb9b115c233299d2": "eb9b115c233299d2",
+    "txt:63f9620747bd7fde": "63f9620747bd7fde",
+    "txt:cfc7d35998976c2f": "cfc7d35998976c2f",
+    "txt:7bc65bdaac380eb0": "7bc65bdaac380eb0",
+    "txt:478ebe71c6715802": "478ebe71c6715802",
+    "txt:174ce7edb449f1a4": "174ce7edb449f1a4",
+    "txt:c41cbb22ddda6318": "c41cbb22ddda6318",
+    "txt:82bd55ef253838c1": "82bd55ef253838c1",
+    "txt:3e6c488c8d3f0177": "3e6c488c8d3f0177",
+    "txt:2920ec890ba180ec": "2920ec890ba180ec",
+    "txt:547498ae6cd6f5e6": "547498ae6cd6f5e6",
+    "txt:470cb5f1a82d3b14": "470cb5f1a82d3b14",
+    "txt:02cb4272f2c19b5f": "02cb4272f2c19b5f",
+    "txt:b65fa743f57a8199": "b65fa743f57a8199",
+    "txt:e4814016387d3ba0": "e4814016387d3ba0",
+    "txt:c828a5156d34de3f": "c828a5156d34de3f",
+    "txt:a452bc40d11e93dc": "a452bc40d11e93dc",
+    "txt:0d51b547fdab5496": "0d51b547fdab5496",
+    "txt:b6b319236e2b4475": "b6b319236e2b4475",
+    "txt:1a0fe75b808e0fd8": "1a0fe75b808e0fd8",
+    "txt:6e4e65498b27b40f": "6e4e65498b27b40f",
+    "txt:b88b28090eaaecdc": "b88b28090eaaecdc",
+    "frag:virgule": "292f3fc55f8992af",
+    "frag:reste": "1b87a87ab553a67d"
   }
 }

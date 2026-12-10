@@ -6,6 +6,9 @@
 //   * les helpers ordre() / tri() (construction de l'attendu).
 
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { BANQUE_EMC } from "../emc";
 import {
   BANQUE_QM,
   COMPETENCES_QM,
@@ -22,9 +25,10 @@ import { COMPETENCES_ESPACE } from "./espace";
 import { COMPETENCES_TEMPS } from "./temps";
 
 describe("banque QM — Le vivant", () => {
-  it("48 items (6 competences x 4 niveaux x 2), cles uniques", () => {
+  it("80 items (6 competences x 4 niveaux x 2, + 32 du lot questions-plus 1 sur CHAINES), cles uniques", () => {
     const vivant = BANQUE_QM.filter((i) => i.competence.startsWith("QM.VIVANT."));
-    expect(vivant.length).toBe(48);
+    expect(vivant.length).toBe(80);
+    for (let n = 1; n <= 4; n++) expect(itemsQmDe("QM.VIVANT.CHAINES", n).length, `CHAINES N${n}`).toBe(10);
     const cles = new Set(vivant.map((i) => i.cle));
     expect(cles.size).toBe(vivant.length);
   });
@@ -137,8 +141,8 @@ describe("banque QM — Le temps", () => {
 });
 
 describe("banque QM — totaux", () => {
-  it("208 items au total (26 competences x 8)", () => {
-    expect(BANQUE_QM.length).toBe(208);
+  it("240 items au total (26 competences x 8, + 32 du lot questions-plus 1)", () => {
+    expect(BANQUE_QM.length).toBe(240); // 208 + 32 (lot questions-plus 1)
     expect(COMPETENCES_QM.length).toBe(26);
   });
 });
@@ -233,6 +237,42 @@ describe("spot-check croise front <-> SQL", () => {
       expect(item, cle).toBeDefined();
       expect(item!.format, cle).toBe(format);
       expect(item!.attendu, cle).toBe(attendu);
+    }
+  });
+});
+
+// Lot questions-plus 1 (09/12) : la migration 0133 (table qm_item du serveur,
+// SEUL JUGE) est le miroir EXACT des banques front, cle par cle.
+describe("lot questions-plus 1 : migration 0133 == banques front", () => {
+  const sql = readFileSync(
+    fileURLToPath(new URL("../../../../supabase/migrations/0133_questions_plus_lot1.sql", import.meta.url)),
+    "utf8",
+  );
+  const lignes = [...sql.matchAll(/^\s+\('([^']+)', '([^']+)', (\d), '([^']+)', '((?:[^']|'')*)'\)/gm)];
+  const banque = [...BANQUE_QM, ...BANQUE_EMC];
+  const lot = banque.filter(
+    (i) => (i.competence === "QM.VIVANT.CHAINES" || i.competence === "EMC.REPUBLIQUE.DROITS") && /-n[1-4]-[c-j]$/.test(i.cle),
+  );
+  it("64 lignes, une par nouvelle question", () => {
+    expect(lot.length).toBe(64);
+    expect(lignes.length).toBe(64);
+  });
+  it("uniquement des INSERT (aucun UPDATE/DELETE/ALTER hors commentaires)", () => {
+    const code = sql.replace(/--.*$/gm, "");
+    expect(code).not.toMatch(/\b(UPDATE|DELETE|ALTER|DROP|TRUNCATE|CREATE|GRANT|REVOKE)\b/i);
+    expect(code).not.toMatch(/profil/i);
+    expect(code.match(/\bINSERT INTO\s+public\.(\w+)/g)).toEqual([
+      "INSERT INTO public.qm_item",
+      "INSERT INTO public.schema_migrations",
+    ]);
+  });
+  it("meme competence, niveau, format et attendu des deux cotes", () => {
+    for (const [, cle, competence, niveau, format, attendu] of lignes) {
+      const item = banque.find((i) => i.cle === cle);
+      expect(item, cle).toBeTruthy();
+      expect([item!.competence, item!.niveau, item!.format, item!.attendu], cle).toEqual([
+        competence, Number(niveau), format, attendu.replace(/''/g, "'"),
+      ]);
     }
   });
 });

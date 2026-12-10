@@ -44,6 +44,9 @@ const AMORCES: Array<[RegExp, string]> = [
 // grise en plus). `entre` : morceau lu seulement entre deux nombres.
 const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
   { re: /^dans\b/i, cle: "frag:dans", entre: true },
+  // « 57 ÷ 2 = [q] reste [r] » (MA.CM.DIV_RESTE). Son frag:reste fabrique avec le
+  // lot questions-plus 1 (SONS-A-FAIRE.md), en ligne depuis le 09/12.
+  { re: /^reste\b/i, cle: "frag:reste" },
   // « = » entre une unite et la case reponse (« 17 cm = [q] mm ») : le glyphe
   // ne touche aucun chiffre, il n'est donc pas pris comme operateur plus haut.
   { re: /^=/, cle: "op:egale" },
@@ -67,10 +70,19 @@ const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean }> = [
   { re: /^h(?![\p{L}'’])/u, cle: "frag:h" },
 ];
 
+/**
+ * Morceaux ECRITS dans MOTS_CONNUS dont le son n'est pas encore en ligne : ils
+ * restent inertes (jamais utilises) pour ne pas rendre muet un enonce qui se lit
+ * aujourd'hui. A VIDER quand deploy_lot.py a mis le son dans le manifeste (le
+ * test verbalize « briques en attente » echoue alors pour le rappeler).
+ */
+export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set<string>([]);
+const MOTS_ACTIFS = MOTS_CONNUS.filter((m) => !BRIQUES_EN_ATTENTE.has(m.cle));
+
 /** Cles de tous les morceaux que l'assemblage d'enonce peut utiliser (tests). */
 export const CLES_MOTS_ENONCE: readonly string[] = [
   ...AMORCES.map(([, c]) => c),
-  ...MOTS_CONNUS.map((m) => m.cle),
+  ...MOTS_ACTIFS.map((m) => m.cle),
 ];
 
 // Ponctuation, espaces et cases-reponses ([q], [r]) : sans son.
@@ -84,7 +96,7 @@ function couvrirSegment(seg: string, entreDeuxNombres: boolean): string[] | null
   for (;;) {
     reste = reste.replace(SANS_SON, "");
     if (!reste) return cles;
-    const mot = MOTS_CONNUS.find((m) => m.re.test(reste) && (!m.entre || entreDeuxNombres));
+    const mot = MOTS_ACTIFS.find((m) => m.re.test(reste) && (!m.entre || entreDeuxNombres));
     if (!mot) return null;
     cles.push(mot.cle);
     reste = reste.replace(mot.re, "");

@@ -35,6 +35,8 @@ _DATA = Path(__file__).resolve().parent / "data" / "phrases.json"
 # regeneration (et 3 tests). Copie figee de cette liste avant vidage (1b110e8^).
 CORRECTIONS_V2 = _DATA.parent / "corrections-v2-textes.json"
 TOLERANCE_SANS_VOIX = _DATA.parent / "voix-corrections-v2.json"
+# Fragments (frag:*) hors voix-fragments.json, cle -> texte dit.
+FRAGMENTS_MANUELS = {"frag:virgule": "virgule", "frag:reste": "reste"}
 
 
 def corrections_v2() -> list[dict]:
@@ -110,6 +112,13 @@ def construire(pilot: bool = False) -> list[dict]:
                 key = e["cle"]
                 clips.append({"key": key, "text": frag_spoken.get(key, e["texte"]),
                               "cat": "fragment"})
+        # Morceaux ajoutes a la main (SONS-A-FAIRE.md, priorite 1, 08/12) : la
+        # virgule des nombres decimaux (verbalize.CLE_VIRGULE) et « reste » des
+        # divisions avec reste (verbalize.MOTS_CONNUS).
+        connues = {c["key"] for c in clips}
+        for key, texte in FRAGMENTS_MANUELS.items():
+            if key not in connues:
+                clips.append({"key": key, "text": texte, "cat": "fragment"})
 
     # 3) dictees (version CORRIGEE, une phrase = un clip)
     dictees = charger_dictees()

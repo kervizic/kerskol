@@ -31,9 +31,10 @@ BEGIN
     -- NB : la table qm_item est partagee avec « Vivre ensemble » (EMC.%, 0058) ;
     -- on ne compte donc QUE les items QM.%.
     SELECT count(*) INTO n FROM public.qm_item WHERE competence LIKE 'QM.%';
-    SELECT count(*) * 8 INTO attendu_n FROM public.competences WHERE matiere = 'QM';
+    -- + 32 : lot questions-plus 1 (0133, 8 de plus par niveau sur QM.VIVANT.CHAINES).
+    SELECT count(*) * 8 + 32 INTO attendu_n FROM public.competences WHERE matiere = 'QM';
     IF n <> attendu_n THEN
-        RAISE EXCEPTION 'qm_item : % items attendus (8 par competence QM), obtenu %', attendu_n, n;
+        RAISE EXCEPTION 'qm_item : % items attendus (8 par competence QM + 32 du lot questions-plus 1), obtenu %', attendu_n, n;
     END IF;
 
     -- Couverture : chaque competence QM a au moins un item a chaque niveau 1..4.

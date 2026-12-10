@@ -47,9 +47,12 @@ describe("banque EMC — Mes emotions", () => {
 });
 
 describe("banque EMC — Droits et devoirs, la Republique", () => {
-  it("32 items (4 competences x 4 niveaux x 2)", () => {
+  it("64 items (4 competences x 4 niveaux x 2, + 32 du lot questions-plus 1 sur DROITS)", () => {
     const rep = BANQUE_EMC.filter((i) => i.competence.startsWith("EMC.REPUBLIQUE."));
-    expect(rep.length).toBe(32);
+    expect(rep.length).toBe(64);
+  });
+  it("lot questions-plus 1 : DROITS a 10 questions par niveau", () => {
+    for (let n = 1; n <= 4; n++) expect(itemsEmcDe("EMC.REPUBLIQUE.DROITS", n).length, `N${n}`).toBe(10);
   });
   it("couverture des 4 competences republique x niveaux", () => {
     for (const c of COMPETENCES_REPUBLIQUE) {
@@ -84,8 +87,8 @@ describe("banque EMC — complement CM1", () => {
 });
 
 describe("banque EMC — totaux et qualite", () => {
-  it("176 items au total (22 competences x 8), cles uniques", () => {
-    expect(BANQUE_EMC.length).toBe(192);
+  it("224 items au total (24 competences x 8, + 32 du lot questions-plus 1), cles uniques", () => {
+    expect(BANQUE_EMC.length).toBe(224);
     expect(COMPETENCES_EMC.length).toBe(24);
     const cles = new Set(BANQUE_EMC.map((i) => i.cle));
     expect(cles.size).toBe(BANQUE_EMC.length);
