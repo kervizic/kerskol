@@ -8,8 +8,9 @@
 // Contenu ajoute : les corrections de maths lues (graines du garde-fou) qui
 // n'ont pas de clip entier dans le manifest (sans voix, ou lues en briques),
 // absentes de la liste. Les entrees deja presentes (autres lots) sont gardees.
-// Ecrit uniquement avec VOIX_WRITE_SR=1. Sans cette variable : verifie que la
-// liste committee couvre toutes ces corrections.
+// Ecrit uniquement avec VOIX_WRITE_SR=1 (lot « sans-redondance », ou celui de
+// VOIX_LOT_SR, ex. « valeur-chiffre-court » le 10/12). Sans cette variable :
+// verifie que la liste committee couvre toutes ces corrections.
 import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -37,7 +38,7 @@ describe("corrections sans redondance : liste des sons a fabriquer", () => {
     const connus = new Set(liste.map((e) => e.texte));
     const nouveaux = aFaire.filter((e) => !connus.has(e.texte) && connus.add(e.texte));
     if (process.env.VOIX_WRITE_SR) {
-      const ajout = nouveaux.map((e) => ({ ...e, lot: "sans-redondance" }));
+      const ajout = nouveaux.map((e) => ({ ...e, lot: process.env.VOIX_LOT_SR || "sans-redondance" }));
       writeFileSync(LISTE, JSON.stringify([...liste, ...ajout], null, 2) + "\n", "utf8");
       return;
     }

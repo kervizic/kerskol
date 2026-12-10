@@ -185,10 +185,10 @@ describe("corrections « pourquoi » : exemples", () => {
     expect(C.correctionRendre(100, 85)).toBe("On donne 100 € pour payer 85 €. On rend ce qui a été donné en trop : 100 − 85 = 15. Donc on rend 15 €.");
   });
   it("sans redondance (06/12, « Dans 7405 il y a de la redondance à fond »)", () => {
-    expect(C.correctionValeurChiffre(7405, 10)).toBe("Dans 7405, le chiffre des dizaines est 0. Donc sa valeur est 0.");
-    expect(C.correctionValeurChiffre(4049, 1)).toBe("Dans 4049, le chiffre des unités est 9. Donc sa valeur est 9.");
-    expect(C.correctionValeurChiffre(7458, 10)).toBe("Dans 7458, le chiffre des dizaines est 5 : 5 dizaines, c'est 50. Donc sa valeur est 50.");
-    expect(C.correctionValeurChiffre(7358, 100)).toBe("Dans 7358, le chiffre des centaines est 3 : 3 centaines, c'est 300. Donc sa valeur est 300.");
+    expect(C.correctionValeurChiffre(7405, 10)).toBe("Dans 7405, le chiffre des dizaines est 0.");
+    expect(C.correctionValeurChiffre(4049, 1)).toBe("Dans 4049, le chiffre des unités est 9.");
+    expect(C.correctionValeurChiffre(7458, 10)).toBe("Dans 7458, le chiffre des dizaines est 5 : 5 dizaines, c'est 50.");
+    expect(C.correctionValeurChiffre(7358, 100)).toBe("Dans 7358, le chiffre des centaines est 3 : 3 centaines, c'est 300.");
     expect(C.correctionDecomposer(5066, 4)).toBe("Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 5066, c'est 5 milliers, 0 centaine, 6 dizaines et 6 unités.");
     expect(C.correctionCompterRangs(4049, 100)).toBe("On change 4049 € en billets de 100 €. 4 milliers, c'est 40 billets. Il reste 49 € : pas assez pour un billet de plus. Donc dans 4049, il y a 40 centaines.");
     expect(C.correctionComplementCible(93, 100)).toBe("On cherche ce qui manque pour aller de 93 à 100. Il suffit de finir la dizaine : 3 + 7 = 10. Donc 93 + 7 = 100.");
@@ -485,7 +485,13 @@ describe("textes v3 lot 1 : exercices generes (plusieurs graines)", () => {
         const ex = generateExercise(src, seed * 7919 + src.niveau);
         if (!ex.correction || ex.verif?.op === undefined) continue;
         n++;
-        verifier(ex.correction, String(ex.answer));
+        // valeur d'un chiffre (10/12) : pas de « Donc » final, la phrase finit
+        // directement sur la reponse (« ... est 0. », « ... c'est 50. »)
+        if (/valeur du chiffre/.test(ex.prompt)) {
+          verifier(ex.correction);
+          expect(ex.correction, ex.correction).not.toContain("Donc");
+          expect(ex.correction.endsWith(` ${ex.answer}.`), ex.correction).toBe(true);
+        } else verifier(ex.correction, String(ex.answer));
         if (src.competence === "MA.NUM.DECOMPOSER" && /billets/.test(ex.prompt)) {
           const m = /^Avec (\d+) €, combien de billets de (10|100) € peut-on avoir \?$/.exec(ex.prompt);
           expect(m, ex.prompt).toBeTruthy();

@@ -486,9 +486,11 @@ export function correctionValeurChiffre(n: number, place: number): string {
   // Sans redondance (06/12, « Dans 7405 il y a de la redondance à fond ») : une
   // seule etape, et seulement quand elle apprend quelque chose (« 5 dizaines,
   // c'est 50 ») ; unites et chiffre 0 : le chiffre EST la valeur.
+  // 10/12 (Manu, « le chiffre des dizaines est 0 ... pourquoi épiloguer ? ») :
+  // plus de « Donc sa valeur est ... » final, la reponse est deja dite.
   const debut = `Dans ${n}, le chiffre des ${nomRang(r)} est ${c}`;
-  if (r === 0 || c === 0) return `${debut}. Donc sa valeur est ${val}.`;
-  return `${debut} : ${rang(c, r)}, c'est ${val}. Donc sa valeur est ${val}.`;
+  if (r === 0 || c === 0) return `${debut}.`;
+  return `${debut} : ${rang(c, r)}, c'est ${val}.`;
 }
 
 /** Nombre de dizaines / centaines dans n (textes v3, lot 1) : on change la
