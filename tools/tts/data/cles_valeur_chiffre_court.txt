@@ -1,0 +1,18 @@
+# Valeur d'un chiffre sans « Donc sa valeur est » (10/12, « pourquoi épiloguer ? ») : textes changes.
+# Source : data/voix-corrections-v2.json (lot valeur-chiffre-court). Regenerer : python3 sans_redondance.py --ecrire --lot valeur-chiffre-court --cles data/cles_valeur_chiffre_court.txt
+txt:7f9ff0644266d137
+txt:35c7ae13ab8aa10f
+txt:1ad6a52f66e6fc97
+txt:0400b371ba05c486
+txt:e5b46d52082d63d0
+txt:5bce0f41f644cfb4
+txt:f7dec004645a5f0a
+txt:4effc37c410ebf34
+txt:68b0a2fba1dec555
+txt:452c4543aab0d278
+txt:f6f119842f126d74
+txt:1a38dddfad442f63
+txt:22d28b5c1baa30fa
+txt:93b404d7193b7966
+txt:c78c5fb6b9143c9e
+txt:0ce9729169870eea
