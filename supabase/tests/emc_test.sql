@@ -29,9 +29,10 @@ BEGIN
     -- Comptage auto-echelonne : chaque competence EMC porte 8 items (4 niveaux x 2).
     SELECT count(*) INTO n FROM public.qm_item WHERE competence LIKE 'EMC.%';
     -- + 32 : lot questions-plus 1 (0133, 8 de plus par niveau sur EMC.REPUBLIQUE.DROITS).
-    SELECT count(*) * 8 + 32 INTO attendu_n FROM public.competences WHERE matiere = 'EMC';
+    -- + 442 : lot questions-plus 2 (0134, le reste de Vivre ensemble).
+    SELECT count(*) * 8 + 32 + 442 INTO attendu_n FROM public.competences WHERE matiere = 'EMC';
     IF n <> attendu_n THEN
-        RAISE EXCEPTION 'qm_item EMC : % items attendus (8 par competence EMC + 32 du lot questions-plus 1), obtenu %', attendu_n, n;
+        RAISE EXCEPTION 'qm_item EMC : % items attendus (8 par competence EMC + 32 du lot questions-plus 1 + 442 du lot 2), obtenu %', attendu_n, n;
     END IF;
 
     -- Couverture : chaque competence EMC a au moins un item a chaque niveau 1..4.

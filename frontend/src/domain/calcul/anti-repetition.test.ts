@@ -166,14 +166,16 @@ describe("composeur : pas de retour d'une question reussie avant N jours", () =>
 
   it("banque epuisee : une seule question, celle vue il y a le plus longtemps", () => {
     // Petite banque EMC (2 items par niveau) : les deux items deja vus.
-    const C = [comp("EMC.RESPECT.MOQUERIE", "EMC", "respect")];
-    const SRC: ExCalcul[] = [{ ...SEED_SOURCES[0], exerciceId: "e", competence: "EMC.RESPECT.MOQUERIE", niveau: 1, operation: "emc", forme: "qm" as ExCalcul["forme"], params: {}, support: "aucun", correctionStrategie: null }];
+    // EMC.CE1_ENTRAIDE (et non plus une notion CE2 : le lot questions-plus 2
+    // les a toutes portees a 10 questions par niveau).
+    const C = [comp("EMC.CE1_ENTRAIDE", "EMC", "respect")];
+    const SRC: ExCalcul[] = [{ ...SEED_SOURCES[0], exerciceId: "e", competence: "EMC.CE1_ENTRAIDE", niveau: 1, operation: "emc", forme: "qm" as ExCalcul["forme"], params: {}, support: "aucun", correctionStrategie: null }];
     const items = new Set<string>();
     for (let i = 0; i < 50; i++) items.add(exerciceSignature(generateExercise(SRC[0], i)));
     expect(items.size).toBe(2);
     const [a, b] = [...items];
     const eviter = new Map([[cleQuestion(a), T0 - 2 * JOUR], [cleQuestion(b), T0 - JOUR]]);
-    const plan = composeSession({ competences: C, prerequis: [], progress: [prog("EMC.RESPECT.MOQUERIE", { niveau: 1 })], sources: SRC, seed: 3, now: T0, classe: "CE2", count: 2, questionsAEviter: eviter });
+    const plan = composeSession({ competences: C, prerequis: [], progress: [prog("EMC.CE1_ENTRAIDE", { niveau: 1 })], sources: SRC, seed: 3, now: T0, classe: "CE2", count: 2, questionsAEviter: eviter });
     // Une seule question (la plus anciennement vue) au lieu de deux : la notion
     // reste travaillee, sans reposer les deux memes questions.
     expect(sigs(plan)).toEqual([a]);

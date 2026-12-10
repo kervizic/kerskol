@@ -7,6 +7,8 @@
 //     a au moins deux options, attendu present dans les options du qcm).
 
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   BANQUE_EMC,
   COMPETENCES_EMC,
@@ -23,9 +25,9 @@ import { BANQUE_QM } from "../qm";
 import { canonTri, libelleBin } from "../qm/types";
 
 describe("banque EMC — Respecter les autres et les regles", () => {
-  it("32 items (4 competences x 4 niveaux x 2)", () => {
+  it("174 items (4 competences x 4 niveaux x 2 + CE1, + 126 du lot questions-plus 2)", () => {
     const respect = BANQUE_EMC.filter((i) => i.competence.startsWith("EMC.RESPECT.") || i.competence === "EMC.CE1_ENTRAIDE" || i.competence === "EMC.CE1_EGALITE");
-    expect(respect.length).toBe(48);
+    expect(respect.length).toBe(174); // 48 + 126 (lot questions-plus 2)
   });
   it("couverture des 4 competences respect x niveaux", () => {
     for (const c of COMPETENCES_RESPECT) {
@@ -35,9 +37,9 @@ describe("banque EMC — Respecter les autres et les regles", () => {
 });
 
 describe("banque EMC — Mes emotions", () => {
-  it("24 items (3 competences x 4 niveaux x 2)", () => {
+  it("118 items (3 competences x 4 niveaux x 2, + 94 du lot questions-plus 2)", () => {
     const emo = BANQUE_EMC.filter((i) => i.competence.startsWith("EMC.EMOTIONS."));
-    expect(emo.length).toBe(24);
+    expect(emo.length).toBe(118);
   });
   it("couverture des 3 competences emotions x niveaux", () => {
     for (const c of COMPETENCES_EMOTIONS) {
@@ -47,9 +49,9 @@ describe("banque EMC — Mes emotions", () => {
 });
 
 describe("banque EMC — Droits et devoirs, la Republique", () => {
-  it("64 items (4 competences x 4 niveaux x 2, + 32 du lot questions-plus 1 sur DROITS)", () => {
+  it("160 items (4 competences x 4 niveaux x 2, + 32 du lot questions-plus 1 sur DROITS, + 96 du lot 2)", () => {
     const rep = BANQUE_EMC.filter((i) => i.competence.startsWith("EMC.REPUBLIQUE."));
-    expect(rep.length).toBe(64);
+    expect(rep.length).toBe(160);
   });
   it("lot questions-plus 1 : DROITS a 10 questions par niveau", () => {
     for (let n = 1; n <= 4; n++) expect(itemsEmcDe("EMC.REPUBLIQUE.DROITS", n).length, `N${n}`).toBe(10);
@@ -62,9 +64,9 @@ describe("banque EMC — Droits et devoirs, la Republique", () => {
 });
 
 describe("banque EMC — Bien utiliser les ecrans", () => {
-  it("32 items (4 competences x 4 niveaux x 2)", () => {
+  it("158 items (4 competences x 4 niveaux x 2, + 126 du lot questions-plus 2)", () => {
     const ecr = BANQUE_EMC.filter((i) => i.competence.startsWith("EMC.ECRANS."));
-    expect(ecr.length).toBe(32);
+    expect(ecr.length).toBe(158);
   });
   it("couverture des 4 competences ecrans x niveaux", () => {
     for (const c of COMPETENCES_ECRANS) {
@@ -87,8 +89,8 @@ describe("banque EMC — complement CM1", () => {
 });
 
 describe("banque EMC — totaux et qualite", () => {
-  it("224 items au total (24 competences x 8, + 32 du lot questions-plus 1), cles uniques", () => {
-    expect(BANQUE_EMC.length).toBe(224);
+  it("666 items au total (24 competences x 8, + 32 du lot questions-plus 1, + 442 du lot 2), cles uniques", () => {
+    expect(BANQUE_EMC.length).toBe(666);
     expect(COMPETENCES_EMC.length).toBe(24);
     const cles = new Set(BANQUE_EMC.map((i) => i.cle));
     expect(cles.size).toBe(BANQUE_EMC.length);
@@ -234,5 +236,49 @@ describe("tri : libelles affiches et identifiants stables (textes v3)", () => {
   });
   it("aucune consigne de tri CE2 en « X, ou pas X »", () => {
     for (const cle of CLES) expect(tous.find((i) => i.cle === cle)!.consigne, cle).not.toMatch(/ou pas|, ou non \?|pas poli|pas besoin|pas bonne/);
+  });
+});
+
+// Lot questions-plus 2 (10/12) : tout le reste de « Vivre ensemble » (14 notions,
+// 442 questions, cles -c a -j). La migration 0134 (table qm_item du serveur,
+// SEUL JUGE) est le miroir EXACT des banques front, cle par cle, et n'ajoute
+// que des lignes (jamais de reecriture, rien sur profil).
+describe("lot questions-plus 2 : migration 0134 == banques front", () => {
+  const sql = readFileSync(
+    fileURLToPath(new URL("../../../../supabase/migrations/0134_questions_plus_lot2.sql", import.meta.url)),
+    "utf8",
+  );
+  const lignes = [...sql.matchAll(/^\s+\('([^']+)', '([^']+)', (\d), '([^']+)', '((?:[^']|'')*)'\)/gm)];
+  const lot = BANQUE_EMC.filter(
+    (i) => i.competence !== "EMC.REPUBLIQUE.DROITS" && /^emc-(res|emo|rep|ecr)-/.test(i.cle) && /-n[1-4]-[c-j]$/.test(i.cle),
+  );
+  it("442 lignes, une par nouvelle question", () => {
+    expect(lot.length).toBe(442);
+    expect(lignes.length).toBe(442);
+    expect(new Set(lignes.map((l) => l[1])).size).toBe(442);
+  });
+  it("uniquement des INSERT ... ON CONFLICT DO NOTHING (aucun UPDATE/DELETE/ALTER, rien sur profil)", () => {
+    // on retire les commentaires ET le contenu des chaines (un attendu peut contenir n'importe quel mot)
+    const code = sql.replace(/--.*$/gm, "").replace(/'(?:[^']|'')*'/g, "''");
+    expect(code).not.toMatch(/\b(UPDATE|DELETE|ALTER|DROP|TRUNCATE|CREATE|GRANT|REVOKE|DEFAULT)\b/i);
+    expect(code).not.toMatch(/profil|domaines_actifs/i);
+    expect(code.match(/\bINSERT INTO\s+public\.(\w+)/g)).toEqual([
+      "INSERT INTO public.qm_item",
+      "INSERT INTO public.schema_migrations",
+    ]);
+    expect(code.match(/ON CONFLICT \((\w+)\) DO NOTHING/g)).toEqual([
+      "ON CONFLICT (cle) DO NOTHING",
+      "ON CONFLICT (version) DO NOTHING",
+    ]);
+  });
+  it("meme competence, niveau, format et attendu des deux cotes", () => {
+    for (const i of lot) expect(lignes.some((l) => l[1] === i.cle), i.cle).toBe(true);
+    for (const [, cle, competence, niveau, format, attendu] of lignes) {
+      const item = BANQUE_EMC.find((i) => i.cle === cle);
+      expect(item, cle).toBeTruthy();
+      expect([item!.competence, item!.niveau, item!.format, item!.attendu], cle).toEqual([
+        competence, Number(niveau), format, attendu.replace(/''/g, "'"),
+      ]);
+    }
   });
 });
