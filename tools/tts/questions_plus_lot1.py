@@ -35,28 +35,30 @@ FRAGS = list(catalogue.FRAGMENTS_MANUELS)  # frag:virgule, frag:reste
 SEC_PAR_CLIP = (45, 60)  # mesure de Manu sur la carte (clip complet, controles compris)
 
 
-def entrees() -> list[dict]:
-    return [e for e in json.loads(LISTE.read_text(encoding="utf-8")) if e.get("lot") == LOT]
+# Les fonctions prennent le lot en parametre (defaut : lot 1) : questions_plus_lot2.py
+# les reutilise telles quelles.
+def entrees(lot: str = LOT) -> list[dict]:
+    return [e for e in json.loads(LISTE.read_text(encoding="utf-8")) if e.get("lot") == lot]
 
 
-def cles() -> list[str]:
-    return list(dict.fromkeys([cle_texte(e["texte"]) for e in entrees()] + FRAGS))
+def cles(lot: str = LOT, frags: list[str] | None = None) -> list[str]:
+    return list(dict.fromkeys([cle_texte(e["texte"]) for e in entrees(lot)] + (FRAGS if frags is None else frags)))
 
 
-def fusionner_source() -> int:
+def fusionner_source(lot: str = LOT) -> int:
     src = Path(catalogue.CORRECTIONS_V2)
     base = json.loads(src.read_text(encoding="utf-8")) if src.exists() else []
     connus = {cle_texte(e["texte"]) for e in base}
-    ajout = [{k: e[k] for k in ("texte", "cat", "matiere", "kind", "lot")} for e in entrees()
+    ajout = [{k: e[k] for k in ("texte", "cat", "matiere", "kind", "lot")} for e in entrees(lot)
              if cle_texte(e["texte"]) not in connus]
     src.write_text(json.dumps(base + ajout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{src.name} : {len(ajout)} texte(s) ajoute(s)")
     return len(ajout)
 
 
-def verifier() -> bool:
-    os.environ["KERSKOL_PAROLE_V2"] = str(CLES)
-    voulues = [l.strip() for l in CLES.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+def verifier(cles_path: Path = CLES) -> bool:
+    os.environ["KERSKOL_PAROLE_V2"] = str(cles_path)
+    voulues = [l.strip() for l in cles_path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
     presentes = {c["key"] for c in catalogue.construire()}
     manque = [k for k in voulues if k not in presentes]
     print(f"catalogue de generation : {len(voulues) - len(manque)}/{len(voulues)} cles presentes")
