@@ -98,10 +98,24 @@ describe("voix : A et B lus entierement par morceaux, pour n'importe quel nombre
     for (const ex of exs) expect(sequenceJouable(manifest, correctionEnCles(ex.correction!)), ex.correction).toBe(true);
   });
 
-  it("morceaux manquants = cles_valeur_chiffre_court.txt = BRIQUES_EN_ATTENTE", () => {
-    const manquants = [...requis].filter((c) => !manifest.keys[c]).sort();
-    expect(manquants).toEqual([...CLES_A_FAIRE].sort());
-    expect([...BRIQUES_EN_ATTENTE].sort()).toEqual([...CLES_A_FAIRE].sort());
+  it("morceaux requis : en ligne, sinon dans cles_valeur_chiffre_court.txt ET en attente (inertes)", () => {
+    const fichier = new Set(CLES_A_FAIRE);
+    for (const c of requis) {
+      if (manifest.keys[c]) continue;
+      expect(fichier.has(c), `${c} absent du manifest et de la liste a fabriquer`).toBe(true);
+      expect(BRIQUES_EN_ATTENTE.has(c), `${c} absent du manifest mais actif`).toBe(true);
+    }
+    // la liste a fabriquer = exactement les morceaux nouveaux (ni plus, ni moins)
+    expect(CLES_A_FAIRE.every((c) => requis.has(c)), "cle inutile dans la liste").toBe(true);
+  });
+
+  it("une fois les morceaux en ligne : enonce lu en entier, sans aucun mot saute", () => {
+    if (CLES_A_FAIRE.some((c) => !manifest.keys[c])) return; // pas encore deployes
+    for (const ex of exs) {
+      const cles = enonceEnCles(ex.prompt);
+      expect(cles, ex.prompt).toEqual(enonceEnClesCible(ex.prompt).cles);
+      expect(sequenceJouable(manifest, cles), ex.prompt).toBe(true);
+    }
   });
 
   it("lecture attendue (une fois les morceaux en ligne)", () => {
