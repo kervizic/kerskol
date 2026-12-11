@@ -49004,6 +49004,31 @@
       "text": "reste",
       "ms": 800,
       "cat": "fragment"
+    },
+    "6c90ec522ac256e9": {
+      "text": "quel est le chiffre des milliers ?",
+      "ms": 2640,
+      "cat": "fragment"
+    },
+    "2c6ebc4a2bf87945": {
+      "text": "quel est le chiffre des centaines ?",
+      "ms": 2800,
+      "cat": "fragment"
+    },
+    "bea688c73aba6ad9": {
+      "text": "quel est le chiffre des dizaines ?",
+      "ms": 2560,
+      "cat": "fragment"
+    },
+    "6c28dacb667859c2": {
+      "text": "quel est le chiffre des unités ?",
+      "ms": 2400,
+      "cat": "fragment"
+    },
+    "4df9792c57cca964": {
+      "text": "combien",
+      "ms": 960,
+      "cat": "fragment"
     }
   },
   "keys": {
@@ -58365,6 +58390,11 @@
     "txt:6e4e65498b27b40f": "6e4e65498b27b40f",
     "txt:b88b28090eaaecdc": "b88b28090eaaecdc",
     "frag:virgule": "292f3fc55f8992af",
-    "frag:reste": "1b87a87ab553a67d"
+    "frag:reste": "1b87a87ab553a67d",
+    "frag:quel-est-le-chiffre-des-milliers": "6c90ec522ac256e9",
+    "frag:quel-est-le-chiffre-des-centaines": "2c6ebc4a2bf87945",
+    "frag:quel-est-le-chiffre-des-dizaines": "bea688c73aba6ad9",
+    "frag:quel-est-le-chiffre-des-unites": "6c28dacb667859c2",
+    "frag:combien": "4df9792c57cca964"
   }
 }
