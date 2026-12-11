@@ -86,11 +86,8 @@ const MOTS_CONNUS: Array<{ re: RegExp; cle: string; entre?: boolean; avantNombre
  * aujourd'hui. A VIDER quand deploy_lot.py a mis le son dans le manifeste (le
  * test verbalize « briques en attente » echoue alors pour le rappeler).
  */
-export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set<string>([
-  // 10/12, chiffre d'un rang + nombre a trous (tools/tts/data/cles_valeur_chiffre_court.txt)
-  ...RANGS_QUESTION.map((r) => `frag:quel-est-le-chiffre-des-${slugFragment(r)}`),
-  "frag:combien",
-]);
+// (11/12 : les 5 morceaux du chiffre d'un rang / nombre a trous sont en ligne.)
+export const BRIQUES_EN_ATTENTE: ReadonlySet<string> = new Set<string>([]);
 const MOTS_ACTIFS = MOTS_CONNUS.filter((m) => !BRIQUES_EN_ATTENTE.has(m.cle));
 
 /** Cles de tous les morceaux que l'assemblage d'enonce peut utiliser (tests). */
