@@ -1,0 +1,9 @@
+# Chiffre d'un rang + nombre a trous (10/12, Manu : « quelle est la valeur du chiffre » etait un piege).
+# Morceaux de voix (frag:*) manquants pour lire l'enonce de A et B par morceaux, pour n'importe quel
+# nombre (corrections : morceaux deja en ligne). Source : catalogue.FRAGMENTS_MANUELS ;
+# cote front : verbalize.BRIQUES_EN_ATTENTE (verifie par src/lib/voix/chiffreRang.test.ts).
+frag:quel-est-le-chiffre-des-milliers
+frag:quel-est-le-chiffre-des-centaines
+frag:quel-est-le-chiffre-des-dizaines
+frag:quel-est-le-chiffre-des-unites
+frag:combien

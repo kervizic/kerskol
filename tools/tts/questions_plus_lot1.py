@@ -31,7 +31,7 @@ LOT = "questions-plus-lot1"
 _DATA = Path(__file__).resolve().parent / "data"
 LISTE = _DATA / "voix-corrections-v2.json"
 CLES = _DATA / "cles_questions_plus_lot1.txt"
-FRAGS = list(catalogue.FRAGMENTS_MANUELS)  # frag:virgule, frag:reste
+FRAGS = ["frag:virgule", "frag:reste"]  # lot 1 seulement (catalogue.FRAGMENTS_MANUELS grossit ensuite)
 SEC_PAR_CLIP = (45, 60)  # mesure de Manu sur la carte (clip complet, controles compris)
 
 

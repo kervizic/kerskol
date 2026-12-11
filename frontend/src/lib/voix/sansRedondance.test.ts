@@ -24,13 +24,17 @@ const SEEDS = Array.from({ length: 16 }, (_, i) => i + 1); // memes graines que 
 
 type Entree = { texte: string; cat: string; matiere: string; kind: string; lot?: string };
 
+// Corrections VOULUES en lecture par morceaux (pas de clip entier par tirage) :
+// chiffre d'un rang et nombre a trous (10/12, chiffreRang.test.ts).
+const PAR_MORCEAUX = [/^Dans \d{4}, le chiffre des \S+ est \d\.$/, /^\d{4} = \d+ \+ \d+ \+ \d+ \+ \d+\.$/];
+
 describe("corrections sans redondance : liste des sons a fabriquer", () => {
   it("la liste couvre toutes les corrections de maths sans clip entier (et l'ecrit si VOIX_WRITE_SR=1)", () => {
     const res = mesurerCouverture(rows, manifest, SEEDS);
     const aFaire: Entree[] = [
       ...res.aGenerer.filter((g) => g.matiere === "MA" && g.kind === "correction")
         .map((g) => ({ texte: g.texte, cat: g.cat, matiere: g.matiere, kind: g.kind })),
-      ...res.correctionsEnBriques.filter((c) => c.matiere === "MA")
+      ...res.correctionsEnBriques.filter((c) => c.matiere === "MA" && !PAR_MORCEAUX.some((re) => re.test(c.texte)))
         .map((c) => ({ texte: c.texte, cat: "enonce", matiere: c.matiere, kind: "correction" })),
     ];
     const liste: Entree[] = JSON.parse(readFileSync(LISTE, "utf8"));

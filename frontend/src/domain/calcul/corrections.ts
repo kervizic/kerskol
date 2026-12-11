@@ -478,17 +478,26 @@ export function correctionDecomposer(n: number, nbRangs: number): string {
   return `Chaque chiffre a sa place : de gauche à droite, ${ordre}. Donc ${n}, c'est ${decompositionRangs(n, nbRangs)}.`;
 }
 
-/** Valeur du chiffre d'un rang (place = 1, 10, 100, 1000). */
-export function correctionValeurChiffre(n: number, place: number): string {
+/** Chiffre d'un rang (place = 1, 10, 100, 1000). 10/12 (Manu) : « quelle est
+ *  la valeur du chiffre des dizaines ? » etait un piege (on repond 5 pour 50) :
+ *  on demande le CHIFFRE, la correction le dit, rien d'autre. Se lit par
+ *  morceaux existants (frag:dans, nombre, frag:le-chiffre-des-…-est, chiffre). */
+export function correctionChiffreRang(n: number, place: number): string {
   const r = Math.round(Math.log10(place));
-  const c = Math.floor(n / place) % 10;
-  const val = c * place;
-  // Sans redondance (06/12, « Dans 7405 il y a de la redondance à fond ») : une
-  // seule etape, et seulement quand elle apprend quelque chose (« 5 dizaines,
-  // c'est 50 ») ; unites et chiffre 0 : le chiffre EST la valeur.
-  const debut = `Dans ${n}, le chiffre des ${nomRang(r)} est ${c}`;
-  if (r === 0 || c === 0) return `${debut}. Donc sa valeur est ${val}.`;
-  return `${debut} : ${rang(c, r)}, c'est ${val}. Donc sa valeur est ${val}.`;
+  return `Dans ${n}, le chiffre des ${nomRang(r)} est ${Math.floor(n / place) % 10}.`;
+}
+
+/** Termes de la decomposition additive d'un nombre de 4 chiffres, rang 0
+ *  compris : 7405 -> [7000, 400, 0, 5]. */
+export function termesDecomposition(n: number): number[] {
+  return [1000, 100, 10, 1].map((p) => (Math.floor(n / p) % 10) * p);
+}
+
+/** Nombre a trous (« 7458 = 7000 + 400 + … + 8 ») : l'egalite complete, rien
+ *  d'autre (10/12, pas de billets, pas de « valeur »). Nombres et signes
+ *  seulement : se lit par morceaux pour n'importe quel nombre. */
+export function correctionDecompositionTrou(n: number): string {
+  return `${n} = ${termesDecomposition(n).join(" + ")}.`;
 }
 
 /** Nombre de dizaines / centaines dans n (textes v3, lot 1) : on change la

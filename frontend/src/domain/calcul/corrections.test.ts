@@ -99,7 +99,8 @@ const EXEMPLES: { style: string; cas: string[] }[] = [
   { style: "Multiplication posée", cas: [C.correctionMultiplicationPosee(576, 4), C.correctionMultiplicationPosee(31, 3), C.correctionMultiplicationPosee(999, 9)] },
   { style: "Écrire un nombre dicté en lettres", cas: [C.correctionEcrire(253, enLettres(253)), C.correctionEcrire(5006, enLettres(5006)), C.correctionEcrire(21, enLettres(21))] },
   { style: "Décomposer par rang", cas: [C.correctionDecomposer(1186, 4), C.correctionDecomposer(250, 3), C.correctionDecomposer(1000, 4)] },
-  { style: "Valeur d'un chiffre", cas: [C.correctionValeurChiffre(4528, 100), C.correctionValeurChiffre(3071, 10), C.correctionValeurChiffre(1236, 1)] },
+  { style: "Chiffre d'un rang", cas: [C.correctionChiffreRang(4528, 100), C.correctionChiffreRang(3071, 10), C.correctionChiffreRang(1236, 1000)] },
+  { style: "Nombre à trous (décomposition)", cas: [C.correctionDecompositionTrou(7458), C.correctionDecompositionTrou(7405), C.correctionDecompositionTrou(1000)] },
   { style: "Nombre de dizaines / centaines (billets)", cas: [C.correctionCompterRangs(4435, 100), C.correctionCompterRangs(1307, 10), C.correctionCompterRangs(100, 100), C.correctionCompterRangs(2000, 100), C.correctionCompterRangs(47, 10)] },
   { style: "Comparer deux nombres", cas: [C.correctionComparer(1850, 1849), C.correctionComparer(84, 100), C.correctionComparer(98, 98)] },
   { style: "Le plus grand d'une liste", cas: [C.correctionRanger([3695, 7212, 6562]), C.correctionRanger([7322, 7301, 1450]), C.correctionRanger([999, 1000, 87])] },
@@ -185,10 +186,12 @@ describe("corrections « pourquoi » : exemples", () => {
     expect(C.correctionRendre(100, 85)).toBe("On donne 100 € pour payer 85 €. On rend ce qui a été donné en trop : 100 − 85 = 15. Donc on rend 15 €.");
   });
   it("sans redondance (06/12, « Dans 7405 il y a de la redondance à fond »)", () => {
-    expect(C.correctionValeurChiffre(7405, 10)).toBe("Dans 7405, le chiffre des dizaines est 0. Donc sa valeur est 0.");
-    expect(C.correctionValeurChiffre(4049, 1)).toBe("Dans 4049, le chiffre des unités est 9. Donc sa valeur est 9.");
-    expect(C.correctionValeurChiffre(7458, 10)).toBe("Dans 7458, le chiffre des dizaines est 5 : 5 dizaines, c'est 50. Donc sa valeur est 50.");
-    expect(C.correctionValeurChiffre(7358, 100)).toBe("Dans 7358, le chiffre des centaines est 3 : 3 centaines, c'est 300. Donc sa valeur est 300.");
+    expect(C.correctionChiffreRang(7405, 10)).toBe("Dans 7405, le chiffre des dizaines est 0.");
+    expect(C.correctionChiffreRang(4049, 1)).toBe("Dans 4049, le chiffre des unités est 9.");
+    expect(C.correctionChiffreRang(7458, 10)).toBe("Dans 7458, le chiffre des dizaines est 5.");
+    expect(C.correctionChiffreRang(7358, 1000)).toBe("Dans 7358, le chiffre des milliers est 7.");
+    expect(C.correctionDecompositionTrou(7458)).toBe("7458 = 7000 + 400 + 50 + 8.");
+    expect(C.correctionDecompositionTrou(7405)).toBe("7405 = 7000 + 400 + 0 + 5.");
     expect(C.correctionDecomposer(5066, 4)).toBe("Chaque chiffre a sa place : de gauche à droite, les milliers, les centaines, les dizaines et les unités. Donc 5066, c'est 5 milliers, 0 centaine, 6 dizaines et 6 unités.");
     expect(C.correctionCompterRangs(4049, 100)).toBe("On change 4049 € en billets de 100 €. 4 milliers, c'est 40 billets. Il reste 49 € : pas assez pour un billet de plus. Donc dans 4049, il y a 40 centaines.");
     expect(C.correctionComplementCible(93, 100)).toBe("On cherche ce qui manque pour aller de 93 à 100. Il suffit de finir la dizaine : 3 + 7 = 10. Donc 93 + 7 = 100.");
@@ -197,7 +200,7 @@ describe("corrections « pourquoi » : exemples", () => {
   });
   it("aucune phrase ne redit la precedente (« X, c'est X », « Il vaut ... » + meme chose, « Donc » recopie)", () => {
     const textes: string[] = [];
-    for (let n = 1000; n <= 9999; n += 7) for (const p of [1, 10, 100, 1000]) textes.push(C.correctionValeurChiffre(n, p));
+    for (let n = 1000; n <= 9999; n += 7) for (const p of [1, 10, 100, 1000]) textes.push(C.correctionChiffreRang(n, p));
     for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) textes.push(C.correctionPlusGrand(a, b));
     // presque doubles : le generateur ne produit que a + a et a + (a + 1)
     for (let a = 1; a <= 10; a++) textes.push(C.correctionDoublePresque(a, a), C.correctionDoublePresque(a, a + 1));
@@ -346,7 +349,12 @@ describe("corrections « pourquoi » : toutes les valeurs des generateurs", () =
   it("numeration", () => {
     for (let n = 1; n <= 9999; n++) {
       verifier(C.correctionEcrire(n, enLettres(n)), `ça s'écrit ${n}`);
-      verifier(C.correctionValeurChiffre(n, [1, 10, 100, 1000][n % 4]));
+      if (n >= 1000) {
+        verifier(C.correctionChiffreRang(n, [1, 10, 100, 1000][n % 4]));
+        const d = C.correctionDecompositionTrou(n);
+        verifier(d);
+        expect(C.termesDecomposition(n).reduce((a, b) => a + b, 0), d).toBe(n);
+      }
       for (const d of [10, 100]) {
         if (n < d) continue;
         const t = C.correctionCompterRangs(n, d);
@@ -485,7 +493,14 @@ describe("textes v3 lot 1 : exercices generes (plusieurs graines)", () => {
         const ex = generateExercise(src, seed * 7919 + src.niveau);
         if (!ex.correction || ex.verif?.op === undefined) continue;
         n++;
-        verifier(ex.correction, String(ex.answer));
+        // chiffre d'un rang / nombre a trous (10/12) : pas de « Donc », la
+        // correction dit la reponse et rien d'autre
+        if (/quel est le chiffre des|^\d{4} = .*\[q\]/.test(ex.prompt)) {
+          verifier(ex.correction);
+          expect(ex.correction, ex.correction).not.toMatch(/Donc|valeur|billet/);
+          if (ex.prompt.startsWith("Dans")) expect(ex.correction.endsWith(` est ${ex.answer}.`), ex.correction).toBe(true);
+          else expect(ex.correction, ex.correction).toMatch(new RegExp(`[=+] ${ex.answer}( \\+|\\.$)`));
+        } else verifier(ex.correction, String(ex.answer));
         if (src.competence === "MA.NUM.DECOMPOSER" && /billets/.test(ex.prompt)) {
           const m = /^Avec (\d+) €, combien de billets de (10|100) € peut-on avoir \?$/.exec(ex.prompt);
           expect(m, ex.prompt).toBeTruthy();

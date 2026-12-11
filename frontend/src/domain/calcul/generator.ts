@@ -29,7 +29,7 @@ import {
   correctionPassage10, correctionTermeManquant, correctionDizainesEntieres, correctionProcheDizaine,
   correctionOrdreGrandeur, correctionComplementCible, correctionComplementRang, correctionDivisionExacte,
   correctionDivisionReste, correctionAdditionPosee, correctionSoustractionPosee, correctionMultiplicationPosee,
-  correctionEcrire, correctionDecomposer, correctionValeurChiffre, correctionCompterRangs, correctionComparer,
+  correctionEcrire, correctionDecomposer, correctionChiffreRang, correctionDecompositionTrou, termesDecomposition, correctionCompterRangs, correctionComparer,
   correctionRanger, correctionEncadrer, correctionVoisin, correctionBond, correctionDroite,
 } from "./corrections";
 import { buildFrancaisConjugaison, buildFrancaisDictee, buildFrancaisPasseCompose, buildFrancaisPasseSimple, buildFrancaisImperatif, buildFrancaisGrammaire, buildFrancaisLexique, buildMaitresse } from "../francais/generator";
@@ -1387,20 +1387,39 @@ function buildNumeration(src: ExCalcul, rng: Rng, base: Base): GeneratedExercise
     };
   }
 
-  // --- Valeur d'un chiffre dans un nombre ---
+  // --- Chiffre d'un rang / nombre a trous (MA.NUM.DECOMPOSER niveau 3) ---
+  // 10/12 (Manu) : « quelle est la valeur du chiffre des dizaines ? » etait un
+  // piege (on repond 5 pour 50). Deux exercices sans piege, tires au hasard
+  // (ou forces par params.variante = "chiffre" | "trou") :
+  //  A. « Dans 7458, quel est le chiffre des dizaines ? » -> 5 ;
+  //  B. « 7458 = 7000 + 400 + … + 8 » -> 50 (les 4 rangs, 0 compris ; le trou
+  //     ne tombe jamais sur un rang a 0 : les milliers ne sont jamais 0).
+  // Verification serveur 'val' (deja autorisee pour MA.NUM.DECOMPOSER).
   if (type === "valeur_chiffre") {
     const n = intBetween(rng, 1000, Math.min(max, 9999));
+    const variante = p.variante === "chiffre" || p.variante === "trou" ? p.variante : pick(rng, ["chiffre", "trou"]);
+    if (variante === "trou") {
+      const termes = termesDecomposition(n);
+      const trou = pick(rng, [0, 1, 2, 3].filter((i) => termes[i] > 0));
+      const answer = termes[trou];
+      return {
+        ...base,
+        prompt: `${n} = ${termes.map((t, i) => (i === trou ? "…" : String(t))).join(" + ")}`,
+        answer,
+        verif: { op: "val", a: answer, b: 0 },
+        correction: correctionDecompositionTrou(n),
+      };
+    }
     const places = [1000, 100, 10, 1];
     const noms: Record<number, string> = { 1000: "milliers", 100: "centaines", 10: "dizaines", 1: "unités" };
     const place = pick(rng, places);
-    const chiffre = Math.floor(n / place) % 10;
-    const answer = chiffre * place;
+    const answer = Math.floor(n / place) % 10;
     return {
       ...base,
-      prompt: `Dans ${n}, quelle est la valeur du chiffre des ${noms[place]} ?`,
+      prompt: `Dans ${n}, quel est le chiffre des ${noms[place]} ?`,
       answer,
-      verif: { op: "mul", a: chiffre, b: place },
-      correction: correctionValeurChiffre(n, place),
+      verif: { op: "val", a: answer, b: 0 },
+      correction: correctionChiffreRang(n, place),
     };
   }
 
