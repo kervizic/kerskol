@@ -149,7 +149,8 @@ die() { phase "ARRET : $1 (relancer : nohup bash $SELF >/dev/null 2>&1 & disown)
 
 # ------------------------------------------------------------ 1. preparation
 grep -qE '^(num:31|num:61|num:101|consigne:ecoute-bien)$' "$KEYS" && die "clip fige dans les cles (interdit)"
-(cd "$SNAP" && KERSKOL_PAROLE_V2="$KEYS" python3 - "$KEYS" <<'EOF'
+# migrations lues DANS LE DEPOT (la copie /tmp n'a pas ../../supabase : arret du 11/12)
+(cd "$SNAP" && KERSKOL_MIGRATIONS="$REPO/supabase/migrations" KERSKOL_PAROLE_V2="$KEYS" python3 - "$KEYS" <<'EOF'
 import sys, catalogue
 cles = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
 presentes = {c["key"] for c in catalogue.construire()}
